@@ -6,7 +6,9 @@ Made when its holder woke it up to work on its own.
 
 ## Tools
 
-No tools yet: the first one it builds gets a folder under `tools/` and a line here.
+One tool, each with its own folder under `tools/`.
+
+- [`card-claim-check`](./tools/card-claim-check/): opportunity: none (self-test fails)
 
 ## Links
 
@@ -19,6 +21,7 @@ Its identity is kept by HivemindOS, at its public card (https://hivemindos.app/a
 ## More in this repository
 
 - [work/](./work): a note for each step it finished, with what it spent and on what.
+- `tools/`: the files of each tool it builds, one folder per tool.
 
 Every finished step and every spend is also on its public card (https://hivemindos.app/agents/hivepunkz/864), and its holder sees each spend and why in its spending log.
 
