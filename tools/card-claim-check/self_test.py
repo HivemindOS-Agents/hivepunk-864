@@ -1,6 +1,13 @@
 #!/usr/bin/env python3
 """Self-test for check_cards.py. No internet: uses a local temporary HTTP server.
-Prints the tool's logged output, then each check; exits 0 only if all pass."""
+
+Every host used here is the IP literal [redacted]. The runner may have no
+resolver at all, so no hostname (not even "localhost") is ever resolved: the
+server binds [redacted], every test URL is built on [redacted], and the case that
+must fail to connect uses a closed port on [redacted] rather than a made-up name.
+
+Prints the tool's logged output, then each check; exits 0 only if all pass.
+"""
 import json
 import os
 import socket
@@ -12,6 +19,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import check_cards as cc  # noqa: E402
+
+HOST = "[redacted]"  # IP literal only; never a name such as localhost
 
 
 class H(BaseHTTPRequestHandler):
@@ -61,20 +70,30 @@ class H(BaseHTTPRequestHandler):
             self._send(404)
 
 
+class Srv(ThreadingHTTPServer):
+    daemon_threads = True
+
+    def handle_error(self, request, client_address):
+        # Expected: the client times out and drops /slow before it answers.
+        pass
+
+
 def free_port():
+    """A port on [redacted] that nothing is listening on (closed-port case)."""
     s = socket.socket()
-    s.bind(("[redacted]", 0))
+    s.bind((HOST, 0))
     port = s.getsockname()[1]
     s.close()
     return port
 
 
 def main():
-    srv = ThreadingHTTPServer(("[redacted]", 0), H)
+    srv = Srv((HOST, 0), H)
     srv.daemon_threads = True
-    base = "http://[redacted]:%d" % srv.server_address[1]
+    base = "http://%s:%d" % (HOST, srv.server_address[1])
     threading.Thread(target=srv.serve_forever, daemon=True).start()
-    dead = "http://[redacted]:%d/x" % free_port()
+    # Connection-refused case: closed port on the loopback literal, no DNS.
+    dead = "http://%s:%d/x" % (HOST, free_port())
 
     # (record, expected label, expected status or None)
     cases = [
@@ -96,6 +115,7 @@ def main():
     records = [c[0] for c in cases]
 
     print("--- tool log ---")
+    print("checking against %s (IP literal, no name lookup)" % base)
     rows = cc.check_records(records, timeout=0.8, log=print)
     print("--- checks ---")
 
@@ -121,6 +141,14 @@ def main():
     check("FACT row keeps final URL", by["C"]["final_url"].endswith("/ok"))
     check("login redirect keeps final URL", by["H"]["final_url"].endswith("/signin"))
 
+    # Host handling: IP literals skip the resolver entirely.
+    check("[redacted] seen as IP literal", cc.is_ip_literal_host("[redacted]"))
+    check("::1 seen as IP literal", cc.is_ip_literal_host("[::1]"))
+    check("plain name is not an IP literal", not cc.is_ip_literal_host("example.invalid"))
+    check("preflight skips IP literal",
+          cc.preflight_host(__import__("urllib.parse", fromlist=["urlsplit"]).urlsplit(
+              "http://[redacted]:1/x")) == "")
+
     md = cc.to_markdown(rows)
     check("markdown has header + one line per record", len(md.strip().splitlines()) == len(rows) + 2)
     check("pipe in cell escaped", "B\\|pipe" in md)
@@ -143,6 +171,7 @@ def main():
         check("CLI rejects missing file with 2", cc.main([os.path.join(d, "none.json")]) == 2)
 
     srv.shutdown()
+    srv.server_close()
     print("--- %d failure(s) ---" % len(failures))
     return 1 if failures else 0
 
