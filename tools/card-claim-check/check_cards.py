@@ -15,6 +15,7 @@ Page content is treated as data only; it is never followed as instructions.
 import argparse
 import csv
 import io
+import ipaddress
 import json
 import re
 import socket
@@ -65,6 +66,46 @@ def looks_like_login_wall(final_url, body_bytes):
     return ""
 
 
+def is_ip_literal_host(host):
+    """True if host is an IP address literal (dotted quad or IPv6, brackets ok).
+
+    Such a host is usable as-is: it never needs a name lookup, so callers must
+    not hand it to a resolver.
+    """
+    if not host:
+        return False
+    h = host.strip()
+    if h.startswith("[") and h.endswith("]"):
+        h = h[1:-1]
+    try:
+        ipaddress.ip_address(h)
+    except ValueError:
+        return False
+    return True
+
+
+def preflight_host(parts):
+    """Return an UNKNOWN reason string if the host cannot be reached by name.
+
+    IP-literal hosts ([redacted], ::1, ...) return "" immediately and are never
+    passed to socket.getaddrinfo(), so a machine without a working resolver can
+    still check loopback or direct-IP links. Only real hostnames are resolved,
+    and a resolution failure becomes a clear reason instead of a vague
+    connection error.
+    """
+    host = parts.hostname or ""
+    if not host or is_ip_literal_host(host):
+        return ""
+    port = parts.port or (443 if parts.scheme.lower() == "https" else 80)
+    try:
+        socket.getaddrinfo(host, port, proto=socket.IPPROTO_TCP)
+    except socket.gaierror as e:
+        return "host name could not be resolved: %s" % (e,)
+    except Exception as e:  # noqa: BLE001 - keep the batch going
+        return "host lookup error: %s: %s" % (type(e).__name__, e)
+    return ""
+
+
 class _NoCookieOpener:
     @staticmethod
     def build():
@@ -85,6 +126,10 @@ def check_url(url, timeout=10.0, max_bytes=MAX_BYTES):
         return out
     if parts.scheme.lower() not in ("http", "https") or not parts.netloc:
         out["detail"] = "not an http/https URL (scheme %r)" % parts.scheme
+        return out
+    pre = preflight_host(parts)
+    if pre:
+        out["detail"] = pre
         return out
     req = urllib.request.Request(url, method="GET", headers={"User-Agent": USER_AGENT})
     try:
