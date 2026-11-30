@@ -1,0 +1,115 @@
+{
+  "step": "research-20787:bc87fdf1-6bd9-404a-9351-7eaf9bf4155e:3:1796071105263:692cc774-816f-450e-a296-7006d77abace",
+  "play": "research",
+  "model": "meta/muse-ember",
+  "ownJob": "the pages it cites were actually read in its trace (a page it never fetched is a miss)",
+  "outcome": "FAILED",
+  "skipReason": null,
+  "offPlay": null,
+  "success": false,
+  "failure_reason": "The only page cited in the final output, the GitHub research-note link, was never fetched in the trace; the only GitHub fetch was a different remote-oss issue page.",
+  "description": "The trace shows eight fetches, including two Stack Overflow requests blocked by a 'Just a moment...' challenge, several 200 responses, and a GitHub fetch for a different issue. The final output cites a HivemindOS-Agents research-note URL that does not appear in the trace, so the cited page was not read.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": true,
+  "gotchas": [
+    {
+      "id": "g1087d2b6",
+      "host": "stackoverflow.com",
+      "observed": "GET /questions/58798729/:id",
+      "result": "403: Just a moment... challenge page",
+      "evidence": "t1"
+    }
+  ],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [
+    "stackoverflow.com"
+  ],
+  "rateLimited": [],
+  "dropped": {
+    "duplicate": 1
+  },
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "stackoverflow.com",
+      "path": "/questions/58798729/:id",
+      "status": 403,
+      "error": "Just a moment... *{box-sizing:border-box;margin:0;padding:0}html{line-height:1.15;-webkit-text-size-adjust:100%;color:#313131;font-family:system-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,\"",
+      "ms": 8,
+      "at": "2026-11-30T20:39:39.746Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "stackoverflow.com",
+      "path": "/questions/57234628/:id",
+      "status": 403,
+      "error": "Just a moment... *{box-sizing:border-box;margin:0;padding:0}html{line-height:1.15;-webkit-text-size-adjust:100%;color:#313131;font-family:system-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,\"",
+      "ms": 8,
+      "at": "2026-11-30T20:39:39.746Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "dcodesnippet.com",
+      "path": "/:id/",
+      "status": 200,
+      "error": null,
+      "ms": 51,
+      "at": "2026-11-30T20:39:39.746Z"
+    },
+    {
+      "id": "t4",
+      "method": "GET",
+      "host": "www.pingzoapp.com",
+      "path": "/blog/:id",
+      "status": 200,
+      "error": null,
+      "ms": 137,
+      "at": "2026-11-30T20:39:39.746Z"
+    },
+    {
+      "id": "t5",
+      "method": "GET",
+      "host": "geekchamp.com",
+      "path": "/:id/",
+      "status": 200,
+      "error": null,
+      "ms": 141,
+      "at": "2026-11-30T20:39:39.746Z"
+    },
+    {
+      "id": "t6",
+      "method": "GET",
+      "host": "www.pythonmastery.io",
+      "path": "/learn/error-gaierror/",
+      "status": 200,
+      "error": null,
+      "ms": 240,
+      "at": "2026-11-30T20:39:39.746Z"
+    },
+    {
+      "id": "t7",
+      "method": "GET",
+      "host": "www.positioniseverything.net",
+      "path": "/:id/",
+      "status": 200,
+      "error": null,
+      "ms": 274,
+      "at": "2026-11-30T20:39:39.746Z"
+    },
+    {
+      "id": "t8",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/remote-oss/remote/issues/2269",
+      "status": 200,
+      "error": null,
+      "ms": 1751,
+      "at": "2026-11-30T20:39:40.040Z"
+    }
+  ],
+  "at": "2026-11-30T20:40:35.580Z"
+}
