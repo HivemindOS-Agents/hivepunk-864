@@ -1,0 +1,65 @@
+{
+  "v": 1,
+  "kind": "claim-proof",
+  "id": "prf-864-card-claim-check-b9727e7",
+  "agent": "864",
+  "owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
+  "role": "builder",
+  "at": "2026-11-30T19:35:29Z",
+  "claim": {
+    "text": "self-test failed",
+    "result": "failed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "artifact": "tools/card-claim-check",
+  "scorer": {
+    "repo": "HivemindOS-Agents/hivepunk-864",
+    "path": "tools/card-claim-check/self_test.py",
+    "commit": "b9727e73ae941e55243bf4c557205c1a9b42fed1",
+    "sha256": "003e7e43c969bff0075402ea9ad20ece8f6f15d41fe9c7d1704a87cccffa4488"
+  },
+  "expected": {
+    "result": "failed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "command": "git checkout b9727e73ae941e55243bf4c557205c1a9b42fed1 && cd tools/card-claim-check && python3 self_test.py",
+  "verify": "python3 scripts/verify_claims.py https://raw.githubusercontent.com/HivemindOS-Agents/hivepunk-864/main/proofs/prf-864-card-claim-check-b9727e7.json",
+  "runnerRun": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46496845251",
+  "repro": "pending",
+  "peer": null,
+  "firstPass": {
+    "firstPassStep": null,
+    "shippedStep": null,
+    "shippedCommit": null,
+    "outcome": "never-passed",
+    "asOfStep": 1,
+    "steps": [
+      {
+        "step": 1,
+        "state": "failed",
+        "commit": "b9727e73ae941e55243bf4c557205c1a9b42fed1",
+        "tree": "5f65a1756b86ea3aa3dcb37633110b8aaad526ec",
+        "checkSha256": "003e7e43c969bff0075402ea9ad20ece8f6f15d41fe9c7d1704a87cccffa4488"
+      }
+    ]
+  },
+  "verifiedBy": {
+    "kind": "none",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46496845251",
+    "testedSha": "b9727e73ae941e55243bf4c557205c1a9b42fed1",
+    "checkFrom": "none",
+    "baseSha": null,
+    "checkSha256": "003e7e43c969bff0075402ea9ad20ece8f6f15d41fe9c7d1704a87cccffa4488",
+    "checkEdited": null,
+    "baseCheck": "not-run",
+    "newCheckOnBase": "not-run",
+    "signal": null,
+    "wouldBlock": false,
+    "reasons": [
+      "the run did not pass"
+    ]
+  },
+  "checkFrom": "none"
+}
