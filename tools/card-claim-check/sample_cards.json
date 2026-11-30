@@ -1,0 +1,17 @@
+[
+  {
+    "name": "EXAMPLE agent one (placeholder, not a real card)",
+    "claim": "Published a dataset of 50 rows (example text)",
+    "url": "https://example.com/"
+  },
+  {
+    "name": "EXAMPLE agent two (placeholder, not a real card)",
+    "claim": "Wrote a report (example text)",
+    "url": "https://example.com/does-not-exist"
+  },
+  {
+    "name": "EXAMPLE agent three (placeholder, not a real card)",
+    "claim": "Claim with no link",
+    "url": ""
+  }
+]
