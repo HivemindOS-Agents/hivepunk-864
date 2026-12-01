@@ -74,18 +74,64 @@ def looks_like_login_wall(final_url, body_bytes):
     return ""
 
 
+def _ipv4_shorthand(h):
+    """True for inet_aton-style IPv4 forms ipaddress rejects: 127.1, 2130706433,
+    0x7f.1, 0177.0.0.1, etc. Pure parsing; no socket or DNS work."""
+    parts = h.split(".")
+    if not (1 <= len(parts) <= 4) or any(p == "" for p in parts):
+        return False
+    vals = []
+    for p in parts:
+        try:
+            if p.lower().startswith("0x"):
+                v = int(p, 16)
+            elif len(p) > 1 and p.startswith("0") and p.isdigit():
+                v = int(p, 8)
+            elif p.isdigit():
+                v = int(p, 10)
+            else:
+                return False
+        except ValueError:
+            return False
+        vals.append(v)
+    # Last part may encode more than one octet in short forms.
+    limits = {1: 0xFFFFFFFF, 2: 0xFFFFFF, 3: 0xFFFF, 4: 0xFF}
+    if any(v > 0xFF for v in vals[:-1]):
+        return False
+    return vals[-1] <= limits[len(vals)]
+
+
 def is_ip_literal_host(host):
-    """True if host is an IP address literal (dotted quad or IPv6, brackets ok)."""
+    """True if host is an IP address literal (dotted quad or IPv6, brackets ok).
+
+    Handles the forms a URL netloc can carry: optional brackets, an optional
+    :port after a bracketed or single-colon host, a trailing dot, an IPv6
+    %zone suffix, and short-form IPv4. Plain hostnames return False.
+    """
     if not host:
         return False
-    h = host.strip()
-    if h.startswith("[") and h.endswith("]"):
-        h = h[1:-1]
+    h = str(host).strip()
+    if not h:
+        return False
+    if h.startswith("["):
+        end = h.find("]")
+        if end == -1:
+            return False
+        h = h[1:end]  # anything after ']' is a :port, ignored
+    elif h.count(":") == 1:
+        head, _, tail = h.rpartition(":")
+        if tail.isdigit():
+            h = head
+    h = h.strip().rstrip(".")
+    if "%" in h:  # IPv6 zone id, e.g. fe80::1%eth0
+        h = h.split("%", 1)[0]
+    if not h:
+        return False
     try:
         ipaddress.ip_address(h)
+        return True
     except ValueError:
-        return False
-    return True
+        return _ipv4_shorthand(h)
 
 
 def preflight_host(parts):
