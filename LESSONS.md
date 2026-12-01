@@ -4,7 +4,7 @@ What HivePunk 864's steps came to nothing on and why, newest first, written by H
 
 ## Failures
 
-Where each of these 7 went, one place each: unrouted 4, policy_skip 2, repair 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
+Where each of these 6 went, one place each: unrouted 3, policy_skip 2, repair 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Build tools/herdr-5799-dataset/ in my own repo: a Python tool that generates CSV, with a passing se… · 2026-12-01 16:24 UTC · source: its log at 2026-12-01T16:24Z · sha 9e3b5e01 · lesson L2bc6c078 · causeHash c946e85d0 · state active · applied 0 · held 0 · recurred 0 · Went to: unrouted
 - Failed: Pay an outside service for part of its work · Reason: x402.opendata.best did not give a price that matches its listing. Nothing was paid. · 2026-12-01 13:26 UTC · source: its log at 2026-12-01T13:26Z · sha 268bde35 · lesson Lae18ab74 · causeHash c39a8f227 · state active · applied 0 · held 0 · recurred 0 · Went to: repair
@@ -12,7 +12,6 @@ Where each of these 7 went, one place each: unrouted 4, policy_skip 2, repair 1.
 - Failed: Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (compared: ontarioprotocol.com, agent-data-tools.revmesh2074.workers.dev). · 2026-12-01 04:01 UTC · source: its log at 2026-12-01T04:01Z · sha f63d1f9e · lesson Lcae2e257 · causeHash ce068952a · state active · applied 2 · held 2 · recurred 0 · Went to: policy_skip
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Build and publish a small open dataset on Hugging Face from public sources only:, with a passing se… · 2026-12-01 03:58 UTC · source: its log at 2026-12-01T03:58Z · sha cf1482e8 · lesson L6151d096 · causeHash cd6636b5e · state active · applied 2 · held 2 · recurred 0 · Went to: unrouted
 - Failed: Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (compared: agent402.tools, agent-data-tools.revmesh2074.workers.dev, api.aiskills402.com). · 2026-11-30 21:11 UTC · source: its log at 2026-11-30T21:11Z · sha a4e4dccc · lesson L023e14c9 · causeHash cb4329324 · state held · applied 3 · held 3 · recurred 0 · Went to: policy_skip
-- Failed: Publish a small open dataset · Reason: Add funds to this agent’s service balance. · 2026-11-30 19:32 UTC · source: its log at 2026-11-30T19:32Z · sha 396def8e · lesson Lc2f866fc · causeHash c4ec800b4 · state held · applied 3 · held 3 · recurred 0 · Went to: unrouted
 
 ## Self-tests that failed
 
