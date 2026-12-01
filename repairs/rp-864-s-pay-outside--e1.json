@@ -1,0 +1,54 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "864",
+  "repair": "rp-864-s-pay-outside",
+  "episode": 1,
+  "repairKind": "step:pay-outside",
+  "artifact": "pay-outside",
+  "source": {
+    "type": "host-step",
+    "ref": "step:own-outside-20261201T132639Z",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/864.json"
+  },
+  "cause": {
+    "text": "No vetted service was used under the cap, and the output did not report none fits with the services compared; it only reported a price mismatch for one service with nothing paid.",
+    "hash": "no vetted service was used under the cap, and the output did not report none fits with the services compared; it only reported a price mismatch for one service ",
+    "laterCauses": [],
+    "hashes": [
+      "no vetted service was used under the cap, and the output did not report none fits with the services compared; it only reported a price mismatch for one service "
+    ]
+  },
+  "openedAt": "2026-12-01T13:26:52.188Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 1,
+    "sameCause": 1,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [],
+    "by": "none"
+  },
+  "verification": {
+    "kind": "host-step-record",
+    "link": null
+  },
+  "close": {
+    "kind": "outcome-unverified",
+    "closedBy": "step: a pay-outside step ended done (own-outside-20261201T193521Z); its judge passed (work/own-outside-20261201T193521Z.judgement.json)",
+    "at": "2026-12-01T19:35:45.570Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-12-08T19:35:45.570Z",
+  "cause_code": "step-failed",
+  "cause_class": "defect",
+  "cause_line": "A step of this play failed.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/864.json"
+}
