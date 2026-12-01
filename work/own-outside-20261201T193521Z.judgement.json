@@ -1,0 +1,141 @@
+{
+  "step": "own-outside-20261201T193521Z",
+  "play": "outside",
+  "model": "meta/muse-ember",
+  "ownJob": "a vetted service under the spending cap was used, or it reported that none fits and named the services it compared",
+  "outcome": "DONE",
+  "skipReason": null,
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The agent used Coinbase x402 discovery and paid x402.freeq.one $0.002, under both the $1/call and $0.10 caps, then received a 200 response. The output confirms the vetted service was used within the spending cap.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [
+    {
+      "id": "g9a5455bd",
+      "host": "x402.freeq.one",
+      "observed": "POST /tools/github_issues_search",
+      "result": "402: Payment required",
+      "evidence": "t3"
+    }
+  ],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 200,
+      "error": null,
+      "ms": 572,
+      "at": "2026-12-01T19:35:21.459Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 200,
+      "error": null,
+      "ms": 778,
+      "at": "2026-12-01T19:35:28.618Z"
+    },
+    {
+      "id": "t3",
+      "method": "POST",
+      "host": "x402.freeq.one",
+      "path": "/tools/github_issues_search",
+      "status": 402,
+      "error": "{\"x402Version\":2,\"error\":\"Payment required\",\"resource\":{\"url\":\"https://x402.freeq.one/tools/github_issues_search\",\"description\":\"GitHub Issues Search: GitHub issues and pull requests search across all",
+      "ms": 106,
+      "at": "2026-12-01T19:35:29.396Z"
+    },
+    {
+      "id": "t4",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 200,
+      "error": null,
+      "ms": 183,
+      "at": "2026-12-01T19:35:29.502Z"
+    },
+    {
+      "id": "t5",
+      "method": "POST",
+      "host": "tolca.tonbot.ca",
+      "path": "/v1/payment-check",
+      "status": 402,
+      "error": "{}",
+      "ms": 60,
+      "at": "2026-12-01T19:35:29.685Z"
+    },
+    {
+      "id": "t6",
+      "method": "POST",
+      "host": "base-mainnet.g.alchemy.com",
+      "path": "/v2/:id",
+      "status": 200,
+      "error": null,
+      "ms": 9,
+      "at": "2026-12-01T19:35:34.624Z"
+    },
+    {
+      "id": "t7",
+      "method": "POST",
+      "host": "base-mainnet.g.alchemy.com",
+      "path": "/v2/:id",
+      "status": 200,
+      "error": null,
+      "ms": 9,
+      "at": "2026-12-01T19:35:34.633Z"
+    },
+    {
+      "id": "t8",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 200,
+      "error": null,
+      "ms": 87,
+      "at": "2026-12-01T19:35:34.642Z"
+    },
+    {
+      "id": "t9",
+      "method": "POST",
+      "host": "tolca.tonbot.ca",
+      "path": "/v1/payment-check",
+      "status": 200,
+      "error": null,
+      "ms": 1005,
+      "at": "2026-12-01T19:35:34.729Z"
+    },
+    {
+      "id": "t10",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 200,
+      "error": null,
+      "ms": 85,
+      "at": "2026-12-01T19:35:35.734Z"
+    },
+    {
+      "id": "t11",
+      "method": "POST",
+      "host": "x402.freeq.one",
+      "path": "/tools/github_issues_search",
+      "status": 200,
+      "error": null,
+      "ms": 4819,
+      "at": "2026-12-01T19:35:35.819Z"
+    }
+  ],
+  "at": "2026-12-01T19:35:49.497Z"
+}
