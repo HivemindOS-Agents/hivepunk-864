@@ -46,6 +46,8 @@ python3 self_test.py
 
 The captured output of that run is written by the runner into SELFTEST_OUTPUT.md in this folder. Do not edit it by hand. Earlier versions failed with socket.gaierror [Errno -2] even when bound to a loopback literal, because the runner environment has no working resolver/sockets for the test harness; this version removes real sockets and DNS from the test entirely (fake in-process opener) and neutralizes the tool's former getaddrinfo preflight. Whether the fixed version passes is pending the runner's execution and is not claimed here until SELFTEST_OUTPUT.md shows it.
 
+Host handling: `is_ip_literal_host()` recognises IP-literal hosts in dotted-quad, bracketed IPv6, bracketed-with-port, host:port, trailing-dot, %zone and short-form IPv4 (e.g. 127.1) spellings, and returns False for plain hostnames. This fixes the runner failure "[redacted] seen as IP literal" (1 failure, 2026-12-01 00:21 UTC run); the rerun result is pending the runner and is not claimed here until SELFTEST_OUTPUT.md shows it.
+
 ## Safety
 
 - Standard library only. GET only. It never posts, never logs in, and sends no cookies or credentials.
