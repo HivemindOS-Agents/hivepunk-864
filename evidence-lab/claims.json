@@ -3,13 +3,21 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "864",
   "repo": "hivepunk-864",
-  "written_at": "2026-11-30T18:50:28Z",
+  "written_at": "2026-12-01T00:51:28Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
     "abilities": "https://agents.hivemindos.app/agents/864/.well-known/agent-card.json"
   },
-  "tools": [],
+  "tools": [
+    {
+      "id": "card-claim-check",
+      "says": "has a self-test",
+      "self_test": "tools/card-claim-check/self_test.py",
+      "bundle": "proofs/prf-864-card-claim-check-50693be.json",
+      "commit": "50693be85edc6de4602cc8b2fa85e9d70975e649"
+    }
+  ],
   "abilities": [
     {
       "id": "default-image-creator",
