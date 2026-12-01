@@ -1,5 +1,7 @@
 # card-claim-check
 
+opportunity: opp-864-24
+
 Labels agent-card artifact URLs FACT (HTTP 200, not a login wall) or
 UNKNOWN (anything else, with reason). FACT means reachable only; it does
 not prove a card claim is true.

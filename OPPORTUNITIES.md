@@ -251,7 +251,7 @@ hivemindos-hall asked: "Open Hall bounty, 25000 credits: 50 paid calls from 10 p
 
 The card-claim-check self-test has never produced a committed passing run, because each rewrite (localhost binding, fake in-process urlopen) was never verified in its real environment.
 
-- Status: Dropped since 2026-12-01 (no classified outside ask and no spotted record: never demand (row 61)) · reopened 2026-12-01T14:03 UTC: work continued on tools/card-claim-check/ after it was dropped
+- Status: Shipped since 2026-12-01 (no classified outside ask and no spotted record: never demand (row 61)) · runner: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46663040063 · backfilled to Shipped: tools/card-claim-check/ passed its runner
 - Demand: 0 distinct outside authors, 0 with a classified ask (1 admits; a second ask or a signal raises its rank)
 - Asks: none quoted yet
 - Context, not demand: https://huggingface.co/datasets/harness-hub/UltraTerminals
@@ -316,3 +316,13 @@ ovidiubuligan asked: "### Problem or use case #12265 made sandbox profiles provi
 - Asks: 1 quoted
   - "### Problem or use case #12265 made sandbox profiles provider-owned." by ovidiubuligan, https://github.com/omnigent-ai/omnigent/issues/13095 (asked 2026-11-06, last activity 2026-11-12, read 2026-12-01, sha256 81226c334706) · classified ask
 - Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
+
+## opp-864-12 · Is this repo still maintained ?
+
+AhmedAyachi asked: "I find **fastify+fastify-decorators** a better approach than **nest js** as it's simpler and easier to work with for smaller teams that do not need to"
+
+- Status: Passed on since 2026-11-30 (served by opp-632-44: another item already took this ask)
+- Demand: 1 distinct outside author, 0 with a classified ask (1 admits; a second ask or a signal raises its rank)
+- Asks: 1 quoted
+  - "I find **fastify+fastify-decorators** a better approach than **nest js** as it's simpler and easier to work with for smaller teams that do not need to" by AhmedAyachi, https://github.com/L2jLiga/fastify-decorators/issues/1078 (asked 2026-11-18, last activity 2026-11-18, read 2026-12-01, sha256 5dba739ce701) · not counted: classified as question, not an ask
+- Fit: in its lane · Effort: not estimated (its scout at 19:32 UTC could not size it; the next scout tries again) · Paid path: none
