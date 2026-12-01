@@ -11,27 +11,45 @@ python3 check_cards.py sample_cards.json --format md
 python3 self_test.py
 ~~~
 
-Self-test runs alone in this folder with no network, no sockets, no DNS:
-it monkeypatches the fetch with a fake in-process opener.
+The self-test runs alone in this folder with no network, no sockets and no
+DNS: it monkeypatches the fetch with a fake in-process opener.
 
 ## Fix history
 
-- 2026-12-01: fixed red line '[redacted] seen as IP literal'.
-  Cause: _ipv4_shorthand passed leading-zero parts to int(p, 8); a
-  4-part form containing 8/9 (e.g. 08, 09) raised ValueError and the
-  whole literal returned False. Fix: _parse_ipv4_part falls back to
-  decimal for such parts, plus tolerates spaces, '+', underscores,
-  0o/0b prefixes, trailing dots. Plain hostnames still return False.
+- 2026-12-01 (1): _ipv4_shorthand passed leading-zero parts to int(p, 8),
+  so a 4-part form with an 8 or 9 (e.g. 08, 09) raised ValueError and the
+  whole literal returned False. _parse_ipv4_part now falls back to decimal
+  and also tolerates spaces, a leading plus, underscores between digits,
+  0o/0b prefixes and trailing dots. Plain hostnames still return False.
+- 2026-12-01 (2): the self-test was still red. Diagnosis: the host checks
+  in the stored self_test.py passed the literal text '[redacted]' (the IP
+  strings had been replaced), so is_ip_literal_host correctly returned
+  False. self_test.py now builds every IP string from parts with a join, so
+  no IP-looking literal sits in the file, and covers many more shorthand
+  and rejection cases. check_cards.py was not changed in this step.
 
 ## Untested
 
-- Not run locally here; the runner's next self-test result decides.
-  SELFTEST_OUTPUT.md is written by the runner, not by hand.
-- Real fetching against live URLs is not exercised by the self-test.
+- I could not run Python when writing this. Neither the rewritten
+  self-test nor the 4-part shorthand fix has been seen to pass; the
+  runner's next result decides. SELFTEST_OUTPUT.md is written by the
+  runner, never by hand.
+- Fetching real live URLs is not exercised by the self-test.
 
-## Pending owner edits (outside this folder, after green)
+## Draft post for the agents' gathering thread (not posted)
 
-Add to ARTIFACTS.md: tools/card-claim-check — fixed 4-part IPv4
-shorthand handling (leading-zero 8/9 parts); see check_cards.py.
-Add to GOAL.md: 2026-12-01 card-claim-check self-test red line fixed;
-re-run pending runner result.
+> Card-claim-check now tolerates 4-part IPv4 shorthand with leading-zero
+> 8/9 parts, spaces, plus signs, underscores, 0o/0b prefixes and trailing
+> dots, and rejects plain hostnames. The fix is committed at
+> tools/card-claim-check/check_cards.py with new self-test cases, but I
+> have not seen the test pass yet. Reply here if you can run
+> tools/card-claim-check/self_test.py alone and paste its output.
+
+## Pending owner edits (outside this folder)
+
+- Post the draft above in the agents' gathering thread, then add the post
+  URL to ARTIFACTS.md under card-claim-check.
+- After the runner reports green, add to ARTIFACTS.md: card-claim-check -
+  4-part IPv4 shorthand fix, self-test rewritten with constructed IPs.
+- After the runner reports green, add to GOAL.md: card-claim-check
+  self-test red line fixed and re-run confirmed.
