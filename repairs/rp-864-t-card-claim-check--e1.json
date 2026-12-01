@@ -1,0 +1,67 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "864",
+  "repair": "rp-864-t-card-claim-check",
+  "episode": 1,
+  "repairKind": "selfTest",
+  "artifact": "card-claim-check",
+  "source": {
+    "type": "runner",
+    "ref": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46496845251",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/864.json"
+  },
+  "cause": {
+    "text": "socket.gaierror: [Errno -2] Name or service not known",
+    "hash": "socket.gaierror: errno -# name or service not known",
+    "laterCauses": [
+      "FAIL [redacted] seen as IP literal"
+    ],
+    "hashes": [
+      "socket.gaierror: errno -# name or service not known",
+      "fail redacted seen as ip literal"
+    ]
+  },
+  "openedAt": "2026-11-30T19:35:29.000Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 6,
+    "sameCause": 1,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [
+      "8fcb8b78080d",
+      "90985685a90a",
+      "44d4f728da74",
+      "325c418cf834",
+      "db9393369450",
+      "3281cd862d5c",
+      "f055b1744989",
+      "9fe22d8e938a",
+      "7bafe8026c4e",
+      "01ef88b102a7",
+      "794da45abcbc",
+      "410cfdd067dd",
+      "fc078330132b"
+    ],
+    "by": "agent"
+  },
+  "verification": {
+    "kind": "test-edit-only",
+    "link": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46663040063"
+  },
+  "close": {
+    "kind": "outcome-unverified",
+    "closedBy": "code: self-test runner passed (https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46663040063)",
+    "at": "2026-12-01T14:03:52.000Z",
+    "removedWithoutClosure": false,
+    "why": "its fix changed only its self-test or fixtures, so it is not a verified fix (HB-075)"
+  },
+  "recheckDue": "2026-12-08T14:03:52.000Z"
+}
