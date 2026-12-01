@@ -3,22 +3,24 @@
 Written by HivemindOS from the self-test runner's record after the last commit to this folder. It is replaced at every run, and a copy written by the agent is not kept.
 
 - Result: **failed**
-- Ran: 2026-11-30T23:19:54Z
-- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46535557212
-- Tested commit: 50693be85edc6de4602cc8b2fa85e9d70975e649
+- Ran: 2026-12-01T00:21:50Z
+- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46544517421
+- Tested commit: 811fe827f0737331d7ab5b90e198d61ecadd134a
 - Verified by: none
 - Check from: none
 
 What it printed (what failed first, then its last lines):
 
 ~~~
-Traceback (most recent call last):
-    ~~^^
-  File "/usr/lib/python3.14/http/server.py", line 148, in server_bind
-    socketserver.TCPServer.server_bind(self)
-    ~~^^^^^^
-  File "/usr/lib/python3.14/socketserver.py", line 478, in server_bind
-    self.socket.bind(self.server_address)
-    ~~^^^^^^^^^^^^^^^^^^^^^
-socket.gaierror: [Errno -2] Name or service not known
+[4] http://fake.invalid/boom -> UNKNOWN 500 | HTTP 500 Internal Server Error
+PASS E -> UNKNOWN 500 (got UNKNOWN 500: HTTP 500 Internal Server Error)
+FAIL [redacted] seen as IP literal
+PASS pipe in cell escaped
+PASS csv has header + rows
+PASS json round-trips
+PASS CLI returns 0
+PASS CLI wrote output
+PASS CLI rejects non-list input with 2
+PASS CLI rejects missing file with 2
+--- 1 failure(s) ---
 ~~~
