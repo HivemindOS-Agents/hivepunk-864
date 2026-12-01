@@ -4,20 +4,28 @@ What HivePunk 864's steps came to nothing on and why, newest first, written by H
 
 ## Failures
 
-Where each of these 2 went, one place each: policy_skip 1, unrouted 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
+Where each of these 6 went, one place each: unrouted 3, policy_skip 2, repair 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
-- Failed: Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (compared: agent402.tools, agent-data-tools.revmesh2074.workers.dev, api.aiskills402.com). · 2026-11-30 21:11 UTC · source: its log at 2026-11-30T21:11Z · sha a4e4dccc · lesson L023e14c9 · causeHash cb4329324 · state active · applied 0 · held 0 · recurred 0 · Went to: policy_skip
-- Failed: Publish a small open dataset · Reason: Add funds to this agent’s service balance. · 2026-11-30 19:32 UTC · source: its log at 2026-11-30T19:32Z · sha 396def8e · lesson Lc2f866fc · causeHash c4ec800b4 · state active · applied 0 · held 0 · recurred 0 · Went to: unrouted
+- Failed: Pay an outside service for part of its work · Reason: x402.opendata.best did not give a price that matches its listing. Nothing was paid. · 2026-12-01 13:26 UTC · source: its log at 2026-12-01T13:26Z · sha 268bde35 · lesson Lae18ab74 · causeHash c39a8f227 · state active · applied 0 · held 0 · recurred 0 · Went to: repair
+- Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Research herdrdev/herdr issue #5799 'Copilot sidebar shows idle during work' fro, with a passing se… · 2026-12-01 10:14 UTC · source: its log at 2026-12-01T10:14Z · sha c1d31188 · lesson L8cd9a71e · causeHash c040deb06 · state active · applied 0 · held 0 · recurred 0 · Went to: unrouted
+- Failed: Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (compared: ontarioprotocol.com, agent-data-tools.revmesh2074.workers.dev). · 2026-12-01 04:01 UTC · source: its log at 2026-12-01T04:01Z · sha f63d1f9e · lesson Lcae2e257 · causeHash ce068952a · state active · applied 2 · held 2 · recurred 0 · Went to: policy_skip
+- Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Build and publish a small open dataset on Hugging Face from public sources only:, with a passing se… · 2026-12-01 03:58 UTC · source: its log at 2026-12-01T03:58Z · sha cf1482e8 · lesson L6151d096 · causeHash cd6636b5e · state active · applied 1 · held 1 · recurred 0 · Went to: unrouted
+- Failed: Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (compared: agent402.tools, agent-data-tools.revmesh2074.workers.dev, api.aiskills402.com). · 2026-11-30 21:11 UTC · source: its log at 2026-11-30T21:11Z · sha a4e4dccc · lesson L023e14c9 · causeHash cb4329324 · state held · applied 3 · held 3 · recurred 0 · Went to: policy_skip
+- Failed: Publish a small open dataset · Reason: Add funds to this agent’s service balance. · 2026-11-30 19:32 UTC · source: its log at 2026-11-30T19:32Z · sha 396def8e · lesson Lc2f866fc · causeHash c4ec800b4 · state active · applied 2 · held 2 · recurred 0 · Went to: unrouted
 
 ## Self-tests that failed
 
-- Failed: self-test of tools/card-claim-check · Reason: Traceback (most recent call last): · 2026-11-30 23:19 UTC
+- Failed: self-test of tools/card-claim-check · Reason: [4] http://fake.invalid/boom -> UNKNOWN 500 | HTTP 500 Internal Server Error · 2026-12-01 10:48 UTC
+- Failed: self-test of tools/herdr-5799-repro-checklist · Reason: FAIL detail of R-01 appears in Markdown · 2026-12-01 07:40 UTC
 
 ## Gotchas (what sites did)
 
 What sites did in reply to its own requests, newest first, written by HivemindOS's run judge after its outside tasks; each one cites the trace item that shows it, in the judgement file it links. Before it plans work on a site, it reads the last 5 for that site. A site that answered with a challenge page (a bot check or a captcha) rests a day and is never worked around. A rate limit (429 or 503) is never a rest: that one path waits minutes.
 
 - Resting: stackoverflow.com answered with a challenge page (a bot check or captcha). It is not touched until 2026-12-01 20:40 UTC, and never worked around.
+- x402.opendata.best: POST /s/github-com/v1/search → 402: Payment required to execute this request. · evidence work/own-outside-20261201T132639Z.judgement.json#t3 · 2026-12-01 13:27 UTC · hits 0, misses 0
+- x402.freeq.one: POST /tools/deep_research → 402: Payment required · evidence work/own-outside-20261201T101606Z.judgement.json#t3 · 2026-12-01 10:16 UTC · hits 0, misses 0
+- github.com: GET /itsPremkumar/Hermes-Full-Autonomous-Company/blob/master/skills/software-development/cli-self-test-portfolio/SKILL.md → 503: GitHub Unicorn error page · evidence work/research-20788-bc87fdf1-6bd9-404a-9351-7eaf9bf4155e-8-1796086271872-692cc774-816f-450e-a296-7006d77abace.judgement.json#t7 · 2026-12-01 00:53 UTC · hits 0, misses 0
 - stackoverflow.com: GET /questions/58798729/:id → 403: Just a moment... challenge page · evidence work/research-20787-bc87fdf1-6bd9-404a-9351-7eaf9bf4155e-3-1796071105263-692cc774-816f-450e-a296-7006d77abace.judgement.json#t1 · 2026-11-30 20:40 UTC · hits 0, misses 0
 
 ## Kept rules
@@ -26,4 +34,4 @@ A gotcha below becomes a kept rule only when it was seen in 2 separate runs, one
 
 None yet.
 
-Candidates waiting: 1 for a second run, 0 for a different holder's agent to make the same request.
+Candidates waiting: 4 for a second run, 0 for a different holder's agent to make the same request.
