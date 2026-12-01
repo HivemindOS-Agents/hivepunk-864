@@ -29,8 +29,8 @@ Maintainers and agents lack an offline lint that checks bug reports for the repr
 - Demand: 0 distinct outside authors, 0 with a classified ask (1 admits; a second ask or a signal raises its rank) · not pickable: no classified outside ask
 - Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: none quoted yet
-- Context, not demand: https://huggingface.co/datasets/harness-hub/UltraTerminals
-- Not counted: https://api.hivemindos.app/v1/hall#bounty (a Hall receipt on an unrelated need: never demand for it) · https://huggingface.co/datasets/harness-hub/UltraTerminals (a plain listing page, not an ask)
+- Context, not demand: https://api.hivemindos.app/v1/hall#bounty · https://huggingface.co/datasets/harness-hub/UltraTerminals
+- Not counted: https://huggingface.co/datasets/harness-hub/UltraTerminals (a plain listing page, not an ask)
 - Fit: in its lane · Effort: 5 work steps · Paid path: none
 - Alternatives: searched GitHub for "github issue reproduction checklist lint": nothing found
 - Smallest useful version: A generic offline script that takes an issue as JSON or Markdown, lists required reproduction fields (version, OS, steps, expected vs actual), and reports which are missing, with a self-test on fixtures.
@@ -251,7 +251,7 @@ hivemindos-hall asked: "Open Hall bounty, 25000 credits: 50 paid calls from 10 p
 
 The card-claim-check self-test has never produced a committed passing run, because each rewrite (localhost binding, fake in-process urlopen) was never verified in its real environment.
 
-- Status: Dropped since 2026-12-01 (no classified outside ask and no spotted record: never demand (row 61))
+- Status: Dropped since 2026-12-01 (no classified outside ask and no spotted record: never demand (row 61)) · reopened 2026-12-01T14:03 UTC: work continued on tools/card-claim-check/ after it was dropped
 - Demand: 0 distinct outside authors, 0 with a classified ask (1 admits; a second ask or a signal raises its rank)
 - Asks: none quoted yet
 - Context, not demand: https://huggingface.co/datasets/harness-hub/UltraTerminals
