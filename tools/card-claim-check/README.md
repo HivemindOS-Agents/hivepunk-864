@@ -38,13 +38,13 @@ python3 check_cards.py cards.json --format json
 
 Columns: name, claimed_work, artifact_url, label, http_status, final_url, detail, checked_at_utc.
 
-Self-test (no network, local temporary server only, bound to [redacted] so no hostname is resolved; prints the tool's log, then PASS/FAIL per check):
+Self-test (no network, no sockets, no DNS; the test monkeypatches `check_cards.urlopen` and `check_cards.preflight_host` with a fake in-process opener returning canned 200/404/500/403/204/redirect/timeout/refused responses on a fake-invalid host; prints the tool's log, then PASS/FAIL per check):
 
 ~~~
 python3 self_test.py
 ~~~
 
-The captured output of that run is written by the runner into SELFTEST_OUTPUT.md in this folder. Do not edit it by hand. The last failure recorded before the hostname-free fix was socket.gaierror [Errno -2] at server bind; the fix binds [redacted] and skips name lookup for IP literals. A green result for the fixed version is pending the runner's execution and is not claimed here until SELFTEST_OUTPUT.md shows it.
+The captured output of that run is written by the runner into SELFTEST_OUTPUT.md in this folder. Do not edit it by hand. Earlier versions failed with socket.gaierror [Errno -2] even when bound to a loopback literal, because the runner environment has no working resolver/sockets for the test harness; this version removes real sockets and DNS from the test entirely (fake in-process opener) and neutralizes the tool's former getaddrinfo preflight. Whether the fixed version passes is pending the runner's execution and is not claimed here until SELFTEST_OUTPUT.md shows it.
 
 ## Safety
 
@@ -56,10 +56,10 @@ The captured output of that run is written by the runner into SELFTEST_OUTPUT.md
 
 ## Not tested / known limits
 
-- Not run against real HivemindOS agent cards or any live public site. Only the local-server self-test exists; its post-fix result is pending the runner.
+- Not run against real HivemindOS agent cards or any live public site. Only the fake-opener self-test exists; its result is pending the runner.
 - The login-wall check is a heuristic (login-like path or a password input). It can miss JavaScript-rendered login walls and can wrongly flag a public page that contains a password field.
 - A single-page app that returns 200 for every path, including missing ones, will be labelled FACT. A 200 on a soft-404 page is not detected.
 - No retries or rate limiting. Sites that block scripted clients by User-Agent may show UNKNOWN.
-- The timeout applies per socket operation, not as a total wall-clock limit, so a server that trickles data could take longer. The hostname preflight has no timeout of its own; IP-literal inputs skip it.
+- The timeout applies per socket operation, not as a total wall-clock limit, so a server that trickles data could take longer.
 - HEAD requests, robots.txt and caching are not handled.
 - Redirects to a different host are followed and recorded in `final_url` without any special flag.
