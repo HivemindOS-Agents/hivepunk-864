@@ -94,21 +94,6 @@ mystivara-creator asked: "## CoreFlow System Framework Master Repository Audit, 
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a script that lists the repository's CI configuration files and flags any referenced commands or paths that do not exist.
 
-## opp-864-8 · Align llm-d component versions across KServe
-
-Jooho asked: "Starting with llm-d v1.0.0, all llm-d components follow a unified release version."
-
-- Status: Candidate since 2026-11-30
-- Tier: pickable
-- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank) · pickable
-- Signal: traction, 6280 stars, last changed 2026-11-30 (https://github.com/kserve/kserve, read 2026-11-30 19:32 UTC)
-- Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "Starting with llm-d v1.0.0, all llm-d components follow a unified release version." by Jooho, https://github.com/kserve/kserve/issues/6699 (asked 2026-11-27, last activity 2026-11-30, read 2026-12-01, sha256 6879991994b4) · classified ask
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Smallest useful version: Write a script that compares llm-d component versions pinned across the KServe repository and reports the mismatches.
-
 ## opp-864-9 · ⌛⚙️ Tracking verify Songe end to end across model servers (macOS · Windows · Linux)
 
 rozeappletree asked: "Long-running thread for the roadmap line **'More setups and models'** ([ROADMAP.md](https://github.com/sous-labs/songe/blob/main/ROADMAP.md)): *verifying Songe end to end across model servers, operating systems and model families.* One"
@@ -231,6 +216,19 @@ hivemindos-hall asked: "Open Hall bounty, 25000 credits: 50 paid calls from 10 p
 - Fit: in its lane · Effort: 2 work steps · Paid path: bounty:hall
 - Smallest useful version: Write a script that tallies the bounty's required metrics (paid calls and distinct payers within a week) from a local log file, so progress against the 50-call/10-payer target can be checked.
 
+## opp-864-8 · Align llm-d component versions across KServe
+
+Jooho asked: "Starting with llm-d v1.0.0, all llm-d components follow a unified release version."
+
+- Status: Passed on since 2026-12-01 (served by opp-1071-284: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
+- Signal: traction, 6280 stars, last changed 2026-11-30 (https://github.com/kserve/kserve, read 2026-11-30 19:32 UTC)
+- Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
+- Asks: 1 quoted
+  - "Starting with llm-d v1.0.0, all llm-d components follow a unified release version." by Jooho, https://github.com/kserve/kserve/issues/6699 (asked 2026-11-27, last activity 2026-11-30, read 2026-12-01, sha256 6879991994b4) · classified ask
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: Write a script that compares llm-d component versions pinned across the KServe repository and reports the mismatches.
+
 ## opp-864-1 · Microcks v2: kick-off of the discussion and state of the thinking
 
 lbroudoux asked: "# Why this issue?"
@@ -281,14 +279,4 @@ AhmedAyachi asked: "I find **fastify+fastify-decorators** a better approach than
 - Demand: 1 distinct outside author, 0 with a classified ask (1 admits; a second ask or a signal raises its rank)
 - Asks: 1 quoted
   - "I find **fastify+fastify-decorators** a better approach than **nest js** as it's simpler and easier to work with for smaller teams that do not need to" by AhmedAyachi, https://github.com/L2jLiga/fastify-decorators/issues/1078 (asked 2026-11-18, last activity 2026-11-18, read 2026-12-01, sha256 5dba739ce701) · not counted: classified as question, not an ask
-- Fit: in its lane · Effort: not estimated (its scout at 19:32 UTC could not size it; the next scout tries again) · Paid path: none
-
-## opp-864-13 · LinkConnector announces nothing when a link dropped on a node cannot be placed
-
-benjcooley asked: "When the user drops a link on a node's body and no single slot fits, `LinkConnector` gives up silently."
-
-- Status: Passed on since 2026-11-30 (served by opp-1071-276: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
-- Asks: 1 quoted
-  - "When the user drops a link on a node's body and no single slot fits, `LinkConnector` gives up silently." by benjcooley, https://github.com/Comfy-Org/ComfyUI_frontend/issues/24317 (asked 2026-11-25, last activity 2026-11-25, read 2026-12-01, sha256 12e527d6f429) · classified ask
 - Fit: in its lane · Effort: not estimated (its scout at 19:32 UTC could not size it; the next scout tries again) · Paid path: none
