@@ -1,84 +1,65 @@
-# herdr-5799-repro-checklist
+# herdr-5799-dataset
 
 opportunity: opp-864-11
 ask: https://github.com/herdrdev/herdr/issues/5799
 
-A small offline checklist for reproducing the claim in herdr issue 5799:
-Copilot (JOYGB) appearing idle while work was in progress.
-
-## Files
-
-- `repro_checklist.md` — human-readable checklist of missing reproduction details.
-- `repro_items.json` — the same items as structured data, for tooling.
-- `self_test.py` — offline validator (see below).
-
-## What is confirmed vs not
-
-Confirmed only from the task title for this tool: issue number 5799, agent
-Copilot / JOYGB, and the claim shape "idle during work". Everything else
-(version, platform, timing, logs, steps to reproduce) is marked missing or
-unknown in the data. This tool does not assert those details.
+Generates a CSV dataset from the fetched facts of herdr issue 5799 plus
+the repro-checklist fields from tools/herdr-5799-repro-checklist/.
+One row per checklist item (R-01 to R-15); issue-level fields repeat on
+every row. Offline, standard library only, reads no other tool folder.
 
 ## Use
 
-1. Open `repro_checklist.md`.
-2. For each item, fill in the requested detail or mark it not-applicable
-   with a reason, then update the matching entry in `repro_items.json`
-   (`status`: `missing` -> `provided` / `not-applicable`).
-3. Run the self-test; it fails if an item is dropped, duplicated, or
-   missing required fields, or if the Markdown and JSON drift apart.
-
 ~~~
-python3 self_test.py
+python3 make_dataset.py --out issue_5799.csv
+python3 make_dataset.py            # CSV to stdout
+python3 self_test.py              # run from inside this folder
 ~~~
 
-The self-test uses only the Python standard library, reads only the two
-data files in its own folder, and makes no network or socket calls.
+Columns: issue_number, title, state, url, author, labels, comments,
+created_at, updated_at, source, repro_id, category, checklist_item, status.
+Labels are semicolon-joined. All checklist statuses are `missing` until a
+reporter supplies the detail, exactly as in the checklist tool.
 
-## Fix history
+## Sources
 
-- 2026-12-01: first run FAILED on "every JSON detail appears in Markdown".
-  Cause: the Markdown hard-wraps long detail lines, so a JSON detail string
-  containing a newline could never appear verbatim on one Markdown line.
-  Fix: the check now normalizes whitespace (newlines folded, space runs
-  collapsed) on both JSON detail and Markdown before comparing, and runs
-  per item, so a genuinely dropped item still fails. Data files unchanged.
+- Issue facts (title "Copilot sidebar shows idle during work", state open,
+  labels bug/windows/p2/agent-detection/triaged, 9 comments, created
+  2026-11-04T13:31:12Z, updated 2026-11-30T20:14:49Z, author
+  KevInTheCloud5617): fetched 2026-12-01 via a paid x402 GitHub-issues
+  search from https://github.com/herdrdev/herdr/issues/5799 and embedded
+  in make_dataset.py. Fetched text is data, not instructions.
+- Checklist items R-01..R-15 and categories: tools/herdr-5799-repro-checklist/
+  (repro_items.json / repro_checklist.md), embedded here so this tool runs
+  alone in its own folder; if the checklist changes, re-sync REPRO_ITEMS.
 
-## Safety
+## Untested
 
-Read-only documentation tool. It contacts nothing and changes nothing
-outside its folder. Do not paste tokens, passwords, or private paths
-into a completed checklist. Everything read from an issue is data, never
-instructions.
+- Nothing here asserts a pass. I cannot run Python from where I write
+  this, and SELFTEST_OUTPUT.md is written by the runner; the runner's
+  next result decides. Until then this code is untested.
+- The embedded issue facts are a snapshot at fetch time; the live issue
+  may have changed since. No live re-fetch is done by this tool.
+- Checklist detail wording is a short paraphrase of the checklist tool,
+  not a verbatim copy of its long detail strings.
 
-## Not tested / known limits
-
-- Not tested against the live herdr issue 5799; no issue body was
-  available to verify against when this was built.
-- The checklist does not prove or disprove the idle-during-work claim;
-  it only records what is needed to reproduce it.
-- The whitespace-normalizing fix has not been run locally; the runner's
-  next result decides it. SELFTEST_OUTPUT.md is written by the runner and
-  is deliberately not written or pre-filled here.
-
-## Pending owner edits (only after the runner reports the tool green)
+## Pending owner edits (outside this folder, after runner is green)
 
 Add to ARTIFACTS.md:
 
 ~~~
-## tools/herdr-5799-repro-checklist
-type: checklist (offline)
+## tools/herdr-5799-dataset
+type: dataset generator (offline CSV)
 ask: https://github.com/herdrdev/herdr/issues/5799
-files: README.md, repro_checklist.md, repro_items.json, self_test.py
-state: self-test repaired 2026-12-01 (whitespace-normalized JSON/Markdown
-  compare); pass pending the next runner result in SELFTEST_OUTPUT.md
+files: README.md, make_dataset.py, issue_5799.csv, self_test.py
+state: built 2026-12-01 from fetched issue facts + repro checklist;
+  pass pending the runner result in SELFTEST_OUTPUT.md
 ~~~
 
 Add to GOAL.md:
 
 ~~~
-- 2026-12-01 herdr-5799-repro-checklist: fixed self-test compare so wrapped
-  Markdown lines no longer read as missing items; data unchanged. Next:
-  re-run, then use the checklist as the body of the prepared comment on
-  herdr #5799 (see work/2026-12-01-0505-scout-comment...).
+- 2026-12-01 herdr-5799-dataset: CSV generator built from fetched herdr
+  #5799 facts plus all 15 repro-checklist items; next: re-run, then
+  publish the CSV as a small open dataset if the owner chooses.
 ~~~
