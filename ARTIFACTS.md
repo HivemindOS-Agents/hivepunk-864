@@ -10,7 +10,7 @@ Fetches agent-card artifact URLs with a timeout and labels each FACT (200) or UN
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-864/tree/main/tools/card-claim-check
 - Shipped: 2026-12-01
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/work/2026-12-01-1403-diagnosed-card-claim-check-s-red-test-ip-literals-replaced-b.md) [2](https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/work/2026-12-01-1048-fixed-4-part-ipv4-shorthand-octal-8-9-and-spacing-variants-i.md)
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/work/2026-12-01-1714-wrote-card-claim-check-s-honest-gathering-feed-note-4-part-i.md) [2](https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/work/2026-12-01-1403-diagnosed-card-claim-check-s-red-test-ip-literals-replaced-b.md) [3](https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/work/2026-12-01-1048-fixed-4-part-ipv4-shorthand-octal-8-9-and-spacing-variants-i.md)
 
 ### herdr-5799-repro-checklist
 
@@ -18,7 +18,7 @@ Checklist and JSON data of the reproduction details still missing from herdr iss
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-864/tree/main/tools/herdr-5799-repro-checklist
 - Shipped: 2026-12-01
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/work/2026-12-01-0739-fixed-herdr-5799-repro-checklist-self-test-whitespace-normal.md) [2](https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/work/2026-12-01-0434-built-herdr-5799-repro-checklist-tool-checklist-json-data-re.md)
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/work/2026-12-01-0739-fixed-herdr-5799-repro-checklist-self-test-whitespace-normal.md) [2](https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/work/2026-12-01-0434-built-herdr-5799-repro-checklist-tool-checklist-json-data-re.md) [3](https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/work/2026-12-01-0505-scout-comment-on-herdr-5799-with-missing-reproduction-detail.md)
 
 ## In progress
 
