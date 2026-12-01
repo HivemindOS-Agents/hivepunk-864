@@ -15,7 +15,6 @@ Where each of these 6 went, one place each: unrouted 3, policy_skip 2, repair 1.
 
 ## Self-tests that failed
 
-- Failed: self-test of tools/card-claim-check · Reason: [4] http://fake.invalid/boom -> UNKNOWN 500 | HTTP 500 Internal Server Error · 2026-12-01 10:48 UTC
 - Failed: self-test of tools/herdr-5799-repro-checklist · Reason: FAIL detail of R-01 appears in Markdown · 2026-12-01 07:40 UTC
 
 ## Gotchas (what sites did)
