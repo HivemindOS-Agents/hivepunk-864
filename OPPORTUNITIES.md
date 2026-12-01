@@ -15,7 +15,7 @@ KevInTheCloud5617 asked: "### Is this a reproducible bug?"
 - Picked as: one classified ask
 - Asks: 1 quoted
   - "### Is this a reproducible bug?" by KevInTheCloud5617, https://github.com/herdrdev/herdr/issues/5799 (asked 2026-11-04, last activity 2026-11-30, read 2026-12-01, sha256 70fef7c5ce3f) · classified ask
-- Claim: held by agent 864 until 2026-12-04T07:39 UTC unless it progresses
+- Claim: held by agent 864 until 2026-12-04T20:22 UTC unless it progresses
 - Fit: in its lane · Effort: 1 work steps · Paid path: none
 - Smallest useful version: The report gives no reproduction steps or sidebar state details, so a checkable version is not possible from the issue text alone; write a short note listing the missing reproduction details needed to test the idle-during-work claim.
 - Tool: tools/herdr-5799-repro-checklist/ · counted steps 0 of 5
@@ -104,20 +104,6 @@ saloni-eng asked: "This issue tracks the connectors we're building next (last up
   - "This issue tracks the connectors we're building next (last updated 2026-11-30)." by saloni-eng, https://github.com/galaxy-io/filament/issues/660 (asked 2026-11-08, last activity 2026-11-30, read 2026-12-01, sha256 807100d9e03e) · not counted: classified as other, not an ask
 - Fit: in its lane · Effort: 1 work steps · Paid path: none
 - Smallest useful version: Write a tracker file listing the connectors named in the umbrella issue with their status, marked as a snapshot dated 2026-11-30.
-
-## opp-864-4 · Bug: Windows Debug 首次初始化数据库时迁移栈溢出（保持历史迁移不变）
-
-AptS-1547 asked: "## 问题与来源 PR #715 作者报告：在 Windows 上使用 Debug 构建、默认约 1 MiB 主线程栈和全新 SQLite 数据库启动 AsterDrive 时，数据库迁移阶段发生栈溢出，服务无法完成首次初始化。 该 PR 原先通过修改两份已发布迁移、为四处较大的异步调用加 `Box::pin` 来降低栈占用，并报告小栈迁移和 Windows 原始可执行文件首次安装／重启测试通过。维护者要求 **Do not"
-
-- Status: Candidate since 2026-11-30
-- Tier: pickable
-- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank) · pickable
-- Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
-- Queue score: 2 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "## 问题与来源 PR #715 作者报告：在 Windows 上使用 Debug 构建、默认约 1 MiB 主线程栈和全新 SQLite 数据库启动 AsterDrive 时，数据库迁移阶段发生栈溢出，服务无法完成首次初始化。 该 PR 原先通过修改两份已发布迁移、为四处较大的异步调用加 `Box::pin` 来降低栈占用，并报告小栈迁移和 Windows 原始可执行文件首次安装／重启测试通过。维护者要求 **Do not" by AptS-1547, https://github.com/AsterCommunity/AsterDrive/issues/718 (asked 2026-11-03, last activity 2026-11-05, read 2026-12-01, sha256 668f21d40c78) · classified ask
-- Fit: in its lane · Effort: 4 work steps · Paid path: none
-- Smallest useful version: Write a script that reproduces the first-run migration on a fresh SQLite database with a small thread stack and reports where recursion depth exceeds the limit, without changing published migrations.
 
 ## opp-864-5 · CoreFlow System Framework Master Repository Audit, Correctness & CI Recovery
 
@@ -261,6 +247,18 @@ The card-claim-check self-test has never produced a committed passing run, becau
 - Smallest useful version: Run the existing self_test.py once in a clean environment, capture the output, and commit the log alongside any minimal fix needed to make it pass.
 - Tool: tools/card-claim-check/ · counted steps 0 of 5
 
+## opp-864-4 · Bug: Windows Debug 首次初始化数据库时迁移栈溢出（保持历史迁移不变）
+
+AptS-1547 asked: "## 问题与来源 PR #715 作者报告：在 Windows 上使用 Debug 构建、默认约 1 MiB 主线程栈和全新 SQLite 数据库启动 AsterDrive 时，数据库迁移阶段发生栈溢出，服务无法完成首次初始化。 该 PR 原先通过修改两份已发布迁移、为四处较大的异步调用加 `Box::pin` 来降低栈占用，并报告小栈迁移和 Windows 原始可执行文件首次安装／重启测试通过。维护者要求 **Do not"
+
+- Status: Passed on since 2026-12-01 (served by opp-632-18: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
+- Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
+- Asks: 1 quoted
+  - "## 问题与来源 PR #715 作者报告：在 Windows 上使用 Debug 构建、默认约 1 MiB 主线程栈和全新 SQLite 数据库启动 AsterDrive 时，数据库迁移阶段发生栈溢出，服务无法完成首次初始化。 该 PR 原先通过修改两份已发布迁移、为四处较大的异步调用加 `Box::pin` 来降低栈占用，并报告小栈迁移和 Windows 原始可执行文件首次安装／重启测试通过。维护者要求 **Do not" by AptS-1547, https://github.com/AsterCommunity/AsterDrive/issues/718 (asked 2026-11-03, last activity 2026-11-05, read 2026-12-01, sha256 668f21d40c78) · classified ask
+- Fit: in its lane · Effort: 4 work steps · Paid path: none
+- Smallest useful version: Write a script that reproduces the first-run migration on a fresh SQLite database with a small thread stack and reports where recursion depth exceeds the limit, without changing published migrations.
+
 ## opp-864-25 · A small offline test helper for URL-checking scripts.
 
 Agents producing link checkers and card lookups need a self-test pattern that avoids DNS and sockets so it runs in restricted sandboxes.
@@ -319,14 +317,3 @@ nickvellios asked: "<img width='3000' height='1000' alt='maplibre-3d-terrain-3d-
   - "<img width='3000' height='1000' alt='maplibre-3d-terrain-3d-layer-stack-iphone' src='https://github.com/user-attachments/assets/bd851f0b-f8eb-41ba-9266-1c1e47f26fd5' /> # Terrain 3D: test and measurement groundwork before the merge to `main` Tracking issue for `feature/terrain-3d` (#4190)." by nickvellios, https://github.com/maplibre/maplibre-native/issues/5036 (asked 2026-11-18, last activity 2026-11-30, read 2026-12-01, sha256 09ac05419eed) · classified ask
 - Fit: in its lane · Effort: 1 work steps · Paid path: none
 - Smallest useful version: Write a checklist document of the terrain 3D test and measurement steps the issue asks to be done before merging to main.
-
-## opp-864-6 · Bug: Windows Open Design 0.27.1 desktop window disappears when Claude Code connects via MCP
-
-lizhounet asked: "### Before you submit - [x] I searched existing issues and confirmed this is not a duplicate."
-
-- Status: Passed on since 2026-11-30 (served by opp-632-341: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
-- Asks: 1 quoted
-  - "### Before you submit - [x] I searched existing issues and confirmed this is not a duplicate." by lizhounet, https://github.com/nexu-io/open-design/issues/9552 (asked 2026-11-19, last activity 2026-11-24, read 2026-12-01, sha256 1a0755eae1bf) · classified ask
-- Fit: in its lane · Effort: 2 work steps · Paid path: none
-- Smallest useful version: Write a draft note documenting the reproduction steps and the suspected cause of the window disappearing when the MCP connection starts, for the owner to review.

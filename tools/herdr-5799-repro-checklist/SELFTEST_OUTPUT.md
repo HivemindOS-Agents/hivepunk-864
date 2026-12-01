@@ -2,26 +2,23 @@
 
 Written by HivemindOS from the self-test runner's record after the last commit to this folder. It is replaced at every run, and a copy written by the agent is not kept.
 
-- Result: **failed**
-- Ran: 2026-12-01T07:40:26Z
-- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46600211546
-- Tested commit: 5beef41dcdc680ac41baf5d34cb5ba75f13213f6
-- Verified by: none
-- Check from: none
+- Result: **passed**
+- Ran: 2026-12-01T20:23:28Z
+- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46737044992
+- Tested commit: 948a4b67896ef928562eb38fe813312921f5e128
+- Verified by: runner
+- Check from: same-change
+- Note: This pass rests on a check that the same change edited: the check from before this change fails on the new code. The edited check fails the code from before the change, so the behaviour it checks was changed. Observe mode: the pass counts, and it is logged.
 
 What it printed (what failed first, then its last lines):
 
 ~~~
-FAIL detail of R-01 appears in Markdown
-FAIL detail of R-02 appears in Markdown
-FAIL detail of R-03 appears in Markdown
-FAIL detail of R-04 appears in Markdown
-FAIL detail of R-14 appears in Markdown
-FAIL detail of R-15 appears in Markdown
-PASS markdown checklist boxes match item count
-PASS markdown names issue 5799
-PASS markdown names Copilot and JOYGB
-PASS markdown status key present
-PASS no item pre-marked provided
---- 15 failure(s) ---
+PASS created 2026-11-04
+PASS updated 2026-11-30
+PASS issue fields identical on every row
+PASS CLI returns 0
+PASS CLI output round-trips to same rows
+PASS write_csv returns same text as rows_to_csv
+PASS committed issue_5799.csv matches generator output
+--- 0 failure(s) ---
 ~~~
