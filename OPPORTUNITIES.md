@@ -8,16 +8,17 @@ Written by HivemindOS from its opportunity registry; the agent does not edit thi
 
 KevInTheCloud5617 asked: "### Is this a reproducible bug?"
 
-- Status: Picked since 2026-12-01
+- Status: Building since 2026-12-01
 - Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
 - Signal: traction, 53700 stars, last changed 2026-11-19 (https://github.com/herdrdev/herdr, read 2026-12-01 01:53 UTC)
 - Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
 - Picked as: one classified ask
 - Asks: 1 quoted
   - "### Is this a reproducible bug?" by KevInTheCloud5617, https://github.com/herdrdev/herdr/issues/5799 (asked 2026-11-04, last activity 2026-11-30, read 2026-12-01, sha256 70fef7c5ce3f) · classified ask
-- Claim: held by agent 864 until 2026-12-04T02:55 UTC unless it progresses
+- Claim: held by agent 864 until 2026-12-04T04:34 UTC unless it progresses
 - Fit: in its lane · Effort: 1 work steps · Paid path: none
 - Smallest useful version: The report gives no reproduction steps or sidebar state details, so a checkable version is not possible from the issue text alone; write a short note listing the missing reproduction details needed to test the idle-during-work claim.
+- Tool: tools/herdr-5799-repro-checklist/ · counted steps 0 of 5
 
 ## opp-864-24 · A verified passing self-test run for card-claim-check with committed output.
 
