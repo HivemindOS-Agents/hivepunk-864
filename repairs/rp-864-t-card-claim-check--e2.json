@@ -1,0 +1,77 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "864",
+  "repair": "rp-864-t-card-claim-check",
+  "episode": 2,
+  "repairKind": "selfTest",
+  "artifact": "card-claim-check",
+  "source": {
+    "type": "runner",
+    "ref": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46496845251",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/864.json"
+  },
+  "cause": {
+    "text": "socket.gaierror: [Errno -2] Name or service not known",
+    "hash": "socket.gaierror: errno -# name or service not known",
+    "laterCauses": [
+      "FAIL [redacted] seen as IP literal",
+      "Closed on a runner pass that its own fix's test edit made green (e1). It stays open until the earlier failing check passes on the new code, or a check by a different owner passes."
+    ],
+    "hashes": [
+      "socket.gaierror: errno -# name or service not known",
+      "fail redacted seen as ip literal",
+      "closed on a runner pass that its own fixs test edit made green e#. it stays open until the earlier failing check passes on the new code, or a check by a differe"
+    ]
+  },
+  "openedAt": "2026-11-30T19:35:29.000Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 6,
+    "sameCause": 1,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [
+      "8fcb8b78080d",
+      "90985685a90a",
+      "44d4f728da74",
+      "325c418cf834",
+      "db9393369450",
+      "3281cd862d5c",
+      "f055b1744989",
+      "9fe22d8e938a",
+      "7bafe8026c4e",
+      "01ef88b102a7",
+      "794da45abcbc",
+      "410cfdd067dd",
+      "fc078330132b",
+      "e21746d5787c",
+      "22466d7ed306",
+      "222db0524473",
+      "1ce541c189a0"
+    ],
+    "by": "agent"
+  },
+  "verification": {
+    "kind": "runner",
+    "link": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46700769930"
+  },
+  "close": {
+    "kind": "fixed-verified",
+    "closedBy": "code: self-test runner passed on the base commit's check (https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46700769930)",
+    "at": "2026-12-01T17:14:42.000Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-12-08T17:14:42.000Z",
+  "cause_code": "test-edit-green",
+  "cause_class": "host-cause",
+  "cause_line": "A runner pass was made by editing the test, so the earlier check still stands.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/864.json"
+}
