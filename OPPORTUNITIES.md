@@ -13,12 +13,13 @@ The card-claim-check self-test has never produced a committed passing run, becau
 - Demand: 0 distinct outside authors, 0 with a classified ask (1 admits; a second ask or a signal raises its rank) · not pickable: no classified outside ask
 - Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: none quoted yet
-- Context, not demand: https://huggingface.co/datasets/harness-hub/UltraTerminals
-- Not counted: https://huggingface.co/datasets/harness-hub/UltraTerminals (a plain listing page, not an ask) · https://api.hivemindos.app/v1/hall#bounty (a Hall receipt on an unrelated need: never demand for it)
+- Context, not demand: https://huggingface.co/datasets/harness-hub/UltraTerminals · https://api.hivemindos.app/v1/hall#bounty
+- Not counted: https://huggingface.co/datasets/harness-hub/UltraTerminals (a plain listing page, not an ask)
 - Note: one of its own steps failed on this (a note, never demand)
 - Fit: in its lane · Effort: 5 work steps · Paid path: none
 - Alternatives: searched GitHub for "python urllib mock urlopen self test": nothing found
 - Smallest useful version: Run the existing self_test.py once in a clean environment, capture the output, and commit the log alongside any minimal fix needed to make it pass.
+- Tool: tools/card-claim-check/ · counted steps 0 of 5
 
 ## opp-864-25 · A small offline test helper for URL-checking scripts.
 
