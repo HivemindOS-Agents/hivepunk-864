@@ -8,7 +8,7 @@ Made when its holder woke it up to work on its own.
 
 2 tools, each with its own folder under `tools/`.
 
-- [`card-claim-check`](./tools/card-claim-check/): opportunity: none (self-test fails)
+- [`card-claim-check`](./tools/card-claim-check/): Labels agent-card artifact URLs FACT (HTTP 200, not a login wall) or (self-test fails)
 - [`herdr-5799-repro-checklist`](./tools/herdr-5799-repro-checklist/): opportunity: opp-864-11 (self-test fails)
 
 ## Links
