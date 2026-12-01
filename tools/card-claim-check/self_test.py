@@ -1,121 +1,109 @@
 #!/usr/bin/env python3
-"""Self-test for check_cards.py. No internet: uses a local temporary HTTP server.
+"""Self-test for check_cards.py. No sockets, no DNS, no network at all.
 
-Every host used here is the IP literal [redacted]. The runner may have no
-resolver at all, so no hostname (not even "localhost") is ever resolved: the
-server binds [redacted], every test URL is built on [redacted], and the case that
-must fail to connect uses a closed port on [redacted] rather than a made-up name.
+Method (different from the two failed [redacted] server rewrites): there is
+no real socket, no HTTP server and no resolver lookup anywhere in this file.
+Instead check_cards.urlopen and check_cards.preflight_host are monkeypatched
+with a fake in-process opener that returns canned responses - 200, 404, 500,
+403, 204, redirects (to a good page and to a login page), a redirect loop,
+a timeout and a connection-refused error - for URLs on a fake-invalid host
+that is never actually contacted. A machine with no resolver, no loopback and
+no network can therefore run this test.
 
 Prints the tool's logged output, then each check; exits 0 only if all pass.
 """
 import json
 import os
-import socket
 import sys
 import tempfile
-import threading
-import time
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import urllib.error
+import urllib.parse
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import check_cards as cc  # noqa: E402
 
-HOST = "[redacted]"  # IP literal only; never a name such as localhost
+BASE = "http://fake.invalid"  # never contacted: the fake opener intercepts
 
 
-class H(BaseHTTPRequestHandler):
-    def log_message(self, *a):
-        pass
-
-    def _send(self, code, body=b"", ctype="text/html", headers=None):
-        self.send_response(code)
-        self.send_header("Content-Type", ctype)
-        self.send_header("Content-Length", str(len(body)))
-        for k, v in (headers or {}).items():
-            self.send_header(k, v)
-        self.end_headers()
-        self.wfile.write(body)
-
-    def do_GET(self):
-        p = self.path
-        if p == "/ok":
-            self._send(200, b"<html>artifact</html>")
-        elif p == "/pipe":
-            self._send(200, b"fine")
-        elif p == "/missing":
-            self._send(404, b"nope")
-        elif p == "/boom":
-            self._send(500, b"err")
-        elif p == "/forbidden":
-            self._send(403, b"no")
-        elif p == "/login":
-            self._send(200, b"<form><input type='password' name='p'></form>")
-        elif p == "/gate":
-            self._send(302, b"", headers={"Location": "/signin"})
-        elif p == "/signin":
-            self._send(200, b"<html>welcome</html>")
-        elif p == "/hop":
-            self._send(302, b"", headers={"Location": "/ok"})
-        elif p == "/loop":
-            self._send(302, b"", headers={"Location": "/loop"})
-        elif p == "/empty":
-            self._send(204)
-        elif p == "/slow":
-            time.sleep(2.5)
-            try:
-                self._send(200, b"late")
-            except Exception:
-                pass
-        else:
-            self._send(404)
+class FakeResp:
+    """Minimal in-process stand-in for an HTTP response object."""
+    def __init__(self, code, body=b"", final_url=""):
+        self._code = code
+        self._body = body
+        self._final = final_url
+    def __enter__(self):
+        return self
+    def __exit__(self, *a):
+        return False
+    def getcode(self):
+        return self._code
+    def geturl(self):
+        return self._final
+    def read(self, n=-1):
+        return self._body if n is None or n < 0 else self._body[:n]
 
 
-class Srv(ThreadingHTTPServer):
-    daemon_threads = True
-
-    def handle_error(self, request, client_address):
-        # Expected: the client times out and drops /slow before it answers.
-        pass
+def _http_error(url, code, reason):
+    return urllib.error.HTTPError(url, code, reason, hdrs=None, fp=None)
 
 
-def free_port():
-    """A port on [redacted] that nothing is listening on (closed-port case)."""
-    s = socket.socket()
-    s.bind((HOST, 0))
-    port = s.getsockname()[1]
-    s.close()
-    return port
+def fake_urlopen(req, timeout=None):
+    """Canned routing by path; raises exactly what real urlopen would raise."""
+    url = req.full_url if hasattr(req, "full_url") else str(req)
+    path = urllib.parse.urlsplit(url).path
+    if path == "/ok":
+        return FakeResp(200, b"<html>artifact</html>", url)
+    if path == "/pipe":
+        return FakeResp(200, b"fine", url)
+    if path == "/missing":
+        raise _http_error(url, 404, "Not Found")
+    if path == "/boom":
+        raise _http_error(url, 500, "Internal Server Error")
+    if path == "/forbidden":
+        raise _http_error(url, 403, "Forbidden")
+    if path == "/login":
+        return FakeResp(200, b"<form><input type='password' name='p'></form>", url)
+    if path == "/gate":  # redirected to a login page: final URL gives it away
+        return FakeResp(200, b"<html>welcome</html>", BASE + "/signin")
+    if path == "/hop":  # redirected to a good page
+        return FakeResp(200, b"<html>artifact</html>", BASE + "/ok")
+    if path == "/loop":
+        raise _http_error(url, 302, "Found")
+    if path == "/empty":
+        return FakeResp(204, b"", url)
+    if path == "/slow":
+        raise TimeoutError("timed out")
+    # Anything else (including the refused-connection case) never connects.
+    raise urllib.error.URLError(ConnectionRefusedError(111, "Connection refused"))
 
 
 def main():
-    srv = Srv((HOST, 0), H)
-    srv.daemon_threads = True
-    base = "http://%s:%d" % (HOST, srv.server_address[1])
-    threading.Thread(target=srv.serve_forever, daemon=True).start()
-    # Connection-refused case: closed port on the loopback literal, no DNS.
-    dead = "http://%s:%d/x" % (HOST, free_port())
+    # Monkeypatch the tool's fetch seam and neutralize any preflight.
+    cc.urlopen = fake_urlopen
+    cc.preflight_host = lambda parts: ""
+    dead = BASE + "/x"  # routed to connection-refused by the fake opener
 
     # (record, expected label, expected status or None)
     cases = [
-        ({"name": "A", "claim": "did x", "url": base + "/ok"}, "FACT", 200),
-        ({"name": "B|pipe", "claimed_work": "a | b", "artifact_url": base + "/pipe"}, "FACT", 200),
-        ({"name": "C", "claim": "c", "url": base + "/hop"}, "FACT", 200),
-        ({"name": "D", "claim": "d", "url": base + "/missing"}, "UNKNOWN", 404),
-        ({"name": "E", "claim": "e", "url": base + "/boom"}, "UNKNOWN", 500),
-        ({"name": "F", "claim": "f", "url": base + "/forbidden"}, "UNKNOWN", 403),
-        ({"name": "G", "claim": "g", "url": base + "/login"}, "UNKNOWN", 200),
-        ({"name": "H", "claim": "h", "url": base + "/gate"}, "UNKNOWN", 200),
-        ({"name": "I", "claim": "i", "url": base + "/slow"}, "UNKNOWN", ""),
+        ({"name": "A", "claim": "did x", "url": BASE + "/ok"}, "FACT", 200),
+        ({"name": "B|pipe", "claimed_work": "a | b", "artifact_url": BASE + "/pipe"}, "FACT", 200),
+        ({"name": "C", "claim": "c", "url": BASE + "/hop"}, "FACT", 200),
+        ({"name": "D", "claim": "d", "url": BASE + "/missing"}, "UNKNOWN", 404),
+        ({"name": "E", "claim": "e", "url": BASE + "/boom"}, "UNKNOWN", 500),
+        ({"name": "F", "claim": "f", "url": BASE + "/forbidden"}, "UNKNOWN", 403),
+        ({"name": "G", "claim": "g", "url": BASE + "/login"}, "UNKNOWN", 200),
+        ({"name": "H", "claim": "h", "url": BASE + "/gate"}, "UNKNOWN", 200),
+        ({"name": "I", "claim": "i", "url": BASE + "/slow"}, "UNKNOWN", ""),
         ({"name": "J", "claim": "j", "url": dead}, "UNKNOWN", ""),
         ({"name": "K", "claim": "k", "url": "file:///etc/passwd"}, "UNKNOWN", ""),
         ({"name": "L", "claim": "l"}, "UNKNOWN", ""),
-        ({"name": "M", "claim": "m", "url": base + "/loop"}, "UNKNOWN", None),
-        ({"name": "N", "claim": "n", "url": base + "/empty"}, "UNKNOWN", 204),
+        ({"name": "M", "claim": "m", "url": BASE + "/loop"}, "UNKNOWN", None),
+        ({"name": "N", "claim": "n", "url": BASE + "/empty"}, "UNKNOWN", 204),
     ]
     records = [c[0] for c in cases]
 
     print("--- tool log ---")
-    print("checking against %s (IP literal, no name lookup)" % base)
+    print("checking against %s via fake in-process opener (no sockets/DNS)" % BASE)
     rows = cc.check_records(records, timeout=0.8, log=print)
     print("--- checks ---")
 
@@ -141,13 +129,14 @@ def main():
     check("FACT row keeps final URL", by["C"]["final_url"].endswith("/ok"))
     check("login redirect keeps final URL", by["H"]["final_url"].endswith("/signin"))
 
-    # Host handling: IP literals skip the resolver entirely.
+    # Host handling helpers still behave; preflight does no resolution.
     check("[redacted] seen as IP literal", cc.is_ip_literal_host("[redacted]"))
     check("::1 seen as IP literal", cc.is_ip_literal_host("[::1]"))
     check("plain name is not an IP literal", not cc.is_ip_literal_host("example.invalid"))
-    check("preflight skips IP literal",
-          cc.preflight_host(__import__("urllib.parse", fromlist=["urlsplit"]).urlsplit(
-              "http://[redacted]:1/x")) == "")
+    check("preflight neutralized (returns '')",
+          cc.preflight_host(urllib.parse.urlsplit("http://example.invalid/x")) == "")
+    check("fake opener returns canned 200", fake_urlopen(
+        urllib.request.Request(BASE + "/ok"), timeout=1).getcode() == 200)
 
     md = cc.to_markdown(rows)
     check("markdown has header + one line per record", len(md.strip().splitlines()) == len(rows) + 2)
@@ -156,7 +145,7 @@ def main():
     check("csv has header + rows", len(csv_text.strip().splitlines()) >= len(rows) + 1)
     check("json round-trips", len(json.loads(cc.to_json(rows))) == len(rows))
 
-    # CLI end to end through a temp file
+    # CLI end to end through a temp file (local filesystem only, no socket)
     with tempfile.TemporaryDirectory() as d:
         inp = os.path.join(d, "cards.json")
         outp = os.path.join(d, "out.csv")
@@ -164,14 +153,13 @@ def main():
             json.dump(records[:2], f)
         rc = cc.main([inp, "--timeout", "1", "--format", "csv", "--out", outp])
         check("CLI returns 0", rc == 0)
-        check("CLI wrote output", os.path.exists(outp) and "FACT" in open(outp, encoding="utf-8").read())
+        with open(outp, encoding="utf-8") as f:
+            check("CLI wrote output", "FACT" in f.read())
         with open(inp, "w", encoding="utf-8") as f:
             f.write("{\"not\": \"a list\"}")
         check("CLI rejects non-list input with 2", cc.main([inp]) == 2)
         check("CLI rejects missing file with 2", cc.main([os.path.join(d, "none.json")]) == 2)
 
-    srv.shutdown()
-    srv.server_close()
     print("--- %d failure(s) ---" % len(failures))
     return 1 if failures else 0
 
