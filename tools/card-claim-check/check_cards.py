@@ -11,6 +11,12 @@ http/https URL with a timeout (GET only, body capped), and writes a table.
 
 Standard library only. Never posts, never sends credentials or cookies.
 Page content is treated as data only; it is never followed as instructions.
+
+Fetching goes through the module-level name ``urlopen`` so tests can
+monkeypatch it with a fake in-process opener. There is deliberately no DNS
+preflight: no getaddrinfo call is made anywhere in this module, so a machine
+without a resolver can still run the tool (and its self-test) - an
+unresolvable host simply surfaces as a connection error from the fetch.
 """
 import argparse
 import csv
@@ -18,12 +24,14 @@ import io
 import ipaddress
 import json
 import re
-import socket
 import sys
 import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
+
+# Patchable seam: tests replace check_cards.urlopen with a fake opener.
+urlopen = urllib.request.urlopen
 
 NAME_KEYS = ("name", "agent_name", "agent")
 CLAIM_KEYS = ("claim", "claimed_work", "claimed_finished_work", "claimed")
@@ -67,11 +75,7 @@ def looks_like_login_wall(final_url, body_bytes):
 
 
 def is_ip_literal_host(host):
-    """True if host is an IP address literal (dotted quad or IPv6, brackets ok).
-
-    Such a host is usable as-is: it never needs a name lookup, so callers must
-    not hand it to a resolver.
-    """
+    """True if host is an IP address literal (dotted quad or IPv6, brackets ok)."""
     if not host:
         return False
     h = host.strip()
@@ -85,32 +89,13 @@ def is_ip_literal_host(host):
 
 
 def preflight_host(parts):
-    """Return an UNKNOWN reason string if the host cannot be reached by name.
+    """Neutralized: always return '' and never resolve anything.
 
-    IP-literal hosts ([redacted], ::1, ...) return "" immediately and are never
-    passed to socket.getaddrinfo(), so a machine without a working resolver can
-    still check loopback or direct-IP links. Only real hostnames are resolved,
-    and a resolution failure becomes a clear reason instead of a vague
-    connection error.
+    Kept only for backward compatibility with callers/tests that know this
+    name. It performs no DNS or socket work at all; the fetch itself reports
+    any connection failure as UNKNOWN.
     """
-    host = parts.hostname or ""
-    if not host or is_ip_literal_host(host):
-        return ""
-    port = parts.port or (443 if parts.scheme.lower() == "https" else 80)
-    try:
-        socket.getaddrinfo(host, port, proto=socket.IPPROTO_TCP)
-    except socket.gaierror as e:
-        return "host name could not be resolved: %s" % (e,)
-    except Exception as e:  # noqa: BLE001 - keep the batch going
-        return "host lookup error: %s: %s" % (type(e).__name__, e)
     return ""
-
-
-class _NoCookieOpener:
-    @staticmethod
-    def build():
-        # No cookie processor, no auth handlers: anonymous public fetch only.
-        return urllib.request.build_opener(urllib.request.HTTPRedirectHandler())
 
 
 def check_url(url, timeout=10.0, max_bytes=MAX_BYTES):
@@ -127,13 +112,9 @@ def check_url(url, timeout=10.0, max_bytes=MAX_BYTES):
     if parts.scheme.lower() not in ("http", "https") or not parts.netloc:
         out["detail"] = "not an http/https URL (scheme %r)" % parts.scheme
         return out
-    pre = preflight_host(parts)
-    if pre:
-        out["detail"] = pre
-        return out
     req = urllib.request.Request(url, method="GET", headers={"User-Agent": USER_AGENT})
     try:
-        with _NoCookieOpener.build().open(req, timeout=timeout) as resp:
+        with urlopen(req, timeout=timeout) as resp:
             status = resp.getcode()
             final = resp.geturl()
             body = resp.read(max_bytes)
@@ -159,11 +140,11 @@ def check_url(url, timeout=10.0, max_bytes=MAX_BYTES):
         else:
             out["detail"] = "HTTP %s %s" % (e.code, e.reason)
         return out
-    except (socket.timeout, TimeoutError):
+    except TimeoutError:
         out["detail"] = "timeout after %ss" % timeout
     except urllib.error.URLError as e:
         reason = e.reason
-        if isinstance(reason, (socket.timeout, TimeoutError)):
+        if isinstance(reason, TimeoutError):
             out["detail"] = "timeout after %ss" % timeout
         else:
             out["detail"] = "connection error: %s" % reason
