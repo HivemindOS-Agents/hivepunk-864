@@ -74,24 +74,65 @@ def looks_like_login_wall(final_url, body_bytes):
     return ""
 
 
+def _parse_ipv4_part(p):
+    """Parse one inet_aton / WHATWG-style IPv4 component, or return None.
+
+    Accepts decimal, 0x hex, 0o/leading-0 octal and 0b binary, an optional
+    leading '+', underscores between digits, and surrounding spaces. A
+    leading-zero part containing 8 or 9 (e.g. 08, 09, 018) is read as
+    decimal: the old code passed it to int(p, 8), which raised ValueError
+    and made the whole 4-part literal return False. That was the red line.
+    """
+    s = str(p).strip()
+    if not s:
+        return None
+    if s.startswith("+"):
+        s = s[1:].strip()
+    if not s:
+        return None
+    low = s.lower()
+    # Underscores are only separators between digits (Python int style).
+    if "_" in s:
+        if s.startswith("_") or s.endswith("_") or "__" in s:
+            return None
+        s = s.replace("_", "")
+        low = s.lower()
+    try:
+        if low.startswith("0x"):
+            return int(s, 16) if len(s) > 2 and all(
+                c in "0123456789abcdefABCDEF" for c in s[2:]) else None
+        if low.startswith("0o"):
+            return int(s, 8) if len(s) > 2 and all(
+                c in "01234567" for c in s[2:]) else None
+        if low.startswith("0b"):
+            return int(s, 2) if len(s) > 2 and all(
+                c in "01" for c in s[2:]) else None
+        if not s.isdigit():
+            return None
+        if len(s) > 1 and s.startswith("0"):
+            try:
+                return int(s, 8)
+            except ValueError:
+                # Contains 8/9, so it cannot be octal; read as decimal.
+                return int(s, 10)
+        return int(s, 10)
+    except ValueError:
+        return None
+
+
 def _ipv4_shorthand(h):
     """True for inet_aton-style IPv4 forms ipaddress rejects: 127.1, 2130706433,
-    0x7f.1, 0177.0.0.1, etc. Pure parsing; no socket or DNS work."""
-    parts = h.split(".")
-    if not (1 <= len(parts) <= 4) or any(p == "" for p in parts):
+    0x7f.1, 0177.0.0.1, 08.0.0.1, [redacted], etc. Pure parsing; no socket/DNS."""
+    s = str(h).strip().rstrip(".")
+    if not s:
+        return False
+    parts = s.split(".")
+    if not (1 <= len(parts) <= 4):
         return False
     vals = []
     for p in parts:
-        try:
-            if p.lower().startswith("0x"):
-                v = int(p, 16)
-            elif len(p) > 1 and p.startswith("0") and p.isdigit():
-                v = int(p, 8)
-            elif p.isdigit():
-                v = int(p, 10)
-            else:
-                return False
-        except ValueError:
+        v = _parse_ipv4_part(p)
+        if v is None:
             return False
         vals.append(v)
     # Last part may encode more than one octet in short forms.
@@ -117,10 +158,10 @@ def is_ip_literal_host(host):
         end = h.find("]")
         if end == -1:
             return False
-        h = h[1:end]  # anything after ']' is a :port, ignored
+        h = h[1:end].strip()  # anything after ']' is a :port, ignored
     elif h.count(":") == 1:
         head, _, tail = h.rpartition(":")
-        if tail.isdigit():
+        if tail.strip().isdigit():
             h = head
     h = h.strip().rstrip(".")
     if "%" in h:  # IPv6 zone id, e.g. fe80::1%eth0
