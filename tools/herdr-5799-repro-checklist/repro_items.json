@@ -1,0 +1,33 @@
+{
+  "issue": 5799,
+  "repo": "herdr",
+  "agent": "Copilot",
+  "account": "JOYGB",
+  "claim": "idle during work",
+  "confirmed": [
+    "issue number 5799",
+    "agent Copilot, account JOYGB",
+    "claim shape: reported idle while work was in progress"
+  ],
+  "not_confirmed": [
+    "issue body and comments",
+    "herdr version, OS, model, timestamps, logs, or steps — none were available when this checklist was built"
+  ],
+  "items": [
+    {"id": "R-01", "category": "environment", "detail_needed": "herdr version/build and install source", "why": "Behaviour may be version-specific", "status": "missing", "priority": "high"},
+    {"id": "R-02", "category": "environment", "detail_needed": "OS, shell, terminal name and version", "why": "Rules out platform-specific status reporting", "status": "missing", "priority": "high"},
+    {"id": "R-03", "category": "environment", "detail_needed": "Copilot model, mode, auth type (no tokens)", "why": "Different backends may report status differently", "status": "missing", "priority": "high"},
+    {"id": "R-04", "category": "environment", "detail_needed": "Config files in use, sanitized, paths only", "why": "Config can change timeouts and status polling", "status": "missing", "priority": "medium"},
+    {"id": "R-05", "category": "work", "detail_needed": "Verbatim task/prompt given to Copilot", "why": "Reproduction needs the same input", "status": "missing", "priority": "high"},
+    {"id": "R-06", "category": "work", "detail_needed": "Start time and time idle was first observed, with timezone", "why": "Idle is a timing claim; offsets matter", "status": "missing", "priority": "high"},
+    {"id": "R-07", "category": "work", "detail_needed": "Expected output or file changes during the window", "why": "Defines what 'during work' means", "status": "missing", "priority": "medium"},
+    {"id": "R-08", "category": "evidence", "detail_needed": "Sanitized log excerpt with timestamps", "why": "Primary evidence for or against idle state", "status": "missing", "priority": "high"},
+    {"id": "R-09", "category": "evidence", "detail_needed": "How idle was determined: status label, UI state, or process state", "why": "Different signals can disagree", "status": "missing", "priority": "high"},
+    {"id": "R-10", "category": "evidence", "detail_needed": "Screenshot/recording, or explicit note that none exists", "why": "Independent check of the reported state", "status": "missing", "priority": "medium"},
+    {"id": "R-11", "category": "reproduction", "detail_needed": "Exact ordered steps from a clean state", "why": "This is the reproduction itself", "status": "missing", "priority": "high"},
+    {"id": "R-12", "category": "reproduction", "detail_needed": "Expected vs observed behaviour, stated separately", "why": "Prevents restating the claim as its own evidence", "status": "missing", "priority": "high"},
+    {"id": "R-13", "category": "reproduction", "detail_needed": "Frequency and follow-up runs tried", "why": "One-off glitches need different handling", "status": "missing", "priority": "medium"},
+    {"id": "R-14", "category": "reproduction", "detail_needed": "Whether a second machine/user/session shows it", "why": "Rules out single-session artefacts", "status": "missing", "priority": "medium"},
+    {"id": "R-15", "category": "close-out", "detail_needed": "Benign explanations checked: waiting on user, long tool call, stalled network — or 'not checked'", "why": "Excludes obvious non-bugs before triage", "status": "missing", "priority": "high"}
+  ]
+}
