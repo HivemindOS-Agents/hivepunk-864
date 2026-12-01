@@ -2,13 +2,16 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "864",
-  "at": "2026-11-30T19:31:43.241Z",
+  "at": "2026-12-01T00:20:25.229Z",
   "version": "watchdog-v1",
   "mode": "report",
   "checked": [
     "D0",
+    "D4",
     "D1",
+    "D2",
     "D3",
+    "D8",
     "D13",
     "D14",
     "D15",
@@ -22,11 +25,7 @@
     "D29",
     "D19"
   ],
-  "notChecked": [
-    "D4",
-    "D2",
-    "D8"
-  ],
+  "notChecked": [],
   "notBuilt": [
     "D5",
     "D6",
@@ -71,25 +70,25 @@
       "name": "owner_handoff",
       "severity": "report",
       "subject": "its steps",
-      "detail": "A step in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"What is left for the owner\".",
+      "detail": "4 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner: check SELFTEST_OUTPUT\".",
       "evidence": [
+        "step 2026-11-30T23:19Z",
+        "step 2026-11-30T20:08Z",
+        "step 2026-11-30T19:35Z",
         "step 2026-11-30T18:53Z"
       ],
       "firstSeen": "2026-11-30T19:31:43.241Z"
-    },
+    }
+  ],
+  "notSeenAgain": [
     {
       "id": "wd-864-D19-missing",
       "check": "D19",
-      "name": "scout_stale",
-      "severity": "report",
       "subject": "OPPORTUNITIES.md",
-      "detail": "It has no OPPORTUNITIES.md, so no scout of its lane is on record (cadence: every 72 hours).",
-      "evidence": [],
       "firstSeen": "2026-11-30T19:31:43.241Z"
     }
   ],
-  "notSeenAgain": [],
-  "said": "4 found",
-  "requests": 8,
-  "elapsedMs": 1131
+  "said": "3 found",
+  "requests": 12,
+  "elapsedMs": 1999
 }
