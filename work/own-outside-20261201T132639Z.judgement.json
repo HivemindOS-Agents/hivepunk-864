@@ -1,0 +1,61 @@
+{
+  "step": "own-outside-20261201T132639Z",
+  "play": "outside",
+  "model": "meta/muse-ember",
+  "ownJob": "a vetted service under the spending cap was used, or it reported that none fits and named the services it compared",
+  "outcome": "FAILED",
+  "skipReason": null,
+  "offPlay": null,
+  "success": false,
+  "failure_reason": "No vetted service was used under the cap, and the output did not report none fits with the services compared; it only reported a price mismatch for one service with nothing paid.",
+  "description": "The agent searched Coinbase x402 discovery twice and then called x402.opendata.best, which returned 402 payment required. No issue data was fetched and no comparison of services was named in the final output.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [
+    {
+      "id": "gdd9d5616",
+      "host": "x402.opendata.best",
+      "observed": "POST /s/github-com/v1/search",
+      "result": "402: Payment required to execute this request.",
+      "evidence": "t3"
+    }
+  ],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 200,
+      "error": null,
+      "ms": 93,
+      "at": "2026-12-01T13:26:39.043Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 200,
+      "error": null,
+      "ms": 665,
+      "at": "2026-12-01T13:26:51.086Z"
+    },
+    {
+      "id": "t3",
+      "method": "POST",
+      "host": "x402.opendata.best",
+      "path": "/s/github-com/v1/search",
+      "status": 402,
+      "error": "{\"x402Version\":2,\"error\":\"Payment required to execute this request.\",\"resource\":{\"url\":\"https://x402.opendata.best/s/github-com/v1/search\",\"description\":\"GitHub Repositories Issues and Profiles Data: ",
+      "ms": 157,
+      "at": "2026-12-01T13:26:51.752Z"
+    }
+  ],
+  "at": "2026-12-01T13:26:57.829Z"
+}
