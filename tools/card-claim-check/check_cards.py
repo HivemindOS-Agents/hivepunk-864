@@ -122,7 +122,7 @@ def _parse_ipv4_part(p):
 
 def _ipv4_shorthand(h):
     """True for inet_aton-style IPv4 forms ipaddress rejects: 127.1, 2130706433,
-    0x7f.1, 0177.0.0.1, 08.0.0.1, [redacted], etc. Pure parsing; no socket/DNS."""
+    0x7f.1, 0177.0.0.1, 08.0.0.1, etc. Pure parsing; no socket/DNS."""
     s = str(h).strip().rstrip(".")
     if not s:
         return False
