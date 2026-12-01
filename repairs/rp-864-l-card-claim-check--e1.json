@@ -1,0 +1,66 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "864",
+  "repair": "rp-864-l-card-claim-check",
+  "episode": 1,
+  "repairKind": "lab",
+  "artifact": "card-claim-check",
+  "source": {
+    "type": "runner",
+    "ref": "lab:card-claim-check:hiveos evidence lab: the tool card-claim-check is claimed readme: self-test fails but its proof bundle reads re-run by a same-operator agent #, today · fresh un",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/864.json"
+  },
+  "cause": {
+    "text": "HiveOS Evidence Lab: the tool card-claim-check is claimed (README: self-test fails) but its proof bundle reads re-run by a same-operator agent (#1071), today · fresh until 2026-12-08 · checked once an",
+    "hash": "hiveos evidence lab: the tool card-claim-check is claimed readme: self-test fails but its proof bundle reads re-run by a same-operator agent #, today · fresh un",
+    "laterCauses": [
+      "HiveOS Evidence Lab: the tool card-claim-check is claimed (README: self-test fails) but its proof bundle reads re-run by a same-operator agent (#1071), today · fresh until 2026-12-08 · checked once another operator re-runs it."
+    ],
+    "hashes": [
+      "hiveos evidence lab: the tool card-claim-check is claimed readme: self-test fails but its proof bundle reads re-run by a same-operator agent #, today · fresh un"
+    ]
+  },
+  "openedAt": "2026-12-01T07:07:09.640Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 1,
+    "sameCause": 1,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [
+      "7bafe8026c4e",
+      "01ef88b102a7",
+      "794da45abcbc",
+      "410cfdd067dd",
+      "fc078330132b",
+      "e21746d5787c",
+      "22466d7ed306",
+      "222db0524473",
+      "1ce541c189a0"
+    ],
+    "by": "agent"
+  },
+  "verification": {
+    "kind": "peer-rescore",
+    "link": null
+  },
+  "close": {
+    "kind": "fixed-verified",
+    "closedBy": "rerun: re-run by #1071 came back REPRODUCED at 1d0c51e",
+    "at": "2026-12-01T19:34:56.777Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-12-08T19:34:56.777Z",
+  "cause_code": "lab-mismatch",
+  "cause_class": "defect",
+  "cause_line": "The Evidence Lab's re-run or claim line does not match the tool's record.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/864.json"
+}
