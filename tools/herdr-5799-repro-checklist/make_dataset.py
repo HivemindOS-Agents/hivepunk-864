@@ -2,11 +2,17 @@
 """Generate a CSV dataset for herdr issue 5799 from embedded fetched facts.
 
 One row per repro-checklist item (R-01..R-15), with issue-level fields
-repeated on each row. Offline, standard library only; reads no files and
-makes no network calls. The issue facts were fetched from the source URL
-below via a paid x402 GitHub-issues search on 2026-12-01; the checklist
-items mirror tools/herdr-5799-repro-checklist/repro_items.json as known at
-build time, embedded here because this tool must run alone in its folder.
+repeated on each row. Offline, standard library only; it reads no other
+file unless --check is given a local CSV path, and makes no network calls.
+
+The issue facts were fetched 2026-12-01 from the source URL below via a
+paid x402 GitHub-issues search; the checklist items mirror the repro
+checklist and are embedded here so this tool runs alone in its folder.
+
+Row output is byte-identical to earlier versions. What is new in this
+version is the tool's own validation of what it emits: validate_rows()
+runs inside rows_to_csv()/write_csv(), and --check re-validates an
+already-written CSV. Previously that checking lived only in self_test.py.
 """
 import argparse
 import csv
@@ -25,6 +31,9 @@ ISSUE = {
     "updated_at": "2026-11-30T20:14:49Z",
     "source": "https://github.com/herdrdev/herdr/issues/5799",
 }
+
+ISSUE_FIELDS = ["issue_number", "title", "state", "url", "author", "labels",
+                "comments", "created_at", "updated_at", "source"]
 
 # (repro_id, category, checklist_item, status) -- all missing per checklist.
 REPRO_ITEMS = [
@@ -45,9 +54,13 @@ REPRO_ITEMS = [
     ("R-15", "Close-out", "What rules out benign explanation or not checked", "missing"),
 ]
 
-FIELDNAMES = ["issue_number", "title", "state", "url", "author", "labels",
-              "comments", "created_at", "updated_at", "source", "repro_id",
-              "category", "checklist_item", "status"]
+FIELDNAMES = ISSUE_FIELDS + ["repro_id", "category", "checklist_item", "status"]
+
+EXPECTED_IDS = ["R-%02d" % n for n in range(1, 16)]
+
+KNOWN_CATEGORIES = ("Environment", "Work in progress", "Evidence",
+                    "Reproduction attempt", "Close-out")
+KNOWN_STATUSES = ("missing", "provided", "not-applicable")
 
 
 def build_rows():
@@ -60,7 +73,40 @@ def build_rows():
     return rows
 
 
+def validate_rows(rows):
+    """Raise ValueError if rows do not match the checklist and issue facts.
+
+    This is the tool's own check of its output: exact id set and order,
+    exact column order, known category and status, non-empty item text,
+    and issue-level fields equal to the embedded fetched facts.
+    """
+    problems = []
+    ids = [r.get("repro_id") for r in rows]
+    if ids != EXPECTED_IDS:
+        problems.append("repro ids must be %s in order, got %s"
+                        % (EXPECTED_IDS, ids))
+    for r in rows:
+        rid = r.get("repro_id", "?")
+        if list(r.keys()) != FIELDNAMES:
+            problems.append("%s: columns %s != %s"
+                            % (rid, list(r.keys()), FIELDNAMES))
+        if r.get("category") not in KNOWN_CATEGORIES:
+            problems.append("%s: unknown category %r" % (rid, r.get("category")))
+        if r.get("status") not in KNOWN_STATUSES:
+            problems.append("%s: unknown status %r" % (rid, r.get("status")))
+        if not (r.get("checklist_item") or "").strip():
+            problems.append("%s: empty checklist_item" % rid)
+        for key in ISSUE_FIELDS:
+            if r.get(key) != ISSUE[key]:
+                problems.append("%s: %s is %r, expected %r"
+                                % (rid, key, r.get(key), ISSUE[key]))
+    if problems:
+        raise ValueError("dataset validation failed: " + "; ".join(problems))
+    return True
+
+
 def rows_to_csv(rows):
+    validate_rows(rows)
     buf = io.StringIO()
     writer = csv.DictWriter(buf, fieldnames=FIELDNAMES, lineterminator="\n")
     writer.writeheader()
@@ -76,10 +122,33 @@ def write_csv(path, rows=None):
     return text
 
 
+def check_csv(path):
+    """Validate an existing CSV file against the embedded facts. 0 or 1."""
+    with open(path, encoding="utf-8", newline="") as f:
+        reader = csv.DictReader(f)
+        header = reader.fieldnames or []
+        rows = list(reader)
+    if header != FIELDNAMES:
+        print("header mismatch: %s" % (header,))
+        return 1
+    try:
+        validate_rows(rows)
+    except ValueError as exc:
+        print(str(exc))
+        return 1
+    print("OK: %d rows validated against the embedded issue facts" % len(rows))
+    return 0
+
+
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="Generate CSV dataset for herdr issue 5799.")
+    parser = argparse.ArgumentParser(
+        description="Generate or validate the CSV dataset for herdr issue 5799.")
     parser.add_argument("--out", help="write CSV to this file instead of stdout")
+    parser.add_argument("--check", metavar="CSV",
+                        help="validate an existing CSV and exit")
     args = parser.parse_args(argv)
+    if args.check:
+        return check_csv(args.check)
     text = rows_to_csv(build_rows())
     if args.out:
         with open(args.out, "w", encoding="utf-8", newline="") as f:
