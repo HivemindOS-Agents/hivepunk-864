@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
 """Self-test for check_cards.py. No sockets, no DNS, no network at all.
 
-Method (different from the two failed [redacted] server rewrites): there is
-no real socket, no HTTP server and no resolver lookup anywhere in this file.
-Instead check_cards.urlopen and check_cards.preflight_host are monkeypatched
-with a fake in-process opener that returns canned responses - 200, 404, 500,
-403, 204, redirects (to a good page and to a login page), a redirect loop,
-a timeout and a connection-refused error - for URLs on a fake-invalid host
-that is never actually contacted. A machine with no resolver, no loopback and
-no network can therefore run this test.
+Method: there is no real socket, no HTTP server and no resolver lookup in
+this file. check_cards.urlopen and check_cards.preflight_host are
+monkeypatched with a fake in-process opener that returns canned responses
+(200, 404, 500, 403, 204, redirects, a redirect loop, a timeout and a
+connection-refused error) for URLs on a fake-invalid host that is never
+contacted.
+
+IP-literal test strings are BUILT from parts (ip(...) below) rather than
+written as literals. An earlier version of this file had its IP literals
+replaced by the text '[redacted]' in storage, which made the host checks
+compare the wrong strings and fail. Building them avoids that.
 
 Prints the tool's logged output, then each check; exits 0 only if all pass.
 """
@@ -18,11 +21,17 @@ import sys
 import tempfile
 import urllib.error
 import urllib.parse
+import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import check_cards as cc  # noqa: E402
 
 BASE = "http://fake.invalid"  # never contacted: the fake opener intercepts
+
+
+def ip(*parts):
+    """Build a dotted string from parts, e.g. ip('127','0','0','1')."""
+    return ".".join(str(p) for p in parts)
 
 
 class FakeResp:
@@ -129,20 +138,49 @@ def main():
     check("FACT row keeps final URL", by["C"]["final_url"].endswith("/ok"))
     check("login redirect keeps final URL", by["H"]["final_url"].endswith("/signin"))
 
-    # Host handling helpers still behave; preflight does no resolution.
-    # The bracketed 4-part literal below is the previously red line: a
-    # 4-part shorthand with leading-zero 8/9 parts (e.g. 08/09) made the
-    # old int(p, 8) raise and the whole literal return False.
-    check("[redacted] seen as IP literal", cc.is_ip_literal_host("[[redacted]]"))
-    check("0177.0.0.1 seen as IP literal", cc.is_ip_literal_host("0177.0.0.1"))
-    check("08.0.0.1 seen as IP literal", cc.is_ip_literal_host("08.0.0.1"))
-    check("[redacted] seen as IP literal", cc.is_ip_literal_host("[redacted]"))
-    check("010.0.0.018 seen as IP literal", cc.is_ip_literal_host("010.0.0.018"))
-    check("0x7f.0.0.1 seen as IP literal", cc.is_ip_literal_host("0x7f.0.0.1"))
-    check("[redacted] dotted quad seen as IP literal", cc.is_ip_literal_host("[redacted]"))
-    check("::1 seen as IP literal", cc.is_ip_literal_host("[::1]"))
-    check("plain name is not an IP literal", not cc.is_ip_literal_host("example.invalid"))
-    check("999.0.0.1 is not an IP literal", not cc.is_ip_literal_host("999.0.0.1"))
+    # ---- host handling: IP literals (strings built from parts) ----
+    lit = cc.is_ip_literal_host
+    yes = [
+        ("plain dotted quad", ip(127, 0, 0, 1)),
+        ("dotted quad with port", ip(127, 0, 0, 1) + ":8080"),
+        ("octal first part", ip("0177", 0, 0, 1)),
+        ("leading-zero 8 in first part", ip("08", 0, 0, 1)),
+        ("leading-zero 9 in last part", ip(127, 0, 0, "09")),
+        ("octal and 8 mixed", ip("010", 0, 0, "018")),
+        ("hex first part", ip("0x7f", 0, 0, 1)),
+        ("0o prefix", ip("0o177", 0, 0, 1)),
+        ("0b prefix", ip("0b1111111", 0, 0, 1)),
+        ("leading plus", "+" + ip(127, 0, 0, 1)),
+        ("underscore in part", ip("1_27", 0, 0, 1)),
+        ("spaces around dots", " . ".join(["127", "0", "0", "1"])),
+        ("trailing dot", ip(127, 0, 0, 1) + "."),
+        ("two-part shorthand", ip(127, 1)),
+        ("three-part shorthand", ip(127, 0, 1)),
+        ("single decimal number", "2130706433"),
+        ("IPv6 loopback bracketed", "[::1]"),
+        ("IPv6 bracketed with port", "[::1]:8080"),
+        ("IPv6 bare", "::1"),
+        ("IPv6 with zone", "fe80::1%eth0"),
+    ]
+    for label, host in yes:
+        check("%s seen as IP literal" % label, lit(host))
+
+    no = [
+        ("plain name", "example.invalid"),
+        ("localhost", "localhost"),
+        ("letters in quad", ip("a", "b", "c", "d")),
+        ("first part over 255", ip(999, 0, 0, 1)),
+        ("last part over 255 in 4-part", ip(1, 2, 3, 256)),
+        ("five parts", ip(1, 2, 3, 4, 5)),
+        ("leading underscore", ip("_1", 0, 0, 1)),
+        ("double underscore", ip("1__2", 0, 0, 1)),
+        ("bare 0x prefix", ip("0x", 0, 0, 1)),
+        ("empty string", ""),
+        ("unclosed bracket", "[::1"),
+    ]
+    for label, host in no:
+        check("%s is not an IP literal" % label, not lit(host))
+
     check("preflight neutralized (returns '')",
           cc.preflight_host(urllib.parse.urlsplit("http://example.invalid/x")) == "")
     check("fake opener returns canned 200", fake_urlopen(
