@@ -3,9 +3,16 @@
 
 Reads only repro_items.json and repro_checklist.md in this folder.
 No network, no sockets. Exits 0 only if every check passes.
+
+Fix 2026-12-01: the JSON/Markdown drift check used substring matching on
+raw text. The Markdown hard-wraps long lines, so a JSON detail string with
+no newline still failed to appear verbatim. Comparison now normalizes
+whitespace on both sides (fold newlines to spaces, collapse runs) and runs
+per item, so a genuinely dropped item still fails.
 """
 import json
 import os
+import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -13,6 +20,11 @@ REQUIRED_FIELDS = {"id", "category", "detail_needed", "why", "status", "priority
 STATUSES = {"missing", "provided", "not-applicable"}
 PRIORITIES = {"high", "medium", "low"}
 CATEGORIES = {"environment", "work", "evidence", "reproduction", "close-out"}
+
+
+def norm(s):
+    """Fold newlines to spaces and collapse whitespace runs."""
+    return re.sub(r"\s+", " ", str(s).replace("\ufeff", "")).strip()
 
 
 def main():
@@ -27,6 +39,7 @@ def main():
         data = json.load(f)
     with open(os.path.join(HERE, "repro_checklist.md"), encoding="utf-8") as f:
         md = f.read()
+    md_norm = norm(md)
 
     check("issue is 5799", data.get("issue") == 5799)
     check("agent is Copilot", data.get("agent") == "Copilot")
@@ -51,10 +64,13 @@ def main():
         check("item %s complete" % item.get("id", "?"), ok)
 
     check("every JSON id appears in Markdown", all(i in md for i in ids))
-    check("every JSON detail appears in Markdown", all(i["detail_needed"] in md for i in items))
+    for item in items:
+        check("detail of %s appears in Markdown" % item.get("id", "?"),
+              norm(item["detail_needed"]) in md_norm)
     check("markdown checklist boxes match item count", md.count("- [ ]") == len(items))
     check("markdown names issue 5799", "5799" in md)
     check("markdown names Copilot and JOYGB", "Copilot" in md and "JOYGB" in md)
+    check("markdown status key present", "missing" in md and "provided" in md)
     # No item may be pre-marked provided: nothing was actually supplied.
     check("no item pre-marked provided", all(i["status"] == "missing" for i in items))
 
