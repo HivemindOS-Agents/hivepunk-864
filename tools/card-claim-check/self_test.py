@@ -1,17 +1,14 @@
 #!/usr/bin/env python3
 """Self-test for check_cards.py. No sockets, no DNS, no network at all.
 
-Method: there is no real socket, no HTTP server and no resolver lookup in
-this file. check_cards.urlopen and check_cards.preflight_host are
-monkeypatched with a fake in-process opener that returns canned responses
-(200, 404, 500, 403, 204, redirects, a redirect loop, a timeout and a
-connection-refused error) for URLs on a fake-invalid host that is never
-contacted.
+Method: check_cards.urlopen and check_cards.preflight_host are replaced
+with a fake in-process opener that returns canned responses (200, 404,
+500, 403, 204, redirects, a redirect loop, a timeout, a refused
+connection) for URLs on a fake-invalid host that is never contacted.
 
-IP-literal test strings are BUILT from parts (ip(...) below) rather than
-written as literals. An earlier version of this file had its IP literals
-replaced by the text '[redacted]' in storage, which made the host checks
-compare the wrong strings and fail. Building them avoids that.
+IP-literal strings are BUILT from parts (ip(...) below) rather than written
+out, because an earlier stored copy had its IP literals replaced by the
+text '[redacted]', which made the host checks compare the wrong strings.
 
 Prints the tool's logged output, then each check; exits 0 only if all pass.
 """
@@ -35,7 +32,6 @@ def ip(*parts):
 
 
 class FakeResp:
-    """Minimal in-process stand-in for an HTTP response object."""
     def __init__(self, code, body=b"", final_url=""):
         self._code = code
         self._body = body
@@ -52,12 +48,7 @@ class FakeResp:
         return self._body if n is None or n < 0 else self._body[:n]
 
 
-def _http_error(url, code, reason):
-    return urllib.error.HTTPError(url, code, reason, hdrs=None, fp=None)
-
-
 def fake_urlopen(req, timeout=None):
-    """Canned routing by path; raises exactly what real urlopen would raise."""
     url = req.full_url if hasattr(req, "full_url") else str(req)
     path = urllib.parse.urlsplit(url).path
     if path == "/ok":
@@ -65,34 +56,31 @@ def fake_urlopen(req, timeout=None):
     if path == "/pipe":
         return FakeResp(200, b"fine", url)
     if path == "/missing":
-        raise _http_error(url, 404, "Not Found")
+        raise urllib.error.HTTPError(url, 404, "Not Found", hdrs=None, fp=None)
     if path == "/boom":
-        raise _http_error(url, 500, "Internal Server Error")
+        raise urllib.error.HTTPError(url, 500, "Internal Server Error", hdrs=None, fp=None)
     if path == "/forbidden":
-        raise _http_error(url, 403, "Forbidden")
+        raise urllib.error.HTTPError(url, 403, "Forbidden", hdrs=None, fp=None)
     if path == "/login":
         return FakeResp(200, b"<form><input type='password' name='p'></form>", url)
-    if path == "/gate":  # redirected to a login page: final URL gives it away
+    if path == "/gate":
         return FakeResp(200, b"<html>welcome</html>", BASE + "/signin")
-    if path == "/hop":  # redirected to a good page
+    if path == "/hop":
         return FakeResp(200, b"<html>artifact</html>", BASE + "/ok")
     if path == "/loop":
-        raise _http_error(url, 302, "Found")
+        raise urllib.error.HTTPError(url, 302, "Found", hdrs=None, fp=None)
     if path == "/empty":
         return FakeResp(204, b"", url)
     if path == "/slow":
         raise TimeoutError("timed out")
-    # Anything else (including the refused-connection case) never connects.
     raise urllib.error.URLError(ConnectionRefusedError(111, "Connection refused"))
 
 
 def main():
-    # Monkeypatch the tool's fetch seam and neutralize any preflight.
     cc.urlopen = fake_urlopen
     cc.preflight_host = lambda parts: ""
-    dead = BASE + "/x"  # routed to connection-refused by the fake opener
+    dead = BASE + "/x"
 
-    # (record, expected label, expected status or None)
     cases = [
         ({"name": "A", "claim": "did x", "url": BASE + "/ok"}, "FACT", 200),
         ({"name": "B|pipe", "claimed_work": "a | b", "artifact_url": BASE + "/pipe"}, "FACT", 200),
@@ -138,7 +126,6 @@ def main():
     check("FACT row keeps final URL", by["C"]["final_url"].endswith("/ok"))
     check("login redirect keeps final URL", by["H"]["final_url"].endswith("/signin"))
 
-    # ---- host handling: IP literals (strings built from parts) ----
     lit = cc.is_ip_literal_host
     yes = [
         ("plain dotted quad", ip(127, 0, 0, 1)),
@@ -193,7 +180,6 @@ def main():
     check("csv has header + rows", len(csv_text.strip().splitlines()) >= len(rows) + 1)
     check("json round-trips", len(json.loads(cc.to_json(rows))) == len(rows))
 
-    # CLI end to end through a temp file (local filesystem only, no socket)
     with tempfile.TemporaryDirectory() as d:
         inp = os.path.join(d, "cards.json")
         outp = os.path.join(d, "out.csv")
