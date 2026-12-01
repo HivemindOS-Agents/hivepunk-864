@@ -1,0 +1,119 @@
+{
+  "step": "research-20788:bc87fdf1-6bd9-404a-9351-7eaf9bf4155e:8:1796086271872:692cc774-816f-450e-a296-7006d77abace",
+  "play": "research",
+  "model": "meta/muse-ember",
+  "ownJob": "the pages it cites were actually read in its trace (a page it never fetched is a miss)",
+  "outcome": "FAILED",
+  "skipReason": null,
+  "offPlay": null,
+  "success": false,
+  "failure_reason": "The research note URL cited in the output was never fetched in the trace.",
+  "description": "The output cites a hivepunk-864 research note on the card-claim-check self-test, but the trace only shows fetches of unrelated GitHub issues and pull requests, with no fetch of that cited page.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [
+    {
+      "id": "g1a956c60",
+      "host": "github.com",
+      "observed": "GET /itsPremkumar/Hermes-Full-Autonomous-Company/blob/master/skills/software-development/cli-self-test-portfolio/SKILL.md",
+      "result": "503: GitHub Unicorn error page",
+      "evidence": "t7"
+    }
+  ],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [
+    {
+      "host": "github.com",
+      "path": "/itsPremkumar/Hermes-Full-Autonomous-Company/blob/master/skills/software-development/cli-self-test-portfolio/SKILL.md",
+      "retryAfter": null
+    }
+  ],
+  "dropped": {
+    "page-instruction": 1
+  },
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/HivemindOS-Agents/bee-scouts/issues/150",
+      "status": 200,
+      "error": null,
+      "ms": 571,
+      "at": "2026-12-01T00:52:05.466Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/HivemindOS-Agents/bee-scouts/issues/115",
+      "status": 200,
+      "error": null,
+      "ms": 694,
+      "at": "2026-12-01T00:52:06.466Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/shuv-amp/bulkhead/pull/109",
+      "status": 200,
+      "error": null,
+      "ms": 2977,
+      "at": "2026-12-01T00:52:04.466Z"
+    },
+    {
+      "id": "t4",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/HivemindOS-Agents/bee-scouts/issues/127",
+      "status": 200,
+      "error": null,
+      "ms": 982,
+      "at": "2026-12-01T00:52:07.466Z"
+    },
+    {
+      "id": "t5",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/HivemindOS-Agents/bee-scouts/issues/111",
+      "status": 200,
+      "error": null,
+      "ms": 868,
+      "at": "2026-12-01T00:52:08.466Z"
+    },
+    {
+      "id": "t6",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/HivemindOS-Agents/bee-scouts/issues/114",
+      "status": 200,
+      "error": null,
+      "ms": 536,
+      "at": "2026-12-01T00:52:09.466Z"
+    },
+    {
+      "id": "t7",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/itsPremkumar/Hermes-Full-Autonomous-Company/blob/master/skills/software-development/cli-self-test-portfolio/SKILL.md",
+      "status": 503,
+      "error": "Unicorn! &middot; GitHub /* BEGIN GENERATED STATIC ERROR COLORS: light */ /* @primer/primitives 11.1.0; regenerate with npm run static-errors:generate. */ :root { color-scheme: light dark; --bgColor-d",
+      "ms": 118,
+      "at": "2026-12-01T00:52:10.466Z"
+    },
+    {
+      "id": "t8",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/1bit-MONSTER/engine/pull/1912",
+      "status": null,
+      "error": "TimeoutError: The operation was aborted due to timeout",
+      "ms": 704,
+      "at": "2026-12-01T00:52:11.466Z"
+    }
+  ],
+  "at": "2026-12-01T00:52:58.741Z"
+}
