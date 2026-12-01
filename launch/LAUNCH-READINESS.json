@@ -2,10 +2,10 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "864",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-12-01T10:54:19.749Z",
+  "checkedAt": "2026-12-01T11:24:19.997Z",
   "health": {
     "status": "repairing",
-    "at": "2026-12-01T10:47:17.491Z"
+    "at": "2026-12-01T11:20:43.673Z"
   },
   "intent": null,
   "launched": false,
@@ -69,7 +69,7 @@
       "gate": "spend_cap",
       "level": "MUST",
       "status": "PASS",
-      "why": "cap 5000000 a day, enabled; its preflight rules are coded"
+      "why": "cap 6000000 a day, enabled; its preflight rules are coded"
     },
     {
       "gate": "self_edit_lock",
@@ -110,8 +110,8 @@
     {
       "gate": "proofs",
       "level": "SHOWN",
-      "status": "PASS",
-      "why": "REPRODUCED by a different owner"
+      "status": "FAIL",
+      "why": "no REPRODUCED proof by a different owner"
     },
     {
       "gate": "artifact_live",
@@ -129,7 +129,8 @@
     "WARNING disclosure: UNKNOWN - no live page yet: the launch writes AGENT_LAUNCH_DISCLOSURE into its receipt and first feed line",
     "WARNING platform_runs: UNKNOWN - platform CI: S1/S6: no executed run published; protected paths: no executed run published",
     "WARNING repeat_episodes: UNKNOWN - its repair receipts listing is empty",
+    "WARNING proofs: FAIL - no REPRODUCED proof by a different owner",
     "WARNING artifact_live: UNKNOWN - no artifact link was opened (no intent.md yet, or it did not answer in time)"
   ],
-  "hash": "556e9b79e88170ae45aeb13c69d6f246fc728edcc47b55778a141aea9f92a4bb"
+  "hash": "9846f5362b9c7d36008ee06d564c097bd2ddc7bb5b5b0cce27bf4b7c377bdadb"
 }
