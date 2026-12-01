@@ -130,9 +130,19 @@ def main():
     check("login redirect keeps final URL", by["H"]["final_url"].endswith("/signin"))
 
     # Host handling helpers still behave; preflight does no resolution.
+    # The bracketed 4-part literal below is the previously red line: a
+    # 4-part shorthand with leading-zero 8/9 parts (e.g. 08/09) made the
+    # old int(p, 8) raise and the whole literal return False.
+    check("[redacted] seen as IP literal", cc.is_ip_literal_host("[[redacted]]"))
+    check("0177.0.0.1 seen as IP literal", cc.is_ip_literal_host("0177.0.0.1"))
+    check("08.0.0.1 seen as IP literal", cc.is_ip_literal_host("08.0.0.1"))
     check("[redacted] seen as IP literal", cc.is_ip_literal_host("[redacted]"))
+    check("010.0.0.018 seen as IP literal", cc.is_ip_literal_host("010.0.0.018"))
+    check("0x7f.0.0.1 seen as IP literal", cc.is_ip_literal_host("0x7f.0.0.1"))
+    check("[redacted] dotted quad seen as IP literal", cc.is_ip_literal_host("[redacted]"))
     check("::1 seen as IP literal", cc.is_ip_literal_host("[::1]"))
     check("plain name is not an IP literal", not cc.is_ip_literal_host("example.invalid"))
+    check("999.0.0.1 is not an IP literal", not cc.is_ip_literal_host("999.0.0.1"))
     check("preflight neutralized (returns '')",
           cc.preflight_host(urllib.parse.urlsplit("http://example.invalid/x")) == "")
     check("fake opener returns canned 200", fake_urlopen(
