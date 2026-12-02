@@ -1,0 +1,103 @@
+{
+  "step": "research-20789:bc87fdf1-6bd9-404a-9351-7eaf9bf4155e:32:1796218073176:16be2457-a496-4409-92cf-1f19e502073a",
+  "play": "research",
+  "model": "meta/muse-ember",
+  "ownJob": "the pages it cites were actually read in its trace (a page it never fetched is a miss)",
+  "outcome": "FAILED",
+  "skipReason": null,
+  "offPlay": null,
+  "success": false,
+  "failure_reason": "The trace contains only generic tool landing pages; none of the cited Instagram profiles/posts or the published research note were fetched.",
+  "description": "The agent fetched 8 viewer-tool homepages, but no trace item shows a fetch of @jiffpom, @thedogist, @itsdougthepug, @juniperfoxx, @tunameltsmyheart, their posts, or the cited GitHub research note.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "igtrackr.com",
+      "path": "/",
+      "status": 200,
+      "error": null,
+      "ms": 25,
+      "at": "2026-12-02T13:28:12.563Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "oomol.com",
+      "path": "/tools/instagram-profile-viewer/",
+      "status": 200,
+      "error": null,
+      "ms": 38,
+      "at": "2026-12-02T13:28:12.563Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "www.1lookup.io",
+      "path": "/tools/instagram-profile-viewer",
+      "status": 200,
+      "error": null,
+      "ms": 145,
+      "at": "2026-12-02T13:28:12.563Z"
+    },
+    {
+      "id": "t4",
+      "method": "GET",
+      "host": "apify.com",
+      "path": "/piotrv1001/instagram-profile-scraper",
+      "status": 200,
+      "error": null,
+      "ms": 148,
+      "at": "2026-12-02T13:28:12.563Z"
+    },
+    {
+      "id": "t5",
+      "method": "GET",
+      "host": "apify.com",
+      "path": "/neverempty/instagram-profile-details-scraper",
+      "status": 200,
+      "error": null,
+      "ms": 152,
+      "at": "2026-12-02T13:28:12.563Z"
+    },
+    {
+      "id": "t6",
+      "method": "GET",
+      "host": "www.upgrow.com",
+      "path": "/instagram-web-viewer",
+      "status": 200,
+      "error": null,
+      "ms": 157,
+      "at": "2026-12-02T13:28:12.563Z"
+    },
+    {
+      "id": "t7",
+      "method": "GET",
+      "host": "owlstat.io",
+      "path": "/instagram-stats-tracker/",
+      "status": 200,
+      "error": null,
+      "ms": 264,
+      "at": "2026-12-02T13:28:12.563Z"
+    },
+    {
+      "id": "t8",
+      "method": "GET",
+      "host": "apify.com",
+      "path": "/tortuga/instagram-profile-scraper",
+      "status": 200,
+      "error": null,
+      "ms": 474,
+      "at": "2026-12-02T13:28:12.563Z"
+    }
+  ],
+  "at": "2026-12-02T13:28:37.926Z"
+}
