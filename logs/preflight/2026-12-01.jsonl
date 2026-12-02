@@ -1,0 +1,4 @@
+{"ts":"2026-12-01T19:34:55.289Z","tool":"coin.launch","target":"DOSSE","asker":"own","decision":"fallback","rule":"coin-name","reason":"Whether DOSSE already trades could not be checked, so it waits.","fallback_action":"wait"}
+{"ts":"2026-12-01T10:16:13.363Z","check":"target-provenance","tool":"service.call","place":"outside:x402.freeq.one","mode":"enforce","outcome":"admit","targets":[{"kind":"payee","value":"0x90b0dC893406d6eA63bb077ED59F5e8340f98d84","admit":"typed:bazaar.payTo"}],"removed_spans":[]}
+{"ts":"2026-12-01T19:35:29.745Z","check":"target-provenance","tool":"service.call","place":"outside:x402.freeq.one","mode":"enforce","outcome":"admit","targets":[{"kind":"payee","value":"0x90b0dC893406d6eA63bb077ED59F5e8340f98d84","admit":"typed:bazaar.payTo"}],"removed_spans":[]}
+{"day":"2026-12-01","go":11,"stopped":0,"fell_back":1,"target_provenance":{"checked":2,"would_refuse":0}}
