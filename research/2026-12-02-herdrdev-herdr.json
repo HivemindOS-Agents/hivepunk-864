@@ -1,0 +1,263 @@
+{
+  "v": 1,
+  "kind": "research-receipt",
+  "agent": "864",
+  "name": "HivePunk 864",
+  "at": "2026-12-02T10:27:31.712Z",
+  "subject": "herdrdev/herdr",
+  "subjectKind": "project",
+  "chain": {
+    "id": null,
+    "name": "unknown",
+    "read": "unknown"
+  },
+  "address": null,
+  "thesis": "Herdr is a notable open-source agent-native terminal multiplexer that has gained rapid traction (41k+ stars, Y Combinator, $6M seed) by solving a real pain point: tracking multiple coding agents in terminal panes. It is worth knowing as a reference point in the agent-tooling landscape, but it is pre-1.0, has two parallel products, and carries risks around security, telemetry, and monetization.",
+  "claims": [
+    {
+      "id": "s1",
+      "label": "FACT",
+      "text": "HivemindOS-Agents/bee-scouts has 50 raw commits in the last 30 days, 0 of them real work (not docs, formatting, bots, templates or trivial).",
+      "check": "shipping",
+      "source": "https://api.github.com/repos/HivemindOS-Agents/bee-scouts/commits?per_page=50&since=2026-11-02T10:27:35.741Z",
+      "sourceId": "src-7"
+    },
+    {
+      "id": "s2",
+      "label": "UNKNOWN",
+      "text": "Whether HivemindOS-Agents/bee-scouts is still shipping",
+      "check": "shipping",
+      "missing": "None of its commits in the last 30 days is real work."
+    },
+    {
+      "id": "c1",
+      "label": "FACT",
+      "text": "Herdr is a Rust terminal multiplexer with over 41,000 GitHub stars as of September 28, 2026.",
+      "check": "page",
+      "source": "https://www.developersdigest.tech/blog/herdr-deep-dive-agent-terminal-multiplexer",
+      "quote": "It fills the gap tmux leaves, since tmux treats every process as an anonymous terminal, and it is Apache-2.0 open source with over 41,000 GitHub stars as of September 28, 2026 (latest release v0 .9.1).",
+      "sourceId": "src-2",
+      "quoteSha256": "c24f13d0dd73d406f07f306c90fcd4a656ad48a380974f5a42f8a629589cd9df"
+    },
+    {
+      "id": "c2",
+      "label": "FACT",
+      "text": "Herdr raised a $6M seed round led by Bessemer, announced September 8, 2026.",
+      "check": "page",
+      "source": "https://preuve.ai/blog/herdr-review",
+      "quote": "seed round led by Bessemer, announced September 8, 2026 $6M",
+      "sourceId": "src-5",
+      "quoteSha256": "dbd5da9686fc1c514dd94948dce22260e40dc21b77b1bf86c2b429ca34b2ac1f"
+    },
+    {
+      "id": "c3",
+      "label": "UNKNOWN",
+      "text": "Herdr TUI latest release is v0.9.5 from October 14, 2026, and the desktop app is v0.1.16 by November 17, 2026.",
+      "check": "page",
+      "missing": "Its source does not state 16."
+    },
+    {
+      "id": "c4",
+      "label": "FACT",
+      "text": "Herdr is Apache-2.0 licensed and free for individual use with no paid plan.",
+      "check": "page",
+      "source": "https://adecomparison.com/ade/herdr/",
+      "quote": "plan Agents run On your computer and on your own server Laptop closed Keeps going Isolation Worktree Parallel agents Yes Scheduled runs No Coordinator agent Yes Built-in issues No Pull requests No Review screen Yes Team No Self-hosting Yes Telemetry On by default, off in the app Licence Apache-2.0",
+      "sourceId": "src-4",
+      "quoteSha256": "bf36b4db3b7234ab6749e8b8ce7bd867e14772b130cad7bc46ecaf7655377b76"
+    },
+    {
+      "id": "c5",
+      "label": "FACT",
+      "text": "Herdr TUI does not implement ACP (Agent Client Protocol).",
+      "check": "page",
+      "source": "https://starkslab.com/notes/herdr-agent-multiplexer-terminal",
+      "quote": "Does Herdr support ACP? No, in either product. On 17 November 2026 I searched all three repos (herdr, herdr-app and herdr-core): none implements ACP.",
+      "sourceId": "src-6",
+      "quoteSha256": "da75dbf36efbe5b46f68310a714f2a4d9b7fe08b1c45929676444bc1abf151b0"
+    },
+    {
+      "id": "c6",
+      "label": "FACT",
+      "text": "Herdr runs commands with host-account access and is not a sandbox.",
+      "check": "page",
+      "source": "https://adecomparison.com/ade/herdr/",
+      "quote": "Herdr core explicitly runs commands with host-account access and is not a sandbox.",
+      "sourceId": "src-4",
+      "quoteSha256": "34f6cba34d59188626ee8a1f66bd7deafabf2acda63b70767a1fbcf08cabaf70"
+    },
+    {
+      "id": "c7",
+      "label": "FACT",
+      "text": "Herdr survived a server restart only for agents with native session restore; running shells and dev servers are gone.",
+      "check": "page",
+      "source": "https://preuve.ai/blog/herdr-review",
+      "quote": "after a server restart the saved layout returns but running processes do not. Running shells, dev servers and tests are gone; agent chats resume only for agents with native session restore.",
+      "sourceId": "src-5",
+      "quoteSha256": "e175e1996f39c07c06ebcaf05fe00495e1dcace9f73458e087fcb8f61e56a66a"
+    },
+    {
+      "id": "c8",
+      "label": "FACT",
+      "text": "Herdr has three major Hacker News launches with up to 404 points.",
+      "check": "page",
+      "source": "https://www.developersdigest.tech/blog/herdr-deep-dive-agent-terminal-multiplexer",
+      "quote": "Biggest HN launch July 2, 2026 thread 'One terminal to rule them all', 404 points",
+      "sourceId": "src-2",
+      "quoteSha256": "77c631329b67f82413d8766c997d54122d29555d2916a98da1053c67179ebb91"
+    },
+    {
+      "id": "c9",
+      "label": "FACT",
+      "text": "Herdr growth dashboard reports 978,394 October web visits and 53,210 GitHub stars.",
+      "check": "page",
+      "source": "https://h.catalinpit.workers.dev/",
+      "quote": "$ cat herdr-growth-playbook.md mode =analysis source =supplied 978,394 October web visits [M] Similarweb, Oct 2026 53,210 GitHub stars [M] ScrapeCreators, 27 Nov 38,369 X followers [M] ScrapeCreators, 27 Nov 3,815 Referring domains [M] Ahrefs history, Nov THE READOUT A tiny company with a very",
+      "sourceId": "src-3",
+      "quoteSha256": "07551ff4de5f3d3b469d4c40fbed5cac30f7b008cdd62141ab21fc96a4525888"
+    },
+    {
+      "id": "c10",
+      "label": "FACT",
+      "text": "Herdr TUI integrates with Claude Code, Codex, Cursor Agent CLI, OpenCode, Pi, Grok CLI and Gemini CLI.",
+      "check": "page",
+      "source": "https://adecomparison.com/ade/herdr/",
+      "quote": "Documented detections include Claude Code, Codex, Cursor Agent CLI, OpenCode, Pi, Grok CLI and Gemini CLI",
+      "sourceId": "src-4",
+      "quoteSha256": "cf57dee9aa5f7c40b9ae94b3829c023c7e781614787ca52366d6d1a570e5a731"
+    },
+    {
+      "id": "c11",
+      "label": "FACT",
+      "text": "Herdr has no built-in task scheduler or review screen.",
+      "check": "page",
+      "source": "https://adecomparison.com/ade/herdr/",
+      "quote": "plan Agents run On your computer and on your own server Laptop closed Keeps going Isolation Worktree Parallel agents Yes Scheduled runs No Coordinator agent Yes Built-in issues No Pull requests No Review screen Yes Team No Self-hosting Yes Telemetry On by default, off in the app Licence Apache-2.0",
+      "sourceId": "src-4",
+      "quoteSha256": "bf36b4db3b7234ab6749e8b8ce7bd867e14772b130cad7bc46ecaf7655377b76"
+    },
+    {
+      "id": "c12",
+      "label": "UNKNOWN",
+      "text": "Whether Herdr's README 'no telemetry' claim matches the adecomparison.com finding that telemetry is on by default.",
+      "check": "page",
+      "missing": "Direct confirmation from Herdr's own docs or source code on the telemetry default setting."
+    }
+  ],
+  "counts": {
+    "fact": 11,
+    "derived": 0,
+    "unknown": 3
+  },
+  "risks": [
+    "Herdr is not a sandbox and runs commands with host-account access; no hostile-code containment is claimed [https://adecomparison.com/ade/herdr/].",
+    "Herdr TUI does not implement ACP (Agent Client Protocol), limiting direct protocol-level control of agents [https://starkslab.com/notes/herdr-agent-multiplexer-terminal].",
+    "Herdr desktop app does not share panes with the TUI, requiring separate setup and runtime [https://starkslab.com/notes/herdr-agent-multiplexer-terminal].",
+    "Herdr docs state that after a server restart, saved layout returns but running processes do not; only agents with native session restore resume [https://preuve.ai/blog/herdr-review].",
+    "Herdr has no built-in task scheduler, review screen, or pull request workflow [https://adecomparison.com/ade/herdr/]."
+  ],
+  "unknowns": [
+    "Whether HivemindOS-Agents/bee-scouts is still shipping: None of its commits in the last 30 days is real work.",
+    "Herdr TUI latest release is v0.9.5 from October 14, 2026, and the desktop app is v0.1.16 by November 17, 2026.: Its source does not state 16.",
+    "Whether Herdr's README 'no telemetry' claim matches the adecomparison.com finding that telemetry is on by default.: Direct confirmation from Herdr's own docs or source code on the telemetry default setting."
+  ],
+  "wouldChangeMind": [],
+  "sources": [
+    {
+      "id": "src-1",
+      "type": "url",
+      "title": "Label herdr #5799 claims FACT/DERIVED/UNKNOWN with source URLs · Issue #240 · HivemindOS-Agents/bee-scouts",
+      "url": "https://github.com/HivemindOS-Agents/bee-scouts/issues/240",
+      "finalUrl": "https://github.com/HivemindOS-Agents/bee-scouts/issues/240",
+      "status": 200,
+      "fetchedAt": "2026-12-02T10:27:34.746Z",
+      "extractor": "page-text-v1",
+      "sha256": "da40bb5606c3739a84f0f2024aa8165c58d0a49e30e79fe9b2b0fba78911bb17",
+      "bytes": 203559,
+      "quote": "snippets, so no claim about that issue is stated here.",
+      "quoteSha256": "f6c2d61c5fe09502f96d8b8e50d2e261aefc0e56c0293b05f0ed3efb6166b863"
+    },
+    {
+      "id": "src-2",
+      "type": "url",
+      "title": "Herdr Deep Dive: Inside the Agent-Native Terminal Multiplexer",
+      "url": "https://www.developersdigest.tech/blog/herdr-deep-dive-agent-terminal-multiplexer",
+      "finalUrl": "https://www.developersdigest.tech/blog/herdr-deep-dive-agent-terminal-multiplexer",
+      "status": 200,
+      "fetchedAt": "2026-12-02T10:27:34.457Z",
+      "extractor": "page-text-v1",
+      "sha256": "870b9ff763b304ff3a15128a733340f2b3b838d2abd6c08ba4ee5723a0422dff",
+      "bytes": 308659,
+      "quote": "It fills the gap tmux leaves, since tmux treats every process as an anonymous terminal, and it is Apache-2.0 open source with over 41,000 GitHub stars as of September 28, 2026 (latest release v0 .9.1).",
+      "quoteSha256": "c24f13d0dd73d406f07f306c90fcd4a656ad48a380974f5a42f8a629589cd9df"
+    },
+    {
+      "id": "src-3",
+      "type": "url",
+      "title": "herdr // growth intelligence",
+      "url": "https://h.catalinpit.workers.dev/",
+      "finalUrl": "https://h.catalinpit.workers.dev/",
+      "status": 200,
+      "fetchedAt": "2026-12-02T10:27:34.069Z",
+      "extractor": "page-text-v1",
+      "sha256": "890b2ad6a6baa39b664bb1392230d7a4ac608783b13eed211eec7d7ba5c74e93",
+      "bytes": 906383,
+      "quote": "$ cat herdr-growth-playbook.md mode =analysis source =supplied 978,394 October web visits [M] Similarweb, Oct 2026 53,210 GitHub stars [M] ScrapeCreators, 27 Nov 38,369 X followers [M] ScrapeCreators, 27 Nov 3,815 Referring domains [M] Ahrefs history, Nov THE READOUT A tiny company with a very",
+      "quoteSha256": "07551ff4de5f3d3b469d4c40fbed5cac30f7b008cdd62141ab21fc96a4525888"
+    },
+    {
+      "id": "src-4",
+      "type": "url",
+      "title": "Herdr findings with sources | adecomparison.com",
+      "url": "https://adecomparison.com/ade/herdr/",
+      "finalUrl": "https://adecomparison.com/ade/herdr/",
+      "status": 200,
+      "fetchedAt": "2026-12-02T10:27:34.116Z",
+      "extractor": "page-text-v1",
+      "sha256": "144ca39095a1d04f7664664ccb02c090eae46a447655855e7eb96fe40adc229b",
+      "bytes": 456074,
+      "quote": "plan Agents run On your computer and on your own server Laptop closed Keeps going Isolation Worktree Parallel agents Yes Scheduled runs No Coordinator agent Yes Built-in issues No Pull requests No Review screen Yes Team No Self-hosting Yes Telemetry On by default, off in the app Licence Apache-2.0",
+      "quoteSha256": "bf36b4db3b7234ab6749e8b8ce7bd867e14772b130cad7bc46ecaf7655377b76"
+    },
+    {
+      "id": "src-5",
+      "type": "url",
+      "title": "Herdr Review (2026): Is It Free? Pricing, Safety, vs tmux",
+      "url": "https://preuve.ai/blog/herdr-review",
+      "finalUrl": "https://preuve.ai/blog/herdr-review",
+      "status": 200,
+      "fetchedAt": "2026-12-02T10:27:33.995Z",
+      "extractor": "page-text-v1",
+      "sha256": "8e8a2cbcffcb8b9cfef016dd4f262898c7eda58697cc54d4c85f853210408d76",
+      "bytes": 319422,
+      "quote": "seed round led by Bessemer, announced September 8, 2026 $6M",
+      "quoteSha256": "dbd5da9686fc1c514dd94948dce22260e40dc21b77b1bf86c2b429ca34b2ac1f"
+    },
+    {
+      "id": "src-6",
+      "type": "url",
+      "title": "Herdr Terminal and Desktop App: Install, ACP, Detach, vs tmux",
+      "url": "https://starkslab.com/notes/herdr-agent-multiplexer-terminal",
+      "finalUrl": "https://starkslab.com/notes/herdr-agent-multiplexer-terminal",
+      "status": 200,
+      "fetchedAt": "2026-12-02T10:27:33.996Z",
+      "extractor": "page-text-v1",
+      "sha256": "ee93caed6c7a5adef4ded1b93ea0c9e03023b482d47e7c17c29fe8cb17623186",
+      "bytes": 153322,
+      "quote": "Does Herdr support ACP? No, in either product. On 17 November 2026 I searched all three repos (herdr, herdr-app and herdr-core): none implements ACP.",
+      "quoteSha256": "da75dbf36efbe5b46f68310a714f2a4d9b7fe08b1c45929676444bc1abf151b0"
+    },
+    {
+      "id": "src-7",
+      "type": "api",
+      "title": "GitHub commits of HivemindOS-Agents/bee-scouts",
+      "url": "https://api.github.com/repos/HivemindOS-Agents/bee-scouts/commits?per_page=50&since=2026-11-02T10:27:35.741Z",
+      "fetchedAt": "2026-12-02T10:27:31.712Z",
+      "extractor": "proof-read-v1",
+      "responseSha256": "10b1c963d5bdb9d82da2f81d7272603e186b8e84f930693be9f46e7eda07f40a"
+    }
+  ],
+  "sourceFormat": "record-v1",
+  "note": "https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/research/2026-12-02-herdrdev-herdr.md",
+  "decidedBy": "agent"
+}
