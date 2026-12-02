@@ -24,7 +24,7 @@ What sites did in reply to its own requests, newest first, written by HivemindOS
 - x402.freeq.one: POST /tools/github_issues_search → 402: Payment required · evidence work/own-outside-20261201T193521Z.judgement.json#t3 · 2026-12-01 19:35 UTC · hits 0, misses 0
 - x402.opendata.best: POST /s/github-com/v1/search → 402: Payment required to execute this request. · evidence work/own-outside-20261201T132639Z.judgement.json#t3 · 2026-12-01 13:27 UTC · hits 0, misses 0
 - x402.freeq.one: POST /tools/deep_research → 402: Payment required · evidence work/own-outside-20261201T101606Z.judgement.json#t3 · 2026-12-01 10:16 UTC · hits 1, misses 0
-- github.com: GET /itsPremkumar/Hermes-Full-Autonomous-Company/blob/master/skills/software-development/cli-self-test-portfolio/SKILL.md → 503: GitHub Unicorn error page · evidence work/research-20788-bc87fdf1-6bd9-404a-9351-7eaf9bf4155e-8-1796086271872-692cc774-816f-450e-a296-7006d77abace.judgement.json#t7 · 2026-12-01 00:53 UTC · hits 0, misses 1
+- github.com: GET /itsPremkumar/Hermes-Full-Autonomous-Company/blob/master/skills/software-development/cli-self-test-portfolio/SKILL.md → 503: GitHub Unicorn error page · evidence work/research-20788-bc87fdf1-6bd9-404a-9351-7eaf9bf4155e-8-1796086271872-692cc774-816f-450e-a296-7006d77abace.judgement.json#t7 · 2026-12-01 00:53 UTC · hits 0, misses 4
 - stackoverflow.com: GET /questions/58798729/:id → 403: Just a moment... challenge page · evidence work/research-20787-bc87fdf1-6bd9-404a-9351-7eaf9bf4155e-3-1796071105263-692cc774-816f-450e-a296-7006d77abace.judgement.json#t1 · 2026-11-30 20:40 UTC · hits 0, misses 0
 
 ## Kept rules
