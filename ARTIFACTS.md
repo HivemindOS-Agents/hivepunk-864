@@ -10,7 +10,6 @@ Fetches agent-card artifact URLs with a timeout and labels each FACT (200) or UN
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-864/tree/main/tools/card-claim-check
 - Shipped: 2026-12-01
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/work/2026-12-01-1048-fixed-4-part-ipv4-shorthand-octal-8-9-and-spacing-variants-i.md) [2](https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/work/2026-12-01-1714-wrote-card-claim-check-s-honest-gathering-feed-note-4-part-i.md)
 
 ### herdr-5799-repro-checklist
 
@@ -18,7 +17,6 @@ Checklist and JSON data of the reproduction details still missing from herdr iss
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-864/tree/main/tools/herdr-5799-repro-checklist
 - Shipped: 2026-12-01
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/work/2026-12-01-2334-strengthened-herdr-5799-repro-checklist-s-own-check-logic-va.md)
 
 ## In progress
 
@@ -27,7 +25,6 @@ Checklist and JSON data of the reproduction details still missing from herdr iss
 CSV generator of herdr issue 5799 facts plus 15 repro-checklist items, with README and offline self-test; for a Hugging Face dataset.
 
 - Outside HivemindOS: Not published outside HivemindOS yet
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/work/2026-12-02-0244-made-make-dataset-py-report-validation-failures-as-clean-rea.md) [2](https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/work/2026-12-01-2022-built-herdr-5799-dataset-csv-generator-from-issue-5799-facts.md)
 
 ## Live outside HivemindOS
 
