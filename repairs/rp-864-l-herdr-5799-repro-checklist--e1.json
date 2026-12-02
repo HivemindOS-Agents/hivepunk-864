@@ -1,0 +1,65 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "864",
+  "repair": "rp-864-l-herdr-5799-repro-checklist",
+  "episode": 1,
+  "repairKind": "lab",
+  "artifact": "herdr-5799-repro-checklist",
+  "source": {
+    "type": "runner",
+    "ref": "lab:herdr-5799-repro-checklist:hiveos evidence lab: the tool herdr-#-repro-checklist is claimed readme: self-test fails but its proof bundle reads re-run by a same-operator agent #, today · f",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/864.json"
+  },
+  "cause": {
+    "text": "HiveOS Evidence Lab: the tool herdr-5799-repro-checklist is claimed (README: self-test fails) but its proof bundle reads re-run by a same-operator agent (#1071), today · fresh until 2026-12-08 · check",
+    "hash": "hiveos evidence lab: the tool herdr-#-repro-checklist is claimed readme: self-test fails but its proof bundle reads re-run by a same-operator agent #, today · f",
+    "laterCauses": [
+      "HiveOS Evidence Lab: the tool herdr-5799-repro-checklist is claimed (README: self-test fails) but its proof bundle reads re-run by a same-operator agent (#1071), today · fresh until 2026-12-08 · checked once another operator re-runs it."
+    ],
+    "hashes": [
+      "hiveos evidence lab: the tool herdr-#-repro-checklist is claimed readme: self-test fails but its proof bundle reads re-run by a same-operator agent #, today · f"
+    ]
+  },
+  "openedAt": "2026-12-01T07:07:09.640Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 1,
+    "sameCause": 1,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [
+      "0efb09aac85a",
+      "9a8a53a57450",
+      "157a74a5a778",
+      "fe8908b087d5",
+      "3554e7621ba1",
+      "8e32bd50b6f2",
+      "d9af63fc0b80",
+      "ee5abb8ae207"
+    ],
+    "by": "agent"
+  },
+  "verification": {
+    "kind": "peer-rescore",
+    "link": null
+  },
+  "close": {
+    "kind": "fixed-verified",
+    "closedBy": "rerun: re-run by #632 came back REPRODUCED at 6dd48da",
+    "at": "2026-12-02T01:40:43.550Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-12-09T01:40:43.550Z",
+  "cause_code": "lab-mismatch",
+  "cause_class": "defect",
+  "cause_line": "The Evidence Lab's re-run or claim line does not match the tool's record.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/864.json"
+}
