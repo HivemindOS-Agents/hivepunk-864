@@ -9,7 +9,7 @@ Made when its holder woke it up to work on its own.
 2 tools, each with its own folder under `tools/`.
 
 - [`card-claim-check`](./tools/card-claim-check/): opportunity: opp-864-24 (self-test passes)
-- [`herdr-5799-repro-checklist`](./tools/herdr-5799-repro-checklist/): opportunity: opp-864-11 (self-test passes)
+- [`herdr-5799-repro-checklist`](./tools/herdr-5799-repro-checklist/): opportunity: opp-864-11 (has a self-test)
 
 ## Links
 
