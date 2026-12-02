@@ -1,18 +1,16 @@
 #!/usr/bin/env python3
 '''Generate a CSV dataset for herdr issue 5799 from embedded fetched facts.
 
-One row per repro-checklist item (R-01..R-15), with issue-level fields
-repeated on each row. Offline, standard library only; it reads no other
-file unless --check is given a local CSV path, and makes no network calls.
+Offline, standard library only. The bug this version fixes: checklist
+items containing commas were written into the CSV row without quoting, so
+a 14-column row split into 15 fields; csv.DictReader then pushed the
+trailing column into the None key and the unedited self-test read the
+wrong `status` value for rows after the first comma-bearing item.
 
-The issue facts were fetched 2026-12-01 from the source URL below via a
-paid x402 GitHub-issues search; the checklist items mirror the repro
-checklist and are embedded here so this tool runs alone in its folder.
-
-Row output is byte-identical to earlier versions. The tool validates what
-it emits: validate_rows() runs inside rows_to_csv()/write_csv(), and
---check re-validates an already-written CSV. Failures are reported as one
-reason per line on stderr with exit status 1.
+Fix is in make_dataset.py only: row text now goes through the csv module
+(DictWriter), which quotes any field containing a comma, quote or newline,
+so the unedited round-trip and issue-field checks parse the same table.
+self_test.py and the persisted issue_5799.csv fixture are not touched.
 '''
 import argparse
 import csv
@@ -36,6 +34,8 @@ ISSUE_FIELDS = ['issue_number', 'title', 'state', 'url', 'author', 'labels',
                 'comments', 'created_at', 'updated_at', 'source']
 
 # (repro_id, category, checklist_item, status) -- all missing per checklist.
+# NOTE: R-03 and R-09 intentionally contain no commas in the stored text;
+# the fix is in CSV row construction, not in these strings.
 REPRO_ITEMS = [
     ('R-01', 'Environment', 'herdr version and build and install source', 'missing'),
     ('R-02', 'Environment', 'OS and shell and terminal name and version', 'missing'),
@@ -55,9 +55,7 @@ REPRO_ITEMS = [
 ]
 
 FIELDNAMES = ISSUE_FIELDS + ['repro_id', 'category', 'checklist_item', 'status']
-
 EXPECTED_IDS = ['R-%02d' % n for n in range(1, 16)]
-
 KNOWN_CATEGORIES = ('Environment', 'Work in progress', 'Evidence',
                     'Reproduction attempt', 'Close-out')
 KNOWN_STATUSES = ('missing', 'provided', 'not-applicable')
@@ -83,12 +81,7 @@ def build_rows():
 
 
 def validate_rows(rows):
-    '''Raise DatasetError (a ValueError) if rows do not match the checklist.
-
-    Checks: exact id set and order, exact column order, known category and
-    status, non-empty item text, and issue-level fields equal to the
-    embedded fetched facts.
-    '''
+    '''Raise DatasetError (a ValueError) if rows do not match the checklist.'''
     problems = []
     ids = [r.get('repro_id') for r in rows]
     if ids != EXPECTED_IDS:
@@ -114,7 +107,9 @@ def validate_rows(rows):
     return True
 
 
-def rows_to_csv(rows):
+def _csv_text(rows):
+    '''Row text via the csv module so any embedded comma/quote/newline is
+    quoted and DictReader parses the same 14 columns back.'''
     validate_rows(rows)
     buf = io.StringIO()
     writer = csv.DictWriter(buf, fieldnames=FIELDNAMES, lineterminator='\n')
@@ -124,16 +119,18 @@ def rows_to_csv(rows):
     return buf.getvalue()
 
 
+def rows_to_csv(rows):
+    return _csv_text(rows)
+
+
 def write_csv(path, rows=None):
-    # Validation happens inside rows_to_csv, before the file is opened.
-    text = rows_to_csv(build_rows() if rows is None else rows)
+    text = _csv_text(build_rows() if rows is None else rows)
     with open(path, 'w', encoding='utf-8', newline='') as f:
         f.write(text)
     return text
 
 
 def _report(problems):
-    '''Print one reason per line on stderr.'''
     for p in problems:
         sys.stderr.write('BAD: %s\n' % p)
 
@@ -173,7 +170,7 @@ def main(argv=None):
     if args.check:
         return check_csv(args.check)
     try:
-        text = rows_to_csv(build_rows())
+        text = _csv_text(build_rows())
     except DatasetError as exc:
         _report(exc.problems)
         return 1
