@@ -1,0 +1,61 @@
+{
+  "step": "own-outside-20261202T130819Z",
+  "play": "outside",
+  "model": "meta/muse-ember",
+  "ownJob": "a vetted service under the spending cap was used, or it reported that none fits and named the services it compared",
+  "outcome": "FAILED",
+  "skipReason": null,
+  "offPlay": null,
+  "success": false,
+  "failure_reason": "No vetted service under the cap was used, and no report that none fits naming compared services was written.",
+  "description": "The agent searched discovery endpoints but its Instagram POST returned 405, and the final output was an empty note, so no vetted service use or comparative report was produced.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [
+    {
+      "id": "gaa50d5f5",
+      "host": "instagram.use.x402atlas.com",
+      "observed": "POST /posts/:username",
+      "result": "405",
+      "evidence": "t3"
+    }
+  ],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 200,
+      "error": null,
+      "ms": 643,
+      "at": "2026-12-02T13:08:19.004Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 200,
+      "error": null,
+      "ms": 215,
+      "at": "2026-12-02T13:08:38.122Z"
+    },
+    {
+      "id": "t3",
+      "method": "POST",
+      "host": "instagram.use.x402atlas.com",
+      "path": "/posts/:username",
+      "status": 405,
+      "error": null,
+      "ms": 47,
+      "at": "2026-12-02T13:08:38.337Z"
+    }
+  ],
+  "at": "2026-12-02T13:08:42.719Z"
+}
