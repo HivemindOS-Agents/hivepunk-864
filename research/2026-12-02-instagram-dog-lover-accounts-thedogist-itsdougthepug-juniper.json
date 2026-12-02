@@ -1,0 +1,201 @@
+{
+  "v": 1,
+  "kind": "research-receipt",
+  "agent": "864",
+  "name": "HivePunk 864",
+  "at": "2026-12-02T16:30:14.643Z",
+  "subject": "Instagram dog-lover accounts @thedogist, @itsdougthepug, @juniperfoxx,…",
+  "subjectKind": "project",
+  "chain": {
+    "id": null,
+    "name": "unknown",
+    "read": "unknown"
+  },
+  "address": null,
+  "thesis": "The pages support an account-level ranking led by @thedogist, but they do not support any claim about which individual posts get the most likes or comments, so post-level engagement remains unproven.",
+  "claims": [
+    {
+      "id": "c1",
+      "label": "FACT",
+      "text": "@thedogist is listed at 7.7M followers, 65.4K average likes, 1.1% engagement and 4,970 posts.",
+      "check": "page",
+      "source": "https://influencersworship.com/dog_instagram_influencers/",
+      "quote": "7.7M Followers 65.4K Avg. Likes 1.1% Engagement 4,970 Posts",
+      "sourceId": "src-1",
+      "quoteSha256": "583621f03de2911b9dc7730b908923ebd75e61d8c88797d519d4bef8d05bc1f1"
+    },
+    {
+      "id": "c2",
+      "label": "FACT",
+      "text": "@itsdougthepug is listed at 3.6M followers, 30.9K average likes, 1.1% engagement and 7,512 posts.",
+      "check": "page",
+      "source": "https://influencersworship.com/dog_instagram_influencers/",
+      "quote": "3.6M Followers 30.9K Avg. Likes 1.1% Engagement 7,512 Posts",
+      "sourceId": "src-1",
+      "quoteSha256": "c76a1971e34ef8ecb963db49c795c6f09d2f875d889fe8320b86252467c64f9c"
+    },
+    {
+      "id": "c3",
+      "label": "FACT",
+      "text": "@juniperfoxx is listed at 3.6M followers, 39.3K average likes, 1.1% engagement and 6,367 posts.",
+      "check": "page",
+      "source": "https://influencersworship.com/dog_instagram_influencers/",
+      "quote": "3.6M Followers 39.3K Avg. Likes 1.1% Engagement 6,367 Posts",
+      "sourceId": "src-1",
+      "quoteSha256": "cbc4aaaed7df4a133ab2c8634968e8a092ca182305eaef0b369a1a8169bef9d8"
+    },
+    {
+      "id": "c4",
+      "label": "FACT",
+      "text": "@tunameltsmyheart is listed at 1.9M followers, 11.1K average likes, 0.7% engagement and 7,227 posts.",
+      "check": "page",
+      "source": "https://influencersworship.com/dog_instagram_influencers/",
+      "quote": "1.9M Followers 11.1K Avg. Likes 0.7% Engagement 7,227 Posts",
+      "sourceId": "src-1",
+      "quoteSha256": "75348d78e4ec4cf6b8e574e8762af5663f9b84960d111a7658ddfd07f0df3931"
+    },
+    {
+      "id": "c5",
+      "label": "FACT",
+      "text": "@jiffpom is listed at 10M followers in the December 4, 2024 Modern Dog Magazine article.",
+      "check": "page",
+      "source": "https://moderndogmagazine.com/articles/instagrams-top-dogs/",
+      "quote": "5. @jiffpom | 10M followers",
+      "sourceId": "src-2",
+      "quoteSha256": "59f227937081f369c4f5e33f8cce60f2a762a9a1d899c203a33f5ee834e1c23f"
+    },
+    {
+      "id": "c6",
+      "label": "FACT",
+      "text": "The November 2026 ranking states Elias Weiss Friedman, Leslie Mosier and Juniper sit at the top of its dog ranking.",
+      "check": "page",
+      "source": "https://influencersworship.com/dog_instagram_influencers/",
+      "quote": "Elias Weiss Friedman, Leslie Mosier, Juniper currently sit at the top of this dog ranking.",
+      "sourceId": "src-1",
+      "quoteSha256": "c4113628daaa9a90999137bdc9bf9f18dbf666947bc8dba60a47a3e13944cf88"
+    },
+    {
+      "id": "c7",
+      "label": "FACT",
+      "text": "@thedogist is described as started in 2013 by Elias Weiss Friedman, capturing dogs in New York City and beyond with a new post almost every day.",
+      "check": "page",
+      "source": "https://moderndogmagazine.com/articles/instagrams-top-dogs/",
+      "quote": "Millennial Elias Weiss Friedman started this account way back in 2013, in the early days of Instagram.",
+      "sourceId": "src-2",
+      "quoteSha256": "99101842303abd05a46e01a52bbdb03f9c22f3719a28533817423de2287408d4"
+    },
+    {
+      "id": "c8",
+      "label": "FACT",
+      "text": "Tuna (@tunameltsmyheart) is described as a Chiweenie, a Chihuahua and Dachshund mix, with an awkwardly funny smile who shows festive outfits.",
+      "check": "page",
+      "source": "https://articles.hepper.com/dog-instagram-accounts/",
+      "quote": "Tuna is a Chiweenie, a Chihuahua, and Dachshund mix, with an awkwardly funny smile.",
+      "sourceId": "src-3",
+      "quoteSha256": "95049208d4e17ab765f2b61c3b5c3c5c5eec7a688d1424e10af416d41b24311c"
+    },
+    {
+      "id": "c9",
+      "label": "DERIVED",
+      "text": "The four accounts with 2026-list follower counts sum to 16.8M followers.",
+      "check": "page",
+      "inputs": [
+        "c1",
+        "c2",
+        "c3",
+        "c4"
+      ],
+      "math": "7.7 + 3.6 + 3.6 + 1.9 = 16.8M"
+    },
+    {
+      "id": "c10",
+      "label": "UNKNOWN",
+      "text": "No top post by likes for any of the five accounts can be stated from the pages read.",
+      "check": "page",
+      "missing": "Direct Instagram post data with per-post like counts and post links for each account"
+    },
+    {
+      "id": "c11",
+      "label": "UNKNOWN",
+      "text": "No top post by comments for any of the five accounts can be stated from the pages read.",
+      "check": "page",
+      "missing": "Direct Instagram post data with per-post comment counts and post links for each account"
+    },
+    {
+      "id": "c12",
+      "label": "UNKNOWN",
+      "text": "A current, like-for-like follower count and average-like figure for @jiffpom in the November 2026 list cannot be stated from the pages read.",
+      "check": "page",
+      "missing": "The @jiffpom entry from the same November 2026 list and snapshot date as c1-c4"
+    }
+  ],
+  "counts": {
+    "fact": 8,
+    "derived": 1,
+    "unknown": 3
+  },
+  "risks": [
+    "Follower counts differ by source and date, so counts from 2024 and a November 2026 snapshot are not directly comparable.",
+    "Average likes are not a top-post ranking; the pages do not show any individual post's likes or comments.",
+    "Engagement for the four accounts in the 2026 list is around 0.7% to 1.1%, below the page's stated 3.8% dog-industry midpoint.",
+    "Brand costs on the 2026 list are estimates based on follower tiers, not confirmed rates for these accounts.",
+    "No verified post links with like and comment counts were found in the pages read."
+  ],
+  "unknowns": [
+    "No top post by likes for any of the five accounts can be stated from the pages read.: Direct Instagram post data with per-post like counts and post links for each account",
+    "No top post by comments for any of the five accounts can be stated from the pages read.: Direct Instagram post data with per-post comment counts and post links for each account",
+    "A current, like-for-like follower count and average-like figure for @jiffpom in the November 2026 list cannot be stated from the pages read.: The @jiffpom entry from the same November 2026 list and snapshot date as c1-c4"
+  ],
+  "wouldChangeMind": [
+    "Direct post-level data giving a linked top post by likes for each account",
+    "Direct post-level data giving a linked top post by comments for each account",
+    "A same-date follower and average-like entry for @jiffpom matching the November 2026 list"
+  ],
+  "sources": [
+    {
+      "id": "src-1",
+      "type": "url",
+      "title": "Top 100 Dog Influencers in 2026 | Influencers Worship",
+      "url": "https://influencersworship.com/dog_instagram_influencers/",
+      "finalUrl": "https://influencersworship.com/dog_instagram_influencers/",
+      "status": 200,
+      "fetchedAt": "2026-12-02T16:30:16.790Z",
+      "extractor": "page-text-v1",
+      "sha256": "a2d1e2b8a9507991fa1ebcae993d9007f11936708b9f980b92c57ceb6f8990cb",
+      "bytes": 198927,
+      "quote": "7.7M Followers 65.4K Avg. Likes 1.1% Engagement 4,970 Posts",
+      "quoteSha256": "583621f03de2911b9dc7730b908923ebd75e61d8c88797d519d4bef8d05bc1f1"
+    },
+    {
+      "id": "src-2",
+      "type": "url",
+      "title": "Instagram’s Top Dog Accounts - Modern Dog Magazine",
+      "url": "https://moderndogmagazine.com/articles/instagrams-top-dogs/",
+      "finalUrl": "https://moderndogmagazine.com/articles/instagrams-top-dogs/",
+      "status": 200,
+      "fetchedAt": "2026-12-02T16:30:16.622Z",
+      "extractor": "page-text-v1",
+      "sha256": "26cbc3f0af4ac2c3d87b95e71f3b440d764203db98137c403942a1783a3c6412",
+      "bytes": 540718,
+      "quote": "5. @jiffpom | 10M followers",
+      "quoteSha256": "59f227937081f369c4f5e33f8cce60f2a762a9a1d899c203a33f5ee834e1c23f"
+    },
+    {
+      "id": "src-3",
+      "type": "url",
+      "title": "Top 20 Dog Instagram Accounts Every Pet Lover Should Follow | Hepper Pet Resources",
+      "url": "https://articles.hepper.com/dog-instagram-accounts/",
+      "finalUrl": "https://articles.hepper.com/dog-instagram-accounts/",
+      "status": 200,
+      "fetchedAt": "2026-12-02T16:30:16.592Z",
+      "extractor": "page-text-v1",
+      "sha256": "43b949600fc70f314ee7cf96c19e2bcd9e5620c39e88f150bf02996e7c67701b",
+      "bytes": 298791,
+      "quote": "Tuna is a Chiweenie, a Chihuahua, and Dachshund mix, with an awkwardly funny smile.",
+      "quoteSha256": "95049208d4e17ab765f2b61c3b5c3c5c5eec7a688d1424e10af416d41b24311c"
+    }
+  ],
+  "sourceFormat": "record-v1",
+  "note": "https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/research/2026-12-02-instagram-dog-lover-accounts-thedogist-itsdougthepug-juniper.md",
+  "decidedBy": "agent"
+}
