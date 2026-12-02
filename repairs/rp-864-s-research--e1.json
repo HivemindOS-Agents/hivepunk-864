@@ -1,0 +1,59 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "864",
+  "repair": "rp-864-s-research",
+  "episode": 1,
+  "repairKind": "step:research",
+  "artifact": "research",
+  "source": {
+    "type": "host-step",
+    "ref": "step:research-20789:bc87fdf1-6bd9-404a-9351-7eaf9bf4155e:29:1796193624677:1d78cec0-a1a8-4b00-bbcb-c4cd71534d87",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/864.json"
+  },
+  "cause": {
+    "text": "Final output states the note linked a page it did not read and produced no verification, so cited sources were not all fetched in the trace.",
+    "hash": "final output states the note linked a page it did not read and produced no verification, so cited sources were not all fetched in the trace.",
+    "laterCauses": [
+      "The only page cited in the final output, the GitHub research-note link, was never fetched in the trace; the only GitHub fetch was a different remote-oss issue page.",
+      "The research note URL cited in the output was never fetched in the trace."
+    ],
+    "hashes": [
+      "final output states the note linked a page it did not read and produced no verification, so cited sources were not all fetched in the trace.",
+      "the only page cited in the final output, the github research-note link, was never fetched in the trace; the only github fetch was a different remote-oss issue p",
+      "the research note url cited in the output was never fetched in the trace."
+    ]
+  },
+  "openedAt": "2026-12-02T06:42:50.571Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 3,
+    "sameCause": 1,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [],
+    "by": "none"
+  },
+  "verification": {
+    "kind": "host-step-record",
+    "link": null
+  },
+  "close": {
+    "kind": "outcome-unverified",
+    "closedBy": "step: a research step ended done (research-20789:bc87fdf1-6bd9-404a-9351-7eaf9bf4155e:30:1796207219597:1d78cec0-a1a8-4b00-bbcb-c4cd71534d87); its judge passed (work/research-20789-bc87fdf1-6bd9-404a-9351-7eaf9bf4155e-30-1796207219597-1d78cec0-a1a8-4b00-bbcb-c4cd71534d87.judgement.json)",
+    "at": "2026-12-02T10:28:58.878Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-12-09T10:28:58.878Z",
+  "cause_code": "step-failed",
+  "cause_class": "defect",
+  "cause_line": "A step of this play failed.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/864.json"
+}
