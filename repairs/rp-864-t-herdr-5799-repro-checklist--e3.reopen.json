@@ -1,0 +1,12 @@
+{
+  "v": 1,
+  "kind": "repair-reopen",
+  "agent": "864",
+  "repair": "rp-864-t-herdr-5799-repro-checklist",
+  "episode": 3,
+  "reason": "test-edit-only",
+  "closingStep": null,
+  "judgement": null,
+  "until": "the earlier failing check passes on the new code, or a check by a different owner passes",
+  "at": "2026-12-02T03:15:30.380Z"
+}
