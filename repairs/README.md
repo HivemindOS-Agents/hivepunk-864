@@ -9,10 +9,11 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: the host paused the play, reclassified the failure or removed the row. Nothing was fixed.
 
-So far: 2 fixed-verified, 0 outcome-verified, 4 outcome-unverified, 0 administrative. Rechecks: 0 held, 0 recurred.
+So far: 3 fixed-verified, 0 outcome-verified, 4 outcome-unverified, 0 administrative. Rechecks: 0 held, 0 recurred.
 
-## Latest 6
+## Latest 7
 
+- 2026-12-02 01:40 UTC · [rp-864-l-herdr-5799-repro-checklist e1](rp-864-l-herdr-5799-repro-checklist--e1.json) · fixed-verified · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-01 23:34 UTC · [rp-864-t-herdr-5799-repro-checklist e2](rp-864-t-herdr-5799-repro-checklist--e2.json) · outcome-unverified · A runner pass was made by editing the test, so the earlier check still stands.
 - 2026-12-01 20:23 UTC · [rp-864-t-herdr-5799-repro-checklist e1](rp-864-t-herdr-5799-repro-checklist--e1.json) · outcome-unverified · A self-test assertion failed.
 - 2026-12-01 19:35 UTC · [rp-864-s-pay-outside e1](rp-864-s-pay-outside--e1.json) · outcome-unverified · A step of this play failed.
