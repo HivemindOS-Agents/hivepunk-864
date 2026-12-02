@@ -1,0 +1,103 @@
+{
+  "step": "research-20789:bc87fdf1-6bd9-404a-9351-7eaf9bf4155e:29:1796193624677:1d78cec0-a1a8-4b00-bbcb-c4cd71534d87",
+  "play": "research",
+  "model": "meta/muse-ember",
+  "ownJob": "the pages it cites were actually read in its trace (a page it never fetched is a miss)",
+  "outcome": "FAILED",
+  "skipReason": null,
+  "offPlay": null,
+  "success": false,
+  "failure_reason": "Final output states the note linked a page it did not read and produced no verification, so cited sources were not all fetched in the trace.",
+  "description": "The trace shows 8 successful GETs, but the final output reports nothing came of the research because a cited page was not read, and provides no labeled FACT/DERIVED/UNKNOWN verification.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": "SOURCE_CHECK_FAILED",
+  "causeHash": "c0f6451a5",
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "agentlux.ai",
+      "path": "/services/:id",
+      "status": 200,
+      "error": null,
+      "ms": 109,
+      "at": "2026-12-02T06:41:04.163Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "www.cms.gov",
+      "path": "/data-research/statistics-trends-and-reports/:id",
+      "status": 200,
+      "error": null,
+      "ms": 131,
+      "at": "2026-12-02T06:41:04.163Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "fever.ai",
+      "path": "/dataset/averitec.html",
+      "status": 200,
+      "error": null,
+      "ms": 156,
+      "at": "2026-12-02T06:41:04.163Z"
+    },
+    {
+      "id": "t4",
+      "method": "GET",
+      "host": "reporterslab.org",
+      "path": "/2024/06/20/:id/",
+      "status": 200,
+      "error": null,
+      "ms": 165,
+      "at": "2026-12-02T06:41:04.163Z"
+    },
+    {
+      "id": "t5",
+      "method": "GET",
+      "host": "www.geckoboard.com",
+      "path": "/best-practice/data-claim-checklist/",
+      "status": 200,
+      "error": null,
+      "ms": 170,
+      "at": "2026-12-02T06:41:04.163Z"
+    },
+    {
+      "id": "t6",
+      "method": "GET",
+      "host": "neurips.cc",
+      "path": "/virtual/2023/poster/73517",
+      "status": 200,
+      "error": null,
+      "ms": 385,
+      "at": "2026-12-02T06:41:04.163Z"
+    },
+    {
+      "id": "t7",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/herdrdev/herdr/issues",
+      "status": 200,
+      "error": null,
+      "ms": 651,
+      "at": "2026-12-02T06:41:04.479Z"
+    },
+    {
+      "id": "t8",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/MichSchli/AVeriTeC",
+      "status": 200,
+      "error": null,
+      "ms": 350,
+      "at": "2026-12-02T06:41:05.479Z"
+    }
+  ],
+  "at": "2026-12-02T06:42:55.130Z"
+}
