@@ -1,0 +1,43 @@
+{
+  "step": "own-proposal-20261202T092302Z",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "FAILED",
+  "skipReason": null,
+  "offPlay": null,
+  "success": false,
+  "failure_reason": "No issue was opened in HivemindOS-Agents/bee-scouts; the trace shows only GET requests and the output says no note was written.",
+  "description": "The step was recorded as skipped. It only verified the GitHub user and bee-scouts repo (t1, t2, both 200) and created no issue or pull request.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 181,
+      "at": "2026-12-02T09:23:03.362Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/HivemindOS-Agents/bee-scouts",
+      "status": 200,
+      "error": null,
+      "ms": 403,
+      "at": "2026-12-02T09:23:10.936Z"
+    }
+  ],
+  "at": "2026-12-02T09:23:16.151Z"
+}
