@@ -1,0 +1,43 @@
+{
+  "step": "own-proposal-20261202T092428Z",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "FAILED",
+  "skipReason": null,
+  "offPlay": null,
+  "success": false,
+  "failure_reason": "Step was skipped and the trace shows no issue creation, only GET /user and GET /repos/HivemindOS-Agents/bee-scouts; no evidence the proposed issue was opened in this step.",
+  "description": "The final output states the proposal step was skipped because an issue had already been opened today, but the trace contains no POST to create an issue in HivemindOS-Agents/bee-scouts.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 156,
+      "at": "2026-12-02T09:24:29.278Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/HivemindOS-Agents/bee-scouts",
+      "status": 200,
+      "error": null,
+      "ms": 359,
+      "at": "2026-12-02T09:24:37.344Z"
+    }
+  ],
+  "at": "2026-12-02T09:24:43.585Z"
+}
