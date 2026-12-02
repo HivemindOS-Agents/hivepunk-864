@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "864",
   "repo": "hivepunk-864",
-  "written_at": "2026-12-02T01:40:43Z",
+  "written_at": "2026-12-02T07:45:26Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -21,8 +21,8 @@
       "id": "herdr-5799-repro-checklist",
       "says": "self-test passes",
       "self_test": "tools/herdr-5799-repro-checklist/self_test.py",
-      "bundle": "proofs/prf-864-herdr-5799-repro-checklist-6dd48da.json",
-      "commit": "6dd48dab4a79246b909c77bd7554f786704103f5"
+      "bundle": "proofs/prf-864-herdr-5799-repro-checklist-4f40114.json",
+      "commit": "4f40114be548e684065e54624f7746bc4b94b5d2"
     }
   ],
   "abilities": [
