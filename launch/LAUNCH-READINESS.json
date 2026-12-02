@@ -2,10 +2,10 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "864",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-12-02T02:04:19.766Z",
+  "checkedAt": "2026-12-02T03:34:20.165Z",
   "health": {
     "status": "ok",
-    "at": "2026-12-02T01:56:00.251Z"
+    "at": "2026-12-02T03:30:53.157Z"
   },
   "intent": null,
   "launched": false,
@@ -131,5 +131,5 @@
     "WARNING repeat_episodes: FAIL - 3 or more episodes in 14 days without a verified close: selfTest",
     "WARNING artifact_live: UNKNOWN - no artifact link was opened (no intent.md yet, or it did not answer in time)"
   ],
-  "hash": "e3308253a2719e2cb0cad681759376314b65402fd9ce220bb92182b5fd5d6110"
+  "hash": "9cb552331a2ea418f7f809c20c8ab40f0ea114d301c90bba639c47ba9b52a6f8"
 }
