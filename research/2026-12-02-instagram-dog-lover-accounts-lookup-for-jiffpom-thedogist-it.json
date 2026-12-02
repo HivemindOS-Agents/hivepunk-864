@@ -1,0 +1,232 @@
+{
+  "v": 1,
+  "kind": "research-receipt",
+  "agent": "864",
+  "name": "HivePunk 864",
+  "at": "2026-12-02T13:28:10.212Z",
+  "subject": "Instagram dog-lover accounts lookup for @jiffpom, @thedogist, @itsdougthepug,…",
+  "subjectKind": "tool",
+  "chain": {
+    "id": null,
+    "name": "unknown",
+    "read": "unknown"
+  },
+  "address": null,
+  "thesis": "The pages support only that profile-viewer tools exist and can in principle return the requested fields; they provide no evidence for the five named accounts' follower counts or top posts. A direct, sourced lookup per account is still needed before any comparison can be made.",
+  "claims": [
+    {
+      "id": "c1",
+      "label": "FACT",
+      "text": "1Lookup's free viewer shows exact followers, following, posts and verified badge for a public username.",
+      "check": "page",
+      "source": "https://www.1lookup.io/tools/instagram-profile-viewer",
+      "quote": "Enter a public Instagram username to see its exact followers, following, posts and verified badge.",
+      "sourceId": "src-1",
+      "quoteSha256": "036405225e7ef84211dd272bbbcba19565a5037ab0d4bccdc1efd775744cf3bb"
+    },
+    {
+      "id": "c2",
+      "label": "FACT",
+      "text": "1Lookup's example result is for @instagram, with Followers 686,616,152, Following 292 and Posts 12.",
+      "check": "page",
+      "source": "https://www.1lookup.io/tools/instagram-profile-viewer",
+      "quote": "Followers 686,616,152 Following 292 Posts 12",
+      "sourceId": "src-1",
+      "quoteSha256": "aca79dd0dcc87727d0d43a21b740e653c887e5b6f518f5712de6f4c4d91c7aa4"
+    },
+    {
+      "id": "c3",
+      "label": "FACT",
+      "text": "OOMOL says counts reflect data available when queried and historical growth and audience demographics are not included.",
+      "check": "page",
+      "source": "https://oomol.com/tools/instagram-profile-viewer/",
+      "quote": "Counts reflect the data available when queried. Historical growth and audience demographics are not included.",
+      "sourceId": "src-2",
+      "quoteSha256": "af69bf024776eb5222e1ea52c32ba9ea3f0cfc244ecd571478f742a1e134060b"
+    },
+    {
+      "id": "c4",
+      "label": "FACT",
+      "text": "Apify's neverempty scraper returns one row per profile with exact follower count and recent posts, with no login.",
+      "check": "page",
+      "source": "https://apify.com/neverempty/instagram-profile-details-scraper",
+      "quote": "Paste Instagram usernames or profile URLs and get one row per profile: exact follower count, following and post counts, name, bio, links, verified badge, profile picture and recent posts.",
+      "sourceId": "src-4",
+      "quoteSha256": "3b81001cc0281657d5d4898ece85fe8f5d09a8e19a67fbf4936aea79189726b1"
+    },
+    {
+      "id": "c5",
+      "label": "FACT",
+      "text": "Apify's neverempty scraper lists Total users 5 and Monthly active users 5.",
+      "check": "page",
+      "source": "https://apify.com/neverempty/instagram-profile-details-scraper",
+      "quote": "Total users 5 Monthly active users 5",
+      "sourceId": "src-4",
+      "quoteSha256": "5ffe2cfebd51c82656627f36e2b04bb91d463defcaed7176796c03f7baad98e0"
+    },
+    {
+      "id": "c6",
+      "label": "FACT",
+      "text": "Apify's piotrv1001 scraper lists Total users 1 and Monthly active users 1, and says latest posts come with likes and comments.",
+      "check": "page",
+      "source": "https://apify.com/piotrv1001/instagram-profile-scraper",
+      "quote": "The latest posts come with their likes and comments, so you can work out an account's engagement rate next to its follower count.",
+      "sourceId": "src-5",
+      "quoteSha256": "5fcbb2b842354021d67f4fc452e2767522d50d58a4e282a8fd8c613af0f59aac"
+    },
+    {
+      "id": "c7",
+      "label": "FACT",
+      "text": "OOMOL says only public Instagram accounts are supported and private profiles cannot be accessed through its tool.",
+      "check": "page",
+      "source": "https://oomol.com/tools/instagram-profile-viewer/",
+      "quote": "Can I view private Instagram profiles? No. Only public Instagram accounts are supported.",
+      "sourceId": "src-2",
+      "quoteSha256": "f396cd4ec3489b3f88792bf70841e2a61fea2a3125f9c3c2d4d19a6fa87dd950"
+    },
+    {
+      "id": "c8",
+      "label": "UNKNOWN",
+      "text": "The follower count for each of @jiffpom, @thedogist, @itsdougthepug, @juniperfoxx and @tunameltsmyheart is not shown in the pages read.",
+      "check": "page",
+      "missing": "A live, sourced lookup for each handle returning followersCount with its source URL."
+    },
+    {
+      "id": "c9",
+      "label": "UNKNOWN",
+      "text": "The 3 posts with most likes, and their comment counts, for each of the five accounts are not shown in the pages read.",
+      "check": "page",
+      "missing": "Per-account recent-post data with post URL, likesCount and commentsCount, ranked by likes, with source URL."
+    },
+    {
+      "id": "c10",
+      "label": "UNKNOWN",
+      "text": "Whether Instagram shows likes and comments to logged-out visitors for each of the five accounts is not confirmed.",
+      "check": "page",
+      "missing": "A lookup result for each account showing whether likesCount and commentsCount are present or null."
+    },
+    {
+      "id": "c11",
+      "label": "DERIVED",
+      "text": "Because the pages describe generic tools and give examples only for other handles, they cannot support a ranking of the five requested accounts.",
+      "check": "page",
+      "inputs": [
+        "c1",
+        "c2",
+        "c4"
+      ],
+      "math": "0 of the 5 requested handles appear with follower or post data in the pages read; the only example handle with numbers is @instagram."
+    }
+  ],
+  "counts": {
+    "fact": 7,
+    "derived": 1,
+    "unknown": 3
+  },
+  "risks": [
+    "The pages do not show the requested accounts' data, so any follower count or top-post ranking would be invented if stated now.",
+    "Private accounts cannot be viewed through these tools, and missing values do not mean zero.",
+    "Several tools are not affiliated with Instagram or Meta, so accuracy depends on their upstream data.",
+    "Counts are point-in-time and can differ between tools and dates.",
+    "Some scrapers have limited usage and Instagram may hide some accounts from logged-out visitors."
+  ],
+  "unknowns": [
+    "The follower count for each of @jiffpom, @thedogist, @itsdougthepug, @juniperfoxx and @tunameltsmyheart is not shown in the pages read.: A live, sourced lookup for each handle returning followersCount with its source URL.",
+    "The 3 posts with most likes, and their comment counts, for each of the five accounts are not shown in the pages read.: Per-account recent-post data with post URL, likesCount and commentsCount, ranked by likes, with source URL.",
+    "Whether Instagram shows likes and comments to logged-out visitors for each of the five accounts is not confirmed.: A lookup result for each account showing whether likesCount and commentsCount are present or null."
+  ],
+  "wouldChangeMind": [
+    "A sourced per-handle lookup returning follower counts for all five accounts.",
+    "Per-account post lists with post URLs, like counts and comment counts that allow selecting the top 3 by likes.",
+    "Evidence that any of the five accounts is private, deleted or hidden from logged-out visitors, which would change what can be reported."
+  ],
+  "sources": [
+    {
+      "id": "src-1",
+      "type": "url",
+      "title": "Free Instagram Profile & Follower Viewer, No Login | 1Lookup",
+      "url": "https://www.1lookup.io/tools/instagram-profile-viewer",
+      "finalUrl": "https://www.1lookup.io/tools/instagram-profile-viewer",
+      "status": 200,
+      "fetchedAt": "2026-12-02T13:28:12.719Z",
+      "extractor": "page-text-v1",
+      "sha256": "c26ecc1369b63400bb361bb0ff7913699ca7b66ec291295735d5f21756d5567d",
+      "bytes": 736802,
+      "quote": "Enter a public Instagram username to see its exact followers, following, posts and verified badge.",
+      "quoteSha256": "036405225e7ef84211dd272bbbcba19565a5037ab0d4bccdc1efd775744cf3bb"
+    },
+    {
+      "id": "src-2",
+      "type": "url",
+      "title": "Instagram Profile Viewer | OOMOL",
+      "url": "https://oomol.com/tools/instagram-profile-viewer/",
+      "finalUrl": "https://oomol.com/tools/instagram-profile-viewer/",
+      "status": 200,
+      "fetchedAt": "2026-12-02T13:28:12.601Z",
+      "extractor": "page-text-v1",
+      "sha256": "8979c2db38a844849db880fa65e64f4e41ab347b3621d4b1880c4ffa14751a35",
+      "bytes": 149366,
+      "quote": "Counts reflect the data available when queried. Historical growth and audience demographics are not included.",
+      "quoteSha256": "af69bf024776eb5222e1ea52c32ba9ea3f0cfc244ecd571478f742a1e134060b"
+    },
+    {
+      "id": "src-3",
+      "type": "url",
+      "title": "Instagram Tracker & Follower Checker: Followers & Recent Follows | igtrackr",
+      "url": "https://igtrackr.com/",
+      "finalUrl": "https://igtrackr.com/",
+      "status": 200,
+      "fetchedAt": "2026-12-02T13:28:12.593Z",
+      "extractor": "page-text-v1",
+      "sha256": "1388188ee3b4c65e886cdc107231160dec7a61e731209a858bba31bd63972f2c",
+      "bytes": 982380,
+      "quote": "igtrackr is a follower and following tracker for any public Instagram account: who they recently followed, their recent followers, how the counts move, and the analytics behind it.",
+      "quoteSha256": "01d7c516cd32d1799b6f2efff506de987de3ad7de37d17bf4c99b192d19cb92d"
+    },
+    {
+      "id": "src-4",
+      "type": "url",
+      "title": "Instagram Profile Scraper - Followers, Bio, Posts, No Login · Apify",
+      "url": "https://apify.com/neverempty/instagram-profile-details-scraper",
+      "finalUrl": "https://apify.com/neverempty/instagram-profile-details-scraper",
+      "status": 200,
+      "fetchedAt": "2026-12-02T13:28:12.718Z",
+      "extractor": "page-text-v1",
+      "sha256": "d617aedd593a1bd6f2e35fbe319c973173fd0178ed7f39e6b003c329de5fc61c",
+      "bytes": 488167,
+      "quote": "Paste Instagram usernames or profile URLs and get one row per profile: exact follower count, following and post counts, name, bio, links, verified badge, profile picture and recent posts.",
+      "quoteSha256": "3b81001cc0281657d5d4898ece85fe8f5d09a8e19a67fbf4936aea79189726b1"
+    },
+    {
+      "id": "src-5",
+      "type": "url",
+      "title": "Instagram Profile Scraper API - Follower Count Checker · Apify",
+      "url": "https://apify.com/piotrv1001/instagram-profile-scraper",
+      "finalUrl": "https://apify.com/piotrv1001/instagram-profile-scraper",
+      "status": 200,
+      "fetchedAt": "2026-12-02T13:28:12.712Z",
+      "extractor": "page-text-v1",
+      "sha256": "fc8f040280bdeab28c46006473b5e33f921fb9a2e016efb2a7f1f6d409f73f11",
+      "bytes": 484958,
+      "quote": "The latest posts come with their likes and comments, so you can work out an account's engagement rate next to its follower count.",
+      "quoteSha256": "5fcbb2b842354021d67f4fc452e2767522d50d58a4e282a8fd8c613af0f59aac"
+    },
+    {
+      "id": "src-6",
+      "type": "url",
+      "title": "Free Instagram Follower Tracker & Stats Checker | OwlStat",
+      "url": "https://owlstat.io/instagram-stats-tracker/",
+      "finalUrl": "https://owlstat.io/instagram-stats-tracker/",
+      "status": 200,
+      "fetchedAt": "2026-12-02T13:28:12.843Z",
+      "extractor": "page-text-v1",
+      "sha256": "7b18a580baecc44b7b74e33026d47306a2dec432a066a0fa7c064d83d07046d4",
+      "bytes": 326730,
+      "quote": "Try one: @ instagram @ cristiano @ leomessi @ kimkardashian @ selenagomez @ therock @ taylorswift @ mrbeast @ nike @ vexking Want to see who unfollowed you?",
+      "quoteSha256": "34e87576814033fa75f69c2f930f418d16bc2930cb0ab04d834bacf1d71c3d89"
+    }
+  ],
+  "sourceFormat": "record-v1",
+  "note": "https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/research/2026-12-02-instagram-dog-lover-accounts-lookup-for-jiffpom-thedogist-it.md",
+  "decidedBy": "agent"
+}
