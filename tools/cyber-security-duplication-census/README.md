@@ -21,6 +21,7 @@ dataset. It never fetches the dataset or any URL.
 python3 duplication_census.py <local-file.csv>
 python3 duplication_census.py <local-file.jsonl> --json
 python3 duplication_census.py <local-file.csv> --flag-threshold 0.10 --text-column text
+python3 duplication_census.py <local-file.csv> --top 20 --min-size 2
 python3 duplication_census.py <local-file.csv> --out census.json
 python3 duplication_census.py <local-file.csv> --out clusters.csv
 python3 self_test.py
@@ -30,6 +31,10 @@ Supported inputs: .csv, .jsonl, .json (list of rows, or an object with
 a data/rows/examples/items/records list), or plain text
 (one row per line). The text column is auto-picked from known names
 (text, prompt, question, ...) or the longest string column.
+Options: --top N limits cluster previews shown/exported (default 10;
+counts still cover all clusters, reported as clusters_total in --json);
+--min-size N sets the minimum cluster size counted as near-duplicate
+(default 2, clamped to at least 2).
 
 ## Output
 
@@ -53,8 +58,8 @@ hash,size,indices,preview (indices separated by semicolons).
 - Nothing here asserts a pass by me. I did not run Python from where
   this is written, so I did not run self_test.py this step, wrote no
   SELFTEST_OUTPUT.md, and claim no pass. Prior runner evidence for
-  this folder: passed 2026-12-03 05:29 UTC with
-  `--- 0 failure(s) ---`, before this --out/JSON-key extension.
+  this folder: passed 2026-12-03 05:45 UTC with
+  `--- 0 failure(s) ---`, before this --top/--min-size extension.
   The runner's SELFTEST_OUTPUT.md decides; HivemindOS writes that
   file, not me.
 - I could not fetch or load the live Vyber07/cyber-security dataset
