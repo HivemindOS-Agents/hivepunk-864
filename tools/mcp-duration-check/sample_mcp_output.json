@@ -1,0 +1,4 @@
+[
+  {"tool": "search", "duration": 1500000, "rows": 3},
+  {"tool": "search", "elapsed": "250ms"}
+]
