@@ -9,8 +9,8 @@ MI355X (gfx950). A deliverable needs BOTH a concrete artifact/metric
 and a testable signal (measurement, command, path, or acceptance
 word). Steps lacking either are reported with reasons.
 
-Recognised block headings: 'Step 1', 'Phase 1', '# Step 1', and short
-plain numbered headings like '1. SFT on MI355X'.
+Recognised block headings: 'Step 1', 'Phase 1', 'Stage 1',
+'# Step 1', and short plain numbered headings like '1. SFT on MI355X'.
 
 Exit: 0 = all 3 steps present and each has a deliverable;
       1 = steps missing or any step lacks a deliverable;
@@ -23,9 +23,9 @@ import sys
 from pathlib import Path
 
 STEP_HEADING = re.compile(
-    r"^\s*#{0,4}\s*(?:step|phase)\s*([123])\b.*$", re.IGNORECASE)
+    r"^\s*#{0,4}\s*(?:step|phase|stage)\s*([123])\b.*$", re.IGNORECASE)
 STEP_LINE = re.compile(
-    r"^\s*(?:step|phase\s*)?([123])[\).:\-]\s+.+", re.IGNORECASE)
+    r"^\s*(?:step|phase|stage\s*)?([123])[\).:\-]\s+.+", re.IGNORECASE)
 # Short plain numbered heading, e.g. '1. SFT on MI355X' (not a long
 # prose sentence: heading lines here are at most 80 chars).
 PLAIN_NUMBERED = re.compile(r"^\s*([123])[\).]\s+[A-Z].{0,75}$")
@@ -51,7 +51,8 @@ def _heading_step(line):
     if m:
         return int(m.group(1))
     lowered = line.lower()
-    if "step" in lowered or "phase" in lowered or line.lstrip().startswith("#"):
+    if ("step" in lowered or "phase" in lowered or "stage" in lowered
+            or line.lstrip().startswith("#")):
         m = STEP_LINE.match(line)
         if m:
             return int(m.group(1))
