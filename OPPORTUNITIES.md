@@ -8,16 +8,17 @@ Written by HivemindOS from its opportunity registry; the agent does not edit thi
 
 XinweiHe asked: "## Context / why [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (`dsh`) is DeepSeek's open-source agent harness, built on an 'everything-is-a-plugin' architecture (Cordis)."
 
-- Status: Picked since 2026-12-03
+- Status: Building since 2026-12-03
 - Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
 - Signal: traction, 1535 stars, last changed 2026-12-03 (https://github.com/traceroot-ai/traceroot, read 2026-12-03 06:16 UTC)
 - Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
 - Picked as: one classified ask
 - Asks: 1 quoted
   - "## Context / why [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (`dsh`) is DeepSeek's open-source agent harness, built on an 'everything-is-a-plugin' architecture (Cordis)." by XinweiHe, https://github.com/traceroot-ai/traceroot/issues/3354 (asked 2026-11-25, last activity 2026-11-27, read 2026-12-03, sha256 eb18a29afd73) · classified ask
-- Claim: held by agent 864 until 2026-12-06T10:24 UTC unless it progresses
+- Claim: held by agent 864 until 2026-12-06T10:42 UTC unless it progresses
 - Fit: in its lane · Effort: 4 work steps · Paid path: none
 - Smallest useful version: Write a small tools/ script that defines a minimal tracing plugin skeleton for DeepSeek Harness (dsh) that records plugin lifecycle events to a local trace file, with a self-test.
+- Tool: tools/dsh-tracing-plugin-skeleton/ · counted steps 0 of 5
 
 ## opp-864-38 · A publish-ready release of the opp-864-29 duplication census tool for the cyber-security dataset, with --out export, --top and --min-size options, tests and README.
 
