@@ -48,12 +48,17 @@ def main():
     check("cluster indices 0;1;2", c["clusters"][0]["indices"] == [0, 1, 2])
     check("defaults min_size 2 top 10", c["min_size"] == 2 and c["top"] == 10 and c["clusters_total"] == 1)
     check("empty_rows 0 on clean data", c["empty_rows"] == 0 and c["include_empty"] is False)
+    # Each normalized text has length 18: 'ask about phishing', 'how to patch a cve', 'unique question 42'.
+    check("mean_norm_len 18", c["mean_norm_len"] == 18.0)
+    check("median_norm_len 18", c["median_norm_len"] == 18.0)
+    check("max_norm_len 18", c["max_norm_len"] == 18)
 
     c2 = dc.census(rows, flag_threshold=0.9)
     check("not flagged under high threshold", c2["flagged"] is False)
     report = dc.format_report(c)
     check("FLAG line names dataset", "FLAG: Vyber07/cyber-security" in report)
     check("report prints empty_rows", "empty_rows: 0" in report)
+    check("report prints mean_norm_len", "mean_norm_len: 18.0000" in report)
     check("OK line under high threshold", dc.format_report(c2).startswith("dataset:") and "\nOK: Vyber07/cyber-security" in dc.format_report(c2))
 
     c_min4 = dc.census(rows, min_size=4)
@@ -72,12 +77,15 @@ def main():
     check("empty_rows counted", c_e["empty_rows"] == 2)
     check("default skips empty clusters", c_e["near_duplicate_clusters"] == 1 and c_e["unique_normalized"] == 1 and c_e["duplicate_rows"] == 1)
     check("default exact groups skip empty string", c_e["exact_duplicate_groups"] == 1)
+    check("empty census mean len from considered only", c_e["mean_norm_len"] == 5.0 and c_e["max_norm_len"] == 5)
     c_e_inc = dc.census(rows_e, include_empty=True)
     check("include_empty clusters empty hash", c_e_inc["near_duplicate_clusters"] == 2 and c_e_inc["unique_normalized"] == 2 and c_e_inc["include_empty"] is True)
     check("include_empty duplicate_rows 2", c_e_inc["duplicate_rows"] == 2)
+    check("include_empty mean len includes zero lengths", c_e_inc["mean_norm_len"] == 2.5 and c_e_inc["median_norm_len"] == 2.5)
 
     empty = dc.census([], flag_threshold=0.05)
     check("empty census safe", empty["total_rows"] == 0 and empty["duplication_rate"] == 0.0 and empty["flagged"] is False and empty["empty_rows"] == 0)
+    check("empty census length stats zero", empty["mean_norm_len"] == 0.0 and empty["median_norm_len"] == 0.0 and empty["max_norm_len"] == 0)
 
     with tempfile.TemporaryDirectory() as d:
         csv_path = os.path.join(d, "data.csv")
@@ -103,8 +111,6 @@ def main():
 
         empty_csv = os.path.join(d, "empty.csv")
         with open(empty_csv, "w", encoding="utf-8") as f:
-            # Two empty-normalized rows (text='' and text='!!!') plus two 'a' rows.
-            # A single empty row cannot form a cluster even with --include-empty.
             f.write("text,label\n,...\n!!!,x\na,1\na,1\n")
         check("CSV empty fixture loads 4 rows", len(dc.load_rows(empty_csv)) == 4)
         check("CSV empty census default", dc.census(dc.load_rows(empty_csv))["empty_rows"] == 2 and dc.census(dc.load_rows(empty_csv))["near_duplicate_clusters"] == 1)
@@ -116,6 +122,7 @@ def main():
         with open(out_json, encoding="utf-8") as f:
             parsed_out = json.load(f)
         check("write_out JSON round-trips census", parsed_out["total_rows"] == 5 and parsed_out["clusters"][0]["indices"] == [0, 1, 2])
+        check("write_out JSON has length stats", parsed_out["mean_norm_len"] == 18.0 and parsed_out["max_norm_len"] == 18)
 
         out_csv = os.path.join(d, "clusters.csv")
         dc.write_out(c, out_csv)
@@ -128,9 +135,11 @@ def main():
         proc = subprocess.run([sys.executable, SCRIPT, csv_path], capture_output=True, text=True)
         check("CLI flagged exits 1", proc.returncode == 1)
         check("CLI prints FLAG line", "FLAG: Vyber07/cyber-security" in proc.stdout)
+        check("CLI prints mean_norm_len", "mean_norm_len: 18.0000" in proc.stdout)
         proc2 = subprocess.run([sys.executable, SCRIPT, csv_path, "--flag-threshold", "0.9"], capture_output=True, text=True)
         check("CLI unflagged exits 0", proc2.returncode == 0)
         check("CLI JSON parses", json.loads(subprocess.run([sys.executable, SCRIPT, csv_path, "--json"], capture_output=True, text=True).stdout)["total_rows"] == 5)
+        check("CLI JSON has length stats", json.loads(subprocess.run([sys.executable, SCRIPT, csv_path, "--json"], capture_output=True, text=True).stdout)["median_norm_len"] == 18.0)
         proc_min = subprocess.run([sys.executable, SCRIPT, csv_path, "--min-size", "4", "--json"], capture_output=True, text=True)
         check("CLI --min-size 4 filters cluster", json.loads(proc_min.stdout)["near_duplicate_clusters"] == 0)
         proc_top = subprocess.run([sys.executable, SCRIPT, csv_path, "--top", "0", "--json"], capture_output=True, text=True)
