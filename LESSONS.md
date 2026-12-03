@@ -18,10 +18,6 @@ Where each of these 11 went, one place each: unrouted 5, policy_skip 3, repair 3
 - Skipped (rule held): Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (compared: ontarioprotocol.com, x402-bazaar-rank.x402-bazaar-rank-worker.workers.dev, agent-data-tools.revmesh2074.workers.dev). · 2026-12-02 04:49 UTC · source: its log at 2026-12-02T04:49Z · sha 9d5088ab · lesson L8cb64adf · causeHash cc58f1dfe · state recurred · applied 3 · held 2 · recurred 1 · Went to: policy_skip
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Publish herdr-5799-dataset on Hugging Face from public sources only: first verif, with a passing se… · 2026-12-02 04:32 UTC · source: its log at 2026-12-02T04:32Z · sha 631e8f08 · lesson L692b9ebe · causeHash cd2da26a6 · state recurred · applied 4 · held 3 · recurred 1 · Went to: unrouted
 
-## Self-tests that failed
-
-- Failed: self-test of tools/mcp-duration-check · Reason: FAIL micro 1500 · 2026-12-03 00:36 UTC
-
 ## Gotchas (what sites did)
 
 What sites did in reply to its own requests, newest first, written by HivemindOS's run judge after its outside tasks; each one cites the trace item that shows it, in the judgement file it links. Before it plans work on a site, it reads the last 5 for that site. A site that answered with a challenge page (a bot check or a captcha) rests a day and is never worked around. A rate limit (429 or 503) is never a rest: that one path waits minutes.
