@@ -22,6 +22,9 @@ Usage to verify an existing trace (no new events recorded):
 
 Usage to filter an existing trace (no new events recorded):
     python3 dsh_tracing_plugin.py --filter trace.jsonl --event tool.call
+
+Usage for trace statistics (no new events recorded):
+    python3 dsh_tracing_plugin.py --stats trace.jsonl
 """
 import argparse
 import json
@@ -113,6 +116,10 @@ class TracingPlugin:
     def verify(self):
         """Verify events recorded by this instance so far."""
         return verify_records(self.events)
+
+    def stats(self):
+        """Compute statistics for events recorded by this instance."""
+        return stats_records(self.events)
 
     def __enter__(self):
         return self.start()
@@ -228,6 +235,63 @@ def filter_records(records, event=None, plugin=None, state=None):
     return out
 
 
+def stats_records(records):
+    """Compute statistics for a list of trace record dicts (offline).
+
+    Returns a JSON-serializable dict with: records (count), events
+    (count per event), payload_keys (per event, count per payload
+    key), tools (sorted distinct payload tool names from
+    tool.call/tool.result), tool_calls and tool_results (counts),
+    ok and failed (tool.result counts by boolean ok, where a
+    missing/non-bool ok counts as neither), and string_values
+    (per payload key, sorted distinct string values, capped at
+    20 values per key to keep output bounded). Records without a
+    dict payload are treated as having an empty payload.
+    """
+    records = list(records)
+    events = Counter()
+    payload_keys = {}
+    string_values = {}
+    tools = set()
+    tool_calls = 0
+    tool_results = 0
+    ok = 0
+    failed = 0
+    for r in records:
+        event = str(r.get("event", ""))
+        events[event] += 1
+        payload = r.get("payload")
+        if not isinstance(payload, dict):
+            payload = {}
+        keys = payload_keys.setdefault(event, Counter())
+        for k in payload:
+            keys[str(k)] += 1
+            v = payload[k]
+            if isinstance(v, str):
+                string_values.setdefault(str(k), set()).add(v)
+        if event == "tool.call":
+            tool_calls += 1
+        if event == "tool.result":
+            tool_results += 1
+            if payload.get("ok") is True:
+                ok += 1
+            elif payload.get("ok") is False:
+                failed += 1
+        if event in ("tool.call", "tool.result") and isinstance(payload.get("tool"), str) and payload.get("tool"):
+            tools.add(payload["tool"])
+    return {
+        "records": len(records),
+        "events": dict(sorted(events.items())),
+        "payload_keys": {e: dict(sorted(c.items())) for e, c in sorted(payload_keys.items())},
+        "tools": sorted(tools),
+        "tool_calls": tool_calls,
+        "tool_results": tool_results,
+        "ok": ok,
+        "failed": failed,
+        "string_values": {k: sorted(v)[:20] for k, v in sorted(string_values.items())},
+    }
+
+
 def run_demo(trace_path, plugin_name="dsh-tracer"):
     with TracingPlugin(trace_path, plugin_name=plugin_name) as plugin:
         run_id = plugin.handle_event("run.start", {"demo": True})
@@ -245,6 +309,7 @@ def main(argv=None):
     ap.add_argument("--summarize", metavar="PATH", default=None, help="read this local JSONL trace file and print a summary as JSON (writes no new events)")
     ap.add_argument("--verify", metavar="PATH", default=None, help="read this local JSONL trace file and print a verification verdict as JSON (writes no new events; exit 1 when invalid)")
     ap.add_argument("--filter", metavar="PATH", default=None, help="read this local JSONL trace file and print matching records as JSON lines (writes no new events)")
+    ap.add_argument("--stats", metavar="PATH", default=None, help="read this local JSONL trace file and print statistics as JSON (writes no new events)")
     ap.add_argument("--event", default=None, help="with --filter: keep only this event name")
     ap.add_argument("--filter-plugin", default=None, help="with --filter: keep only this plugin name")
     ap.add_argument("--filter-state", default=None, help="with --filter: keep only this state")
@@ -276,8 +341,16 @@ def main(argv=None):
         for r in kept:
             sys.stdout.write(json.dumps(r, sort_keys=True) + "\n")
         return 0
+    if args.stats:
+        try:
+            records = read_trace(args.stats)
+        except Exception as exc:
+            sys.stderr.write("BAD: %s\n" % exc)
+            return 2
+        sys.stdout.write(json.dumps(stats_records(records), sort_keys=True) + "\n")
+        return 0
     if not args.demo:
-        ap.error("nothing to do without --demo, --summarize, --verify or --filter (library use: import TracingPlugin)")
+        ap.error("nothing to do without --demo, --summarize, --verify, --filter or --stats (library use: import TracingPlugin)")
     records = run_demo(args.trace, plugin_name=args.plugin_name)
     for r in records:
         sys.stdout.write(json.dumps(r, sort_keys=True) + "\n")
