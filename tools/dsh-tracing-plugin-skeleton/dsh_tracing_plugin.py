@@ -19,6 +19,9 @@ Usage to summarize an existing trace (no new events recorded):
 
 Usage to verify an existing trace (no new events recorded):
     python3 dsh_tracing_plugin.py --verify trace.jsonl
+
+Usage to filter an existing trace (no new events recorded):
+    python3 dsh_tracing_plugin.py --filter trace.jsonl --event tool.call
 """
 import argparse
 import json
@@ -206,6 +209,25 @@ def verify_records(records):
     }
 
 
+def filter_records(records, event=None, plugin=None, state=None):
+    """Select records matching all given criteria (stdlib only, offline).
+
+    A criterion left as None matches everything; a given criterion
+    must equal the record's event, plugin or state field exactly
+    (compared as strings). Returns a new list in original order.
+    """
+    out = []
+    for r in records:
+        if event is not None and str(r.get("event", "")) != str(event):
+            continue
+        if plugin is not None and str(r.get("plugin", "")) != str(plugin):
+            continue
+        if state is not None and str(r.get("state", "")) != str(state):
+            continue
+        out.append(r)
+    return out
+
+
 def run_demo(trace_path, plugin_name="dsh-tracer"):
     with TracingPlugin(trace_path, plugin_name=plugin_name) as plugin:
         run_id = plugin.handle_event("run.start", {"demo": True})
@@ -222,6 +244,10 @@ def main(argv=None):
     ap.add_argument("--demo", action="store_true", help="write a small demo lifecycle trace")
     ap.add_argument("--summarize", metavar="PATH", default=None, help="read this local JSONL trace file and print a summary as JSON (writes no new events)")
     ap.add_argument("--verify", metavar="PATH", default=None, help="read this local JSONL trace file and print a verification verdict as JSON (writes no new events; exit 1 when invalid)")
+    ap.add_argument("--filter", metavar="PATH", default=None, help="read this local JSONL trace file and print matching records as JSON lines (writes no new events)")
+    ap.add_argument("--event", default=None, help="with --filter: keep only this event name")
+    ap.add_argument("--filter-plugin", default=None, help="with --filter: keep only this plugin name")
+    ap.add_argument("--filter-state", default=None, help="with --filter: keep only this state")
     args = ap.parse_args(argv)
     if args.summarize:
         try:
@@ -240,8 +266,18 @@ def main(argv=None):
         verdict = verify_records(records)
         sys.stdout.write(json.dumps(verdict, sort_keys=True) + "\n")
         return 0 if verdict["ok"] else 1
+    if args.filter:
+        try:
+            records = read_trace(args.filter)
+        except Exception as exc:
+            sys.stderr.write("BAD: %s\n" % exc)
+            return 2
+        kept = filter_records(records, event=args.event, plugin=args.filter_plugin, state=args.filter_state)
+        for r in kept:
+            sys.stdout.write(json.dumps(r, sort_keys=True) + "\n")
+        return 0
     if not args.demo:
-        ap.error("nothing to do without --demo, --summarize or --verify (library use: import TracingPlugin)")
+        ap.error("nothing to do without --demo, --summarize, --verify or --filter (library use: import TracingPlugin)")
     records = run_demo(args.trace, plugin_name=args.plugin_name)
     for r in records:
         sys.stdout.write(json.dumps(r, sort_keys=True) + "\n")
