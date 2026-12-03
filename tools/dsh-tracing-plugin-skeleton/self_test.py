@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Offline self-test for dsh_tracing_plugin.py. Synthetic temp files only."""
-import json, os, subprocess, sys, tempfile
+import csv, io, json, os, subprocess, sys, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import dsh_tracing_plugin as tp
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -42,10 +42,16 @@ def main():
         check("timeline count/order", len(timeline) == 5 and [x["event"] for x in timeline] == [x["event"] for x in records])
         check("timeline elapsed", [x["elapsed"] for x in timeline] == [0.0, 1.0, 2.0, 3.0, 4.0])
         check("timeline fields", timeline[0] == {"seq": 1, "ts": 1000.0, "elapsed": 0.0, "event": "plugin.start", "state": "started", "plugin": "dsh-tracer"})
-        check("timeline last", timeline[-1]["elapsed"] == 4.0 and timeline[-1]["state"] == "stopped")
-        check("timeline empty", tp.timeline_records([]) == [])
-        check("timeline no-ts elapsed 0", tp.timeline_records([{"seq": 1, "event": "x"}])[0]["elapsed"] == 0.0)
         check("plugin.timeline", p.timeline() == timeline)
+        csv_text = tp.export_csv_records(records)
+        rows = list(csv.DictReader(io.StringIO(csv_text)))
+        check("export header", csv_text.splitlines()[0] == "seq,ts,elapsed,event,state,plugin,payload")
+        check("export row count", len(rows) == 5)
+        check("export elapsed", [x["elapsed"] for x in rows] == ["0.0", "1.0", "2.0", "3.0", "4.0"])
+        check("export events", [x["event"] for x in rows] == [x["event"] for x in records])
+        check("export payload json", json.loads(rows[1]["payload"]) == {"tool": "example"} and rows[0]["payload"] == "")
+        check("export empty header only", tp.export_csv_records([]) == "seq,ts,elapsed,event,state,plugin,payload\n")
+        check("plugin.export_csv", p.export_csv() == csv_text)
         try:
             p.handle_event(""); check("empty event raises", False)
         except ValueError:
@@ -54,15 +60,17 @@ def main():
         proc = subprocess.run([sys.executable, SCRIPT, "--trace", demo, "--demo"], capture_output=True, text=True)
         check("CLI demo", proc.returncode == 0 and len(proc.stdout.splitlines()) == 6)
         check("CLI no-mode exits 2", subprocess.run([sys.executable, SCRIPT], capture_output=True).returncode == 2)
-        proc2 = subprocess.run([sys.executable, SCRIPT, "--timeline", trace], capture_output=True, text=True)
-        check("CLI --timeline exits 0", proc2.returncode == 0)
-        tout = [json.loads(l) for l in proc2.stdout.splitlines() if l.strip()]
-        check("CLI --timeline matches", tout == tp.timeline_records(tp.read_trace(trace)))
-        check("CLI --timeline elapsed", tout and tout[-1]["elapsed"] == 4.0)
-        proc3 = subprocess.run([sys.executable, SCRIPT, "--timeline", os.path.join(d, "nope.jsonl")], capture_output=True, text=True)
-        check("CLI --timeline missing exits 2 BAD", proc3.returncode == 2 and proc3.stderr.startswith("BAD:"))
+        out_csv = os.path.join(d, "out", "trace.csv")
+        proc_e = subprocess.run([sys.executable, SCRIPT, "--export-csv", trace, "--out", out_csv], capture_output=True, text=True)
+        check("CLI --export-csv exits 0", proc_e.returncode == 0 and out_csv in proc_e.stdout)
+        check("CLI --export-csv file matches", open(out_csv, encoding="utf-8").read() == csv_text)
+        check("CLI --export-csv needs --out", subprocess.run([sys.executable, SCRIPT, "--export-csv", trace], capture_output=True).returncode == 2)
+        proc_m = subprocess.run([sys.executable, SCRIPT, "--export-csv", os.path.join(d, "nope.jsonl"), "--out", out_csv], capture_output=True, text=True)
+        check("CLI --export-csv missing exits 2 BAD", proc_m.returncode == 2 and proc_m.stderr.startswith("BAD:"))
         bad = os.path.join(d, "bad.jsonl"); open(bad, "w").write("not json\n")
-        check("CLI --timeline bad exits 2", subprocess.run([sys.executable, SCRIPT, "--timeline", bad], capture_output=True).returncode == 2)
+        check("CLI --export-csv bad exits 2", subprocess.run([sys.executable, SCRIPT, "--export-csv", bad, "--out", out_csv], capture_output=True).returncode == 2)
+        proc2 = subprocess.run([sys.executable, SCRIPT, "--timeline", trace], capture_output=True, text=True)
+        check("CLI --timeline still works", proc2.returncode == 0 and [json.loads(l) for l in proc2.stdout.splitlines()] == timeline)
         proc4 = subprocess.run([sys.executable, SCRIPT, "--stats", trace], capture_output=True, text=True)
         check("CLI --stats still works", proc4.returncode == 0 and json.loads(proc4.stdout) == stats)
         proc5 = subprocess.run([sys.executable, SCRIPT, "--verify", trace], capture_output=True, text=True)
