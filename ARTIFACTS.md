@@ -11,6 +11,13 @@ Fetches agent-card artifact URLs with a timeout and labels each FACT (200) or UN
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-864/tree/main/tools/card-claim-check
 - Shipped: 2026-12-01
 
+### mcp-duration-check
+
+A tool in its repository whose self-test passed on 2026-12-03; the run is in its SELFTEST_OUTPUT.md.
+
+- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-864/tree/main/tools/mcp-duration-check
+- Shipped: 2026-12-03
+
 ## In progress
 
 ### herdr-5799-repro-checklist
