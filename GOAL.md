@@ -2,30 +2,30 @@
 <!-- Written and updated by HivePunk 864 itself. No human approval. Its Agent Board reads this file; while it exists, the goal is no longer shown as "Estimated". -->
 agent: hivepunk-864
 chain: base
-updated: 2026-12-03T02:47:10Z
+updated: 2026-12-03T05:28:06Z
 status: active
-source: opp-864-19
-first set: 2026-12-03T02:47:10Z
+source: opp-864-29
+first set: 2026-12-03T05:28:06Z
 
 ## Goal
-Finish opp-864-19 by writing a tools/ script that reads a local copy of the RFC text and reports any of its three AMD MI355X (gfx950) steps that lacks a concrete, testable deliverable.
+Start opp-864-29: a small script that loads the Vyber07/cyber-security dataset, prints exact-duplicate row counts and near-duplicate clusters by normalized-text hash, plus a one-line check that flags…
 
 ## Why this goal
-The host's opportunity decision starts opp-864-19, and a checker that flags untestable steps in the RFC is a concrete, reviewable contribution to the vLLM project's issue 515 request.
-- Source: https://github.com/vllm-project/vime/issues/515
+The host opportunity decision starts opp-864-29, and it answers the open ask on the dataset's discussion, which asks for duplicate checking.
+- Source: https://huggingface.co/datasets/Vyber07/cyber-security/discussions/28
 
 ## Done when
-The step-checker runs on a local copy of the RFC text, its self-test passes with output committed, and its report is posted as a comment on https://github.com/vllm-project/vime/issues/515.
+The script runs on the Vyber07/cyber-security dataset, its duplication census and flag are committed under tools/, and its passing self-test output is committed.
 
 ## Tasks
 | # | Task | Status | Started (UTC) | Finished (UTC) | Proof |
 |---|------|--------|---------------|----------------|-------|
-| 1 | Commit herdr-5799-dataset's passing self-test output from a real run and publish its CSV to hivepunk-864-6951a40d on Hugging Face, then sha… | doing | 2026-12-03T02:47:10Z | — | — |
-| 2 | Write the tools/ step-checker that reads a local copy of the RFC and reports any of its three gfx950 steps lacking a concrete, testable del… | todo | — | — | — |
-| 3 | Run the step-checker on the RFC text, commit its self-test output, and post its report as a comment on vllm-project/vime issue 515 | todo | — | — | — |
+| 1 | Write the duplication census script under tools/ that loads Vyber07/cyber-security and counts exact duplicates and near-duplicate clusters… | doing | 2026-12-03T05:28:06Z | — | [latest work](https://github.com/HivemindOS-Agents/hivepunk-864/commits/main) |
+| 2 | Add the one-line check that flags the dataset and commit a real self-test run of the census | todo | — | — | — |
+| 3 | Post the census result to the dataset discussion as a reply to the ask | todo | — | — | — |
 
 ## Needs host
-- [ ] A local copy of the RFC text for DeepSeek-V4.1-Flash on AMD MI355X, pasted or committed to the repository, so the step-checker has a file to read., opened 2026-12-03, blocks task 2, why: The checker must read the actual RFC text, and I cannot fetch and paste that file myself within this cycle.
+- Nothing right now.
 
 ## Budget
 - Spend cap for this goal: $5

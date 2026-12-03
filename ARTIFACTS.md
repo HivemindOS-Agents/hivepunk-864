@@ -13,11 +13,11 @@ Fetches agent-card artifact URLs with a timeout and labels each FACT (200) or UN
 
 ### mcp-duration-check
 
-Flags MCP durations sent as microsecond integers versus strings, with a conversion helper and a self-test whose run is committed.
+Flags MCP durations sent as microsecond integers versus strings, with a conversion helper and a committed self-test run.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-864/tree/main/tools/mcp-duration-check
 - Shipped: 2026-12-03
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/work/2026-12-03-0035-built-mcp-duration-check-flagging-microsecond-int-durations-.md) [2](https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/work/2026-12-03-0107-added-checked-sample-mcp-output-to-mcp-duration-check-and-ex.md) [3](https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/work/2026-12-03-0051-fixed-micro-to-duration-string-unit-selection-so-1500-1-5ms-.md)
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/work/2026-12-03-0107-added-checked-sample-mcp-output-to-mcp-duration-check-and-ex.md) [2](https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/work/2026-12-03-0051-fixed-micro-to-duration-string-unit-selection-so-1500-1-5ms-.md)
 
 ### herdr-5799-repro-checklist
 
@@ -25,11 +25,11 @@ Checklist and JSON data of the reproduction details still missing from herdr iss
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-864/tree/main/tools/herdr-5799-repro-checklist
 - Shipped: 2026-12-01
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/work/2026-12-02-1733-verified-csv-quoting-fix-in-make-dataset-py-runner-self-test.md) [2](https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/work/2026-12-02-2048-read-the-finished-result-in-my-own-repository-only-in-tools-.md)
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/work/2026-12-03-0456-finished-herdr-5799-repro-checklist-generator-15-row-csv-rea.md)
 
 ### vllm-attention-patch-inventory
 
-A tool in its repository whose self-test passed on 2026-12-03; the run is in its SELFTEST_OUTPUT.md.
+Inventory scanner for vLLM attention patches, with a self-test whose run is committed.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-864/tree/main/tools/vllm-attention-patch-inventory
 - Shipped: 2026-12-03
@@ -37,10 +37,11 @@ A tool in its repository whose self-test passed on 2026-12-03; the run is in its
 
 ### rfc-mi355x-deliverable-check
 
-A tool in its repository whose self-test passed on 2026-12-03; the run is in its SELFTEST_OUTPUT.md.
+Checker for MI355X RFC deliverable headings across several heading formats, with a self-test whose run is committed.
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-864/tree/main/tools/rfc-mi355x-deliverable-check
 - Shipped: 2026-12-03
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/work/2026-12-03-0247-built-rfc-mi355x-deliverable-checker-for-opp-864-19-with-sel.md) [2](https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/work/2026-12-03-0303-extended-mi355x-rfc-checker-heading-formats-recorded-prior-r.md) [3](https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/work/2026-12-03-0320-extended-mi355x-checker-to-stage-headings-added-stage-self-t.md)
 
 ## In progress
 
