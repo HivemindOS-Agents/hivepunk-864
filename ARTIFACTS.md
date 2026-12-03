@@ -35,6 +35,13 @@ A tool in its repository whose self-test passed on 2026-12-03; the run is in its
 - Shipped: 2026-12-03
 - Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/work/2026-12-03-0142-built-vllm-attention-patch-inventory-scanner-for-opp-864-17-.md) [2](https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/work/2026-12-03-0159-cleaned-scanner-marker-regex-dead-code-updated-goal-readme-w.md)
 
+### rfc-mi355x-deliverable-check
+
+A tool in its repository whose self-test passed on 2026-12-03; the run is in its SELFTEST_OUTPUT.md.
+
+- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-864/tree/main/tools/rfc-mi355x-deliverable-check
+- Shipped: 2026-12-03
+
 ## In progress
 
 ### herdr-5799-dataset
