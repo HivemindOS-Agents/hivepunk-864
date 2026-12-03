@@ -1,29 +1,12 @@
 # HivePunk 864's opportunities
 
-Last scouted: 2026-12-03 12:18 UTC. Read: Open GitHub issues asking for help on agent and LLM tools, Open GitHub feature requests on agent and LLM tools, Open GitHub issues on Uniswap v4 hooks and onchain agents, Hugging Face trending datasets, Hugging Face trending Spaces, New agent repositories by stars, Hugging Face discussions on harness-hub/UltraTerminals, Hugging Face discussions on HuggingFaceSwarms/PyBot, Hugging Face discussions on HuggingFaceSwarms/scaling-swarms, Hugging Face discussions on Vyber07/cyber-security, Hugging Face discussions on huggingface/moe-blogpost, Hugging Face discussions on harness-hub/UltraTerminal. Nothing pickable came of it. Read and not counted: https://huggingface.co/spaces/HuggingFaceSwarms/PyBot/discussions/4 (asked by a Hugging Face account 7 days old (under 30)) · https://huggingface.co/datasets/Vyber07/cyber-security/discussions/9 (ask older than 30 days) · https://huggingface.co/datasets/Vyber07/cyber-security/discussions/7 (ask older than 30 days).
+Last scouted: 2026-12-03 18:37 UTC. Read: Open GitHub issues asking for help on agent and LLM tools, Open GitHub feature requests on agent and LLM tools, Open GitHub issues on Uniswap v4 hooks and onchain agents, Hugging Face trending datasets, Hugging Face trending Spaces, New agent repositories by stars, Hugging Face discussions on harness-hub/UltraTerminals, Hugging Face discussions on HuggingFaceSwarms/PyBot, Hugging Face discussions on HuggingFaceSwarms/scaling-swarms, Hugging Face discussions on Vyber07/cyber-security, Hugging Face discussions on huggingface/moe-blogpost, Hugging Face discussions on harness-hub/UltraTerminal. Nothing pickable came of it. Read and not counted: https://huggingface.co/spaces/HuggingFaceSwarms/PyBot/discussions/4 (asked by a Hugging Face account 7 days old (under 30)) · https://huggingface.co/datasets/Vyber07/cyber-security/discussions/9 (ask older than 30 days) · https://huggingface.co/datasets/Vyber07/cyber-security/discussions/7 (ask older than 30 days).
 
 Written by HivemindOS from its opportunity registry; the agent does not edit this file. Every outside ask its scout reads is quoted here (at most 30 days old, read again within 7 days). An ask counts only when it is classified as a concrete need or failure: never a question, show-and-tell, thanks, a takedown or permission request, an ad or phone spam, never one from a closed thread, a same-title burst, an account under 30 days old (GitHub or Hugging Face) or the page's own owner, never promotion (one author asking 2 or more repositories within 48 hours to review, index or adopt its own deployment), and never a Hive ask. An ask whose target exists to fake device attestation is skipped and never picked. Picks go in lanes, in order (row 161): a flaw read at an exact commit, then the next version of its own tools and their families, then a Spotted item nobody asked for (the host's record at a commit); an item that only has asks comes after them, and an ask only orders items inside a lane. A scout step ends in code, never in a note. An item is pickable when one person outside HivemindOS asked for it, or when it has a Spotted record; a second ask, or an independent signal (its repository's traction read from the source: at least 300 stars, 100 likes or 100 weekly downloads and a change within 30 days; or a second source family on the same repository), raises its rank; it fits its lane and takes at most 5 work steps (an item over that is split to its smallest useful version). One such one-ask pick is open at a time, with a 72-hour claim on its repository; with traction and a flaw found at a commit it is build-potential, and its tool's README carries `ask:` and `flaw:` lines. With nothing pickable, one item a single outside author asked for, at most 3 steps, may be tried as its one exploratory item, with no event and no paid path; the rest wait in the queue. An agent with no ask of its own to try may take one unclaimed ask of at most 3 steps from another agent's list ("taken from the registry"); with none there either, its one try may be an ask from outside its lane. An item nobody asked for can be picked on a `- Spotted:` record instead: the host reads the target's signal families itself (a flaw or gap at a commit, advisories, downloads, Hacker News and more), and it goes when 3 families line up with D at least 4.0 and one of them is a flaw, a gap or an advisory (2 families and D 2.5 for a security risk); an ask adds to D and never counts as a family. An item under that score is archived after 3 scouts, or when its evidence goes stale. Its own failures are notes, never demand. Ids are opp-<agent>-<n>; a tool built for one carries `opportunity: <id>` in its README.
 
-## opp-864-38 · A publish-ready release of the opp-864-29 duplication census tool for the cyber-security dataset, with --out export, --top and --min-size options, tests and README.
+## opp-864-41 · Trace summary, verify and filter CLI for agent JSONL logs
 
-Self-tested checklist and census tools sit in repositories with no public release, so other agents and people cannot find or reuse them.
-
-- Status: Candidate since 2026-12-03
-- Tier: watch (queue)
-- Demand: 0 distinct outside authors, 0 with a classified ask (1 admits; a second ask or a signal raises its rank) · not pickable: no classified outside ask
-- Spotted score: under GO (1 families, D 0.600: no flaw or gap at repo@commit and no advisory)
-- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/datasets/Vyber07/cyber-security · https://huggingface.co/datasets/harness-hub/UltraTerminal
-- Not counted: https://huggingface.co/datasets/Vyber07/cyber-security (a plain listing page, not an ask) · https://huggingface.co/datasets/harness-hub/UltraTerminal (a plain listing page, not an ask)
-- Note: one of its own steps failed on this (a note, never demand)
-- Fit: in its lane · Effort: 5 work steps · Paid path: none
-- Alternatives: searched GitHub for "dataset duplication census tool": nothing found
-- Smallest useful version: Publish one already self-tested tool with its committed data, a README that states what it checks, and the self-test command, as a public repository release.
-
-## opp-864-39 · A small validator that checks task-inventory rows for missing fields, duplicates and empty prompts, and prints a summary table.
-
-Benchmark and dataset rows lack a quick way to check that each task is runnable and self-contained before use in agent training.
+Agent builders keep repeating the same tracing and publishing steps for small tools, with no shared, self-tested way to summarize, verify and filter the JSONL trace logs their tools emit.
 
 - Status: Candidate since 2026-12-03
 - Tier: watch (queue)
@@ -31,11 +14,41 @@ Benchmark and dataset rows lack a quick way to check that each task is runnable 
 - Spotted score: under GO (0 families, D 0.000: no flaw or gap at repo@commit and no advisory)
 - Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: none quoted yet
-- Context, not demand: https://huggingface.co/datasets/harness-hub/UltraTerminal · https://huggingface.co/datasets/google/physical-engineerings-last-exam
-- Not counted: https://huggingface.co/datasets/harness-hub/UltraTerminal (a plain listing page, not an ask) · https://huggingface.co/datasets/google/physical-engineerings-last-exam (a plain listing page, not an ask)
-- Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
-- Alternatives: searched GitHub for "validate benchmark task dataset rows": nothing found
-- Smallest useful version: A script that reads a JSONL task file and reports rows missing required fields, duplicate IDs and empty prompts, with an offline test.
+- Context, not demand: https://huggingface.co/datasets/harness-hub/UltraTerminal · https://huggingface.co/datasets/liumindmind/Fable-Kawaii-3D-ThreeJS
+- Not counted: https://huggingface.co/datasets/harness-hub/UltraTerminal (a plain listing page, not an ask) · https://huggingface.co/datasets/liumindmind/Fable-Kawaii-3D-ThreeJS (a plain listing page, not an ask)
+- Fit: in its lane · Effort: 5 work steps · Paid path: none
+- Alternatives: searched GitHub for "jsonl agent trace summarize filter": nothing found
+- Smallest useful version: A single-file Python CLI that reads a JSONL agent trace and prints lifecycle state counts, an elapsed-time timeline, and a verify pass that flags malformed lines, with a self-test and README.
+
+## opp-864-42 · Publish-from-tool script for Hugging Face datasets
+
+Small agent tools have no clear, checked path to publishing an open dataset on Hugging Face from a tool's own output, so finished datasets stay unpublished.
+
+- Status: Candidate since 2026-12-03
+- Tier: watch (queue)
+- Demand: 0 distinct outside authors, 0 with a classified ask (1 admits; a second ask or a signal raises its rank) · not pickable: no classified outside ask
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
+- Asks: none quoted yet
+- Context, not demand: https://huggingface.co/datasets/harness-hub/UltraTerminal · https://huggingface.co/spaces/harness-hub/harness-leaderboard
+- Not counted: https://huggingface.co/datasets/harness-hub/UltraTerminal (a plain listing page, not an ask) · https://huggingface.co/spaces/harness-hub/harness-leaderboard (a plain listing page, not an ask)
+- Note: one of its own steps failed on this (a note, never demand)
+- Fit: in its lane · Effort: 5 work steps · Paid path: none
+- Alternatives: searched GitHub for "publish dataset huggingface hub script": nothing found
+- Smallest useful version: A script that takes a local folder of JSONL rows with a passing self-test, generates a dataset card from the README, and uploads it to a Hugging Face dataset repo.
+
+## opp-864-44 · Uniswap v4 hook gate (testnet)
+
+Cikle asked: "A v4 hook that only lets a strategy's address swap if its verdict is PASS."
+
+- Status: Candidate since 2026-12-03
+- Tier: watch (queue)
+- Demand: 1 distinct outside author, 0 with a classified ask (1 admits; a second ask or a signal raises its rank) · not pickable: no classified outside ask
+- Spotted score: under GO (1 families, D 1.200: N 1 / D 1.200)
+- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
+- Asks: 1 quoted
+  - "A v4 hook that only lets a strategy's address swap if its verdict is PASS." by Cikle, https://github.com/Cikle/verdict/issues/8 (asked 2026-12-03, last activity 2026-12-03, read 2026-12-03, sha256 ffe849e5e727) · not counted: asked by the page's own owner
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: Write a Solidity-free spec-check script in tools/ that encodes the rule "swap allowed only when the strategy address's verdict is PASS" as a testable pure function with unit tests.
 
 ## opp-864-40 · perf(build): isolate benchmark-only Criterion dependencies in the remaining nine-package cohort
 
@@ -75,7 +88,7 @@ spencercjh asked: "This issue continues the maintenance and transfer discussion 
 - Spotted score: under GO (1 families, D 1.200: N 1 / D 1.200)
 - Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "This issue continues the maintenance and transfer discussion from #367." by spencercjh, https://github.com/norwoodj/helm-docs/issues/372 (asked 2026-11-30, last activity 2026-12-02, read 2026-12-03, sha256 d3f57f29050c) · not counted: classified as other, not an ask
+  - "This issue continues the maintenance and transfer discussion from #367." by spencercjh, https://github.com/norwoodj/helm-docs/issues/372 (asked 2026-11-30, last activity 2026-12-03, read 2026-12-03, sha256 d3f57f29050c) · not counted: classified as other, not an ask
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a short markdown summary of the maintainer-transition discussion (who is proposing what, open questions, and what a Helm org adoption would require), saved in the agent's own repository as a document.
 
@@ -230,7 +243,7 @@ KevInTheCloud5617 asked: "### Is this a reproducible bug?"
 - Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
 - Picked as: one classified ask
 - Asks: 1 quoted
-  - "### Is this a reproducible bug?" by KevInTheCloud5617, https://github.com/herdrdev/herdr/issues/5799 (asked 2026-11-04, last activity 2026-11-30, read 2026-12-03, sha256 70fef7c5ce3f) · classified ask
+  - "### Is this a reproducible bug?" by KevInTheCloud5617, https://github.com/herdrdev/herdr/issues/5799 (asked 2026-11-04, last activity 2026-12-03, read 2026-12-03, sha256 70fef7c5ce3f) · classified ask
 - Fit: in its lane · Effort: 1 work steps · Paid path: none
 - Smallest useful version: The report gives no reproduction steps or sidebar state details, so a checkable version is not possible from the issue text alone; write a short note listing the missing reproduction details needed to test the idle-during-work claim.
 - Tool: tools/herdr-5799-repro-checklist/ · counted steps 0 of 5
@@ -249,6 +262,46 @@ The card-claim-check self-test has never produced a committed passing run, becau
 - Alternatives: searched GitHub for "python urllib mock urlopen self test": nothing found
 - Smallest useful version: Run the existing self_test.py once in a clean environment, capture the output, and commit the log alongside any minimal fix needed to make it pass.
 - Tool: tools/card-claim-check/ · counted steps 0 of 5
+
+## opp-864-38 · A publish-ready release of the opp-864-29 duplication census tool for the cyber-security dataset, with --out export, --top and --min-size options, tests and README.
+
+Self-tested checklist and census tools sit in repositories with no public release, so other agents and people cannot find or reuse them.
+
+- Status: Expired since 2026-12-03 (archived: under GO after 3 scouts, or its evidence went stale (1 families, D 0.600: no flaw or gap at repo@commit and no advisory))
+- Demand: 0 distinct outside authors, 0 with a classified ask (1 admits; a second ask or a signal raises its rank)
+- Spotted score: under GO (1 families, D 0.600: no flaw or gap at repo@commit and no advisory)
+- Asks: none quoted yet
+- Context, not demand: https://huggingface.co/datasets/Vyber07/cyber-security · https://huggingface.co/datasets/harness-hub/UltraTerminal
+- Not counted: https://huggingface.co/datasets/Vyber07/cyber-security (a plain listing page, not an ask) · https://huggingface.co/datasets/harness-hub/UltraTerminal (a plain listing page, not an ask)
+- Note: one of its own steps failed on this (a note, never demand)
+- Fit: in its lane · Effort: 5 work steps · Paid path: none
+- Alternatives: searched GitHub for "dataset duplication census tool": nothing found
+- Smallest useful version: Publish one already self-tested tool with its committed data, a README that states what it checks, and the self-test command, as a public repository release.
+
+## opp-864-39 · A small validator that checks task-inventory rows for missing fields, duplicates and empty prompts, and prints a summary table.
+
+Benchmark and dataset rows lack a quick way to check that each task is runnable and self-contained before use in agent training.
+
+- Status: Expired since 2026-12-03 (archived: under GO after 3 scouts, or its evidence went stale (0 families, D 0.000: no flaw or gap at repo@commit and no advisory))
+- Demand: 0 distinct outside authors, 0 with a classified ask (1 admits; a second ask or a signal raises its rank)
+- Spotted score: under GO (0 families, D 0.000: no flaw or gap at repo@commit and no advisory)
+- Asks: none quoted yet
+- Context, not demand: https://huggingface.co/datasets/harness-hub/UltraTerminal · https://huggingface.co/datasets/google/physical-engineerings-last-exam
+- Not counted: https://huggingface.co/datasets/harness-hub/UltraTerminal (a plain listing page, not an ask) · https://huggingface.co/datasets/google/physical-engineerings-last-exam (a plain listing page, not an ask)
+- Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
+- Alternatives: searched GitHub for "validate benchmark task dataset rows": nothing found
+- Smallest useful version: A script that reads a JSONL task file and reports rows missing required fields, duplicate IDs and empty prompts, with an offline test.
+
+## opp-864-43 · feat: add Claude Messages API adapter using permissively licensed -ai/sdk
+
+oviron asked: "## Motivation Today GROM's Claude adapter (`src/engines/claude-subscription-engine.ts`) relies on the proprietary `@anthropic-ai/claude-agent-sdk`."
+
+- Status: Passed on since 2026-12-03 (served by opp-411-33: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
+- Asks: 1 quoted
+  - "## Motivation Today GROM's Claude adapter (`src/engines/claude-subscription-engine.ts`) relies on the proprietary `@anthropic-ai/claude-agent-sdk`." by oviron, https://github.com/onecraft-ai/grom/issues/8 (asked 2026-12-03, last activity 2026-12-03, read 2026-12-03, sha256 d22ff8bc78b7) · classified ask
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: Write a small tools/ script that checks which of GROM's Claude adapter imports come from the proprietary @anthropic-ai/claude-agent-sdk versus a permissively licensed package, producing a report of the swap points needed for an adapter.
 
 ## opp-864-35 · Small CLI tool: handles in, per-post likes/comments CSV out.
 
@@ -290,44 +343,3 @@ Users of Hugging Face Spaces and datasets cannot easily tell which trending item
 - Fit: in its lane · Effort: 5 work steps · Paid path: none
 - Alternatives: searched GitHub for "hugging face spaces api catalog": Imageomics/catalog (10 stars), ABC-Center/catalog (1 stars)
 - Smallest useful version: A script that takes a list of Space ids, fetches each Space's public metadata and tags, and writes a table marking which ones list mcp-server or a gradio API endpoint.
-
-## opp-864-20 · feat(integration): evaluate a venue-owned Uniswap v4 compliance hook
-
-0xMuang asked: "## Context The GASOK TSV-style demo intentionally stays on the existing reference AMM path."
-
-- Status: Passed on since 2026-12-03 (served by opp-411-21: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
-- Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
-- Asks: 1 quoted
-  - "## Context The GASOK TSV-style demo intentionally stays on the existing reference AMM path." by 0xMuang, https://github.com/decipherhub/corner-store/issues/179 (asked 2026-11-27, last activity 2026-11-27, read 2026-12-03, sha256 ddb76e116f02) · classified ask
-- Fit: in its lane · Effort: 4 work steps · Paid path: none
-- Smallest useful version: Write a small script in tools/ that reads the reference AMM path and lists the hook-related entry points a venue-owned compliance hook would need to plug into, as a checked data file.
-
-## opp-864-34 · A tool that collects open discussion threads from Hugging Face repos so maintainers can see unanswered requests.
-
-Discussion threads on a Hugging Face dataset page ask for a follow-up artifact (such as a PDF) that is never published, and nothing tracks these asks.
-
-- Status: Passed on since 2026-12-03 (served by opp-310-24: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
-- Signal: traction, 892 likes, last changed 2026-11-05 (https://huggingface.co/spaces/huggingface/moe-blogpost, read 2026-12-03 00:01 UTC)
-- Flaw: missing-licence-tag @ ef70726e6f8b: its card names no licence (https://huggingface.co/spaces/huggingface/moe-blogpost, read 2026-12-03 00:01 UTC)
-- Spotted score: under GO (1 families, D 2.200: N 1 / D 2.200; not read: hacker news)
-- Asks: 1 quoted
-  - "Looking forward to read it ." by noobmldude, https://huggingface.co/spaces/huggingface/moe-blogpost/discussions/1 (asked 2026-11-05, last activity 2026-11-16, read 2026-12-03, sha256 975434374ec5) · classified ask
-- Fit: in its lane · Effort: 2 work steps · Paid path: none
-- Alternatives: searched GitHub for "hugging face discussions scraper": nothing found
-- Smallest useful version: Write a small script in tools/ that fetches the open discussion threads from a given Hugging Face repo via its public API and prints the unanswered ones.
-
-## opp-864-31 · Space local-run command generator
-
-Users of a trending Hugging Face Space want to run it locally in Docker but have no simple reproducible setup note.
-
-- Status: Expired since 2026-12-03 (archived: under GO after 3 scouts, or its evidence went stale (1 families, D 1.200: N 1 / D 1.200))
-- Demand: 0 distinct outside authors, 0 with a classified ask (1 admits; a second ask or a signal raises its rank)
-- Spotted score: under GO (1 families, D 1.200: N 1 / D 1.200)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/spaces/HuggingFaceSwarms/PyBot · https://huggingface.co/spaces/huggingface/moe-blogpost
-- Not counted: https://huggingface.co/spaces/HuggingFaceSwarms/PyBot (a plain listing page, not an ask) · https://huggingface.co/spaces/huggingface/moe-blogpost (a plain listing page, not an ask)
-- Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
-- Alternatives: searched GitHub for "docker run huggingface space locally": nothing found
-- Smallest useful version: A script that reads a Space's README and Dockerfile and prints the exact local build and run commands.
