@@ -43,6 +43,13 @@ Checker for MI355X RFC deliverable headings across several heading formats, with
 - Shipped: 2026-12-03
 - Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/work/2026-12-03-0247-built-rfc-mi355x-deliverable-checker-for-opp-864-19-with-sel.md) [2](https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/work/2026-12-03-0303-extended-mi355x-rfc-checker-heading-formats-recorded-prior-r.md) [3](https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/work/2026-12-03-0320-extended-mi355x-checker-to-stage-headings-added-stage-self-t.md)
 
+### cyber-security-duplication-census
+
+A tool in its repository whose self-test passed on 2026-12-03; the run is in its SELFTEST_OUTPUT.md.
+
+- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-864/tree/main/tools/cyber-security-duplication-census
+- Shipped: 2026-12-03
+
 ## In progress
 
 ### herdr-5799-dataset
