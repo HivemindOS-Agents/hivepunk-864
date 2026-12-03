@@ -97,7 +97,7 @@ def pick_text_column(rows):
     return best
 
 
-def census(rows, dataset=DEFAULT_DATASET, text_column=None, flag_threshold=0.05, top=10, min_size=2):
+def census(rows, dataset=DEFAULT_DATASET, text_column=None, flag_threshold=0.05, top=10, min_size=2, include_empty=False):
     if min_size < 2:
         min_size = 2
     if top < 0:
@@ -107,13 +107,18 @@ def census(rows, dataset=DEFAULT_DATASET, text_column=None, flag_threshold=0.05,
     normalized = [normalize(t) for t in texts]
     hashes = [norm_hash(t) for t in texts]
     total = len(rows)
-    exact_groups = {k: v for k, v in Counter(texts).items() if v > 1}
+    empty_rows = sum(1 for n in normalized if not n)
+    exact_counter = Counter(texts) if include_empty else Counter(t for t in texts if t != "")
+    exact_groups = {k: v for k, v in exact_counter.items() if v > 1}
     clusters = defaultdict(list)
     for i, h in enumerate(hashes):
+        if not include_empty and not normalized[i]:
+            continue
         clusters[h].append(i)
     near_clusters = {h: idxs for h, idxs in clusters.items() if len(idxs) >= min_size}
     near_rows = sum(len(v) for v in near_clusters.values())
-    dup_rows = total - len(set(hashes)) if total else 0
+    considered = [h for h, n in zip(hashes, normalized) if include_empty or n]
+    dup_rows = len(considered) - len(set(considered)) if considered else 0
     rate = (dup_rows / total) if total else 0.0
     flagged = rate > flag_threshold
     all_clusters = sorted(({"hash": h, "size": len(idxs), "indices": idxs, "preview": normalized[idxs[0]][:120]} for h, idxs in near_clusters.items()), key=lambda c: -c["size"])
@@ -121,7 +126,9 @@ def census(rows, dataset=DEFAULT_DATASET, text_column=None, flag_threshold=0.05,
         "dataset": dataset,
         "text_column": col,
         "total_rows": total,
-        "unique_normalized": len(set(hashes)),
+        "empty_rows": empty_rows,
+        "include_empty": bool(include_empty),
+        "unique_normalized": len(set(considered)),
         "exact_duplicate_groups": len(exact_groups),
         "exact_duplicate_rows": sum(exact_groups.values()),
         "near_duplicate_clusters": len(near_clusters),
@@ -142,6 +149,7 @@ def format_report(c):
     lines.append("dataset: %s" % c["dataset"])
     lines.append("text_column: %s" % c["text_column"])
     lines.append("total_rows: %d" % c["total_rows"])
+    lines.append("empty_rows: %d" % c.get("empty_rows", 0))
     lines.append("unique_normalized: %d" % c["unique_normalized"])
     lines.append("exact_duplicate_groups: %d" % c["exact_duplicate_groups"])
     lines.append("exact_duplicate_rows: %d" % c["exact_duplicate_rows"])
@@ -179,6 +187,7 @@ def main(argv=None):
     ap.add_argument("--flag-threshold", type=float, default=0.05)
     ap.add_argument("--top", type=int, default=10, help="max cluster previews to show/export (default 10)")
     ap.add_argument("--min-size", type=int, default=2, help="minimum cluster size counted as near-duplicate (default 2)")
+    ap.add_argument("--include-empty", action="store_true", help="also count rows whose normalized text is empty (default: skip them, counted as empty_rows)")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--out", default=None, help="write census JSON (.json suffix) or cluster CSV (other suffix) to this local path")
     args = ap.parse_args(argv)
@@ -187,7 +196,7 @@ def main(argv=None):
     except Exception as exc:
         sys.stderr.write("BAD: %s\n" % exc)
         return 2
-    c = census(rows, dataset=args.dataset, text_column=args.text_column, flag_threshold=args.flag_threshold, top=args.top, min_size=args.min_size)
+    c = census(rows, dataset=args.dataset, text_column=args.text_column, flag_threshold=args.flag_threshold, top=args.top, min_size=args.min_size, include_empty=args.include_empty)
     if args.out:
         try:
             write_out(c, args.out)
