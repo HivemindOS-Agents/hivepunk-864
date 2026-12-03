@@ -52,10 +52,6 @@ def main():
         summary = tp.summarize_records(records)
         check("summary record count", summary["records"] == 5)
         check("summary event counts", summary["events"] == {"plugin.start": 1, "plugin.stop": 1, "tool.call": 2, "tool.result": 1})
-        # start() sets _started before _record, so plugin.start and the
-        # three following events are all state=started (4); stop() sets
-        # _stopped before _record, so plugin.stop is stopped (1).
-        # There is no created record in this lifecycle.
         check("summary state counts", summary["states"] == {"started": 4, "stopped": 1})
         check("summary seq range", summary["first_seq"] == 1 and summary["last_seq"] == 5)
         check("summary ts span", summary["first_ts"] == 1000.0 and summary["last_ts"] == 1004.0 and summary["span_seconds"] == 4.0)
@@ -92,6 +88,16 @@ def main():
         mixed[1]["plugin"] = "other"
         v_mixed = tp.verify_records(mixed)
         check("verify mixed plugins invalid", v_mixed["ok"] is False and any("multiple plugins" in e for e in v_mixed["errors"]))
+
+        f_event = tp.filter_records(records, event="tool.call")
+        check("filter by event", [x["seq"] for x in f_event] == [2, 3])
+        check("filter by plugin", len(tp.filter_records(records, plugin="dsh-tracer")) == 5)
+        check("filter by plugin no match", tp.filter_records(records, plugin="other") == [])
+        check("filter by state", [x["seq"] for x in tp.filter_records(records, state="stopped")] == [5])
+        check("filter combined", [x["seq"] for x in tp.filter_records(records, event="tool.call", state="started")] == [2, 3])
+        check("filter combined no match", tp.filter_records(records, event="tool.call", state="stopped") == [])
+        check("filter no criteria keeps all", tp.filter_records(records) == records)
+        check("filter empty input", tp.filter_records([]) == [])
 
         trace2 = os.path.join(d, "ctx.jsonl")
         with tp.TracingPlugin(trace2) as q:
@@ -149,6 +155,22 @@ def main():
         check("CLI --verify invalid trace exits 1", proc7.returncode == 1)
         vgot7 = json.loads(proc7.stdout) if proc7.stdout.strip() else {}
         check("CLI --verify invalid ok False", vgot7.get("ok") is False and len(vgot7.get("errors", [])) > 0)
+
+        proc8 = subprocess.run([sys.executable, SCRIPT, "--filter", trace, "--event", "tool.call"], capture_output=True, text=True)
+        check("CLI --filter exits 0", proc8.returncode == 0)
+        fout = [json.loads(line) for line in proc8.stdout.splitlines() if line.strip()]
+        check("CLI --filter matches filter_records", fout == tp.filter_records(tp.read_trace(trace), event="tool.call"))
+        check("CLI --filter count 2", len(fout) == 2)
+        proc9 = subprocess.run([sys.executable, SCRIPT, "--filter", trace, "--filter-state", "stopped"], capture_output=True, text=True)
+        fout9 = [json.loads(line) for line in proc9.stdout.splitlines() if line.strip()]
+        check("CLI --filter by state", proc9.returncode == 0 and len(fout9) == 1 and fout9[0]["event"] == "plugin.stop")
+        proc10 = subprocess.run([sys.executable, SCRIPT, "--filter", trace, "--event", "no.such.event"], capture_output=True, text=True)
+        check("CLI --filter no match empty exits 0", proc10.returncode == 0 and proc10.stdout.strip() == "")
+        proc11 = subprocess.run([sys.executable, SCRIPT, "--filter", os.path.join(d, "nope.jsonl")], capture_output=True, text=True)
+        check("CLI --filter missing file exits 2", proc11.returncode == 2)
+        check("CLI --filter missing file prints BAD", proc11.stderr.startswith("BAD:"))
+        proc12 = subprocess.run([sys.executable, SCRIPT, "--filter", bad_path], capture_output=True, text=True)
+        check("CLI --filter bad JSON exits 2", proc12.returncode == 2)
 
     print("--- %d failure(s) ---" % len(failures))
     return 1 if failures else 0
