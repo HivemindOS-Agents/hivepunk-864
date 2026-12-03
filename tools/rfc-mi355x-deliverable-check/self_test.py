@@ -80,6 +80,24 @@ Part 3: Validate
 Produce report.md and verify tests pass via pytest on gfx950.
 """
 
+SECTION_STYLE = """# RFC on MI355X
+Section 1: SFT
+Produce checkpoint r1.bin and accuracy >= 80% measured on gfx950.
+Section 2: RL
+Produce benchmark r2.csv with latency ms measured on MI355X.
+Section 3: Validate
+Produce report.md and verify tests pass via pytest on gfx950.
+"""
+
+TASK_STYLE = """# RFC on MI355X
+Task 1: SFT
+Produce checkpoint t1.bin and accuracy >= 80% measured on gfx950.
+Task 2: RL
+Produce benchmark t2.csv with tokens/s measured on MI355X.
+Task 3: Validate
+Produce report.md and verify tests pass via pytest on gfx950.
+"""
+
 
 def main():
     failures = []
@@ -125,10 +143,20 @@ def main():
     check("part-style RFC: ok", part["ok"] is True)
     check("part-style RFC: no missing steps", part["missing_deliverable_steps"] == [])
 
+    section = chk.check_rfc(SECTION_STYLE)
+    check("section-style RFC: ok", section["ok"] is True)
+    check("section-style RFC: no missing steps", section["missing_deliverable_steps"] == [])
+
+    task = chk.check_rfc(TASK_STYLE)
+    check("task-style RFC: ok", task["ok"] is True)
+    check("task-style RFC: no missing steps", task["missing_deliverable_steps"] == [])
+
     check("split_steps recognises Phase 1", chk.split_steps(PHASE_STYLE).get(1, "").startswith("Phase 1"))
     check("split_steps recognises numbered 2.", chk.split_steps(NUMBERED_STYLE).get(2, "").startswith("2."))
     check("split_steps recognises Stage 3", chk.split_steps(STAGE_STYLE).get(3, "").startswith("Stage 3"))
     check("split_steps recognises Part 2", chk.split_steps(PART_STYLE).get(2, "").startswith("Part 2"))
+    check("split_steps recognises Section 1", chk.split_steps(SECTION_STYLE).get(1, "").startswith("Section 1"))
+    check("split_steps recognises Task 3", chk.split_steps(TASK_STYLE).get(3, "").startswith("Task 3"))
 
     with tempfile.TemporaryDirectory() as d:
         good_path = os.path.join(d, "rfc_good.md")
@@ -158,6 +186,14 @@ def main():
         with open(part_path, "w", encoding="utf-8") as f:
             f.write(PART_STYLE)
         check("CLI part-style returns 0", chk.main([part_path]) == 0)
+        section_path = os.path.join(d, "rfc_section.md")
+        with open(section_path, "w", encoding="utf-8") as f:
+            f.write(SECTION_STYLE)
+        check("CLI section-style returns 0", chk.main([section_path]) == 0)
+        task_path = os.path.join(d, "rfc_task.md")
+        with open(task_path, "w", encoding="utf-8") as f:
+            f.write(TASK_STYLE)
+        check("CLI task-style returns 0", chk.main([task_path]) == 0)
 
     txt = chk.format_text(good)
     check("text format names all steps", "Step 1" in txt and "Step 2" in txt and "Step 3" in txt)
