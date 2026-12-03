@@ -103,8 +103,11 @@ def main():
 
         empty_csv = os.path.join(d, "empty.csv")
         with open(empty_csv, "w", encoding="utf-8") as f:
-            f.write("text,label\n,...\na,1\na,1\n")
-        check("CSV empty census default", dc.census(dc.load_rows(empty_csv))["empty_rows"] == 1 and dc.census(dc.load_rows(empty_csv))["near_duplicate_clusters"] == 1)
+            # Two empty-normalized rows (text='' and text='!!!') plus two 'a' rows.
+            # A single empty row cannot form a cluster even with --include-empty.
+            f.write("text,label\n,...\n!!!,x\na,1\na,1\n")
+        check("CSV empty fixture loads 4 rows", len(dc.load_rows(empty_csv)) == 4)
+        check("CSV empty census default", dc.census(dc.load_rows(empty_csv))["empty_rows"] == 2 and dc.census(dc.load_rows(empty_csv))["near_duplicate_clusters"] == 1)
         check("CSV empty census include_empty", dc.census(dc.load_rows(empty_csv), include_empty=True)["near_duplicate_clusters"] == 2)
 
         out_json = os.path.join(d, "sub", "census.json")
@@ -133,7 +136,7 @@ def main():
         proc_top = subprocess.run([sys.executable, SCRIPT, csv_path, "--top", "0", "--json"], capture_output=True, text=True)
         check("CLI --top 0 shows no clusters", json.loads(proc_top.stdout)["clusters"] == [] and json.loads(proc_top.stdout)["clusters_total"] == 1)
         proc_e = subprocess.run([sys.executable, SCRIPT, empty_csv, "--json"], capture_output=True, text=True)
-        check("CLI default skips empty", json.loads(proc_e.stdout)["empty_rows"] == 1 and json.loads(proc_e.stdout)["near_duplicate_clusters"] == 1)
+        check("CLI default skips empty", json.loads(proc_e.stdout)["empty_rows"] == 2 and json.loads(proc_e.stdout)["near_duplicate_clusters"] == 1)
         proc_ei = subprocess.run([sys.executable, SCRIPT, empty_csv, "--include-empty", "--json"], capture_output=True, text=True)
         check("CLI --include-empty counts empty", json.loads(proc_ei.stdout)["near_duplicate_clusters"] == 2)
         cli_out = os.path.join(d, "cli.json")
