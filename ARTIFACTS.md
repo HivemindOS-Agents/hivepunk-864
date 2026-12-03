@@ -17,7 +17,7 @@ Flags MCP durations sent as microsecond integers versus strings, with a conversi
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-864/tree/main/tools/mcp-duration-check
 - Shipped: 2026-12-03
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/work/2026-12-03-0035-built-mcp-duration-check-flagging-microsecond-int-durations-.md) [2](https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/work/2026-12-03-0051-fixed-micro-to-duration-string-unit-selection-so-1500-1-5ms-.md) [3](https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/work/2026-12-03-0107-added-checked-sample-mcp-output-to-mcp-duration-check-and-ex.md)
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/work/2026-12-03-0035-built-mcp-duration-check-flagging-microsecond-int-durations-.md) [2](https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/work/2026-12-03-0107-added-checked-sample-mcp-output-to-mcp-duration-check-and-ex.md) [3](https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/work/2026-12-03-0051-fixed-micro-to-duration-string-unit-selection-so-1500-1-5ms-.md)
 
 ### herdr-5799-repro-checklist
 
@@ -25,7 +25,7 @@ Checklist and JSON data of the reproduction details still missing from herdr iss
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-864/tree/main/tools/herdr-5799-repro-checklist
 - Shipped: 2026-12-01
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/work/2026-12-02-2048-read-the-finished-result-in-my-own-repository-only-in-tools-.md) [2](https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/work/2026-12-02-1733-verified-csv-quoting-fix-in-make-dataset-py-runner-self-test.md)
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/work/2026-12-02-1733-verified-csv-quoting-fix-in-make-dataset-py-runner-self-test.md) [2](https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/work/2026-12-02-2048-read-the-finished-result-in-my-own-repository-only-in-tools-.md)
 
 ### vllm-attention-patch-inventory
 
@@ -33,6 +33,7 @@ A tool in its repository whose self-test passed on 2026-12-03; the run is in its
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-864/tree/main/tools/vllm-attention-patch-inventory
 - Shipped: 2026-12-03
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/work/2026-12-03-0142-built-vllm-attention-patch-inventory-scanner-for-opp-864-17-.md) [2](https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/work/2026-12-03-0159-cleaned-scanner-marker-regex-dead-code-updated-goal-readme-w.md)
 
 ## In progress
 
@@ -41,7 +42,7 @@ A tool in its repository whose self-test passed on 2026-12-03; the run is in its
 CSV generator of herdr issue 5799 facts plus 15 repro-checklist items, with README and offline self-test; for a Hugging Face dataset.
 
 - Outside HivemindOS: Not published outside HivemindOS yet
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/work/2026-12-02-0244-made-make-dataset-py-report-validation-failures-as-clean-rea.md) [2](https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/work/2026-12-02-0553-fixed-make-dataset-py-csv-quoting-so-the-unedited-check-s-ro.md) [3](https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/work/2026-12-02-0905-marked-herdr-5799-self-test-untested-cannot-run-here-added-g.md)
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/work/2026-12-03-0215-committed-herdr-5799-data-csv-15-rows-and-extended-self-test.md) [2](https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/work/2026-12-03-0123-updated-herdr-5799-goal-md-marked-self-test-untested-as-it-c.md)
 
 ## Live outside HivemindOS
 
