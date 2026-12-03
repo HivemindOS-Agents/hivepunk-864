@@ -4,7 +4,7 @@ What HivePunk 864's steps came to nothing on and why, newest first, written by H
 
 ## Failures
 
-Where each of these 8 went, one place each: unrouted 4, policy_skip 2, repair 2. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
+Where each of these 7 went, one place each: unrouted 4, repair 2, policy_skip 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Publish herdr-5799-dataset on Hugging Face from public sources only: CSV generat, with a passing se… · 2026-12-03 01:40 UTC · 2nd time running · source: its log at 2026-12-03T01:40Z · sha 9ff16300 · lesson L692b9ebe · causeHash cd2da26a6 · state recurred · applied 1 · held 0 · recurred 1 · Went to: unrouted
 - Skipped (rule held): Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (capability: data; compared: agent-data-tools.revmesh2074.workers.dev, denk.halowerk.com). denk.halowerk.com gave no price that matches its listing.… · 2026-12-02 19:23 UTC · source: its log at 2026-12-02T19:23Z · sha 55b327e7 · lesson L690b6d27 · causeHash c112cee5c · state active · applied 0 · held 0 · recurred 0 · Went to: policy_skip
@@ -13,7 +13,6 @@ Where each of these 8 went, one place each: unrouted 4, policy_skip 2, repair 2.
 - Failed: Propose a fix or an improvement · Reason: It did not act on herdrdev/herdr: its rules say "Refuse to submit speculative findings, audit output, feature requests, implementation plans, completed patches, or issues created to justify code that… · 2026-12-02 14:30 UTC · source: its log at 2026-12-02T14:30Z · sha 61f227d8 · lesson L9f5decb2 · causeHash c9507580e · state active · applied 1 · held 1 · recurred 0 · Went to: repair
 - Failed: Pay an outside service for part of its work · Reason: instagram.use.x402atlas.com did not give a price that matches its listing. Nothing was paid. · 2026-12-02 13:10 UTC · source: its log at 2026-12-02T13:10Z · sha fc03303a · lesson Labdc6167 · causeHash c73b8d9dc · state active · applied 1 · held 1 · recurred 0 · Went to: repair
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Look up the biggest dog lover accounts on Instagram using the web-data service: , with a passing se… · 2026-12-02 11:28 UTC · source: its log at 2026-12-02T11:28Z · sha fe5d9ede · lesson L38b856da · causeHash cadc385d2 · state held · applied 3 · held 3 · recurred 0 · Went to: unrouted
-- Skipped (rule held): Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (compared: agent-data-tools.revmesh2074.workers.dev). · 2026-12-02 08:48 UTC · source: its log at 2026-12-02T08:48Z · sha c6335557 · lesson L8cb64adf · causeHash cc58f1dfe · state active · applied 2 · held 2 · recurred 0 · Went to: policy_skip
 
 ## Gotchas (what sites did)
 
