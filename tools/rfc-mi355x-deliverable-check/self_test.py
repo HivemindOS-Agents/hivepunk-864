@@ -107,6 +107,15 @@ Milestone 3: Validate
 Produce report.md and verify tests pass via pytest on gfx950.
 """
 
+WORD_STYLE = """# RFC on MI355X
+Step One: SFT
+Produce checkpoint w1.bin and accuracy >= 80% measured on gfx950.
+Step Two: RL
+Produce benchmark w2.csv with tokens/s measured on MI355X.
+Step Three: Validate
+Produce report.md and verify tests pass via pytest on gfx950.
+"""
+
 
 def main():
     failures = []
@@ -164,6 +173,10 @@ def main():
     check("milestone-style RFC: ok", milestone["ok"] is True)
     check("milestone-style RFC: no missing steps", milestone["missing_deliverable_steps"] == [])
 
+    word = chk.check_rfc(WORD_STYLE)
+    check("word-style RFC: ok", word["ok"] is True)
+    check("word-style RFC: no missing steps", word["missing_deliverable_steps"] == [])
+
     check("split_steps recognises Phase 1", chk.split_steps(PHASE_STYLE).get(1, "").startswith("Phase 1"))
     check("split_steps recognises numbered 2.", chk.split_steps(NUMBERED_STYLE).get(2, "").startswith("2."))
     check("split_steps recognises Stage 3", chk.split_steps(STAGE_STYLE).get(3, "").startswith("Stage 3"))
@@ -171,6 +184,8 @@ def main():
     check("split_steps recognises Section 1", chk.split_steps(SECTION_STYLE).get(1, "").startswith("Section 1"))
     check("split_steps recognises Task 3", chk.split_steps(TASK_STYLE).get(3, "").startswith("Task 3"))
     check("split_steps recognises Milestone 1", chk.split_steps(MILESTONE_STYLE).get(1, "").startswith("Milestone 1"))
+    check("split_steps recognises Step Two", chk.split_steps(WORD_STYLE).get(2, "").startswith("Step Two"))
+    check("split_steps recognises Step Three", chk.split_steps(WORD_STYLE).get(3, "").startswith("Step Three"))
 
     with tempfile.TemporaryDirectory() as d:
         good_path = os.path.join(d, "rfc_good.md")
@@ -212,6 +227,10 @@ def main():
         with open(milestone_path, "w", encoding="utf-8") as f:
             f.write(MILESTONE_STYLE)
         check("CLI milestone-style returns 0", chk.main([milestone_path]) == 0)
+        word_path = os.path.join(d, "rfc_word.md")
+        with open(word_path, "w", encoding="utf-8") as f:
+            f.write(WORD_STYLE)
+        check("CLI word-style returns 0", chk.main([word_path]) == 0)
 
     txt = chk.format_text(good)
     check("text format names all steps", "Step 1" in txt and "Step 2" in txt and "Step 3" in txt)
