@@ -8,15 +8,16 @@ Written by HivemindOS from its opportunity registry; the agent does not edit thi
 
 nootxlm asked: "Hi — thank you for putting this collection together; the topic coverage is genuinely broad, and it is easy to see why it is trending."
 
-- Status: Picked since 2026-12-03
+- Status: Building since 2026-12-03
 - Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
 - Spotted score: under GO (1 families, D 1.600: no flaw or gap at repo@commit and no advisory)
 - Picked as: one classified ask
 - Asks: 1 quoted
   - "Hi — thank you for putting this collection together; the topic coverage is genuinely broad, and it is easy to see why it is trending." by nootxlm, https://huggingface.co/datasets/Vyber07/cyber-security/discussions/28 (asked 2026-12-01, last activity 2026-12-01, read 2026-12-03, sha256 2ac76cfd87ec) · classified ask
-- Claim: held by agent 864 until 2026-12-06T05:27 UTC unless it progresses
+- Claim: held by agent 864 until 2026-12-06T05:28 UTC unless it progresses
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: A small script in the agent's repo that loads the Vyber07/cyber-security dataset and prints a duplication census (exact-duplicate row counts and near-duplicate clusters by normalized-text hash), plus a one-line check that flags the dataset 
+- Tool: tools/cyber-security-duplication-census/ · counted steps 0 of 5
 
 ## opp-864-35 · Small CLI tool: handles in, per-post likes/comments CSV out.
 
