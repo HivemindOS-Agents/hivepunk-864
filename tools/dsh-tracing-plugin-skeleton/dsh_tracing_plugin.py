@@ -6,9 +6,12 @@ Standard library only, no network. Generic lifecycle/event naming;
 not a verified dsh plugin API (see README.md).
 
 CLI modes: --demo, --summarize PATH, --verify PATH, --filter PATH,
---stats PATH, --timeline PATH. Read-only modes write no new events.
+--stats PATH, --timeline PATH, --export-csv PATH. Read-only modes
+write no new events; --export-csv writes only its --out CSV file.
 """
 import argparse
+import csv
+import io
 import json
 import sys
 import time
@@ -92,6 +95,9 @@ class TracingPlugin:
 
     def timeline(self):
         return timeline_records(self.events)
+
+    def export_csv(self):
+        return export_csv_records(self.events)
 
     def __enter__(self):
         return self.start()
@@ -200,11 +206,6 @@ def stats_records(records):
 
 
 def timeline_records(records):
-    """Compact timeline: seq/ts/event/state/plugin plus elapsed from first ts.
-
-    Elapsed is 0.0 for records without a numeric ts, and when the
-    first record has no numeric ts elapsed stays 0.0 for all.
-    """
     records = list(records)
     first_ts = None
     for r in records:
@@ -219,6 +220,19 @@ def timeline_records(records):
                     "event": str(r.get("event", "")), "state": str(r.get("state", "")),
                     "plugin": str(r.get("plugin", ""))})
     return out
+
+
+def export_csv_records(records):
+    records = list(records)
+    buf = io.StringIO()
+    writer = csv.DictWriter(buf, fieldnames=["seq", "ts", "elapsed", "event", "state", "plugin", "payload"], lineterminator="\n")
+    writer.writeheader()
+    for item, orig in zip(timeline_records(records), records):
+        payload = orig.get("payload") if isinstance(orig.get("payload"), dict) else {}
+        writer.writerow({"seq": item["seq"], "ts": item["ts"], "elapsed": item["elapsed"],
+                         "event": item["event"], "state": item["state"], "plugin": item["plugin"],
+                         "payload": json.dumps(payload, sort_keys=True) if payload else ""})
+    return buf.getvalue()
 
 
 def run_demo(trace_path, plugin_name="dsh-tracer"):
@@ -239,11 +253,26 @@ def main(argv=None):
     ap.add_argument("--verify", metavar="PATH", default=None)
     ap.add_argument("--filter", metavar="PATH", default=None)
     ap.add_argument("--stats", metavar="PATH", default=None)
-    ap.add_argument("--timeline", metavar="PATH", default=None, help="read trace and print timeline JSON lines")
+    ap.add_argument("--timeline", metavar="PATH", default=None)
+    ap.add_argument("--export-csv", metavar="PATH", default=None, help="read trace and write CSV to --out")
+    ap.add_argument("--out", default=None, help="output CSV path for --export-csv")
     ap.add_argument("--event", default=None)
     ap.add_argument("--filter-plugin", default=None)
     ap.add_argument("--filter-state", default=None)
     args = ap.parse_args(argv)
+    if args.export_csv:
+        if not args.out:
+            ap.error("--export-csv requires --out")
+        try:
+            records = read_trace(args.export_csv)
+        except Exception as exc:
+            sys.stderr.write("BAD: %s\n" % exc)
+            return 2
+        out_path = Path(args.out)
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(export_csv_records(records), encoding="utf-8")
+        sys.stdout.write("wrote %d rows to %s\n" % (len(records), args.out))
+        return 0
     mode = args.summarize or args.verify or args.filter or args.stats or args.timeline
     if mode:
         try:
@@ -269,7 +298,7 @@ def main(argv=None):
             sys.stdout.write(json.dumps(r, sort_keys=True) + "\n")
         return 0
     if not args.demo:
-        ap.error("nothing to do without --demo, --summarize, --verify, --filter, --stats or --timeline")
+        ap.error("nothing to do without --demo, --summarize, --verify, --filter, --stats, --timeline or --export-csv")
     for r in run_demo(args.trace, plugin_name=args.plugin_name):
         sys.stdout.write(json.dumps(r, sort_keys=True) + "\n")
     return 0
