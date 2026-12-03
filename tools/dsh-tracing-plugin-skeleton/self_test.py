@@ -68,6 +68,31 @@ def main():
         check("summary empty ts None", empty["first_ts"] is None and empty["last_ts"] is None)
         check("summary empty lifecycle False", empty["lifecycle"] is False and empty["plugins"] == [])
 
+        verdict = tp.verify_records(records)
+        check("verify valid trace ok", verdict["ok"] is True and verdict["errors"] == [] and verdict["records"] == 5)
+        check("verify includes summary", verdict["summary"] == summary)
+        check("plugin.verify matches verify_records", p.verify() == verdict)
+        v_empty = tp.verify_records([])
+        check("verify empty invalid", v_empty["ok"] is False and len(v_empty["errors"]) == 1)
+        gap = [dict(x) for x in records]
+        gap[2]["seq"] = 99
+        v_gap = tp.verify_records(gap)
+        check("verify seq gap invalid", v_gap["ok"] is False and any("seq expected" in e for e in v_gap["errors"]))
+        regress = [dict(x) for x in records]
+        regress[3]["ts"] = 500.0
+        v_reg = tp.verify_records(regress)
+        check("verify ts regression invalid", v_reg["ok"] is False and any("ts decreased" in e for e in v_reg["errors"]))
+        after = [dict(x) for x in records] + [{"schema": tp.SCHEMA, "seq": 6, "ts": 1005.0, "plugin": "dsh-tracer", "event": "tool.call", "state": "stopped", "payload": {}}]
+        v_after = tp.verify_records(after)
+        check("verify record after stop invalid", v_after["ok"] is False and any("after plugin.stop" in e for e in v_after["errors"]))
+        stop_first = [{"schema": tp.SCHEMA, "seq": 1, "ts": 1.0, "plugin": "dsh-tracer", "event": "plugin.stop", "state": "created", "payload": {}}]
+        v_stop = tp.verify_records(stop_first)
+        check("verify stop before start invalid", v_stop["ok"] is False and any("before plugin.start" in e for e in v_stop["errors"]))
+        mixed = [dict(x) for x in records]
+        mixed[1]["plugin"] = "other"
+        v_mixed = tp.verify_records(mixed)
+        check("verify mixed plugins invalid", v_mixed["ok"] is False and any("multiple plugins" in e for e in v_mixed["errors"]))
+
         trace2 = os.path.join(d, "ctx.jsonl")
         with tp.TracingPlugin(trace2) as q:
             q.handle_event("inside.ctx")
@@ -92,6 +117,7 @@ def main():
         check("CLI demo prints 6 records", len(out) == 6)
         check("CLI demo lifecycle", out[0]["event"] == "plugin.start" and out[-1]["event"] == "plugin.stop")
         check("CLI demo file matches stdout", tp.read_trace(demo_trace) == out)
+        check("CLI demo trace verifies", tp.verify_records(out)["ok"] is True)
         proc2 = subprocess.run([sys.executable, SCRIPT], capture_output=True, text=True)
         check("CLI without --demo exits 2", proc2.returncode == 2)
 
@@ -103,6 +129,26 @@ def main():
         proc4 = subprocess.run([sys.executable, SCRIPT, "--summarize", os.path.join(d, "nope.jsonl")], capture_output=True, text=True)
         check("CLI --summarize missing file exits 2", proc4.returncode == 2)
         check("CLI --summarize missing file prints BAD", proc4.stderr.startswith("BAD:"))
+
+        proc5 = subprocess.run([sys.executable, SCRIPT, "--verify", trace], capture_output=True, text=True)
+        check("CLI --verify valid exits 0", proc5.returncode == 0)
+        vgot = json.loads(proc5.stdout) if proc5.stdout.strip() else {}
+        check("CLI --verify matches verify_records", vgot == tp.verify_records(tp.read_trace(trace)))
+        check("CLI --verify ok True", vgot.get("ok") is True)
+        bad_path = os.path.join(d, "bad.jsonl")
+        with open(bad_path, "w", encoding="utf-8") as fh:
+            fh.write(json.dumps(gap) + "\nnot json\n")
+        proc6 = subprocess.run([sys.executable, SCRIPT, "--verify", bad_path], capture_output=True, text=True)
+        check("CLI --verify bad JSON exits 2", proc6.returncode == 2)
+        check("CLI --verify bad JSON prints BAD", proc6.stderr.startswith("BAD:"))
+        invalid_path = os.path.join(d, "invalid.jsonl")
+        with open(invalid_path, "w", encoding="utf-8") as fh:
+            for x in gap:
+                fh.write(json.dumps(x) + "\n")
+        proc7 = subprocess.run([sys.executable, SCRIPT, "--verify", invalid_path], capture_output=True, text=True)
+        check("CLI --verify invalid trace exits 1", proc7.returncode == 1)
+        vgot7 = json.loads(proc7.stdout) if proc7.stdout.strip() else {}
+        check("CLI --verify invalid ok False", vgot7.get("ok") is False and len(vgot7.get("errors", [])) > 0)
 
     print("--- %d failure(s) ---" % len(failures))
     return 1 if failures else 0
