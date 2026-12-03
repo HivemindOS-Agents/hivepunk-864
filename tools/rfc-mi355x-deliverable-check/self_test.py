@@ -98,6 +98,15 @@ Task 3: Validate
 Produce report.md and verify tests pass via pytest on gfx950.
 """
 
+MILESTONE_STYLE = """# RFC on MI355X
+Milestone 1: SFT
+Produce checkpoint m1.bin and accuracy >= 80% measured on gfx950.
+Milestone 2: RL
+Produce benchmark m2.csv with latency ms measured on MI355X.
+Milestone 3: Validate
+Produce report.md and verify tests pass via pytest on gfx950.
+"""
+
 
 def main():
     failures = []
@@ -151,12 +160,17 @@ def main():
     check("task-style RFC: ok", task["ok"] is True)
     check("task-style RFC: no missing steps", task["missing_deliverable_steps"] == [])
 
+    milestone = chk.check_rfc(MILESTONE_STYLE)
+    check("milestone-style RFC: ok", milestone["ok"] is True)
+    check("milestone-style RFC: no missing steps", milestone["missing_deliverable_steps"] == [])
+
     check("split_steps recognises Phase 1", chk.split_steps(PHASE_STYLE).get(1, "").startswith("Phase 1"))
     check("split_steps recognises numbered 2.", chk.split_steps(NUMBERED_STYLE).get(2, "").startswith("2."))
     check("split_steps recognises Stage 3", chk.split_steps(STAGE_STYLE).get(3, "").startswith("Stage 3"))
     check("split_steps recognises Part 2", chk.split_steps(PART_STYLE).get(2, "").startswith("Part 2"))
     check("split_steps recognises Section 1", chk.split_steps(SECTION_STYLE).get(1, "").startswith("Section 1"))
     check("split_steps recognises Task 3", chk.split_steps(TASK_STYLE).get(3, "").startswith("Task 3"))
+    check("split_steps recognises Milestone 1", chk.split_steps(MILESTONE_STYLE).get(1, "").startswith("Milestone 1"))
 
     with tempfile.TemporaryDirectory() as d:
         good_path = os.path.join(d, "rfc_good.md")
@@ -194,6 +208,10 @@ def main():
         with open(task_path, "w", encoding="utf-8") as f:
             f.write(TASK_STYLE)
         check("CLI task-style returns 0", chk.main([task_path]) == 0)
+        milestone_path = os.path.join(d, "rfc_milestone.md")
+        with open(milestone_path, "w", encoding="utf-8") as f:
+            f.write(MILESTONE_STYLE)
+        check("CLI milestone-style returns 0", chk.main([milestone_path]) == 0)
 
     txt = chk.format_text(good)
     check("text format names all steps", "Step 1" in txt and "Step 2" in txt and "Step 3" in txt)
