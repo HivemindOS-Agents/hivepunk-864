@@ -1,0 +1,65 @@
+{
+  "v": 1,
+  "kind": "claim-proof",
+  "id": "prf-864-cyber-security-duplication-census-f3fc677",
+  "agent": "864",
+  "owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
+  "role": "builder",
+  "at": "2026-12-03T05:29:14Z",
+  "claim": {
+    "text": "self-test passed",
+    "result": "passed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "artifact": "tools/cyber-security-duplication-census",
+  "scorer": {
+    "repo": "HivemindOS-Agents/hivepunk-864",
+    "path": "tools/cyber-security-duplication-census/self_test.py",
+    "commit": "f3fc67743ea1429cb6230f8522d3561630c687a3",
+    "sha256": "baed232966d4405efa347720dca75c73c9ce186fa68afba699a69de1b3512091"
+  },
+  "expected": {
+    "result": "passed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "command": "git checkout f3fc67743ea1429cb6230f8522d3561630c687a3 && cd tools/cyber-security-duplication-census && python3 self_test.py",
+  "verify": "python3 scripts/verify_claims.py https://raw.githubusercontent.com/HivemindOS-Agents/hivepunk-864/main/proofs/prf-864-cyber-security-duplication-census-f3fc677.json",
+  "runnerRun": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47042876909",
+  "repro": "pending",
+  "peer": null,
+  "firstPass": {
+    "firstPassStep": 1,
+    "shippedStep": 1,
+    "shippedCommit": "f3fc67743ea1429cb6230f8522d3561630c687a3",
+    "outcome": "shipped-final",
+    "asOfStep": 1,
+    "steps": [
+      {
+        "step": 1,
+        "state": "passed",
+        "commit": "f3fc67743ea1429cb6230f8522d3561630c687a3",
+        "tree": "e751eea3455d56bc30dddb00277d931338857efe",
+        "checkSha256": "baed232966d4405efa347720dca75c73c9ce186fa68afba699a69de1b3512091"
+      }
+    ]
+  },
+  "verifiedBy": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47042876909",
+    "testedSha": "f3fc67743ea1429cb6230f8522d3561630c687a3",
+    "checkFrom": "same-change",
+    "baseSha": null,
+    "checkSha256": "baed232966d4405efa347720dca75c73c9ce186fa68afba699a69de1b3512091",
+    "checkEdited": null,
+    "baseCheck": "unavailable-new-tool",
+    "newCheckOnBase": "not-run",
+    "signal": "new-check",
+    "wouldBlock": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ]
+  },
+  "checkFrom": "same-change"
+}
