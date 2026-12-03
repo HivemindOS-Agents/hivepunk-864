@@ -10,8 +10,8 @@ and a testable signal (measurement, command, path, or acceptance
 word). Steps lacking either are reported with reasons.
 
 Recognised block headings: 'Step 1', 'Phase 1', 'Stage 1', 'Part 1',
-'Section 1', 'Task 1', 'Milestone 1', 'Step One', '# Step 1', and
-short plain numbered headings like '1. SFT on MI355X'.
+'Section 1', 'Task 1', 'Milestone 1', 'Step One', 'Step I',
+'# Step 1', and short plain numbered headings like '1. SFT on MI355X'.
 
 Exit: 0 = all 3 steps present and each has a deliverable;
       1 = steps missing or any step lacks a deliverable;
@@ -23,10 +23,10 @@ import re
 import sys
 from pathlib import Path
 
-WORD_NUM = {"one": 1, "two": 2, "three": 3}
+WORD_NUM = {"one": 1, "two": 2, "three": 3, "i": 1, "ii": 2, "iii": 3}
 
 STEP_HEADING = re.compile(
-    r"^\s*#{0,4}\s*(?:step|phase|stage|part|section|task|milestone)\s*([123]|one|two|three)\b.*$", re.IGNORECASE)
+    r"^\s*#{0,4}\s*(?:step|phase|stage|part|section|task|milestone)\s*([123]|one|two|three|iii|ii|i)\b.*$", re.IGNORECASE)
 STEP_LINE = re.compile(
     r"^\s*(?:step|phase|stage|part|section|task|milestone\s*)?([123])[\).:\-]\s+.+", re.IGNORECASE)
 # Short plain numbered heading, e.g. '1. SFT on MI355X' (not a long
