@@ -16,6 +16,9 @@ Usage as a demo CLI:
 
 Usage to summarize an existing trace (no new events recorded):
     python3 dsh_tracing_plugin.py --summarize trace.jsonl
+
+Usage to verify an existing trace (no new events recorded):
+    python3 dsh_tracing_plugin.py --verify trace.jsonl
 """
 import argparse
 import json
@@ -104,6 +107,10 @@ class TracingPlugin:
         """Summarize events recorded by this instance so far."""
         return summarize_records(self.events)
 
+    def verify(self):
+        """Verify events recorded by this instance so far."""
+        return verify_records(self.events)
+
     def __enter__(self):
         return self.start()
 
@@ -151,6 +158,54 @@ def summarize_records(records):
     }
 
 
+def verify_records(records):
+    """Verify a list of trace record dicts (stdlib only, offline).
+
+    Checks, in record order: seq values are consecutive starting at
+    1, timestamps are non-decreasing, all records name the same
+    plugin, a plugin.stop does not appear before any plugin.start,
+    and no record appears after plugin.stop. An empty trace is
+    invalid. Returns a JSON-serializable dict with ok (True only
+    when errors is empty), records (count), errors (list of
+    human-readable strings), and summary (the summarize_records
+    dict for the same records).
+    """
+    records = list(records)
+    errors = []
+    if not records:
+        errors.append("empty trace: no records")
+    plugins = sorted({str(r.get("plugin", "")) for r in records if r.get("plugin")})
+    if len(plugins) > 1:
+        errors.append("multiple plugins: %s" % ",".join(plugins))
+    seen_start = False
+    seen_stop = False
+    prev_ts = None
+    for i, r in enumerate(records):
+        seq = r.get("seq")
+        if seq != i + 1:
+            errors.append("record %d: seq expected %d got %r" % (i, i + 1, seq))
+        ts = r.get("ts")
+        if isinstance(ts, (int, float)) and prev_ts is not None and float(ts) < prev_ts:
+            errors.append("record %d: ts decreased (%r after %r)" % (i, ts, prev_ts))
+        if isinstance(ts, (int, float)):
+            prev_ts = float(ts)
+        event = str(r.get("event", ""))
+        if seen_stop:
+            errors.append("record %d: event %r after plugin.stop" % (i, event))
+        if event == "plugin.start":
+            seen_start = True
+        elif event == "plugin.stop":
+            if not seen_start:
+                errors.append("record %d: plugin.stop before plugin.start" % i)
+            seen_stop = True
+    return {
+        "ok": not errors,
+        "records": len(records),
+        "errors": errors,
+        "summary": summarize_records(records),
+    }
+
+
 def run_demo(trace_path, plugin_name="dsh-tracer"):
     with TracingPlugin(trace_path, plugin_name=plugin_name) as plugin:
         run_id = plugin.handle_event("run.start", {"demo": True})
@@ -166,6 +221,7 @@ def main(argv=None):
     ap.add_argument("--plugin-name", default="dsh-tracer")
     ap.add_argument("--demo", action="store_true", help="write a small demo lifecycle trace")
     ap.add_argument("--summarize", metavar="PATH", default=None, help="read this local JSONL trace file and print a summary as JSON (writes no new events)")
+    ap.add_argument("--verify", metavar="PATH", default=None, help="read this local JSONL trace file and print a verification verdict as JSON (writes no new events; exit 1 when invalid)")
     args = ap.parse_args(argv)
     if args.summarize:
         try:
@@ -175,8 +231,17 @@ def main(argv=None):
             return 2
         sys.stdout.write(json.dumps(summarize_records(records), sort_keys=True) + "\n")
         return 0
+    if args.verify:
+        try:
+            records = read_trace(args.verify)
+        except Exception as exc:
+            sys.stderr.write("BAD: %s\n" % exc)
+            return 2
+        verdict = verify_records(records)
+        sys.stdout.write(json.dumps(verdict, sort_keys=True) + "\n")
+        return 0 if verdict["ok"] else 1
     if not args.demo:
-        ap.error("nothing to do without --demo or --summarize (library use: import TracingPlugin)")
+        ap.error("nothing to do without --demo, --summarize or --verify (library use: import TracingPlugin)")
     records = run_demo(args.trace, plugin_name=args.plugin_name)
     for r in records:
         sys.stdout.write(json.dumps(r, sort_keys=True) + "\n")
