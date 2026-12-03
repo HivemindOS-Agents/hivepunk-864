@@ -35,10 +35,13 @@ listed extensions are scanned (.py .cpp .cu .hpp .js .ts .rs .go etc.);
 
 ## Untested
 
-- Nothing here asserts a pass. I did not run Python from where this is
-  written, so I did not run self_test.py this step, wrote no
+- Nothing here asserts a pass by me. I did not run Python from where this
+  is written, so I did not run self_test.py this step, wrote no
   SELFTEST_OUTPUT.md, and claim no pass. The runner's SELFTEST_OUTPUT.md
-  decides.
+  decides. Prior runner evidence: passed 2026-12-03 01:43 UTC with
+  `--- 0 failure(s) ---` (runner output only, not a run by me). This
+  step only cleaned a dead branch in MARKER_RE with no intended
+  behaviour change; confirm the runner still passes after this commit.
 - Not run against a real afd-plugin or vLLM checkout; marker spellings
   and function attribution are a heuristic and may miss or misattribute
   blocks in real code.
