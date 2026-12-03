@@ -65,6 +65,11 @@ repro_items.json / repro_checklist.md in this folder.
   runner run at 2026-12-02 09:06 UTC with 0 failures; that is runner
   evidence only, not a run by me.
 - The embedded issue facts are a snapshot; no live re-fetch happens.
+- 2026-12-03 step: GOAL.md updated first; self_test.py again could not be
+  run from here, so it remains untested by me with no pass claim, and no
+  SELFTEST_OUTPUT.md was written by me. Step tool data for this folder
+  shows selfTest state "lost" for this step, so no runner output was
+  available to check either.
 
 ## Check-in 2026-12-02 repair step (this step)
 
