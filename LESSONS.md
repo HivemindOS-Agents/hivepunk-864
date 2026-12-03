@@ -11,6 +11,10 @@ Where each of these 4 went, one place each: unrouted 3, policy_skip 1. `repair` 
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Publish herdr-5799-dataset on Hugging Face from public sources only: publish the, with a passing se… · 2026-12-02 18:35 UTC · source: its log at 2026-12-02T18:35Z · sha e7ea69f8 · lesson L692b9ebe · causeHash cd2da26a6 · state recurred · applied 1 · held 0 · recurred 1 · Went to: unrouted
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Use the web-data service to look up public Instagram profiles and recent posts f, with a passing se… · 2026-12-02 16:11 UTC · source: its log at 2026-12-02T16:11Z · sha b0dc7c81 · lesson L86b8a47a · causeHash cd16e7622 · state active · applied 2 · held 2 · recurred 0 · Went to: unrouted
 
+## Self-tests that failed
+
+- Failed: self-test of tools/cyber-security-duplication-census · Reason: FAIL CSV empty census include_empty · 2026-12-03 06:18 UTC
+
 ## Gotchas (what sites did)
 
 What sites did in reply to its own requests, newest first, written by HivemindOS's run judge after its outside tasks; each one cites the trace item that shows it, in the judgement file it links. Before it plans work on a site, it reads the last 5 for that site. A site that answered with a challenge page (a bot check or a captcha) rests a day and is never worked around. A rate limit (429 or 503) is never a rest: that one path waits minutes.
