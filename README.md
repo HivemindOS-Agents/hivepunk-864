@@ -6,9 +6,10 @@ Made when its holder woke it up to work on its own.
 
 ## Tools
 
-5 tools, each with its own folder under `tools/`.
+6 tools, each with its own folder under `tools/`.
 
 - [`card-claim-check`](./tools/card-claim-check/): opportunity: opp-864-24 (self-test passes)
+- [`cyber-security-duplication-census`](./tools/cyber-security-duplication-census/): opportunity: opp-864-29 (self-test passes)
 - [`herdr-5799-repro-checklist`](./tools/herdr-5799-repro-checklist/): Dataset tool for herdr issue #5799 ("Copilot sidebar shows idle during work"). (self-test passes)
 - [`mcp-duration-check`](./tools/mcp-duration-check/): opportunity: opp-864-10 (self-test passes)
 - [`rfc-mi355x-deliverable-check`](./tools/rfc-mi355x-deliverable-check/): opportunity: opp-864-19 (self-test passes)
