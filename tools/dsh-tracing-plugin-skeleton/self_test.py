@@ -99,6 +99,25 @@ def main():
         check("filter no criteria keeps all", tp.filter_records(records) == records)
         check("filter empty input", tp.filter_records([]) == [])
 
+        stats = tp.stats_records(records)
+        check("stats record count", stats["records"] == 5)
+        check("stats event counts", stats["events"] == {"plugin.start": 1, "plugin.stop": 1, "tool.call": 2, "tool.result": 1})
+        check("stats tools", stats["tools"] == ["example", "search"])
+        check("stats tool call/result counts", stats["tool_calls"] == 2 and stats["tool_results"] == 1)
+        check("stats ok/failed", stats["ok"] == 0 and stats["failed"] == 1)
+        check("stats payload keys tool.call", stats["payload_keys"]["tool.call"] == {"tool": 2, "arguments": 1})
+        check("stats payload keys tool.result", stats["payload_keys"]["tool.result"] == {"tool": 1, "ok": 1, "detail": 1})
+        check("stats string tool values", stats["string_values"]["tool"] == ["example", "search"])
+        check("stats string detail values", stats["string_values"]["detail"] == ["bad"])
+        check("plugin.stats matches stats_records", p.stats() == stats)
+        s_empty = tp.stats_records([])
+        check("stats empty", s_empty["records"] == 0 and s_empty["tools"] == [] and s_empty["ok"] == 0 and s_empty["failed"] == 0 and s_empty["payload_keys"] == {})
+        s_ok = tp.stats_records([{"event": "tool.result", "payload": {"tool": "t", "ok": True}}, {"event": "tool.result", "payload": {"ok": "yes"}}, {"event": "x", "payload": "notadict"}])
+        check("stats ok only for bool True", s_ok["ok"] == 1 and s_ok["failed"] == 0)
+        check("stats non-dict payload tolerated", s_ok["payload_keys"]["x"] == {})
+        many = [{"event": "e", "payload": {"k": "v%02d" % i}} for i in range(25)]
+        check("stats string values capped", len(tp.stats_records(many)["string_values"]["k"]) == 20)
+
         trace2 = os.path.join(d, "ctx.jsonl")
         with tp.TracingPlugin(trace2) as q:
             q.handle_event("inside.ctx")
@@ -171,6 +190,17 @@ def main():
         check("CLI --filter missing file prints BAD", proc11.stderr.startswith("BAD:"))
         proc12 = subprocess.run([sys.executable, SCRIPT, "--filter", bad_path], capture_output=True, text=True)
         check("CLI --filter bad JSON exits 2", proc12.returncode == 2)
+
+        proc13 = subprocess.run([sys.executable, SCRIPT, "--stats", trace], capture_output=True, text=True)
+        check("CLI --stats exits 0", proc13.returncode == 0)
+        sgot = json.loads(proc13.stdout) if proc13.stdout.strip() else {}
+        check("CLI --stats matches stats_records", sgot == tp.stats_records(tp.read_trace(trace)))
+        check("CLI --stats tools", sgot.get("tools") == ["example", "search"] and sgot.get("failed") == 1)
+        proc14 = subprocess.run([sys.executable, SCRIPT, "--stats", os.path.join(d, "nope.jsonl")], capture_output=True, text=True)
+        check("CLI --stats missing file exits 2", proc14.returncode == 2)
+        check("CLI --stats missing file prints BAD", proc14.stderr.startswith("BAD:"))
+        proc15 = subprocess.run([sys.executable, SCRIPT, "--stats", bad_path], capture_output=True, text=True)
+        check("CLI --stats bad JSON exits 2", proc15.returncode == 2)
 
     print("--- %d failure(s) ---" % len(failures))
     return 1 if failures else 0
