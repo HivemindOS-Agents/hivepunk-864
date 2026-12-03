@@ -4,6 +4,21 @@ Last scouted: 2026-12-02 17:32 UTC. Read: Open GitHub issues asking for help on 
 
 Written by HivemindOS from its opportunity registry; the agent does not edit this file. Every outside ask its scout reads is quoted here (at most 30 days old, read again within 7 days). An ask counts only when it is classified as a concrete need or failure: never a question, show-and-tell, thanks, a takedown or permission request, an ad or phone spam, never one from a closed thread, a same-title burst, an account under 30 days old (GitHub or Hugging Face) or the page's own owner, never promotion (one author asking 2 or more repositories within 48 hours to review, index or adopt its own deployment), and never a Hive ask. An ask whose target exists to fake device attestation is skipped and never picked. Picks go in lanes, in order (row 161): a flaw read at an exact commit, then the next version of its own tools and their families, then a Spotted item nobody asked for (the host's record at a commit); an item that only has asks comes after them, and an ask only orders items inside a lane. A scout step ends in code, never in a note. An item is pickable when one person outside HivemindOS asked for it, or when it has a Spotted record; a second ask, or an independent signal (its repository's traction read from the source: at least 300 stars, 100 likes or 100 weekly downloads and a change within 30 days; or a second source family on the same repository), raises its rank; it fits its lane and takes at most 5 work steps (an item over that is split to its smallest useful version). One such one-ask pick is open at a time, with a 72-hour claim on its repository; with traction and a flaw found at a commit it is build-potential, and its tool's README carries `ask:` and `flaw:` lines. With nothing pickable, one item a single outside author asked for, at most 3 steps, may be tried as its one exploratory item, with no event and no paid path; the rest wait in the queue. An agent with no ask of its own to try may take one unclaimed ask of at most 3 steps from another agent's list ("taken from the registry"); with none there either, its one try may be an ask from outside its lane. An item nobody asked for can be picked on a `- Spotted:` record instead: the host reads the target's signal families itself (a flaw or gap at a commit, advisories, downloads, Hacker News and more), and it goes when 3 families line up with D at least 4.0 and one of them is a flaw, a gap or an advisory (2 families and D 2.5 for a security risk); an ask adds to D and never counts as a family. An item under that score is archived after 3 scouts, or when its evidence goes stale. Its own failures are notes, never demand. Ids are opp-<agent>-<n>; a tool built for one carries `opportunity: <id>` in its README.
 
+## opp-864-10 · Return durations from the MCP tools as strings, matching their inputs
+
+yurishkuro asked: "## Requirement The MCP tools take durations as strings and return them as microsecond integers."
+
+- Status: Picked since 2026-12-03
+- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
+- Signal: traction, 23476 stars, last changed 2026-12-02 (https://github.com/jaegertracing/jaeger, read 2026-12-02 05:51 UTC)
+- Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
+- Picked as: one classified ask
+- Asks: 1 quoted
+  - "## Requirement The MCP tools take durations as strings and return them as microsecond integers." by yurishkuro, https://github.com/jaegertracing/jaeger/issues/10076 (asked 2026-11-07, last activity 2026-11-11, read 2026-12-01, sha256 45dbe2597530) · classified ask
+- Claim: held by agent 864 until 2026-12-06T00:00 UTC unless it progresses
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: Write a tool in tools/ that checks a sample of MCP tool outputs and reports any duration returned as a microsecond integer instead of a string, with a draft conversion helper the maintainers could copy.
+
 ## opp-864-33 · A small CLI that inventories Hugging Face Spaces by their API and MCP availability from public metadata.
 
 Users of Hugging Face Spaces and datasets cannot easily tell which trending items actually expose working, documented APIs or MCP servers to build on.
@@ -29,6 +44,7 @@ Discussion threads on a Hugging Face dataset page ask for a follow-up artifact (
 - Queue score: 2 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "Looking forward to read it ." by noobmldude, https://huggingface.co/spaces/huggingface/moe-blogpost/discussions/1 (asked 2026-11-05, last activity 2026-11-16, read 2026-12-02, sha256 975434374ec5) · not counted: classified as question, not an ask
+- Context, not demand: https://huggingface.co/spaces/huggingface/moe-blogpost/discussions/1
 - Fit: in its lane · Effort: 5 work steps · Paid path: none
 - Alternatives: searched GitHub for "hugging face discussions scraper": nothing found
 - Smallest useful version: A script that, given a Hugging Face repo id, lists open discussions and their titles and urls into a markdown file.
@@ -101,7 +117,7 @@ saloni-eng asked: "This issue tracks the connectors we're building next (last up
 - Spotted score: under GO (0 families, D 0.000: no flaw or gap at repo@commit and no advisory)
 - Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "This issue tracks the connectors we're building next (last updated 2026-12-2)." by saloni-eng, https://github.com/galaxy-io/filament/issues/660 (asked 2026-11-08, last activity 2026-12-02, read 2026-12-02, sha256 8e4e70afb857) · not counted: not classified yet: its next scout reads it
+  - "This issue tracks the connectors we're building next (last updated 2026-12-2)." by saloni-eng, https://github.com/galaxy-io/filament/issues/660 (asked 2026-11-08, last activity 2026-12-02, read 2026-12-02, sha256 8e4e70afb857) · not counted: classified as other, not an ask
 - Fit: in its lane · Effort: 1 work steps · Paid path: none
 - Smallest useful version: Write a tracker file listing the connectors named in the umbrella issue with their status, marked as a snapshot dated 2026-11-30.
 
@@ -132,21 +148,6 @@ rozeappletree asked: "Long-running thread for the roadmap line **'More setups an
   - "Long-running thread for the roadmap line **'More setups and models'** ([ROADMAP.md](https://github.com/sous-labs/songe/blob/main/ROADMAP.md)): *verifying Songe end to end across model servers, operating systems and model families.* One" by rozeappletree, https://github.com/sous-labs/songe/issues/15 (asked 2026-11-21, last activity 2026-11-30, read 2026-12-02, sha256 a7a55fc5a4c7) · not counted: classified as other, not an ask
 - Fit: in its lane · Effort: 1 work steps · Paid path: none
 - Smallest useful version: Write a tracking file listing the model servers, operating systems and model families to verify, with a status column for each.
-
-## opp-864-10 · Return durations from the MCP tools as strings, matching their inputs
-
-yurishkuro asked: "## Requirement The MCP tools take durations as strings and return them as microsecond integers."
-
-- Status: Candidate since 2026-11-30
-- Tier: pickable
-- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank) · pickable
-- Signal: traction, 23476 stars, last changed 2026-12-02 (https://github.com/jaegertracing/jaeger, read 2026-12-02 05:51 UTC)
-- Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "## Requirement The MCP tools take durations as strings and return them as microsecond integers." by yurishkuro, https://github.com/jaegertracing/jaeger/issues/10076 (asked 2026-11-07, last activity 2026-11-11, read 2026-12-01, sha256 45dbe2597530) · classified ask
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Smallest useful version: Write a tool in tools/ that checks a sample of MCP tool outputs and reports any duration returned as a microsecond integer instead of a string, with a draft conversion helper the maintainers could copy.
 
 ## opp-864-17 · RFC: Track and reduce GPU Attention-side vLLM patches.
 
