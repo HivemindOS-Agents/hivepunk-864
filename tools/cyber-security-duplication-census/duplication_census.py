@@ -19,6 +19,7 @@ import hashlib
 import io
 import json
 import re
+import statistics
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -118,10 +119,15 @@ def census(rows, dataset=DEFAULT_DATASET, text_column=None, flag_threshold=0.05,
     near_clusters = {h: idxs for h, idxs in clusters.items() if len(idxs) >= min_size}
     near_rows = sum(len(v) for v in near_clusters.values())
     considered = [h for h, n in zip(hashes, normalized) if include_empty or n]
+    considered_norm = [n for n in normalized if include_empty or n]
     dup_rows = len(considered) - len(set(considered)) if considered else 0
     rate = (dup_rows / total) if total else 0.0
     flagged = rate > flag_threshold
     all_clusters = sorted(({"hash": h, "size": len(idxs), "indices": idxs, "preview": normalized[idxs[0]][:120]} for h, idxs in near_clusters.items()), key=lambda c: -c["size"])
+    lengths = [len(n) for n in considered_norm]
+    mean_norm_len = round(statistics.fmean(lengths), 6) if lengths else 0.0
+    median_norm_len = float(statistics.median(lengths)) if lengths else 0.0
+    max_norm_len = max(lengths) if lengths else 0
     return {
         "dataset": dataset,
         "text_column": col,
@@ -139,6 +145,9 @@ def census(rows, dataset=DEFAULT_DATASET, text_column=None, flag_threshold=0.05,
         "flagged": flagged,
         "min_size": min_size,
         "top": top,
+        "mean_norm_len": mean_norm_len,
+        "median_norm_len": median_norm_len,
+        "max_norm_len": max_norm_len,
         "clusters": all_clusters[:top] if top else [],
         "clusters_total": len(all_clusters),
     }
@@ -157,6 +166,9 @@ def format_report(c):
     lines.append("near_duplicate_rows: %d" % c["near_duplicate_rows"])
     lines.append("duplicate_rows: %d" % c["duplicate_rows"])
     lines.append("duplication_rate: %.4f" % c["duplication_rate"])
+    lines.append("mean_norm_len: %.4f" % c.get("mean_norm_len", 0.0))
+    lines.append("median_norm_len: %.4f" % c.get("median_norm_len", 0.0))
+    lines.append("max_norm_len: %d" % c.get("max_norm_len", 0))
     for cl in c["clusters"][: c.get("top", 10)]:
         lines.append("cluster %s size=%d preview=%r" % (cl["hash"], cl["size"], cl["preview"]))
     verdict = "FLAG" if c["flagged"] else "OK"
