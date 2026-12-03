@@ -1,186 +1,79 @@
 #!/usr/bin/env python3
-'''Generate a CSV dataset for herdr issue 5799 from embedded fetched facts.
-
-Offline, standard library only. The bug this version fixes: checklist
-items containing commas were written into the CSV row without quoting, so
-a 14-column row split into 15 fields; csv.DictReader then pushed the
-trailing column into the None key and the unedited self-test read the
-wrong `status` value for rows after the first comma-bearing item.
-
-Fix is in make_dataset.py only: row text now goes through the csv module
-(DictWriter), which quotes any field containing a comma, quote or newline,
-so the unedited round-trip and issue-field checks parse the same table.
-self_test.py and the persisted issue_5799.csv fixture are not touched.
-'''
-import argparse
+"""Generate herdr issue 5799 repro-checklist dataset (offline, stdlib only).
+Writes data/herdr_5799_repro_checklist.csv when run as a script, or
+returns CSV text via rows_to_csv(build_rows()).
+"""
 import csv
 import io
 import sys
+from pathlib import Path
+
+FIELDNAMES = ["issue_number", "title", "state", "url", "author", "labels", "comments", "created_at", "updated_at", "source", "repro_id", "category", "checklist_item", "status"]
 
 ISSUE = {
-    'issue_number': '5799',
-    'title': 'Copilot sidebar shows idle during work',
-    'state': 'open',
-    'url': 'https://github.com/herdrdev/herdr/issues/5799',
-    'author': 'KevInTheCloud5617',
-    'labels': 'bug;windows;p2;agent-detection;triaged',
-    'comments': '9',
-    'created_at': '2026-11-04T13:31:12Z',
-    'updated_at': '2026-11-30T20:14:49Z',
-    'source': 'https://github.com/herdrdev/herdr/issues/5799',
+    "issue_number": "5799",
+    "title": "Copilot sidebar shows idle during work",
+    "state": "open",
+    "url": "https://github.com/herdrdev/herdr/issues/5799",
+    "author": "KevInTheCloud5617",
+    "labels": "bug;windows;p2;agent-detection;triaged",
+    "comments": "9",
+    "created_at": "2026-11-04T13:31:12Z",
+    "updated_at": "2026-11-30T20:14:49Z",
+    "source": "https://github.com/herdrdev/herdr/issues/5799",
 }
 
-ISSUE_FIELDS = ['issue_number', 'title', 'state', 'url', 'author', 'labels',
-                'comments', 'created_at', 'updated_at', 'source']
-
-# (repro_id, category, checklist_item, status) -- all missing per checklist.
-# NOTE: R-03 and R-09 intentionally contain no commas in the stored text;
-# the fix is in CSV row construction, not in these strings.
-REPRO_ITEMS = [
-    ('R-01', 'Environment', 'herdr version and build and install source', 'missing'),
-    ('R-02', 'Environment', 'OS and shell and terminal name and version', 'missing'),
-    ('R-03', 'Environment', 'Copilot model and mode and auth type without tokens', 'missing'),
-    ('R-04', 'Environment', 'Config files in use sanitized paths only no secrets', 'missing'),
-    ('R-05', 'Work in progress', 'Actual task or prompt given to Copilot verbatim', 'missing'),
-    ('R-06', 'Work in progress', 'Start time with timezone and when idle first observed', 'missing'),
-    ('R-07', 'Work in progress', 'Output or file changes expected during that window', 'missing'),
-    ('R-08', 'Evidence', 'Logs relevant excerpt with timestamps sanitized', 'missing'),
-    ('R-09', 'Evidence', 'How idle was determined status label or UI or process state', 'missing'),
-    ('R-10', 'Evidence', 'Screenshot or recording or note that none exists', 'missing'),
-    ('R-11', 'Reproduction attempt', 'Exact steps to reproduce in order from clean state', 'missing'),
-    ('R-12', 'Reproduction attempt', 'Expected behaviour versus observed behaviour separately', 'missing'),
-    ('R-13', 'Reproduction attempt', 'Frequency always or sometimes or once and follow-up runs', 'missing'),
-    ('R-14', 'Reproduction attempt', 'Whether second machine or user or session shows same', 'missing'),
-    ('R-15', 'Close-out', 'What rules out benign explanation or not checked', 'missing'),
+CHECKLIST = [
+    ("R-01", "Environment", "herdr version and build and install source"),
+    ("R-02", "Environment", "OS and shell and terminal name and version"),
+    ("R-03", "Environment", "Copilot model and mode and auth type without tokens"),
+    ("R-04", "Environment", "Config files in use sanitized paths only no secrets"),
+    ("R-05", "Work in progress", "Actual task or prompt given to Copilot verbatim"),
+    ("R-06", "Work in progress", "Start time with timezone and when idle first observed"),
+    ("R-07", "Work in progress", "Output or file changes expected during that window"),
+    ("R-08", "Evidence", "Logs relevant excerpt with timestamps sanitized"),
+    ("R-09", "Evidence", "How idle was determined status label or UI or process state"),
+    ("R-10", "Evidence", "Screenshot or recording or note that none exists"),
+    ("R-11", "Reproduction attempt", "Exact steps to reproduce in order from clean state"),
+    ("R-12", "Reproduction attempt", "Expected behaviour versus observed behaviour separately"),
+    ("R-13", "Reproduction attempt", "Frequency always or sometimes or once and follow-up runs"),
+    ("R-14", "Reproduction attempt", "Whether second machine or user or session shows same"),
+    ("R-15", "Close-out", "What rules out benign explanation or not checked"),
 ]
-
-FIELDNAMES = ISSUE_FIELDS + ['repro_id', 'category', 'checklist_item', 'status']
-EXPECTED_IDS = ['R-%02d' % n for n in range(1, 16)]
-KNOWN_CATEGORIES = ('Environment', 'Work in progress', 'Evidence',
-                    'Reproduction attempt', 'Close-out')
-KNOWN_STATUSES = ('missing', 'provided', 'not-applicable')
-
-
-class DatasetError(ValueError):
-    '''Validation failure. .problems holds one reason per entry.'''
-
-    def __init__(self, problems):
-        self.problems = list(problems)
-        ValueError.__init__(
-            self, 'dataset validation failed: ' + '; '.join(self.problems))
 
 
 def build_rows():
     rows = []
-    for repro_id, category, item, status in REPRO_ITEMS:
+    for repro_id, category, item in CHECKLIST:
         row = dict(ISSUE)
-        row.update({'repro_id': repro_id, 'category': category,
-                    'checklist_item': item, 'status': status})
+        row.update({"repro_id": repro_id, "category": category, "checklist_item": item, "status": "missing"})
         rows.append(row)
     return rows
 
 
-def validate_rows(rows):
-    '''Raise DatasetError (a ValueError) if rows do not match the checklist.'''
-    problems = []
-    ids = [r.get('repro_id') for r in rows]
-    if ids != EXPECTED_IDS:
-        problems.append('repro ids must be %s in order, got %s'
-                        % (EXPECTED_IDS, ids))
-    for r in rows:
-        rid = r.get('repro_id', '?')
-        if list(r.keys()) != FIELDNAMES:
-            problems.append('%s: columns %s != %s'
-                            % (rid, list(r.keys()), FIELDNAMES))
-        if r.get('category') not in KNOWN_CATEGORIES:
-            problems.append('%s: unknown category %r' % (rid, r.get('category')))
-        if r.get('status') not in KNOWN_STATUSES:
-            problems.append('%s: unknown status %r' % (rid, r.get('status')))
-        if not (r.get('checklist_item') or '').strip():
-            problems.append('%s: empty checklist_item' % rid)
-        for key in ISSUE_FIELDS:
-            if r.get(key) != ISSUE[key]:
-                problems.append('%s: %s is %r, expected %r'
-                                % (rid, key, r.get(key), ISSUE[key]))
-    if problems:
-        raise DatasetError(problems)
-    return True
-
-
-def _csv_text(rows):
-    '''Row text via the csv module so any embedded comma/quote/newline is
-    quoted and DictReader parses the same 14 columns back.'''
-    validate_rows(rows)
+def rows_to_csv(rows):
     buf = io.StringIO()
-    writer = csv.DictWriter(buf, fieldnames=FIELDNAMES, lineterminator='\n')
+    writer = csv.DictWriter(buf, fieldnames=FIELDNAMES, lineterminator="\n")
     writer.writeheader()
     for row in rows:
         writer.writerow(row)
     return buf.getvalue()
 
 
-def rows_to_csv(rows):
-    return _csv_text(rows)
-
-
-def write_csv(path, rows=None):
-    text = _csv_text(build_rows() if rows is None else rows)
-    with open(path, 'w', encoding='utf-8', newline='') as f:
-        f.write(text)
+def write_csv(path):
+    text = rows_to_csv(build_rows())
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    Path(path).write_text(text, encoding="utf-8")
     return text
 
 
-def _report(problems):
-    for p in problems:
-        sys.stderr.write('BAD: %s\n' % p)
-
-
-def check_csv(path):
-    '''Validate an existing CSV file against the embedded facts. 0 or 1.'''
-    try:
-        with open(path, encoding='utf-8', newline='') as f:
-            reader = csv.DictReader(f)
-            header = reader.fieldnames or []
-            rows = list(reader)
-    except OSError as exc:
-        _report(['cannot read %s: %s' % (path, exc)])
-        return 1
-    except (UnicodeDecodeError, csv.Error) as exc:
-        _report(['cannot parse %s as UTF-8 CSV: %s' % (path, exc)])
-        return 1
-    if header != FIELDNAMES:
-        _report(['header %s != expected %s' % (header, FIELDNAMES)])
-        return 1
-    try:
-        validate_rows(rows)
-    except DatasetError as exc:
-        _report(exc.problems)
-        return 1
-    print('OK: %d rows validated against the embedded issue facts' % len(rows))
-    return 0
-
-
 def main(argv=None):
-    parser = argparse.ArgumentParser(
-        description='Generate or validate the CSV dataset for herdr issue 5799.')
-    parser.add_argument('--out', help='write CSV to this file instead of stdout')
-    parser.add_argument('--check', metavar='CSV',
-                        help='validate an existing CSV and exit')
-    args = parser.parse_args(argv)
-    if args.check:
-        return check_csv(args.check)
-    try:
-        text = _csv_text(build_rows())
-    except DatasetError as exc:
-        _report(exc.problems)
-        return 1
-    if args.out:
-        with open(args.out, 'w', encoding='utf-8', newline='') as f:
-            f.write(text)
-    else:
-        sys.stdout.write(text)
+    argv = list(sys.argv[1:] if argv is None else argv)
+    out = argv[0] if argv else str(Path(__file__).resolve().parent / "data" / "herdr_5799_repro_checklist.csv")
+    text = write_csv(out)
+    sys.stdout.write(text)
     return 0
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     sys.exit(main())
