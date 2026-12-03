@@ -44,6 +44,24 @@ Produce checkpoint a.bin and accuracy >= 90% measured on gfx950.
 Produce benchmark b.csv with throughput tokens/s measured on MI355X.
 """
 
+PHASE_STYLE = """# RFC on MI355X
+Phase 1: SFT
+Produce checkpoint p1.bin and accuracy >= 80% measured on gfx950.
+Phase 2: RL
+Produce benchmark p2.csv with latency ms measured on MI355X.
+Phase 3: Validate
+Produce report.md and verify tests pass via pytest on gfx950.
+"""
+
+NUMBERED_STYLE = """# RFC on MI355X
+1. SFT on gfx950
+Produce checkpoint n1.bin and accuracy >= 80% measured on gfx950.
+2. RL on MI355X
+Produce benchmark n2.csv with tokens/s measured on gfx950.
+3. Validate
+Produce report.md and verify tests pass via pytest.
+"""
+
 
 def main():
     failures = []
@@ -73,6 +91,17 @@ def main():
 
     check("empty text: all steps missing", chk.check_rfc("")["missing_deliverable_steps"] == [1, 2, 3])
 
+    phase = chk.check_rfc(PHASE_STYLE)
+    check("phase-style RFC: ok", phase["ok"] is True)
+    check("phase-style RFC: no missing steps", phase["missing_deliverable_steps"] == [])
+
+    numbered = chk.check_rfc(NUMBERED_STYLE)
+    check("numbered-style RFC: ok", numbered["ok"] is True)
+    check("numbered-style RFC: no missing steps", numbered["missing_deliverable_steps"] == [])
+
+    check("split_steps recognises Phase 1", chk.split_steps(PHASE_STYLE).get(1, "").startswith("Phase 1"))
+    check("split_steps recognises numbered 2.", chk.split_steps(NUMBERED_STYLE).get(2, "").startswith("2."))
+
     with tempfile.TemporaryDirectory() as d:
         good_path = os.path.join(d, "rfc_good.md")
         with open(good_path, "w", encoding="utf-8") as f:
@@ -89,6 +118,10 @@ def main():
             parsed = json.load(f)
         check("CLI json round-trips", parsed["missing_deliverable_steps"] == [2] and parsed["ok"] is False)
         check("CLI missing file returns 2", chk.main([os.path.join(d, "nope.md")]) == 2)
+        phase_path = os.path.join(d, "rfc_phase.md")
+        with open(phase_path, "w", encoding="utf-8") as f:
+            f.write(PHASE_STYLE)
+        check("CLI phase-style returns 0", chk.main([phase_path]) == 0)
 
     txt = chk.format_text(good)
     check("text format names all steps", "Step 1" in txt and "Step 2" in txt and "Step 3" in txt)
