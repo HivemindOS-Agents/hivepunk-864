@@ -78,6 +78,29 @@ def main():
     else:
         check("committed issue_5799.csv matches generator output", False)
 
+    data_csv = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                            "data", "herdr_5799_repro_checklist.csv")
+    if os.path.exists(data_csv):
+        with open(data_csv, encoding="utf-8", newline="") as f:
+            reader = csv.DictReader(f)
+            data_header = reader.fieldnames or []
+            data_rows = list(reader)
+        check("committed data CSV header matches generator FIELDNAMES",
+              data_header == md.FIELDNAMES)
+        check("committed data CSV header matches expected columns",
+              data_header == EXPECTED_HEADER)
+        check("committed data CSV has 15 rows", len(data_rows) == 15)
+        check("committed data CSV repro ids are R-01..R-15 in order",
+              [r["repro_id"] for r in data_rows] == EXPECTED_IDS)
+        check("committed data CSV rows match generator output",
+              data_rows == rows)
+    else:
+        check("committed data CSV header matches generator FIELDNAMES", False)
+        check("committed data CSV header matches expected columns", False)
+        check("committed data CSV has 15 rows", False)
+        check("committed data CSV repro ids are R-01..R-15 in order", False)
+        check("committed data CSV rows match generator output", False)
+
     print("--- %d failure(s) ---" % len(failures))
     return 1 if failures else 0
 
