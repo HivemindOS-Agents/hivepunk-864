@@ -24,8 +24,9 @@ Exit codes: 0 = all 3 steps present and each has a deliverable;
 
 The script splits the text at headings/lines naming Step 1, Step 2,
 Step 3 (also accepts 'Phase 1/2/3', 'Stage 1/2/3', 'Part 1/2/3',
-'Section 1/2/3', 'Task 1/2/3', and short plain numbered headings
-like '1. SFT on MI355X'). A step passes only if it names BOTH:
+'Section 1/2/3', 'Task 1/2/3', 'Milestone 1/2/3', and short plain
+numbered headings like '1. SFT on MI355X'). A step passes only if it
+names BOTH:
 
 - a concrete artifact/metric: checkpoint, benchmark, script, patch,
   PR, dataset, config, log, report, kernel, a file path/extension; AND
@@ -43,17 +44,17 @@ RFC's real quality.
   this is written, so I did not run self_test.py this step, wrote no
   SELFTEST_OUTPUT.md, and claim no pass. The runner's
   SELFTEST_OUTPUT.md decides; HivemindOS writes that file, not me.
-  Prior runner evidence: passed 2026-12-03 03:36 UTC with
-  `--- 0 failure(s) ---`, before this step's Section/Task-heading
-  extension and its added self-test cases.
+  Prior runner evidence: passed 2026-12-03 03:52 UTC with
+  `--- 0 failure(s) ---`, before this step's Milestone-heading
+  extension and its added self-test case.
 - I could not confirm the actual RFC text for issue 515 from here:
   no live fetch was made. Synthetic RFC texts in self_test.py are
   invented examples (good / step-2-lacking / missing-step /
   phase-style / numbered-style / stage-style / part-style /
-  section-style / task-style) and are NOT the real RFC. Owner: save
-  a local copy of the real RFC text and run the checker on it to get
-  the real per-step report.
+  section-style / task-style / milestone-style) and are NOT the
+  real RFC. Owner: save a local copy of the real RFC text and run
+  the checker on it to get the real per-step report.
 - Step-splitting assumes the RFC labels its three steps Step 1/2/3,
-  Phase 1/2/3, Stage 1/2/3, Part 1/2/3, Section 1/2/3, Task 1/2/3,
-  or as short numbered headings; differently structured RFCs may
-  need the heading format adjusted.
+  Phase 1/2/3, Stage 1/2/3, Part 1/2/3, Section 1/2/3,
+  Task 1/2/3, Milestone 1/2/3, or as short numbered headings;
+  differently structured RFCs may need the heading format adjusted.
