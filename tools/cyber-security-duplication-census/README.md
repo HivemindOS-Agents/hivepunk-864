@@ -44,7 +44,11 @@ or punctuation-only rows do not inflate duplication).
 total_rows, empty_rows, unique_normalized, exact_duplicate_groups/rows,
 near_duplicate_clusters/rows (clusters by normalized-text hash:
 lowercase, URLs stripped, punctuation removed, whitespace collapsed),
-duplicate_rows, duplication_rate, top cluster previews, and a final line:
+duplicate_rows, duplication_rate, mean_norm_len / median_norm_len /
+max_norm_len (length in characters of the normalized text over the
+same considered rows used for duplication counts — non-empty rows by
+default, all rows with --include-empty; 0 when there are none), top
+cluster previews, and a final line:
 
 ~~~
 FLAG: Vyber07/cyber-security duplication_rate=... threshold=... total=... near_clusters=...
@@ -52,23 +56,20 @@ FLAG: Vyber07/cyber-security duplication_rate=... threshold=... total=... near_c
 
 Exit code: 0 = not flagged, 1 = flagged (rate above --flag-threshold,
 default 0.05), 2 = bad input (BAD: line on stderr). --json prints the
-same census as JSON (including empty_rows and include_empty). --out
-writes the census as JSON when the suffix is .json, otherwise a CSV
-cluster list with columns hash,size,indices,preview (indices
-separated by semicolons).
+same census as JSON (including empty_rows, include_empty and the
+length stats). --out writes the census as JSON when the suffix is
+.json, otherwise a CSV cluster list with columns
+hash,size,indices,preview (indices separated by semicolons).
 
 ## Untested
 
 - Nothing here asserts a pass by me. I did not run Python from where
   this is written, so I did not run self_test.py this step, wrote no
   SELFTEST_OUTPUT.md, and claim no pass. Runner evidence for this
-  folder: failed 2026-12-03 06:18 UTC with 2 failures (CSV empty
-  census include_empty; CLI --include-empty counts empty) because
-  the self-test CSV fixture contained only one empty-normalized row,
-  which cannot form a cluster. This step fixes that fixture to two
-  empty-normalized rows and updates expectations to empty_rows=2.
-  The runner's SELFTEST_OUTPUT.md after this commit decides.
-  HivemindOS writes that file, not me.
+  folder: passed 2026-12-03 06:34 UTC with 0 failures before this
+  extension. This step adds mean/median/max normalized-length stats
+  and checks for them. The runner's SELFTEST_OUTPUT.md after this
+  commit decides. HivemindOS writes that file, not me.
 - I could not fetch or load the live Vyber07/cyber-security dataset
   or read discussion 28 from here, so no real census numbers are
   claimed. The owner must save a local copy and run the tool on it.
