@@ -52,7 +52,11 @@ def main():
         summary = tp.summarize_records(records)
         check("summary record count", summary["records"] == 5)
         check("summary event counts", summary["events"] == {"plugin.start": 1, "plugin.stop": 1, "tool.call": 2, "tool.result": 1})
-        check("summary state counts", summary["states"] == {"started": 3, "stopped": 1, "created": 1} or summary["states"] == {"started": 3, "stopped": 1})
+        # start() sets _started before _record, so plugin.start and the
+        # three following events are all state=started (4); stop() sets
+        # _stopped before _record, so plugin.stop is stopped (1).
+        # There is no created record in this lifecycle.
+        check("summary state counts", summary["states"] == {"started": 4, "stopped": 1})
         check("summary seq range", summary["first_seq"] == 1 and summary["last_seq"] == 5)
         check("summary ts span", summary["first_ts"] == 1000.0 and summary["last_ts"] == 1004.0 and summary["span_seconds"] == 4.0)
         check("summary plugins", summary["plugins"] == ["dsh-tracer"])
