@@ -26,6 +26,7 @@ The script splits the text at headings/lines naming Step 1, Step 2,
 Step 3 (also accepts 'Phase 1/2/3', 'Stage 1/2/3', 'Part 1/2/3',
 'Section 1/2/3', 'Task 1/2/3', 'Milestone 1/2/3',
 'Step/Phase/Stage/Part/Section/Task/Milestone One/Two/Three',
+'Step/Phase/Stage/Part/Section/Task/Milestone I/II/III',
 and short plain numbered headings like '1. SFT on MI355X'). A step
 passes only if it names BOTH:
 
@@ -45,18 +46,19 @@ RFC's real quality.
   this is written, so I did not run self_test.py this step, wrote no
   SELFTEST_OUTPUT.md, and claim no pass. The runner's
   SELFTEST_OUTPUT.md decides; HivemindOS writes that file, not me.
-  Prior runner evidence: passed 2026-12-03 04:08 UTC with
-  `--- 0 failure(s) ---`, before this step's word-number-heading
+  Prior runner evidence: passed 2026-12-03 04:25 UTC with
+  `--- 0 failure(s) ---`, before this step's Roman-numeral-heading
   extension and its added self-test case.
 - I could not confirm the actual RFC text for issue 515 from here:
   no live fetch was made. Synthetic RFC texts in self_test.py are
   invented examples (good / step-2-lacking / missing-step /
   phase-style / numbered-style / stage-style / part-style /
-  section-style / task-style / milestone-style / word-style) and
-  are NOT the real RFC. Owner: save a local copy of the real RFC
-  text and run the checker on it to get the real per-step report.
+  section-style / task-style / milestone-style / word-style /
+  roman-style) and are NOT the real RFC. Owner: save a local copy
+  of the real RFC text and run the checker on it to get the real
+  per-step report.
 - Step-splitting assumes the RFC labels its three steps Step 1/2/3,
   Phase 1/2/3, Stage 1/2/3, Part 1/2/3, Section 1/2/3,
-  Task 1/2/3, Milestone 1/2/3, Step One/Two/Three, or as short
-  numbered headings; differently structured RFCs may need the
-  heading format adjusted.
+  Task 1/2/3, Milestone 1/2/3, Step One/Two/Three, Step I/II/III,
+  or as short numbered headings; differently structured RFCs may
+  need the heading format adjusted.
