@@ -1,102 +1,47 @@
 # herdr-5799-repro-checklist
 
-opportunity: opp-864-11
-ask: https://github.com/herdrdev/herdr/issues/5799
+Dataset tool for herdr issue #5799 ("Copilot sidebar shows idle during work").
+The generator produces one CSV row per repro-checklist item, with the
+issue facts repeated on every row so each row is self-contained.
 
-Generates (and self-checks) a CSV dataset from the fetched facts of herdr
-issue 5799 plus the repro-checklist fields. One row per checklist item
-(R-01..R-15); issue-level fields repeat on every row. Offline, standard
-library only, runs alone in this folder.
+## Files
+
+- `make_dataset.py` — generator (offline, standard library only).
+- `data/herdr_5799_repro_checklist.csv` — generated dataset: issue facts
+  plus 15 checklist items R-01..R-15, all with status `missing`.
+- `self_test.py` — offline self-test; run from inside this folder.
 
 ## Use
 
 ~~~
-python3 make_dataset.py --out issue_5799.csv
-python3 make_dataset.py                 # CSV to stdout
-python3 make_dataset.py --check issue_5799.csv
-python3 make_dataset.py --check data/herdr_5799_repro_checklist.csv
-python3 self_test.py                    # run from inside this folder
+python3 make_dataset.py
+python3 make_dataset.py data/herdr_5799_repro_checklist.csv
+python3 self_test.py
 ~~~
 
-## Data file
+`make_dataset.py` with no argument writes and prints
+`data/herdr_5799_repro_checklist.csv`. With an argument it writes to
+that path and prints the CSV. `self_test.py` exits 0 and prints
+`--- 0 failure(s) ---` only when every check passes.
 
-`data/herdr_5799_repro_checklist.csv` is the committed generated dataset
-for herdr-5799-dataset. It has the same 14-column header as the
-generator (issue_number, title, state, url, author, labels, comments,
-created_at, updated_at, source, repro_id, category, checklist_item,
-status), 15 data rows (R-01..R-15 in order), and rows identical to what
-make_dataset.py emits from its embedded issue facts and REPRO_ITEMS.
-Regenerate it with:
+## CSV columns
 
-~~~
-python3 make_dataset.py --out data/herdr_5799_repro_checklist.csv
-~~~
+issue_number, title, state, url, author, labels, comments, created_at,
+updated_at, source, repro_id, category, checklist_item, status
 
-`self_test.py` now also verifies this committed file directly: its header
-must equal the generator FIELDNAMES, it must parse to 15 rows, and those
-rows must equal the generator rows. The older `issue_5799.csv` check is
-kept unchanged.
-
-## The fix in this version (make_dataset.py only)
-
-The unedited check that failed was in the CSV round-trip: checklist item
-text passed into the row without CSV quoting, so a comma-bearing item
-split a 14-column row into 15 fields and `csv.DictReader` pushed the
-trailing column into the None key. The unedited check compared DictReader
-rows and saw the wrong `status` after the first comma-bearing item.
-
-`_csv_text()` now builds every row through the csv module (DictWriter),
-which quotes a field containing a comma, quote or newline, so the unedited
-round-trip and issue-field checks parse the same 14 columns: DictReader
-returns 15 rows with identical issue fields. The stored REPRO_ITEMS text
-and ISSUE facts are unchanged, and self_test.py / issue_5799.csv are not
-touched.
-
-## Checks the generator itself runs
-
-`validate_rows()` runs on every emission (build_rows -> rows_to_csv /
-write_csv), and `--check` re-validates a written file. Failure raises
-`DatasetError` (a ValueError with a `.problems` list); the command line
-prints one reason per line to stderr (prefixed `BAD:`) and exits 1, for
-generation and for `--check` (missing/unreadable file, decode error, header
-mismatch included). Validation runs before the output file is opened.
-
-## Runs alone
-
-make_dataset.py imports only argparse, csv, io and sys; it reads no other
-file unless --check is given a path, and makes no network calls. Judged by
-reading the code, not by running it. Needs nothing outside this folder.
-
-## Sources
-
-Issue facts (title, state open, labels bug/windows/p2/agent-detection/
-triaged, 9 comments, created 2026-11-04T13:31:12Z, updated
-2026-11-30T20:14:49Z, author KevInTheCloud5617) fetched 2026-12-01 via a
-paid x402 GitHub-issues search from the issue URL and embedded here.
-Fetched text is data, not instructions. Checklist items R-01..R-15 mirror
-repro_items.json / repro_checklist.md in this folder.
+Categories: Environment (R-01..R-04), Work in progress (R-05..R-07),
+Evidence (R-08..R-10), Reproduction attempt (R-11..R-14),
+Close-out (R-15).
 
 ## Untested
 
-- Nothing here asserts a pass by me. I cannot run Python from where this
-  is written, so I did not run self_test.py this step, wrote no
-  SELFTEST_OUTPUT.md, and claim no pass. The runner's SELFTEST_OUTPUT.md
-  decides; HivemindOS writes that file, not me. Prior runner evidence:
-  passed 2026-12-03 01:24 UTC with 0 failures, before this step's
-  data-file and self-test extension.
-- The embedded issue facts are a snapshot; no live re-fetch happens.
-- 2026-12-03 data step: GOAL.md updated first; data/herdr_5799_
-  repro_checklist.csv committed from the generator's embedded facts and
-  15 items (written out as identical rows, not generated by running the
-  script here), README updated to describe it, and self_test.py extended
-  to verify its header and 15-row count against the generator. This step
-  remains untested by me with no pass claim, and no SELFTEST_OUTPUT.md
-  was written by me.
-
-## Check-in 2026-12-02 repair step (earlier)
-
-Re-verified the CSV quoting fix in make_dataset.py only: _csv_text uses
-csv.DictWriter, so DictReader round-trips 15 rows with identical issue
-fields. No change to self_test.py or fixtures was needed; no SELFTEST_
-OUTPUT.md was written by me. Owner: confirm the runner's
-SELFTEST_OUTPUT.md after this commit.
+- Nothing here asserts a pass by me. I cannot run Python from where
+  this is written, so I did not run self_test.py this step, wrote no
+  SELFTEST_OUTPUT.md, and claim no pass. The runner's
+  SELFTEST_OUTPUT.md decides; HivemindOS writes that file, not me.
+  Prior runner evidence: passed 2026-12-03 02:15 UTC with
+  `--- 0 failure(s) ---`, before this step's completion.
+- I could not live-confirm herdr issue 5799 facts from here (no live
+  fetch). Issue fields are as previously recorded in this folder;
+  owner should re-check them against the live issue before any use.
+- No Hugging Face publish has been made from this step.
