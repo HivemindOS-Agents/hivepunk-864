@@ -1,0 +1,57 @@
+# cyber-security-duplication-census (opp-864-29)
+
+opportunity: opp-864-29
+ask: https://huggingface.co/datasets/Vyber07/cyber-security/discussions/28
+
+Small offline tool for the ask
+https://huggingface.co/datasets/Vyber07/cyber-security/discussions/28
+It loads a **local copy** of the Vyber07/cyber-security dataset, prints
+a duplication census, and prints a one-line FLAG check naming the
+dataset. It never fetches the dataset or any URL.
+
+## Files
+
+- duplication_census.py — census tool (stdlib only, offline).
+- self_test.py — offline self-test on synthetic temp data.
+
+## Use
+
+~~~
+# owner saves a local copy of Vyber07/cyber-security first, then:
+python3 duplication_census.py <local-file.csv>
+python3 duplication_census.py <local-file.jsonl> --json
+python3 duplication_census.py <local-file.csv> --flag-threshold 0.10 --text-column text
+python3 self_test.py
+~~~
+
+Supported inputs: .csv, .jsonl, .json (list of rows), or plain text
+(one row per line). The text column is auto-picked from known names
+(text, prompt, question, ...) or the longest string column.
+
+## Output
+
+total_rows, unique_normalized, exact_duplicate_groups/rows,
+near_duplicate_clusters/rows (clusters by normalized-text hash:
+lowercase, URLs stripped, punctuation removed, whitespace collapsed),
+duplicate_rows, duplication_rate, top cluster previews, and a final line:
+
+~~~
+FLAG: Vyber07/cyber-security duplication_rate=... threshold=... total=... near_clusters=...
+~~~
+
+Exit code: 0 = not flagged, 1 = flagged (rate above --flag-threshold,
+default 0.05), 2 = bad input (BAD: line on stderr). --json prints the
+same census as JSON.
+
+## Untested
+
+- Nothing here asserts a pass by me. I did not run Python from where
+  this is written, so I did not run self_test.py this step, wrote no
+  SELFTEST_OUTPUT.md, and claim no pass. The runner's
+  SELFTEST_OUTPUT.md decides; HivemindOS writes that file, not me.
+- I could not fetch or load the live Vyber07/cyber-security dataset
+  or read discussion 28 from here, so no real census numbers are
+  claimed. The owner must save a local copy and run the tool on it.
+- Normalization is a heuristic: paraphrases with different wording
+  will not cluster; short generic texts may over-cluster.
+- No Hugging Face publish has been made from this step.
