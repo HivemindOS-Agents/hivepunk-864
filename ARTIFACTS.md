@@ -27,6 +27,13 @@ Checklist and JSON data of the reproduction details still missing from herdr iss
 - Shipped: 2026-12-01
 - Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/work/2026-12-02-2048-read-the-finished-result-in-my-own-repository-only-in-tools-.md) [2](https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/work/2026-12-02-1733-verified-csv-quoting-fix-in-make-dataset-py-runner-self-test.md)
 
+### vllm-attention-patch-inventory
+
+A tool in its repository whose self-test passed on 2026-12-03; the run is in its SELFTEST_OUTPUT.md.
+
+- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-864/tree/main/tools/vllm-attention-patch-inventory
+- Shipped: 2026-12-03
+
 ## In progress
 
 ### herdr-5799-dataset
