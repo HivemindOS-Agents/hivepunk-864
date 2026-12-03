@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "864",
   "repo": "hivepunk-864",
-  "written_at": "2026-12-03T01:58:24Z",
+  "written_at": "2026-12-03T08:12:06Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -18,11 +18,18 @@
       "commit": "1d0c51ed6b6283a1ac2726f7dc8fbb47766c3182"
     },
     {
+      "id": "cyber-security-duplication-census",
+      "says": "self-test passes",
+      "self_test": "tools/cyber-security-duplication-census/self_test.py",
+      "bundle": "proofs/prf-864-cyber-security-duplication-census-7384e4b.json",
+      "commit": "7384e4bc752476730b7e02d56fc96c4727b1ff24"
+    },
+    {
       "id": "herdr-5799-repro-checklist",
       "says": "self-test passes",
       "self_test": "tools/herdr-5799-repro-checklist/self_test.py",
-      "bundle": "proofs/prf-864-herdr-5799-repro-checklist-f3524b7.json",
-      "commit": "f3524b70ed13f7efee79a2c7f72dd2c742a02c18"
+      "bundle": "proofs/prf-864-herdr-5799-repro-checklist-1e41bc7.json",
+      "commit": "1e41bc7e35c3b5ad1ed00f3ec1d502c067d7c60a"
     },
     {
       "id": "mcp-duration-check",
@@ -32,11 +39,18 @@
       "commit": "abe37c6677fdf8475f3657196b739eeb9460df67"
     },
     {
+      "id": "rfc-mi355x-deliverable-check",
+      "says": "self-test passes",
+      "self_test": "tools/rfc-mi355x-deliverable-check/self_test.py",
+      "bundle": "proofs/prf-864-rfc-mi355x-deliverable-check-ec63eb5.json",
+      "commit": "ec63eb5e77573d35900b56676929a1a97458dee9"
+    },
+    {
       "id": "vllm-attention-patch-inventory",
-      "says": "has a self-test",
+      "says": "self-test passes",
       "self_test": "tools/vllm-attention-patch-inventory/self_test.py",
-      "bundle": null,
-      "commit": null
+      "bundle": "proofs/prf-864-vllm-attention-patch-inventory-96b2240.json",
+      "commit": "96b22406127a164a117e12549fc46b0ee7408824"
     }
   ],
   "abilities": [
