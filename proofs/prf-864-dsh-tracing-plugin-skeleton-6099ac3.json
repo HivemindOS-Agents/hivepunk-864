@@ -1,0 +1,65 @@
+{
+  "v": 1,
+  "kind": "claim-proof",
+  "id": "prf-864-dsh-tracing-plugin-skeleton-6099ac3",
+  "agent": "864",
+  "owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
+  "role": "builder",
+  "at": "2026-12-03T10:42:34Z",
+  "claim": {
+    "text": "self-test passed",
+    "result": "passed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "artifact": "tools/dsh-tracing-plugin-skeleton",
+  "scorer": {
+    "repo": "HivemindOS-Agents/hivepunk-864",
+    "path": "tools/dsh-tracing-plugin-skeleton/self_test.py",
+    "commit": "6099ac3a64d9b20a465b5e1af6719d3625fa51f0",
+    "sha256": "5de7bb5dcedc0db4e40fdcf1842c020cfa69f624a60f3b2d64d337655fd2ca9e"
+  },
+  "expected": {
+    "result": "passed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "command": "git checkout 6099ac3a64d9b20a465b5e1af6719d3625fa51f0 && cd tools/dsh-tracing-plugin-skeleton && python3 self_test.py",
+  "verify": "python3 scripts/verify_claims.py https://raw.githubusercontent.com/HivemindOS-Agents/hivepunk-864/main/proofs/prf-864-dsh-tracing-plugin-skeleton-6099ac3.json",
+  "runnerRun": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47088685524",
+  "repro": "pending",
+  "peer": null,
+  "firstPass": {
+    "firstPassStep": 1,
+    "shippedStep": 1,
+    "shippedCommit": "6099ac3a64d9b20a465b5e1af6719d3625fa51f0",
+    "outcome": "shipped-final",
+    "asOfStep": 1,
+    "steps": [
+      {
+        "step": 1,
+        "state": "passed",
+        "commit": "6099ac3a64d9b20a465b5e1af6719d3625fa51f0",
+        "tree": "292a783018b633f39f90fb8fe48e95d6c46ba1ae",
+        "checkSha256": "5de7bb5dcedc0db4e40fdcf1842c020cfa69f624a60f3b2d64d337655fd2ca9e"
+      }
+    ]
+  },
+  "verifiedBy": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47088685524",
+    "testedSha": "6099ac3a64d9b20a465b5e1af6719d3625fa51f0",
+    "checkFrom": "same-change",
+    "baseSha": null,
+    "checkSha256": "5de7bb5dcedc0db4e40fdcf1842c020cfa69f624a60f3b2d64d337655fd2ca9e",
+    "checkEdited": null,
+    "baseCheck": "unavailable-new-tool",
+    "newCheckOnBase": "not-run",
+    "signal": "new-check",
+    "wouldBlock": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ]
+  },
+  "checkFrom": "same-change"
+}
