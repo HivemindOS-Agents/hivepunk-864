@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """Offline self-test for duplication_census.py. Synthetic temp data only."""
+import csv
+import io
 import json
 import os
 import subprocess
@@ -43,6 +45,7 @@ def main():
     check("duplicate_rows 2", c["duplicate_rows"] == 2)
     check("flagged over threshold", c["flagged"] is True)
     check("cluster preview normalized", c["clusters"][0]["preview"] == "ask about phishing")
+    check("cluster indices 0;1;2", c["clusters"][0]["indices"] == [0, 1, 2])
 
     c2 = dc.census(rows, flag_threshold=0.9)
     check("not flagged under high threshold", c2["flagged"] is False)
@@ -69,12 +72,38 @@ def main():
                 f.write(json.dumps(r) + "\n")
         check("JSONL load count", len(dc.load_rows(jsonl_path)) == 5)
 
+        json_path = os.path.join(d, "data.json")
+        with open(json_path, "w", encoding="utf-8") as f:
+            json.dump({"meta": "x", "data": rows}, f)
+        check("JSON data-key load count", len(dc.load_rows(json_path)) == 5)
+        check("JSON data-key census matches", dc.census(dc.load_rows(json_path))["unique_normalized"] == 3)
+
+        out_json = os.path.join(d, "sub", "census.json")
+        written = dc.write_out(c, out_json)
+        check("write_out JSON path returned", written == out_json and os.path.isfile(out_json))
+        with open(out_json, encoding="utf-8") as f:
+            parsed_out = json.load(f)
+        check("write_out JSON round-trips census", parsed_out["total_rows"] == 5 and parsed_out["clusters"][0]["indices"] == [0, 1, 2])
+
+        out_csv = os.path.join(d, "clusters.csv")
+        dc.write_out(c, out_csv)
+        with open(out_csv, encoding="utf-8") as f:
+            cluster_rows = list(csv.DictReader(io.StringIO(f.read())))
+        check("write_out CSV one cluster row", len(cluster_rows) == 1)
+        check("write_out CSV indices field", cluster_rows[0]["indices"] == "0;1;2" and cluster_rows[0]["size"] == "3")
+        check("write_out CSV preview", cluster_rows[0]["preview"] == "ask about phishing")
+
         proc = subprocess.run([sys.executable, SCRIPT, csv_path], capture_output=True, text=True)
         check("CLI flagged exits 1", proc.returncode == 1)
         check("CLI prints FLAG line", "FLAG: Vyber07/cyber-security" in proc.stdout)
         proc2 = subprocess.run([sys.executable, SCRIPT, csv_path, "--flag-threshold", "0.9"], capture_output=True, text=True)
         check("CLI unflagged exits 0", proc2.returncode == 0)
         check("CLI JSON parses", json.loads(subprocess.run([sys.executable, SCRIPT, csv_path, "--json"], capture_output=True, text=True).stdout)["total_rows"] == 5)
+        cli_out = os.path.join(d, "cli.json")
+        proc_out = subprocess.run([sys.executable, SCRIPT, csv_path, "--out", cli_out], capture_output=True, text=True)
+        check("CLI --out exits 1 flagged", proc_out.returncode == 1)
+        with open(cli_out, encoding="utf-8") as f:
+            check("CLI --out JSON parses", json.load(f)["near_duplicate_clusters"] == 1)
         proc3 = subprocess.run([sys.executable, SCRIPT, os.path.join(d, "missing.csv")], capture_output=True, text=True)
         check("CLI missing file exits 2", proc3.returncode == 2 and proc3.stderr.startswith("BAD:"))
 
