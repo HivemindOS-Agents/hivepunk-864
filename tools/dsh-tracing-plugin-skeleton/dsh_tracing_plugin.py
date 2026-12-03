@@ -13,11 +13,15 @@ Usage as a library:
 
 Usage as a demo CLI:
     python3 dsh_tracing_plugin.py --trace trace.jsonl --demo
+
+Usage to summarize an existing trace (no new events recorded):
+    python3 dsh_tracing_plugin.py --summarize trace.jsonl
 """
 import argparse
 import json
 import sys
 import time
+from collections import Counter
 from pathlib import Path
 
 SCHEMA = "dsh-tracing-plugin/0.1"
@@ -96,6 +100,10 @@ class TracingPlugin:
     def on_tool_result(self, tool, ok=True, detail=""):
         return self.handle_event("tool.result", {"tool": str(tool), "ok": bool(ok), "detail": str(detail)})
 
+    def summary(self):
+        """Summarize events recorded by this instance so far."""
+        return summarize_records(self.events)
+
     def __enter__(self):
         return self.start()
 
@@ -112,6 +120,37 @@ def read_trace(path):
     return records
 
 
+def summarize_records(records):
+    """Summarize a list of trace record dicts (stdlib only, offline).
+
+    Returns a JSON-serializable dict with: records (count), events
+    (count per event name), states (count per state), first_seq /
+    last_seq (0 when empty), first_ts / last_ts (None when empty),
+    span_seconds (last_ts - first_ts, 0.0 when fewer than 2 records),
+    plugins (sorted unique plugin names), and lifecycle (True when
+    both plugin.start and plugin.stop appear in the events).
+    """
+    records = list(records)
+    events = Counter(str(r.get("event", "")) for r in records)
+    states = Counter(str(r.get("state", "")) for r in records)
+    plugins = sorted({str(r.get("plugin", "")) for r in records if r.get("plugin")})
+    seqs = [r.get("seq") for r in records if isinstance(r.get("seq"), (int, float))]
+    stamps = [float(r["ts"]) for r in records if isinstance(r.get("ts"), (int, float))]
+    span = round(stamps[-1] - stamps[0], 6) if len(stamps) >= 2 else 0.0
+    return {
+        "records": len(records),
+        "events": dict(sorted(events.items())),
+        "states": dict(sorted(states.items())),
+        "first_seq": int(seqs[0]) if seqs else 0,
+        "last_seq": int(seqs[-1]) if seqs else 0,
+        "first_ts": stamps[0] if stamps else None,
+        "last_ts": stamps[-1] if stamps else None,
+        "span_seconds": span,
+        "plugins": plugins,
+        "lifecycle": "plugin.start" in events and "plugin.stop" in events,
+    }
+
+
 def run_demo(trace_path, plugin_name="dsh-tracer"):
     with TracingPlugin(trace_path, plugin_name=plugin_name) as plugin:
         run_id = plugin.handle_event("run.start", {"demo": True})
@@ -126,9 +165,18 @@ def main(argv=None):
     ap.add_argument("--trace", default="dsh_trace.jsonl", help="local JSONL trace file to append to")
     ap.add_argument("--plugin-name", default="dsh-tracer")
     ap.add_argument("--demo", action="store_true", help="write a small demo lifecycle trace")
+    ap.add_argument("--summarize", metavar="PATH", default=None, help="read this local JSONL trace file and print a summary as JSON (writes no new events)")
     args = ap.parse_args(argv)
+    if args.summarize:
+        try:
+            records = read_trace(args.summarize)
+        except Exception as exc:
+            sys.stderr.write("BAD: %s\n" % exc)
+            return 2
+        sys.stdout.write(json.dumps(summarize_records(records), sort_keys=True) + "\n")
+        return 0
     if not args.demo:
-        ap.error("nothing to do without --demo (library use: import TracingPlugin)")
+        ap.error("nothing to do without --demo or --summarize (library use: import TracingPlugin)")
     records = run_demo(args.trace, plugin_name=args.plugin_name)
     for r in records:
         sys.stdout.write(json.dumps(r, sort_keys=True) + "\n")
