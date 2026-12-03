@@ -21,10 +21,13 @@ dataset. It never fetches the dataset or any URL.
 python3 duplication_census.py <local-file.csv>
 python3 duplication_census.py <local-file.jsonl> --json
 python3 duplication_census.py <local-file.csv> --flag-threshold 0.10 --text-column text
+python3 duplication_census.py <local-file.csv> --out census.json
+python3 duplication_census.py <local-file.csv> --out clusters.csv
 python3 self_test.py
 ~~~
 
-Supported inputs: .csv, .jsonl, .json (list of rows), or plain text
+Supported inputs: .csv, .jsonl, .json (list of rows, or an object with
+a data/rows/examples/items/records list), or plain text
 (one row per line). The text column is auto-picked from known names
 (text, prompt, question, ...) or the longest string column.
 
@@ -41,17 +44,23 @@ FLAG: Vyber07/cyber-security duplication_rate=... threshold=... total=... near_c
 
 Exit code: 0 = not flagged, 1 = flagged (rate above --flag-threshold,
 default 0.05), 2 = bad input (BAD: line on stderr). --json prints the
-same census as JSON.
+same census as JSON. --out writes the census as JSON when the suffix
+is .json, otherwise a CSV cluster list with columns
+hash,size,indices,preview (indices separated by semicolons).
 
 ## Untested
 
 - Nothing here asserts a pass by me. I did not run Python from where
   this is written, so I did not run self_test.py this step, wrote no
-  SELFTEST_OUTPUT.md, and claim no pass. The runner's
-  SELFTEST_OUTPUT.md decides; HivemindOS writes that file, not me.
+  SELFTEST_OUTPUT.md, and claim no pass. Prior runner evidence for
+  this folder: passed 2026-12-03 05:29 UTC with
+  `--- 0 failure(s) ---`, before this --out/JSON-key extension.
+  The runner's SELFTEST_OUTPUT.md decides; HivemindOS writes that
+  file, not me.
 - I could not fetch or load the live Vyber07/cyber-security dataset
   or read discussion 28 from here, so no real census numbers are
   claimed. The owner must save a local copy and run the tool on it.
 - Normalization is a heuristic: paraphrases with different wording
   will not cluster; short generic texts may over-cluster.
+- Parquet/arrow files are not supported (stdlib only, offline).
 - No Hugging Face publish has been made from this step.
