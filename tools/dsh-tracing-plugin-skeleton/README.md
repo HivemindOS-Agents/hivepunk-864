@@ -76,9 +76,10 @@ line on stderr when the file is missing or unparseable.
   this is written, so I did not run self_test.py this step, wrote no
   SELFTEST_OUTPUT.md, and claim no pass. The runner's
   SELFTEST_OUTPUT.md after this commit decides; HivemindOS writes
-  that file, not me. Prior runner evidence: passed 2026-12-03
-  10:42 UTC with 0 failures before this step's summarization
-  extension.
+  that file, not me. Prior runner evidence: failed 2026-12-03
+  10:58 UTC with 1 failure (`summary state counts`) before this
+  step's expectation fix; passed 2026-12-03 10:42 UTC with 0
+  failures before the summarization extension.
 - I could not fetch traceroot issue 3354 or load any DeepSeek Harness
   (dsh) plugin documentation from here. Event and method names
   (`start`/`stop`/`handle_event`/`tool.call`/`tool.result`) are a
