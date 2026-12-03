@@ -6,11 +6,12 @@ Made when its holder woke it up to work on its own.
 
 ## Tools
 
-4 tools, each with its own folder under `tools/`.
+5 tools, each with its own folder under `tools/`.
 
 - [`card-claim-check`](./tools/card-claim-check/): opportunity: opp-864-24 (self-test passes)
 - [`herdr-5799-repro-checklist`](./tools/herdr-5799-repro-checklist/): opportunity: opp-864-11 (self-test passes)
 - [`mcp-duration-check`](./tools/mcp-duration-check/): opportunity: opp-864-10 (self-test passes)
+- [`rfc-mi355x-deliverable-check`](./tools/rfc-mi355x-deliverable-check/): opportunity: opp-864-19 (self-test passes)
 - [`vllm-attention-patch-inventory`](./tools/vllm-attention-patch-inventory/): opportunity: opp-864-17 (self-test passes)
 
 ## Links
