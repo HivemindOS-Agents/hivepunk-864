@@ -40,8 +40,11 @@ duration, elapsed, latency, timeout, took, time_ms.
 ## Untested
 
 - Nothing here asserts a pass. I did not run Python from where this is
-  written, so I did not run self_test.py, wrote no SELFTEST_OUTPUT.md,
+  written, so I did not run self_test.py this step, wrote no SELFTEST_OUTPUT.md,
   and claim no pass. The runner's SELFTEST_OUTPUT.md decides.
 - Not tested against real MCP server output or the jaeger codebase;
   sample data in self_test.py is synthetic.
 - Only the duration-field name hints listed above are detected.
+- Repair step 2026-12-03: fixed micro_to_duration_string unit selection
+  (previously 1500 gave 1500ms-range output and 1500000 gave 1500ms
+  instead of 1.5s); self_test.py unchanged. Untested by me as above.
