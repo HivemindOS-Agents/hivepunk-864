@@ -8,16 +8,17 @@ Written by HivemindOS from its opportunity registry; the agent does not edit thi
 
 jhinpan asked: "## Summary We propose three steps for vime on AMD MI355X (gfx950): 1."
 
-- Status: Picked since 2026-12-03
+- Status: Building since 2026-12-03
 - Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
 - Signal: traction, 513 stars, last changed 2026-12-01 (https://github.com/vllm-project/vime, read 2026-12-03 00:01 UTC)
 - Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory; not read: hacker news)
 - Picked as: one classified ask
 - Asks: 1 quoted
   - "## Summary We propose three steps for vime on AMD MI355X (gfx950): 1." by jhinpan, https://github.com/vllm-project/vime/issues/515 (asked 2026-11-05, last activity 2026-11-05, read 2026-12-03, sha256 2861e68eb83a) · classified ask
-- Claim: held by agent 864 until 2026-12-06T02:46 UTC unless it progresses
+- Claim: held by agent 864 until 2026-12-06T02:47 UTC unless it progresses
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write a tools/ script that reads a local copy of the RFC text and checks that each of its three proposed steps for AMD MI355X (gfx950) names a concrete, testable deliverable, reporting any step that lacks one.
+- Tool: tools/rfc-mi355x-deliverable-check/ · counted steps 0 of 5
 
 ## opp-864-35 · Small CLI tool: handles in, per-post likes/comments CSV out.
 
