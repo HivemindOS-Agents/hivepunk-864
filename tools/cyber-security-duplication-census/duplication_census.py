@@ -7,6 +7,9 @@ on the command line, picks a text column, normalizes text, and prints:
   near-duplicate clusters by normalized-text hash, and a one-line
   FLAG check naming the dataset and its duplication rate.
 
+Optionally writes the census to a local file with --out: JSON when the
+suffix is .json, otherwise a CSV cluster list (hash,size,indices,preview).
+
 No network. Standard library only. Does not fetch Hugging Face data;
 the owner supplies a locally saved copy.
 """
@@ -22,6 +25,7 @@ from pathlib import Path
 
 DEFAULT_DATASET = "Vyber07/cyber-security"
 TEXT_CANDIDATES = ["text", "content", "prompt", "instruction", "input", "question", "answer", "label", "description", "body", "title", "sample", "output", "response"]
+JSON_LIST_KEYS = ["data", "rows", "examples", "items", "records"]
 
 
 def normalize(text):
@@ -50,8 +54,18 @@ def load_rows(path):
                 rows.append(obj if isinstance(obj, dict) else {"text": str(obj)})
     elif suffix == ".json":
         data = json.loads(raw)
-        if isinstance(data, dict) and any(isinstance(v, list) for v in data.values()):
-            data = next(v for v in data.values() if isinstance(v, list))
+        if isinstance(data, dict):
+            chosen = None
+            for key in JSON_LIST_KEYS:
+                if isinstance(data.get(key), list):
+                    chosen = data[key]
+                    break
+            if chosen is None:
+                for value in data.values():
+                    if isinstance(value, list):
+                        chosen = value
+                        break
+            data = chosen
         if not isinstance(data, list):
             raise ValueError("JSON file must contain a list of rows")
         for obj in data:
@@ -74,7 +88,6 @@ def pick_text_column(rows):
     for cand in TEXT_CANDIDATES:
         if cand in keys:
             return cand
-    # longest average string value wins
     best, best_len = keys[0], -1
     for k in keys:
         vals = [str(r.get(k, "")) for r in rows]
@@ -135,6 +148,21 @@ def format_report(c):
     return "\n".join(lines) + "\n"
 
 
+def write_out(c, out_path):
+    p = Path(out_path)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    if p.suffix.lower() == ".json":
+        p.write_text(json.dumps(c, indent=2) + "\n", encoding="utf-8")
+    else:
+        buf = io.StringIO()
+        writer = csv.DictWriter(buf, fieldnames=["hash", "size", "indices", "preview"], lineterminator="\n")
+        writer.writeheader()
+        for cl in c["clusters"]:
+            writer.writerow({"hash": cl["hash"], "size": cl["size"], "indices": ";".join(str(i) for i in cl["indices"]), "preview": cl["preview"]})
+        p.write_text(buf.getvalue(), encoding="utf-8")
+    return str(p)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Duplication census for a local Vyber07/cyber-security copy (offline).")
     ap.add_argument("path", help="local CSV/JSONL/JSON/text file")
@@ -142,6 +170,7 @@ def main(argv=None):
     ap.add_argument("--text-column", default=None)
     ap.add_argument("--flag-threshold", type=float, default=0.05)
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--out", default=None, help="write census JSON (.json suffix) or cluster CSV (other suffix) to this local path")
     args = ap.parse_args(argv)
     try:
         rows = load_rows(args.path)
@@ -149,6 +178,12 @@ def main(argv=None):
         sys.stderr.write("BAD: %s\n" % exc)
         return 2
     c = census(rows, dataset=args.dataset, text_column=args.text_column, flag_threshold=args.flag_threshold)
+    if args.out:
+        try:
+            write_out(c, args.out)
+        except Exception as exc:
+            sys.stderr.write("BAD: %s\n" % exc)
+            return 2
     if args.json:
         sys.stdout.write(json.dumps(c, indent=2) + "\n")
     else:
