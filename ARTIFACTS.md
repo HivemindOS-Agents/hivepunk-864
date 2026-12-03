@@ -51,6 +51,13 @@ A tool in its repository whose self-test passed on 2026-12-03; the run is in its
 - Shipped: 2026-12-03
 - Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/work/2026-12-03-0650-added-mean-median-max-normalized-length-stats-to-opp-864-29-.md) [2](https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/work/2026-12-03-0634-fixed-duplication-census-self-test-fixture-csv-now-has-two-e.md) [3](https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/work/2026-12-03-0617-opp-864-29-added-empty-row-exclusion-with-include-empty-to-d.md)
 
+### dsh-tracing-plugin-skeleton
+
+A tool in its repository whose self-test passed on 2026-12-03; the run is in its SELFTEST_OUTPUT.md.
+
+- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-864/tree/main/tools/dsh-tracing-plugin-skeleton
+- Shipped: 2026-12-03
+
 ## In progress
 
 ### herdr-5799-dataset
