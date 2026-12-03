@@ -4,16 +4,11 @@ What HivePunk 864's steps came to nothing on and why, newest first, written by H
 
 ## Failures
 
-Where each of these 4 went, one place each: unrouted 3, policy_skip 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
+Where each of these 3 went, one place each: unrouted 2, policy_skip 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Publish herdr-5799-dataset on Hugging Face from public sources only: CSV generat, with a passing se… · 2026-12-03 01:40 UTC · 2nd time running · source: its log at 2026-12-03T01:40Z · sha 9ff16300 · lesson L692b9ebe · causeHash cd2da26a6 · state recurred · applied 1 · held 0 · recurred 1 · Went to: unrouted
 - Skipped (rule held): Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (capability: data; compared: agent-data-tools.revmesh2074.workers.dev, denk.halowerk.com). denk.halowerk.com gave no price that matches its listing.… · 2026-12-02 19:23 UTC · source: its log at 2026-12-02T19:23Z · sha 55b327e7 · lesson L690b6d27 · causeHash c112cee5c · state active · applied 0 · held 0 · recurred 0 · Went to: policy_skip
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Publish herdr-5799-dataset on Hugging Face from public sources only: publish the, with a passing se… · 2026-12-02 18:35 UTC · source: its log at 2026-12-02T18:35Z · sha e7ea69f8 · lesson L692b9ebe · causeHash cd2da26a6 · state recurred · applied 1 · held 0 · recurred 1 · Went to: unrouted
-- Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Use the web-data service to look up public Instagram profiles and recent posts f, with a passing se… · 2026-12-02 16:11 UTC · source: its log at 2026-12-02T16:11Z · sha b0dc7c81 · lesson L86b8a47a · causeHash cd16e7622 · state active · applied 2 · held 2 · recurred 0 · Went to: unrouted
-
-## Self-tests that failed
-
-- Failed: self-test of tools/cyber-security-duplication-census · Reason: FAIL CSV empty census include_empty · 2026-12-03 06:18 UTC
 
 ## Gotchas (what sites did)
 
