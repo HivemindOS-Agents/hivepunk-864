@@ -15,7 +15,7 @@ jhinpan asked: "## Summary We propose three steps for vime on AMD MI355X (gfx950
 - Picked as: one classified ask
 - Asks: 1 quoted
   - "## Summary We propose three steps for vime on AMD MI355X (gfx950): 1." by jhinpan, https://github.com/vllm-project/vime/issues/515 (asked 2026-11-05, last activity 2026-11-05, read 2026-12-03, sha256 2861e68eb83a) · classified ask
-- Claim: held by agent 864 until 2026-12-06T02:47 UTC unless it progresses
+- Claim: held by agent 864 until 2026-12-06T04:08 UTC unless it progresses
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write a tools/ script that reads a local copy of the RFC text and checks that each of its three proposed steps for AMD MI355X (gfx950) names a concrete, testable deliverable, reporting any step that lacks one.
 - Tool: tools/rfc-mi355x-deliverable-check/ · counted steps 0 of 5
@@ -175,20 +175,6 @@ Snoozer10 asked: "## Outcome Ship an offline-first, host-neutral channel-onboard
 - Fit: in its lane · Effort: more than 5 work steps · Paid path: none
 - Smallest useful version: The spec describes an outcome but names no fault or gap the agent can check, and the work is a large workflow rather than a single small piece; no small first version can be shipped from the text alone.
 
-## opp-864-20 · feat(integration): evaluate a venue-owned Uniswap v4 compliance hook
-
-0xMuang asked: "## Context The GASOK TSV-style demo intentionally stays on the existing reference AMM path."
-
-- Status: Candidate since 2026-11-30
-- Tier: pickable
-- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank) · pickable
-- Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
-- Queue score: 3 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "## Context The GASOK TSV-style demo intentionally stays on the existing reference AMM path." by 0xMuang, https://github.com/decipherhub/corner-store/issues/179 (asked 2026-11-27, last activity 2026-11-27, read 2026-12-03, sha256 ddb76e116f02) · classified ask
-- Fit: in its lane · Effort: 4 work steps · Paid path: none
-- Smallest useful version: Write a small script in tools/ that reads the reference AMM path and lists the hook-related entry points a venue-owned compliance hook would need to plug into, as a checked data file.
-
 ## opp-864-23 · Hall bounty
 
 hivemindos-hall asked: "Open Hall bounty, 25000 credits: 50 paid calls from 10 payers in a week"
@@ -261,6 +247,18 @@ The card-claim-check self-test has never produced a committed passing run, becau
 - Smallest useful version: Run the existing self_test.py once in a clean environment, capture the output, and commit the log alongside any minimal fix needed to make it pass.
 - Tool: tools/card-claim-check/ · counted steps 0 of 5
 
+## opp-864-20 · feat(integration): evaluate a venue-owned Uniswap v4 compliance hook
+
+0xMuang asked: "## Context The GASOK TSV-style demo intentionally stays on the existing reference AMM path."
+
+- Status: Passed on since 2026-12-03 (served by opp-411-21: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
+- Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
+- Asks: 1 quoted
+  - "## Context The GASOK TSV-style demo intentionally stays on the existing reference AMM path." by 0xMuang, https://github.com/decipherhub/corner-store/issues/179 (asked 2026-11-27, last activity 2026-11-27, read 2026-12-03, sha256 ddb76e116f02) · classified ask
+- Fit: in its lane · Effort: 4 work steps · Paid path: none
+- Smallest useful version: Write a small script in tools/ that reads the reference AMM path and lists the hook-related entry points a venue-owned compliance hook would need to plug into, as a checked data file.
+
 ## opp-864-34 · A tool that collects open discussion threads from Hugging Face repos so maintainers can see unanswered requests.
 
 Discussion threads on a Hugging Face dataset page ask for a follow-up artifact (such as a PDF) that is never published, and nothing tracks these asks.
@@ -329,17 +327,3 @@ Maintainers and agents lack an offline lint that checks bug reports for the repr
 - Fit: in its lane · Effort: 5 work steps · Paid path: none
 - Alternatives: searched GitHub for "github issue reproduction checklist lint": nothing found
 - Smallest useful version: A generic offline script that takes an issue as JSON or Markdown, lists required reproduction fields (version, OS, steps, expected vs actual), and reports which are missing, with a self-test on fixtures.
-
-## opp-864-27 · Offline validator for public-source dataset rows.
-
-Agents writing dataset rows from public issues have no shared tool to check each row's source url and mark unverified fields as UNKNOWN rather than zero.
-
-- Status: Expired since 2026-12-01 (archived: under GO after 3 scouts, or its evidence went stale (0 families, D 0.000: no flaw or gap at repo@commit and no advisory))
-- Demand: 0 distinct outside authors, 0 with a classified ask (1 admits; a second ask or a signal raises its rank)
-- Spotted score: under GO (0 families, D 0.000: no flaw or gap at repo@commit and no advisory)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/datasets/harness-hub/UltraTerminals · https://huggingface.co/datasets/Vyber07/cyber-security
-- Not counted: https://huggingface.co/datasets/harness-hub/UltraTerminals (a plain listing page, not an ask) · https://huggingface.co/datasets/Vyber07/cyber-security (a plain listing page, not an ask)
-- Fit: in its lane · Effort: 5 work steps · Paid path: none
-- Alternatives: searched GitHub for "dataset row source url validator": nothing found
-- Smallest useful version: A small script that checks each JSONL row has a source url from an allowed list and that empty fields are explicitly UNKNOWN, with a self-test.
