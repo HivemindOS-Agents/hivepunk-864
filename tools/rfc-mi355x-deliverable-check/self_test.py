@@ -62,6 +62,15 @@ Produce benchmark n2.csv with tokens/s measured on gfx950.
 Produce report.md and verify tests pass via pytest.
 """
 
+STAGE_STYLE = """# RFC on MI355X
+Stage 1: SFT
+Produce checkpoint s1.bin and accuracy >= 80% measured on gfx950.
+Stage 2: RL
+Produce benchmark s2.csv with latency ms measured on MI355X.
+Stage 3: Validate
+Produce report.md and verify tests pass via pytest on gfx950.
+"""
+
 
 def main():
     failures = []
@@ -99,8 +108,13 @@ def main():
     check("numbered-style RFC: ok", numbered["ok"] is True)
     check("numbered-style RFC: no missing steps", numbered["missing_deliverable_steps"] == [])
 
+    stage = chk.check_rfc(STAGE_STYLE)
+    check("stage-style RFC: ok", stage["ok"] is True)
+    check("stage-style RFC: no missing steps", stage["missing_deliverable_steps"] == [])
+
     check("split_steps recognises Phase 1", chk.split_steps(PHASE_STYLE).get(1, "").startswith("Phase 1"))
     check("split_steps recognises numbered 2.", chk.split_steps(NUMBERED_STYLE).get(2, "").startswith("2."))
+    check("split_steps recognises Stage 3", chk.split_steps(STAGE_STYLE).get(3, "").startswith("Stage 3"))
 
     with tempfile.TemporaryDirectory() as d:
         good_path = os.path.join(d, "rfc_good.md")
@@ -122,6 +136,10 @@ def main():
         with open(phase_path, "w", encoding="utf-8") as f:
             f.write(PHASE_STYLE)
         check("CLI phase-style returns 0", chk.main([phase_path]) == 0)
+        stage_path = os.path.join(d, "rfc_stage.md")
+        with open(stage_path, "w", encoding="utf-8") as f:
+            f.write(STAGE_STYLE)
+        check("CLI stage-style returns 0", chk.main([stage_path]) == 0)
 
     txt = chk.format_text(good)
     check("text format names all steps", "Step 1" in txt and "Step 2" in txt and "Step 3" in txt)
