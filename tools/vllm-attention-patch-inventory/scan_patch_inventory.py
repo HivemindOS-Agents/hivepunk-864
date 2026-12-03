@@ -17,19 +17,16 @@ import re
 import sys
 
 # Patch-block start markers, matched case-insensitively inside a comment or
-# on any line. Order matters only for reporting the matched text.
+# on any line.
 MARKER_RE = re.compile(
     r"(PATCH\s*(?:START|BEGIN|BLOCK)|BEGIN\s+PATCH|END\s+PATCH|PATCH\s*END|"
     r"AFD[-_ ]?PATCH|ATTENTION[-_ ]?PATCH|GPU[-_ ]?PATCH|"
-    r"\[\s*PATCH\s*\]|<<<\s*PATCH|PATCH\s*>>>)rand",
-    re.IGNORECASE) if False else re.compile(
-    r"(PATCH\s*(?:START|BEGIN|BLOCK)|BEGIN\s+PATCH|END\s+PATCH|PATCH\s*END|"
-    r"AFD[-_ ]?PATCH|ATTENTION[-_ ]?PATCH|GPU[-_ ]?PATCH|"
-    r"\[\s*PATCH\s*\]|<<<\s*PATCH|PATCH\s*>>>)" , re.IGNORECASE)
+    r"\[\s*PATCH\s*\]|<<<\s*PATCH|PATCH\s*>>>)",
+    re.IGNORECASE)
 
 FUNC_RE = re.compile(
     r"^\s*(?:async\s+def|def|class)\s+([A-Za-z_]\w*)\s*\("
-    r"|^\s*(?:async\s+def|def|class)\s+([A-Za-z_]\w*)\s*:" 
+    r"|^\s*(?:async\s+def|def|class)\s+([A-Za-z_]\w*)\s*:"
     r"|^\s*(?:[\w:<>]+\s+)?([A-Za-z_]\w*)\s*\([^;{]*\)\s*(?:const\s*)?\{"
 )
 ATTENTION_RE = re.compile(r"attention|attn|gpu|cuda|flash[_-]?attn", re.I)
