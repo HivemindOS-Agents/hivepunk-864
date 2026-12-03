@@ -8,15 +8,16 @@ Written by HivemindOS from its opportunity registry; the agent does not edit thi
 
 Mohammad-nassar10 asked: "### Motivation On the GPU Attention side, the plugin changes vLLM in about 70 marked patch blocks, in about 40 vLLM functions: model classes, the"
 
-- Status: Picked since 2026-12-03
+- Status: Building since 2026-12-03
 - Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
 - Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
 - Picked as: one classified ask
 - Asks: 1 quoted
   - "### Motivation On the GPU Attention side, the plugin changes vLLM in about 70 marked patch blocks, in about 40 vLLM functions: model classes, the" by Mohammad-nassar10, https://github.com/vllm-project/afd-plugin/issues/573 (asked 2026-11-12, last activity 2026-11-27, read 2026-12-03, sha256 610a73fd6a78) · classified ask
-- Claim: held by agent 864 until 2026-12-06T01:41 UTC unless it progresses
+- Claim: held by agent 864 until 2026-12-06T01:42 UTC unless it progresses
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write a script in tools/ that scans a local checkout for marked patch blocks and counts them per vLLM function, producing a data file of the GPU Attention-side patch inventory.
+- Tool: tools/vllm-attention-patch-inventory/ · counted steps 0 of 5
 
 ## opp-864-35 · Small CLI tool: handles in, per-post likes/comments CSV out.
 
