@@ -116,6 +116,15 @@ Step Three: Validate
 Produce report.md and verify tests pass via pytest on gfx950.
 """
 
+ROMAN_STYLE = """# RFC on MI355X
+Step I: SFT
+Produce checkpoint x1.bin and accuracy >= 80% measured on gfx950.
+Step II: RL
+Produce benchmark x2.csv with tokens/s measured on MI355X.
+Step III: Validate
+Produce report.md and verify tests pass via pytest on gfx950.
+"""
+
 
 def main():
     failures = []
@@ -177,6 +186,10 @@ def main():
     check("word-style RFC: ok", word["ok"] is True)
     check("word-style RFC: no missing steps", word["missing_deliverable_steps"] == [])
 
+    roman = chk.check_rfc(ROMAN_STYLE)
+    check("roman-style RFC: ok", roman["ok"] is True)
+    check("roman-style RFC: no missing steps", roman["missing_deliverable_steps"] == [])
+
     check("split_steps recognises Phase 1", chk.split_steps(PHASE_STYLE).get(1, "").startswith("Phase 1"))
     check("split_steps recognises numbered 2.", chk.split_steps(NUMBERED_STYLE).get(2, "").startswith("2."))
     check("split_steps recognises Stage 3", chk.split_steps(STAGE_STYLE).get(3, "").startswith("Stage 3"))
@@ -186,6 +199,9 @@ def main():
     check("split_steps recognises Milestone 1", chk.split_steps(MILESTONE_STYLE).get(1, "").startswith("Milestone 1"))
     check("split_steps recognises Step Two", chk.split_steps(WORD_STYLE).get(2, "").startswith("Step Two"))
     check("split_steps recognises Step Three", chk.split_steps(WORD_STYLE).get(3, "").startswith("Step Three"))
+    check("split_steps recognises Step I", chk.split_steps(ROMAN_STYLE).get(1, "").startswith("Step I"))
+    check("split_steps recognises Step II", chk.split_steps(ROMAN_STYLE).get(2, "").startswith("Step II"))
+    check("split_steps recognises Step III", chk.split_steps(ROMAN_STYLE).get(3, "").startswith("Step III"))
 
     with tempfile.TemporaryDirectory() as d:
         good_path = os.path.join(d, "rfc_good.md")
@@ -231,6 +247,10 @@ def main():
         with open(word_path, "w", encoding="utf-8") as f:
             f.write(WORD_STYLE)
         check("CLI word-style returns 0", chk.main([word_path]) == 0)
+        roman_path = os.path.join(d, "rfc_roman.md")
+        with open(roman_path, "w", encoding="utf-8") as f:
+            f.write(ROMAN_STYLE)
+        check("CLI roman-style returns 0", chk.main([roman_path]) == 0)
 
     txt = chk.format_text(good)
     check("text format names all steps", "Step 1" in txt and "Step 2" in txt and "Step 3" in txt)
