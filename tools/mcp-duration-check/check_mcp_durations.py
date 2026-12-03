@@ -42,6 +42,15 @@ def parse_duration_string(text):
     return int(round(float(m.group(1)) * _UNIT_US[unit]))
 
 
+def _format_scaled(micro, divisor, unit):
+    whole, rem = divmod(micro, divisor)
+    if rem == 0:
+        return '%d%s' % (whole, unit)
+    digits = len(str(divisor)) - 1
+    frac = ('%0*d' % (digits, rem)).rstrip('0')
+    return '%d.%s%s' % (whole, frac, unit)
+
+
 def micro_to_duration_string(micro):
     """Convert integer microseconds to a compact string, e.g. 1500 -> '1.5ms'."""
     if isinstance(micro, bool) or not isinstance(micro, (int, float)):
@@ -51,17 +60,15 @@ def micro_to_duration_string(micro):
     micro = int(micro)
     if micro == 0:
         return '0s'
-    if micro % 3600000000 == 0:
-        return '%dh' % (micro // 3600000000)
-    if micro % 60000000 == 0:
-        return '%dm' % (micro // 60000000)
-    if micro % 1000000 == 0:
-        return '%ds' % (micro // 1000000)
-    if micro % 1000 == 0:
-        whole, rem = divmod(micro, 1000)
-        return '%d.%03dms' % (whole, rem) if rem else '%dms' % whole
-    # Sub-millisecond: express in microseconds with trailing zeros trimmed.
-    return '%dus' % micro
+    if micro < 1000:
+        return '%dus' % micro
+    if micro < 1000000:
+        return _format_scaled(micro, 1000, 'ms')
+    if micro < 60000000:
+        return _format_scaled(micro, 1000000, 's')
+    if micro < 3600000000:
+        return _format_scaled(micro, 60000000, 'm')
+    return _format_scaled(micro, 3600000000, 'h')
 
 
 def _walk(obj, path, out):
