@@ -47,11 +47,13 @@ def main():
     check("cluster preview normalized", c["clusters"][0]["preview"] == "ask about phishing")
     check("cluster indices 0;1;2", c["clusters"][0]["indices"] == [0, 1, 2])
     check("defaults min_size 2 top 10", c["min_size"] == 2 and c["top"] == 10 and c["clusters_total"] == 1)
+    check("empty_rows 0 on clean data", c["empty_rows"] == 0 and c["include_empty"] is False)
 
     c2 = dc.census(rows, flag_threshold=0.9)
     check("not flagged under high threshold", c2["flagged"] is False)
     report = dc.format_report(c)
     check("FLAG line names dataset", "FLAG: Vyber07/cyber-security" in report)
+    check("report prints empty_rows", "empty_rows: 0" in report)
     check("OK line under high threshold", dc.format_report(c2).startswith("dataset:") and "\nOK: Vyber07/cyber-security" in dc.format_report(c2))
 
     c_min4 = dc.census(rows, min_size=4)
@@ -65,8 +67,17 @@ def main():
     c_top1 = dc.census(rows, top=1)
     check("top 1 shows one cluster", len(c_top1["clusters"]) == 1)
 
+    rows_e = [{"text": ""}, {"text": "!!!"}, {"text": "hello"}, {"text": "hello"}]
+    c_e = dc.census(rows_e)
+    check("empty_rows counted", c_e["empty_rows"] == 2)
+    check("default skips empty clusters", c_e["near_duplicate_clusters"] == 1 and c_e["unique_normalized"] == 1 and c_e["duplicate_rows"] == 1)
+    check("default exact groups skip empty string", c_e["exact_duplicate_groups"] == 1)
+    c_e_inc = dc.census(rows_e, include_empty=True)
+    check("include_empty clusters empty hash", c_e_inc["near_duplicate_clusters"] == 2 and c_e_inc["unique_normalized"] == 2 and c_e_inc["include_empty"] is True)
+    check("include_empty duplicate_rows 2", c_e_inc["duplicate_rows"] == 2)
+
     empty = dc.census([], flag_threshold=0.05)
-    check("empty census safe", empty["total_rows"] == 0 and empty["duplication_rate"] == 0.0 and empty["flagged"] is False)
+    check("empty census safe", empty["total_rows"] == 0 and empty["duplication_rate"] == 0.0 and empty["flagged"] is False and empty["empty_rows"] == 0)
 
     with tempfile.TemporaryDirectory() as d:
         csv_path = os.path.join(d, "data.csv")
@@ -89,6 +100,12 @@ def main():
             json.dump({"meta": "x", "data": rows}, f)
         check("JSON data-key load count", len(dc.load_rows(json_path)) == 5)
         check("JSON data-key census matches", dc.census(dc.load_rows(json_path))["unique_normalized"] == 3)
+
+        empty_csv = os.path.join(d, "empty.csv")
+        with open(empty_csv, "w", encoding="utf-8") as f:
+            f.write("text,label\n,...\na,1\na,1\n")
+        check("CSV empty census default", dc.census(dc.load_rows(empty_csv))["empty_rows"] == 1 and dc.census(dc.load_rows(empty_csv))["near_duplicate_clusters"] == 1)
+        check("CSV empty census include_empty", dc.census(dc.load_rows(empty_csv), include_empty=True)["near_duplicate_clusters"] == 2)
 
         out_json = os.path.join(d, "sub", "census.json")
         written = dc.write_out(c, out_json)
@@ -115,6 +132,10 @@ def main():
         check("CLI --min-size 4 filters cluster", json.loads(proc_min.stdout)["near_duplicate_clusters"] == 0)
         proc_top = subprocess.run([sys.executable, SCRIPT, csv_path, "--top", "0", "--json"], capture_output=True, text=True)
         check("CLI --top 0 shows no clusters", json.loads(proc_top.stdout)["clusters"] == [] and json.loads(proc_top.stdout)["clusters_total"] == 1)
+        proc_e = subprocess.run([sys.executable, SCRIPT, empty_csv, "--json"], capture_output=True, text=True)
+        check("CLI default skips empty", json.loads(proc_e.stdout)["empty_rows"] == 1 and json.loads(proc_e.stdout)["near_duplicate_clusters"] == 1)
+        proc_ei = subprocess.run([sys.executable, SCRIPT, empty_csv, "--include-empty", "--json"], capture_output=True, text=True)
+        check("CLI --include-empty counts empty", json.loads(proc_ei.stdout)["near_duplicate_clusters"] == 2)
         cli_out = os.path.join(d, "cli.json")
         proc_out = subprocess.run([sys.executable, SCRIPT, csv_path, "--out", cli_out], capture_output=True, text=True)
         check("CLI --out exits 1 flagged", proc_out.returncode == 1)
