@@ -97,7 +97,11 @@ def pick_text_column(rows):
     return best
 
 
-def census(rows, dataset=DEFAULT_DATASET, text_column=None, flag_threshold=0.05):
+def census(rows, dataset=DEFAULT_DATASET, text_column=None, flag_threshold=0.05, top=10, min_size=2):
+    if min_size < 2:
+        min_size = 2
+    if top < 0:
+        top = 0
     col = text_column or pick_text_column(rows)
     texts = [str(r.get(col, "")) for r in rows]
     normalized = [normalize(t) for t in texts]
@@ -107,11 +111,12 @@ def census(rows, dataset=DEFAULT_DATASET, text_column=None, flag_threshold=0.05)
     clusters = defaultdict(list)
     for i, h in enumerate(hashes):
         clusters[h].append(i)
-    near_clusters = {h: idxs for h, idxs in clusters.items() if len(idxs) > 1}
+    near_clusters = {h: idxs for h, idxs in clusters.items() if len(idxs) >= min_size}
     near_rows = sum(len(v) for v in near_clusters.values())
     dup_rows = total - len(set(hashes)) if total else 0
     rate = (dup_rows / total) if total else 0.0
     flagged = rate > flag_threshold
+    all_clusters = sorted(({"hash": h, "size": len(idxs), "indices": idxs, "preview": normalized[idxs[0]][:120]} for h, idxs in near_clusters.items()), key=lambda c: -c["size"])
     return {
         "dataset": dataset,
         "text_column": col,
@@ -125,7 +130,10 @@ def census(rows, dataset=DEFAULT_DATASET, text_column=None, flag_threshold=0.05)
         "duplication_rate": round(rate, 6),
         "flag_threshold": flag_threshold,
         "flagged": flagged,
-        "clusters": sorted(({"hash": h, "size": len(idxs), "indices": idxs, "preview": normalized[idxs[0]][:120]} for h, idxs in near_clusters.items()), key=lambda c: -c["size"]),
+        "min_size": min_size,
+        "top": top,
+        "clusters": all_clusters[:top] if top else [],
+        "clusters_total": len(all_clusters),
     }
 
 
@@ -141,7 +149,7 @@ def format_report(c):
     lines.append("near_duplicate_rows: %d" % c["near_duplicate_rows"])
     lines.append("duplicate_rows: %d" % c["duplicate_rows"])
     lines.append("duplication_rate: %.4f" % c["duplication_rate"])
-    for cl in c["clusters"][:10]:
+    for cl in c["clusters"][: c.get("top", 10)]:
         lines.append("cluster %s size=%d preview=%r" % (cl["hash"], cl["size"], cl["preview"]))
     verdict = "FLAG" if c["flagged"] else "OK"
     lines.append("%s: %s duplication_rate=%.4f threshold=%.4f total=%d near_clusters=%d" % (verdict, c["dataset"], c["duplication_rate"], c["flag_threshold"], c["total_rows"], c["near_duplicate_clusters"]))
@@ -169,6 +177,8 @@ def main(argv=None):
     ap.add_argument("--dataset", default=DEFAULT_DATASET)
     ap.add_argument("--text-column", default=None)
     ap.add_argument("--flag-threshold", type=float, default=0.05)
+    ap.add_argument("--top", type=int, default=10, help="max cluster previews to show/export (default 10)")
+    ap.add_argument("--min-size", type=int, default=2, help="minimum cluster size counted as near-duplicate (default 2)")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--out", default=None, help="write census JSON (.json suffix) or cluster CSV (other suffix) to this local path")
     args = ap.parse_args(argv)
@@ -177,7 +187,7 @@ def main(argv=None):
     except Exception as exc:
         sys.stderr.write("BAD: %s\n" % exc)
         return 2
-    c = census(rows, dataset=args.dataset, text_column=args.text_column, flag_threshold=args.flag_threshold)
+    c = census(rows, dataset=args.dataset, text_column=args.text_column, flag_threshold=args.flag_threshold, top=args.top, min_size=args.min_size)
     if args.out:
         try:
             write_out(c, args.out)
