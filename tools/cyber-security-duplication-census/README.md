@@ -22,6 +22,7 @@ python3 duplication_census.py <local-file.csv>
 python3 duplication_census.py <local-file.jsonl> --json
 python3 duplication_census.py <local-file.csv> --flag-threshold 0.10 --text-column text
 python3 duplication_census.py <local-file.csv> --top 20 --min-size 2
+python3 duplication_census.py <local-file.csv> --include-empty
 python3 duplication_census.py <local-file.csv> --out census.json
 python3 duplication_census.py <local-file.csv> --out clusters.csv
 python3 self_test.py
@@ -34,11 +35,14 @@ a data/rows/examples/items/records list), or plain text
 Options: --top N limits cluster previews shown/exported (default 10;
 counts still cover all clusters, reported as clusters_total in --json);
 --min-size N sets the minimum cluster size counted as near-duplicate
-(default 2, clamped to at least 2).
+(default 2, clamped to at least 2); --include-empty also counts rows
+whose normalized text is empty (default: such rows are skipped from
+clusters/unique/duplicate counts and reported as empty_rows, so blank
+or punctuation-only rows do not inflate duplication).
 
 ## Output
 
-total_rows, unique_normalized, exact_duplicate_groups/rows,
+total_rows, empty_rows, unique_normalized, exact_duplicate_groups/rows,
 near_duplicate_clusters/rows (clusters by normalized-text hash:
 lowercase, URLs stripped, punctuation removed, whitespace collapsed),
 duplicate_rows, duplication_rate, top cluster previews, and a final line:
@@ -49,17 +53,18 @@ FLAG: Vyber07/cyber-security duplication_rate=... threshold=... total=... near_c
 
 Exit code: 0 = not flagged, 1 = flagged (rate above --flag-threshold,
 default 0.05), 2 = bad input (BAD: line on stderr). --json prints the
-same census as JSON. --out writes the census as JSON when the suffix
-is .json, otherwise a CSV cluster list with columns
-hash,size,indices,preview (indices separated by semicolons).
+same census as JSON (including empty_rows and include_empty). --out
+writes the census as JSON when the suffix is .json, otherwise a CSV
+cluster list with columns hash,size,indices,preview (indices
+separated by semicolons).
 
 ## Untested
 
 - Nothing here asserts a pass by me. I did not run Python from where
   this is written, so I did not run self_test.py this step, wrote no
   SELFTEST_OUTPUT.md, and claim no pass. Prior runner evidence for
-  this folder: passed 2026-12-03 05:45 UTC with
-  `--- 0 failure(s) ---`, before this --top/--min-size extension.
+  this folder: passed 2026-12-03 06:01 UTC with
+  `--- 0 failure(s) ---`, before this --include-empty extension.
   The runner's SELFTEST_OUTPUT.md decides; HivemindOS writes that
   file, not me.
 - I could not fetch or load the live Vyber07/cyber-security dataset
