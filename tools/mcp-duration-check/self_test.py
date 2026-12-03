@@ -56,6 +56,19 @@ def main():
     check('render csv header', c.render(findings, 'csv').splitlines()[0].startswith('record,path'))
     check('render md mentions DIFFERENT', 'DIFFERENT' in c.render(findings, 'md'))
 
+    sample_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'sample_mcp_output.json')
+    try:
+        with open(sample_path, encoding='utf-8') as fh:
+            sample_records = c.load_records(fh.read())
+        sample_findings = c.check_records(sample_records)
+        sample_diff = [f for f in sample_findings if f['kind'] == 'DIFFERENT']
+        sample_ok = [f for f in sample_findings if f['kind'] == 'OK']
+        check('sample file: 1 DIFFERENT', len(sample_diff) == 1)
+        check('sample file: 1 OK', len(sample_ok) == 1)
+        check('sample file suggested 1.5s', bool(sample_diff) and sample_diff[0]['suggested'] == '1.5s')
+    except OSError:
+        check('sample file loads', False)
+
     with tempfile.TemporaryDirectory() as d:
         path = os.path.join(d, 'in.json')
         with open(path, 'w', encoding='utf-8') as fh:
