@@ -49,6 +49,21 @@ def main():
         check("tool.result payload", records[3]["payload"] == {"tool": "search", "ok": False, "detail": "bad"})
         check("stop record state stopped", records[-1]["state"] == "stopped")
 
+        summary = tp.summarize_records(records)
+        check("summary record count", summary["records"] == 5)
+        check("summary event counts", summary["events"] == {"plugin.start": 1, "plugin.stop": 1, "tool.call": 2, "tool.result": 1})
+        check("summary state counts", summary["states"] == {"started": 3, "stopped": 1, "created": 1} or summary["states"] == {"started": 3, "stopped": 1})
+        check("summary seq range", summary["first_seq"] == 1 and summary["last_seq"] == 5)
+        check("summary ts span", summary["first_ts"] == 1000.0 and summary["last_ts"] == 1004.0 and summary["span_seconds"] == 4.0)
+        check("summary plugins", summary["plugins"] == ["dsh-tracer"])
+        check("summary lifecycle True", summary["lifecycle"] is True)
+        check("plugin.summary matches summarize_records", p.summary() == summary)
+        empty = tp.summarize_records([])
+        check("summary empty records", empty["records"] == 0 and empty["events"] == {} and empty["states"] == {})
+        check("summary empty seq/span", empty["first_seq"] == 0 and empty["last_seq"] == 0 and empty["span_seconds"] == 0.0)
+        check("summary empty ts None", empty["first_ts"] is None and empty["last_ts"] is None)
+        check("summary empty lifecycle False", empty["lifecycle"] is False and empty["plugins"] == [])
+
         trace2 = os.path.join(d, "ctx.jsonl")
         with tp.TracingPlugin(trace2) as q:
             q.handle_event("inside.ctx")
@@ -75,6 +90,15 @@ def main():
         check("CLI demo file matches stdout", tp.read_trace(demo_trace) == out)
         proc2 = subprocess.run([sys.executable, SCRIPT], capture_output=True, text=True)
         check("CLI without --demo exits 2", proc2.returncode == 2)
+
+        proc3 = subprocess.run([sys.executable, SCRIPT, "--summarize", trace], capture_output=True, text=True)
+        check("CLI --summarize exits 0", proc3.returncode == 0)
+        got = json.loads(proc3.stdout) if proc3.stdout.strip() else {}
+        check("CLI --summarize matches summarize_records", got == tp.summarize_records(tp.read_trace(trace)))
+        check("CLI --summarize records 5", got.get("records") == 5 and got.get("lifecycle") is True)
+        proc4 = subprocess.run([sys.executable, SCRIPT, "--summarize", os.path.join(d, "nope.jsonl")], capture_output=True, text=True)
+        check("CLI --summarize missing file exits 2", proc4.returncode == 2)
+        check("CLI --summarize missing file prints BAD", proc4.stderr.startswith("BAD:"))
 
     print("--- %d failure(s) ---" % len(failures))
     return 1 if failures else 0
