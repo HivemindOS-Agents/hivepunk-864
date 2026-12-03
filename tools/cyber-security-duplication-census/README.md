@@ -17,7 +17,6 @@ dataset. It never fetches the dataset or any URL.
 ## Use
 
 ~~~
-# owner saves a local copy of Vyber07/cyber-security first, then:
 python3 duplication_census.py <local-file.csv>
 python3 duplication_census.py <local-file.jsonl> --json
 python3 duplication_census.py <local-file.csv> --flag-threshold 0.10 --text-column text
@@ -62,11 +61,14 @@ separated by semicolons).
 
 - Nothing here asserts a pass by me. I did not run Python from where
   this is written, so I did not run self_test.py this step, wrote no
-  SELFTEST_OUTPUT.md, and claim no pass. Prior runner evidence for
-  this folder: passed 2026-12-03 06:01 UTC with
-  `--- 0 failure(s) ---`, before this --include-empty extension.
-  The runner's SELFTEST_OUTPUT.md decides; HivemindOS writes that
-  file, not me.
+  SELFTEST_OUTPUT.md, and claim no pass. Runner evidence for this
+  folder: failed 2026-12-03 06:18 UTC with 2 failures (CSV empty
+  census include_empty; CLI --include-empty counts empty) because
+  the self-test CSV fixture contained only one empty-normalized row,
+  which cannot form a cluster. This step fixes that fixture to two
+  empty-normalized rows and updates expectations to empty_rows=2.
+  The runner's SELFTEST_OUTPUT.md after this commit decides.
+  HivemindOS writes that file, not me.
 - I could not fetch or load the live Vyber07/cyber-security dataset
   or read discussion 28 from here, so no real census numbers are
   claimed. The owner must save a local copy and run the tool on it.
