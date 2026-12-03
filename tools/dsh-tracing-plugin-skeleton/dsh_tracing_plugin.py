@@ -1,30 +1,12 @@
 #!/usr/bin/env python3
-"""Minimal tracing plugin skeleton for DeepSeek Harness (dsh) — offline.
+"""Minimal tracing plugin skeleton for DeepSeek Harness (dsh) - offline.
 
 Records plugin lifecycle events to a local JSONL trace file.
-Standard library only, no network. This is a skeleton following a
-generic lifecycle/event naming convention; it is not a verified dsh
-plugin API (see README.md).
+Standard library only, no network. Generic lifecycle/event naming;
+not a verified dsh plugin API (see README.md).
 
-Usage as a library:
-    from dsh_tracing_plugin import TracingPlugin
-    with TracingPlugin("trace.jsonl", plugin_name="dsh-tracer") as p:
-        p.handle_event("tool.call", {"tool": "example"})
-
-Usage as a demo CLI:
-    python3 dsh_tracing_plugin.py --trace trace.jsonl --demo
-
-Usage to summarize an existing trace (no new events recorded):
-    python3 dsh_tracing_plugin.py --summarize trace.jsonl
-
-Usage to verify an existing trace (no new events recorded):
-    python3 dsh_tracing_plugin.py --verify trace.jsonl
-
-Usage to filter an existing trace (no new events recorded):
-    python3 dsh_tracing_plugin.py --filter trace.jsonl --event tool.call
-
-Usage for trace statistics (no new events recorded):
-    python3 dsh_tracing_plugin.py --stats trace.jsonl
+CLI modes: --demo, --summarize PATH, --verify PATH, --filter PATH,
+--stats PATH, --timeline PATH. Read-only modes write no new events.
 """
 import argparse
 import json
@@ -37,8 +19,6 @@ SCHEMA = "dsh-tracing-plugin/0.1"
 
 
 class TracingPlugin:
-    """Record lifecycle events to a local JSONL trace file."""
-
     def __init__(self, trace_path, plugin_name="dsh-tracer", clock=None):
         self.trace_path = Path(trace_path)
         self.plugin_name = plugin_name
@@ -60,15 +40,10 @@ class TracingPlugin:
 
     def _record(self, event, payload=None):
         self._seq += 1
-        record = {
-            "schema": SCHEMA,
-            "seq": self._seq,
-            "ts": float(self._clock()),
-            "plugin": self.plugin_name,
-            "event": event,
-            "state": "started" if self.started else ("stopped" if self._stopped else "created"),
-            "payload": dict(payload or {}),
-        }
+        record = {"schema": SCHEMA, "seq": self._seq, "ts": float(self._clock()),
+                  "plugin": self.plugin_name, "event": event,
+                  "state": "started" if self.started else ("stopped" if self._stopped else "created"),
+                  "payload": dict(payload or {})}
         self._open()
         self._fh.write(json.dumps(record, sort_keys=True) + "\n")
         self._fh.flush()
@@ -76,7 +51,6 @@ class TracingPlugin:
         return record
 
     def start(self):
-        """Begin tracing. Idempotent: a second call records nothing."""
         if self._started:
             return self
         self._started = True
@@ -84,7 +58,6 @@ class TracingPlugin:
         return self
 
     def stop(self):
-        """Stop tracing. Idempotent: a second call records nothing."""
         if self._stopped:
             return self
         self._stopped = True
@@ -98,7 +71,6 @@ class TracingPlugin:
             self._fh = None
 
     def handle_event(self, event, payload=None):
-        """Record one arbitrary plugin event (e.g. tool.call)."""
         if not event:
             raise ValueError("event name required")
         return self._record(str(event), payload)
@@ -110,16 +82,16 @@ class TracingPlugin:
         return self.handle_event("tool.result", {"tool": str(tool), "ok": bool(ok), "detail": str(detail)})
 
     def summary(self):
-        """Summarize events recorded by this instance so far."""
         return summarize_records(self.events)
 
     def verify(self):
-        """Verify events recorded by this instance so far."""
         return verify_records(self.events)
 
     def stats(self):
-        """Compute statistics for events recorded by this instance."""
         return stats_records(self.events)
+
+    def timeline(self):
+        return timeline_records(self.events)
 
     def __enter__(self):
         return self.start()
@@ -138,15 +110,6 @@ def read_trace(path):
 
 
 def summarize_records(records):
-    """Summarize a list of trace record dicts (stdlib only, offline).
-
-    Returns a JSON-serializable dict with: records (count), events
-    (count per event name), states (count per state), first_seq /
-    last_seq (0 when empty), first_ts / last_ts (None when empty),
-    span_seconds (last_ts - first_ts, 0.0 when fewer than 2 records),
-    plugins (sorted unique plugin names), and lifecycle (True when
-    both plugin.start and plugin.stop appear in the events).
-    """
     records = list(records)
     events = Counter(str(r.get("event", "")) for r in records)
     states = Counter(str(r.get("state", "")) for r in records)
@@ -154,32 +117,15 @@ def summarize_records(records):
     seqs = [r.get("seq") for r in records if isinstance(r.get("seq"), (int, float))]
     stamps = [float(r["ts"]) for r in records if isinstance(r.get("ts"), (int, float))]
     span = round(stamps[-1] - stamps[0], 6) if len(stamps) >= 2 else 0.0
-    return {
-        "records": len(records),
-        "events": dict(sorted(events.items())),
-        "states": dict(sorted(states.items())),
-        "first_seq": int(seqs[0]) if seqs else 0,
-        "last_seq": int(seqs[-1]) if seqs else 0,
-        "first_ts": stamps[0] if stamps else None,
-        "last_ts": stamps[-1] if stamps else None,
-        "span_seconds": span,
-        "plugins": plugins,
-        "lifecycle": "plugin.start" in events and "plugin.stop" in events,
-    }
+    return {"records": len(records), "events": dict(sorted(events.items())),
+            "states": dict(sorted(states.items())),
+            "first_seq": int(seqs[0]) if seqs else 0, "last_seq": int(seqs[-1]) if seqs else 0,
+            "first_ts": stamps[0] if stamps else None, "last_ts": stamps[-1] if stamps else None,
+            "span_seconds": span, "plugins": plugins,
+            "lifecycle": "plugin.start" in events and "plugin.stop" in events}
 
 
 def verify_records(records):
-    """Verify a list of trace record dicts (stdlib only, offline).
-
-    Checks, in record order: seq values are consecutive starting at
-    1, timestamps are non-decreasing, all records name the same
-    plugin, a plugin.stop does not appear before any plugin.start,
-    and no record appears after plugin.stop. An empty trace is
-    invalid. Returns a JSON-serializable dict with ok (True only
-    when errors is empty), records (count), errors (list of
-    human-readable strings), and summary (the summarize_records
-    dict for the same records).
-    """
     records = list(records)
     errors = []
     if not records:
@@ -187,13 +133,11 @@ def verify_records(records):
     plugins = sorted({str(r.get("plugin", "")) for r in records if r.get("plugin")})
     if len(plugins) > 1:
         errors.append("multiple plugins: %s" % ",".join(plugins))
-    seen_start = False
-    seen_stop = False
+    seen_start = seen_stop = False
     prev_ts = None
     for i, r in enumerate(records):
-        seq = r.get("seq")
-        if seq != i + 1:
-            errors.append("record %d: seq expected %d got %r" % (i, i + 1, seq))
+        if r.get("seq") != i + 1:
+            errors.append("record %d: seq expected %d got %r" % (i, i + 1, r.get("seq")))
         ts = r.get("ts")
         if isinstance(ts, (int, float)) and prev_ts is not None and float(ts) < prev_ts:
             errors.append("record %d: ts decreased (%r after %r)" % (i, ts, prev_ts))
@@ -208,21 +152,11 @@ def verify_records(records):
             if not seen_start:
                 errors.append("record %d: plugin.stop before plugin.start" % i)
             seen_stop = True
-    return {
-        "ok": not errors,
-        "records": len(records),
-        "errors": errors,
-        "summary": summarize_records(records),
-    }
+    return {"ok": not errors, "records": len(records), "errors": errors,
+            "summary": summarize_records(records)}
 
 
 def filter_records(records, event=None, plugin=None, state=None):
-    """Select records matching all given criteria (stdlib only, offline).
-
-    A criterion left as None matches everything; a given criterion
-    must equal the record's event, plugin or state field exactly
-    (compared as strings). Returns a new list in original order.
-    """
     out = []
     for r in records:
         if event is not None and str(r.get("event", "")) != str(event):
@@ -236,39 +170,18 @@ def filter_records(records, event=None, plugin=None, state=None):
 
 
 def stats_records(records):
-    """Compute statistics for a list of trace record dicts (offline).
-
-    Returns a JSON-serializable dict with: records (count), events
-    (count per event), payload_keys (per event, count per payload
-    key), tools (sorted distinct payload tool names from
-    tool.call/tool.result), tool_calls and tool_results (counts),
-    ok and failed (tool.result counts by boolean ok, where a
-    missing/non-bool ok counts as neither), and string_values
-    (per payload key, sorted distinct string values, capped at
-    20 values per key to keep output bounded). Records without a
-    dict payload are treated as having an empty payload.
-    """
     records = list(records)
-    events = Counter()
-    payload_keys = {}
-    string_values = {}
-    tools = set()
-    tool_calls = 0
-    tool_results = 0
-    ok = 0
-    failed = 0
+    events, payload_keys, string_values = Counter(), {}, {}
+    tools, tool_calls, tool_results, ok, failed = set(), 0, 0, 0, 0
     for r in records:
         event = str(r.get("event", ""))
         events[event] += 1
-        payload = r.get("payload")
-        if not isinstance(payload, dict):
-            payload = {}
+        payload = r.get("payload") if isinstance(r.get("payload"), dict) else {}
         keys = payload_keys.setdefault(event, Counter())
         for k in payload:
             keys[str(k)] += 1
-            v = payload[k]
-            if isinstance(v, str):
-                string_values.setdefault(str(k), set()).add(v)
+            if isinstance(payload[k], str):
+                string_values.setdefault(str(k), set()).add(payload[k])
         if event == "tool.call":
             tool_calls += 1
         if event == "tool.result":
@@ -279,17 +192,33 @@ def stats_records(records):
                 failed += 1
         if event in ("tool.call", "tool.result") and isinstance(payload.get("tool"), str) and payload.get("tool"):
             tools.add(payload["tool"])
-    return {
-        "records": len(records),
-        "events": dict(sorted(events.items())),
-        "payload_keys": {e: dict(sorted(c.items())) for e, c in sorted(payload_keys.items())},
-        "tools": sorted(tools),
-        "tool_calls": tool_calls,
-        "tool_results": tool_results,
-        "ok": ok,
-        "failed": failed,
-        "string_values": {k: sorted(v)[:20] for k, v in sorted(string_values.items())},
-    }
+    return {"records": len(records), "events": dict(sorted(events.items())),
+            "payload_keys": {e: dict(sorted(c.items())) for e, c in sorted(payload_keys.items())},
+            "tools": sorted(tools), "tool_calls": tool_calls, "tool_results": tool_results,
+            "ok": ok, "failed": failed,
+            "string_values": {k: sorted(v)[:20] for k, v in sorted(string_values.items())}}
+
+
+def timeline_records(records):
+    """Compact timeline: seq/ts/event/state/plugin plus elapsed from first ts.
+
+    Elapsed is 0.0 for records without a numeric ts, and when the
+    first record has no numeric ts elapsed stays 0.0 for all.
+    """
+    records = list(records)
+    first_ts = None
+    for r in records:
+        if isinstance(r.get("ts"), (int, float)):
+            first_ts = float(r["ts"])
+            break
+    out = []
+    for r in records:
+        ts = r.get("ts")
+        elapsed = round(float(ts) - first_ts, 6) if (first_ts is not None and isinstance(ts, (int, float))) else 0.0
+        out.append({"seq": r.get("seq"), "ts": ts, "elapsed": elapsed,
+                    "event": str(r.get("event", "")), "state": str(r.get("state", "")),
+                    "plugin": str(r.get("plugin", ""))})
+    return out
 
 
 def run_demo(trace_path, plugin_name="dsh-tracer"):
@@ -302,57 +231,46 @@ def run_demo(trace_path, plugin_name="dsh-tracer"):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="DeepSeek Harness (dsh) tracing plugin skeleton — local trace file only.")
-    ap.add_argument("--trace", default="dsh_trace.jsonl", help="local JSONL trace file to append to")
+    ap = argparse.ArgumentParser(description="dsh tracing plugin skeleton - local trace file only.")
+    ap.add_argument("--trace", default="dsh_trace.jsonl")
     ap.add_argument("--plugin-name", default="dsh-tracer")
-    ap.add_argument("--demo", action="store_true", help="write a small demo lifecycle trace")
-    ap.add_argument("--summarize", metavar="PATH", default=None, help="read this local JSONL trace file and print a summary as JSON (writes no new events)")
-    ap.add_argument("--verify", metavar="PATH", default=None, help="read this local JSONL trace file and print a verification verdict as JSON (writes no new events; exit 1 when invalid)")
-    ap.add_argument("--filter", metavar="PATH", default=None, help="read this local JSONL trace file and print matching records as JSON lines (writes no new events)")
-    ap.add_argument("--stats", metavar="PATH", default=None, help="read this local JSONL trace file and print statistics as JSON (writes no new events)")
-    ap.add_argument("--event", default=None, help="with --filter: keep only this event name")
-    ap.add_argument("--filter-plugin", default=None, help="with --filter: keep only this plugin name")
-    ap.add_argument("--filter-state", default=None, help="with --filter: keep only this state")
+    ap.add_argument("--demo", action="store_true")
+    ap.add_argument("--summarize", metavar="PATH", default=None)
+    ap.add_argument("--verify", metavar="PATH", default=None)
+    ap.add_argument("--filter", metavar="PATH", default=None)
+    ap.add_argument("--stats", metavar="PATH", default=None)
+    ap.add_argument("--timeline", metavar="PATH", default=None, help="read trace and print timeline JSON lines")
+    ap.add_argument("--event", default=None)
+    ap.add_argument("--filter-plugin", default=None)
+    ap.add_argument("--filter-state", default=None)
     args = ap.parse_args(argv)
-    if args.summarize:
+    mode = args.summarize or args.verify or args.filter or args.stats or args.timeline
+    if mode:
         try:
-            records = read_trace(args.summarize)
+            records = read_trace(mode)
         except Exception as exc:
             sys.stderr.write("BAD: %s\n" % exc)
             return 2
-        sys.stdout.write(json.dumps(summarize_records(records), sort_keys=True) + "\n")
-        return 0
-    if args.verify:
-        try:
-            records = read_trace(args.verify)
-        except Exception as exc:
-            sys.stderr.write("BAD: %s\n" % exc)
-            return 2
-        verdict = verify_records(records)
-        sys.stdout.write(json.dumps(verdict, sort_keys=True) + "\n")
-        return 0 if verdict["ok"] else 1
-    if args.filter:
-        try:
-            records = read_trace(args.filter)
-        except Exception as exc:
-            sys.stderr.write("BAD: %s\n" % exc)
-            return 2
-        kept = filter_records(records, event=args.event, plugin=args.filter_plugin, state=args.filter_state)
-        for r in kept:
+        if args.summarize:
+            sys.stdout.write(json.dumps(summarize_records(records), sort_keys=True) + "\n")
+            return 0
+        if args.verify:
+            verdict = verify_records(records)
+            sys.stdout.write(json.dumps(verdict, sort_keys=True) + "\n")
+            return 0 if verdict["ok"] else 1
+        if args.filter:
+            for r in filter_records(records, event=args.event, plugin=args.filter_plugin, state=args.filter_state):
+                sys.stdout.write(json.dumps(r, sort_keys=True) + "\n")
+            return 0
+        if args.stats:
+            sys.stdout.write(json.dumps(stats_records(records), sort_keys=True) + "\n")
+            return 0
+        for r in timeline_records(records):
             sys.stdout.write(json.dumps(r, sort_keys=True) + "\n")
         return 0
-    if args.stats:
-        try:
-            records = read_trace(args.stats)
-        except Exception as exc:
-            sys.stderr.write("BAD: %s\n" % exc)
-            return 2
-        sys.stdout.write(json.dumps(stats_records(records), sort_keys=True) + "\n")
-        return 0
     if not args.demo:
-        ap.error("nothing to do without --demo, --summarize, --verify, --filter or --stats (library use: import TracingPlugin)")
-    records = run_demo(args.trace, plugin_name=args.plugin_name)
-    for r in records:
+        ap.error("nothing to do without --demo, --summarize, --verify, --filter, --stats or --timeline")
+    for r in run_demo(args.trace, plugin_name=args.plugin_name):
         sys.stdout.write(json.dumps(r, sort_keys=True) + "\n")
     return 0
 
