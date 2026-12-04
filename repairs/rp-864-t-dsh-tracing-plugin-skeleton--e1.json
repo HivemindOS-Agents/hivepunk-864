@@ -1,0 +1,57 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "864",
+  "repair": "rp-864-t-dsh-tracing-plugin-skeleton",
+  "episode": 1,
+  "repairKind": "selfTest",
+  "artifact": "dsh-tracing-plugin-skeleton",
+  "source": {
+    "type": "runner",
+    "ref": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47241051449",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/864.json"
+  },
+  "cause": {
+    "text": "FAIL plugin.anomalies messy",
+    "hash": "fail plugin.anomalies messy",
+    "laterCauses": [],
+    "hashes": [
+      "fail plugin.anomalies messy"
+    ]
+  },
+  "openedAt": "2026-12-04T01:12:40.000Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 1,
+    "sameCause": 1,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [
+      "5ed14b3d8053",
+      "bb76175fe54c"
+    ],
+    "by": "agent"
+  },
+  "verification": {
+    "kind": "runner",
+    "link": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47243902329"
+  },
+  "close": {
+    "kind": "fixed-verified",
+    "closedBy": "code: self-test runner passed on the base commit's check (https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47243902329)",
+    "at": "2026-12-04T01:29:51.000Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-12-11T01:29:51.000Z",
+  "cause_code": "selftest-assert-failed",
+  "cause_class": "defect",
+  "cause_line": "A self-test assertion failed.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/864.json"
+}
