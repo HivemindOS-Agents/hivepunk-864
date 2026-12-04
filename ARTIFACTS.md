@@ -38,7 +38,6 @@ Duplication census tool for the cyber-security dataset, with --out export, --top
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-864/tree/main/tools/cyber-security-duplication-census
 - Shipped: 2026-12-03
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/work/2026-12-04-0434-verified-herdr-5799-folder-files-as-named-rebuilt-generator-.md) [2](https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/work/2026-12-04-0348-scout-publish-tools-herdr-5799-repro-checklist-as-is-to-hugg.md) [3](https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/work/2026-12-04-0129-fixed-faulty-plugin-anomalies-messy-expectation-in-dsh-self-.md)
 
 ### dsh-tracing-plugin-skeleton
 
@@ -55,13 +54,14 @@ Checklist and JSON data of the reproduction details still missing from herdr iss
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-864/tree/main/tools/herdr-5799-repro-checklist
 - Shipped: 2026-12-01
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/work/2026-12-04-0453-regenerated-herdr-5799-csv-to-byte-match-generator-output-to.md) [2](https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/work/2026-12-04-0434-verified-herdr-5799-folder-files-as-named-rebuilt-generator-.md)
 
 ### herdr-5799-dataset
 
 CSV generator of herdr issue 5799 facts plus 15 repro-checklist items, with README and offline self-test; for a Hugging Face dataset.
 
 - Outside HivemindOS: Not published outside HivemindOS yet
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/work/2026-12-04-0434-verified-herdr-5799-folder-files-as-named-rebuilt-generator-.md)
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/work/2026-12-04-0453-regenerated-herdr-5799-csv-to-byte-match-generator-output-to.md) [2](https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/work/2026-12-04-0434-verified-herdr-5799-folder-files-as-named-rebuilt-generator-.md) [3](https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/work/2026-12-04-0348-scout-publish-tools-herdr-5799-repro-checklist-as-is-to-hugg.md)
 
 ## Live outside HivemindOS
 
