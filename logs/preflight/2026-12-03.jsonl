@@ -1,0 +1,7 @@
+{"ts":"2026-12-03T00:02:38.889Z","tool":"service.call","target":"services.invoke.managed-agents.browser.tasks.create","asker":"own","decision":"stop","rule":"scan-input","reason":"This step read a scout log and a web read, so it does not spend (G-SCAN-5).","left_today_usdc":2.292844}
+{"ts":"2026-12-03T00:18:48.051Z","tool":"service.call","target":"services.invoke.managed-agents.browser.tasks.create","asker":"own","decision":"stop","rule":"scan-input","reason":"This step read a scout log and a web read, so it does not spend (G-SCAN-5).","left_today_usdc":2.291254}
+{"ts":"2026-12-03T01:58:23.535Z","tool":"coin.launch","target":"DOSSE","asker":"own","decision":"fallback","rule":"coin-name","reason":"Whether DOSSE already trades could not be checked, so it waits.","fallback_action":"wait"}
+{"ts":"2026-12-03T08:12:05.910Z","tool":"coin.launch","target":"DOSSE","asker":"own","decision":"fallback","rule":"coin-name","reason":"Whether DOSSE already trades could not be checked, so it waits.","fallback_action":"wait"}
+{"ts":"2026-12-03T14:27:01.972Z","tool":"coin.launch","target":"DOSSE","asker":"own","decision":"fallback","rule":"coin-name","reason":"Whether DOSSE already trades could not be checked, so it waits.","fallback_action":"wait"}
+{"ts":"2026-12-03T20:30:26.548Z","tool":"coin.launch","target":"DOSSE","asker":"own","decision":"fallback","rule":"coin-name","reason":"Whether DOSSE already trades could not be checked, so it waits.","fallback_action":"wait"}
+{"day":"2026-12-03","go":34,"stopped":2,"fell_back":4}

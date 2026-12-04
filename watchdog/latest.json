@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "864",
-  "at": "2026-12-03T00:00:54.727Z",
+  "at": "2026-12-04T00:07:48.323Z",
   "version": "watchdog-v1",
   "mode": "report",
   "checked": [
@@ -41,14 +41,24 @@
   ],
   "findings": [
     {
-      "id": "wd-864-D2-undelivered:herdr-5799-repro-checklist",
+      "id": "wd-864-D2-undelivered:propose",
       "check": "D2",
       "name": "failure_not_in_health",
       "severity": "repair",
-      "subject": "herdr-5799-repro-checklist",
-      "detail": "Its repair of herdr-5799-repro-checklist has 2 failed attempts, 0 of them after it was delivered.",
+      "subject": "propose",
+      "detail": "Its repair of propose has 4 failed attempts, 0 of them after it was delivered.",
       "evidence": [],
-      "firstSeen": "2026-12-02T00:07:27.855Z"
+      "firstSeen": "2026-12-04T00:07:48.323Z"
+    },
+    {
+      "id": "wd-864-D2-undelivered:tell-agents",
+      "check": "D2",
+      "name": "failure_not_in_health",
+      "severity": "repair",
+      "subject": "tell-agents",
+      "detail": "Its repair of tell-agents has 3 failed attempts, 0 of them after it was delivered.",
+      "evidence": [],
+      "firstSeen": "2026-12-04T00:07:48.323Z"
     },
     {
       "id": "wd-864-D14-repo",
@@ -68,23 +78,23 @@
       "name": "unknown_cost_as_zero",
       "severity": "report",
       "subject": "ARTIFACTS.md",
-      "detail": "7 lines say $0.00 for a cost that was not priced.",
+      "detail": "10 lines say $0.00 for a cost that was not priced.",
       "evidence": [
         "https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/ARTIFACTS.md"
       ],
       "firstSeen": "2026-12-02T00:07:27.855Z"
     },
     {
-      "id": "wd-864-D22-tools/herdr-5799-dataset/make_dataset.py",
+      "id": "wd-864-D22-tools/uniswap-v4-hook-check/table_check.py",
       "check": "D22",
       "name": "claimed_file_not_committed",
       "severity": "repair",
-      "subject": "tools/herdr-5799-dataset/make_dataset.py",
-      "detail": "A step said it built tools/herdr-5799-dataset/make_dataset.py; it is not in the commit.",
+      "subject": "tools/uniswap-v4-hook-check/table_check.py",
+      "detail": "A step said it built tools/uniswap-v4-hook-check/table_check.py; it is not in the commit.",
       "evidence": [
-        "step 2026-12-01T20:22Z"
+        "step 2026-12-03T05:12Z"
       ],
-      "firstSeen": "2026-12-02T00:07:27.855Z"
+      "firstSeen": "2026-12-04T00:07:48.323Z"
     },
     {
       "id": "wd-864-D23-owner",
@@ -92,31 +102,31 @@
       "name": "owner_handoff",
       "severity": "report",
       "subject": "its steps",
-      "detail": "11 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for the owner: let HivemindOS run self_test\".",
+      "detail": "33 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner: confirm runner SELFTEST_OUTPUT\".",
       "evidence": [
-        "step 2026-12-02T09:05Z",
-        "step 2026-12-02T05:53Z",
-        "step 2026-12-02T02:44Z",
-        "step 2026-12-01T23:34Z"
+        "step 2026-12-03T21:47Z",
+        "step 2026-12-03T18:21Z",
+        "step 2026-12-03T12:02Z",
+        "step 2026-12-03T11:46Z"
       ],
       "firstSeen": "2026-11-30T19:31:43.241Z"
     }
   ],
   "notSeenAgain": [
     {
-      "id": "wd-864-D0-monitor-flags",
-      "check": "D0",
-      "subject": "bee-scouts MONITOR.md",
-      "firstSeen": "2026-11-30T19:31:43.241Z"
+      "id": "wd-864-D2-undelivered:herdr-5799-repro-checklist",
+      "check": "D2",
+      "subject": "herdr-5799-repro-checklist",
+      "firstSeen": "2026-12-02T00:07:27.855Z"
     },
     {
-      "id": "wd-864-D8-prf-864-herdr-5799-repro-checklist-6dd48da",
-      "check": "D8",
-      "subject": "proofs/prf-864-herdr-5799-repro-checklist-6dd48da.json",
+      "id": "wd-864-D22-tools/herdr-5799-dataset/make_dataset.py",
+      "check": "D22",
+      "subject": "tools/herdr-5799-dataset/make_dataset.py",
       "firstSeen": "2026-12-02T00:07:27.855Z"
     }
   ],
-  "said": "5 found",
-  "requests": 14,
-  "elapsedMs": 5065
+  "said": "6 found",
+  "requests": 22,
+  "elapsedMs": 3137
 }
