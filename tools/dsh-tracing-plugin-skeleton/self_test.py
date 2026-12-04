@@ -41,7 +41,7 @@ def main():
         messy.append({"seq": 6, "ts": 1005.0, "event": "tool.call", "state": "stopped", "plugin": "dsh-tracer", "payload": {}})
         kinds = [a["kind"] for a in tp.anomalies_records(messy)]
         check("anomalies kinds", "seq-gap" in kinds and "ts-decrease" in kinds and "after-stop" in kinds)
-        check("plugin.anomalies messy", p.anomalies() != tp.anomalies_records(records))
+        check("plugin.anomalies messy", p.anomalies() != tp.anomalies_records(messy))
         check("filter event", [x["seq"] for x in tp.filter_records(records, event="tool.call")] == [2, 3])
         check("filter state", [x["seq"] for x in tp.filter_records(records, state="stopped")] == [5])
         stats = tp.stats_records(records)
