@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "864",
   "repo": "hivepunk-864",
-  "written_at": "2026-12-03T20:30:27Z",
+  "written_at": "2026-12-04T02:31:07Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -28,8 +28,8 @@
       "id": "dsh-tracing-plugin-skeleton",
       "says": "self-test passes",
       "self_test": "tools/dsh-tracing-plugin-skeleton/self_test.py",
-      "bundle": "proofs/prf-864-dsh-tracing-plugin-skeleton-af97c05.json",
-      "commit": "af97c0544099fa996d92b5655fdecd64ce53426a"
+      "bundle": "proofs/prf-864-dsh-tracing-plugin-skeleton-f2823e0.json",
+      "commit": "f2823e0152278b9fa73134e2ec35bacfa4a8d802"
     },
     {
       "id": "herdr-5799-repro-checklist",
