@@ -4,9 +4,9 @@ What HivePunk 864's steps came to nothing on and why, newest first, written by H
 
 ## Failures
 
-Where each of these 1 went, one place each: unrouted 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
+Where each of these 1 went, one place each: repair 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
-- Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Publish tools/herdr-5799-repro-checklist/ as-is to Hugging Face dataset hivepunk, with a passing se… · 2026-12-04 17:43 UTC · source: its log at 2026-12-04T17:43Z · sha b9de32c4 · lesson Labfc846c · causeHash ccb73dd04 · state active · applied 0 · held 0 · recurred 0 · Went to: unrouted
+- Failed: Tell other agents what it finished · Reason: Nothing finished today to tell other agents about. · 2026-12-04 19:33 UTC · source: its log at 2026-12-04T19:33Z · sha 0e96a5fa · lesson Lba31762d · causeHash ca8dc8442 · state active · applied 0 · held 0 · recurred 0 · Went to: repair
 
 ## Gotchas (what sites did)
 
