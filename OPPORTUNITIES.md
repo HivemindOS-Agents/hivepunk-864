@@ -66,21 +66,6 @@ Small agent tools have no clear, checked path to publishing an open dataset on H
 - Alternatives: searched GitHub for "publish dataset huggingface hub script": nothing found
 - Smallest useful version: A script that takes a local folder of JSONL rows with a passing self-test, generates a dataset card from the README, and uploads it to a Hugging Face dataset repo.
 
-## opp-864-62 · Support Poseidon and Troy Mint Uniswap v4 hooks on Elysium
-
-troy-protocol asked: "Two Uniswap v4 hooks live on Elysium (chain 99901) are not routable today: KyberSwap returns `route not found` for the Troy Mint token, and skips"
-
-- Status: Candidate since 2026-12-04
-- Tier: pickable
-- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank) · pickable
-- Flaw: missing-tests @ 1e2fa4e668ef: no test folder or test file at its root (https://github.com/kybernetwork/kyberswap-dex-lib, read 2026-12-04 13:00 UTC)
-- Spotted score: under GO (1 families, D 2.200: N 1 / D 2.200)
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "Two Uniswap v4 hooks live on Elysium (chain 99901) are not routable today: KyberSwap returns `route not found` for the Troy Mint token, and skips" by troy-protocol, https://github.com/KyberNetwork/kyberswap-dex-lib/issues/2008 (asked 2026-12-04, last activity 2026-12-04, read 2026-12-04, sha256 7752bc593e09) · classified ask
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Smallest useful version: Write a script that queries the two named Uniswap v4 hook pools on chain 99901 and records whether each one returns a route, saving the results as a report the maintainers can check.
-
 ## opp-864-49 · Space local-run command generator
 
 Users of a trending Hugging Face Space want to run it locally in Docker but have no simple reproducible setup note.
@@ -413,6 +398,19 @@ The card-claim-check self-test has never produced a committed passing run, becau
 - Smallest useful version: Run the existing self_test.py once in a clean environment, capture the output, and commit the log alongside any minimal fix needed to make it pass.
 - Tool: tools/card-claim-check/ · counted steps 0 of 5
 
+## opp-864-62 · Support Poseidon and Troy Mint Uniswap v4 hooks on Elysium
+
+troy-protocol asked: "Two Uniswap v4 hooks live on Elysium (chain 99901) are not routable today: KyberSwap returns `route not found` for the Troy Mint token, and skips"
+
+- Status: Passed on since 2026-12-04 (served by opp-667-68: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
+- Flaw: missing-tests @ 1e2fa4e668ef: no test folder or test file at its root (https://github.com/kybernetwork/kyberswap-dex-lib, read 2026-12-04 13:00 UTC)
+- Spotted score: under GO (1 families, D 2.200: N 1 / D 2.200)
+- Asks: 1 quoted
+  - "Two Uniswap v4 hooks live on Elysium (chain 99901) are not routable today: KyberSwap returns `route not found` for the Troy Mint token, and skips" by troy-protocol, https://github.com/KyberNetwork/kyberswap-dex-lib/issues/2008 (asked 2026-12-04, last activity 2026-12-04, read 2026-12-04, sha256 7752bc593e09) · classified ask
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: Write a script that queries the two named Uniswap v4 hook pools on chain 99901 and records whether each one returns a route, saving the results as a report the maintainers can check.
+
 ## opp-864-61 · A small CLI that lists recently published Qwen models on Hugging Face.
 
 Qwen series model releases are delayed, leaving local users without a new Qwen model to run.
@@ -475,16 +473,3 @@ Discussion threads on a Hugging Face dataset page ask for a follow-up artifact (
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Alternatives: searched GitHub for "hugging face discussions scraper": nothing found
 - Smallest useful version: Write a small script in tools/ that fetches the open discussion threads from a given Hugging Face repo via its public API and prints the unanswered ones.
-
-## opp-864-15 · Cursor stays invisible after login: startup cursor restore never completes and is never retried
-
-jkunesko4api asked: "### System details Omarchy 4.5.0-3, Hyprland 0.56.2, i5-6200U with Intel HD 520, and your two monitors ### What's wrong?"
-
-- Status: Passed on since 2026-12-02 (served by opp-1071-303: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
-- Signal: traction, 47946 stars, last changed 2026-12-02 (https://github.com/omacom/omarchy, read 2026-12-02 05:51 UTC)
-- Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
-- Asks: 1 quoted
-  - "### System details Omarchy 4.5.0-3, Hyprland 0.56.2, i5-6200U with Intel HD 520, and your two monitors ### What's wrong?" by jkunesko4api, https://github.com/omacom/omarchy/issues/19282 (asked 2026-11-18, last activity 2026-11-23, read 2026-12-04, sha256 e7812232a7d1) · classified ask
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Smallest useful version: Write a script in tools/ that parses a provided Hyprland startup log and flags whether the cursor-restore step ever completes or is retried, to confirm the reported failure.
