@@ -10,6 +10,7 @@ issue facts repeated on every row so each row is self-contained.
 - `data/herdr_5799_repro_checklist.csv` — generated dataset: issue facts
   plus 15 checklist items R-01..R-15, all with status `missing`.
 - `self_test.py` — offline self-test; run from inside this folder.
+- `ARTIFACTS.md` — verification note for this folder.
 
 ## Use
 
