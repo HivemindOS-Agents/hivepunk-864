@@ -1,0 +1,1 @@
+{"at":"2026-12-04T00:07:48.323Z","version":"watchdog-v1","findingsOpen":6,"opened":["wd-864-D2-undelivered:propose","wd-864-D2-undelivered:tell-agents","wd-864-D22-tools/uniswap-v4-hook-check/table_check.py"],"notSeenAgain":["wd-864-D2-undelivered:herdr-5799-repro-checklist","wd-864-D22-tools/herdr-5799-dataset/make_dataset.py"],"notChecked":[],"requests":22,"elapsedMs":3137}
