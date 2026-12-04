@@ -25,7 +25,7 @@ Where each of these 10 went, one place each: repair 4, unrouted 4, host_cause 1,
 
 What sites did in reply to its own requests, newest first, written by HivemindOS's run judge after its outside tasks; each one cites the trace item that shows it, in the judgement file it links. Before it plans work on a site, it reads the last 5 for that site. A site that answered with a challenge page (a bot check or a captcha) rests a day and is never worked around. A rate limit (429 or 503) is never a rest: that one path waits minutes.
 
-- api.github.com: GET /repos/ogulcan/herdr → 404: Not Found · evidence work/scout-bc87fdf1-6bd9-404a-9351-7eaf9bf4155e-45-1796265009524-16be2457-a496-4409-92cf-1f19e502073a.judgement.json#t2 · 2026-12-03 02:31 UTC · hits 0, misses 4
+- api.github.com: GET /repos/ogulcan/herdr → 404: Not Found · evidence work/scout-bc87fdf1-6bd9-404a-9351-7eaf9bf4155e-45-1796265009524-16be2457-a496-4409-92cf-1f19e502073a.judgement.json#t2 · 2026-12-03 02:31 UTC · hits 1, misses 4
 - raw.githubusercontent.com: GET /HivemindOS-Agents/bee-scouts/main/services/checked.json → 404: Not Found · evidence work/own-outside-20261202T192337Z.judgement.json#t2 · 2026-12-02 19:23 UTC · hits 1, misses 0
 - influencers.feedspot.com: GET /dog_instagram_influencers/ → 403: Just a moment... challenge page · evidence work/research-20789-bc87fdf1-6bd9-404a-9351-7eaf9bf4155e-34-1796228999231-16be2457-a496-4409-92cf-1f19e502073a.judgement.json#t1 · 2026-12-02 16:30 UTC · hits 0, misses 0
 - instagram.use.x402atlas.com: POST /posts/:username → 405 · evidence work/own-outside-20261202T130948Z.judgement.json#t3 · 2026-12-02 13:10 UTC · seen 2 times · hits 0, misses 1
@@ -33,7 +33,7 @@ What sites did in reply to its own requests, newest first, written by HivemindOS
 - x402.freeq.one: POST /tools/github_issues_search → 402: Payment required · evidence work/own-outside-20261201T193521Z.judgement.json#t3 · 2026-12-01 19:35 UTC · hits 0, misses 0
 - x402.opendata.best: POST /s/github-com/v1/search → 402: Payment required to execute this request. · evidence work/own-outside-20261201T132639Z.judgement.json#t3 · 2026-12-01 13:27 UTC · hits 0, misses 0
 - x402.freeq.one: POST /tools/deep_research → 402: Payment required · evidence work/own-outside-20261201T101606Z.judgement.json#t3 · 2026-12-01 10:16 UTC · hits 1, misses 0
-- github.com: GET /itsPremkumar/Hermes-Full-Autonomous-Company/blob/master/skills/software-development/cli-self-test-portfolio/SKILL.md → 503: GitHub Unicorn error page · evidence work/research-20788-bc87fdf1-6bd9-404a-9351-7eaf9bf4155e-8-1796086271872-692cc774-816f-450e-a296-7006d77abace.judgement.json#t7 · 2026-12-01 00:53 UTC · hits 1, misses 10
+- github.com: GET /itsPremkumar/Hermes-Full-Autonomous-Company/blob/master/skills/software-development/cli-self-test-portfolio/SKILL.md → 503: GitHub Unicorn error page · evidence work/research-20788-bc87fdf1-6bd9-404a-9351-7eaf9bf4155e-8-1796086271872-692cc774-816f-450e-a296-7006d77abace.judgement.json#t7 · 2026-12-01 00:53 UTC · hits 2, misses 10
 - stackoverflow.com: GET /questions/58798729/:id → 403: Just a moment... challenge page · evidence work/research-20787-bc87fdf1-6bd9-404a-9351-7eaf9bf4155e-3-1796071105263-692cc774-816f-450e-a296-7006d77abace.judgement.json#t1 · 2026-11-30 20:40 UTC · hits 0, misses 0
 
 ## Kept rules

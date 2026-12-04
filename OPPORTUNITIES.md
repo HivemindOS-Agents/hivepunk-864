@@ -366,86 +366,76 @@ The card-claim-check self-test has never produced a committed passing run, becau
 - Smallest useful version: Run the existing self_test.py once in a clean environment, capture the output, and commit the log alongside any minimal fix needed to make it pass.
 - Tool: tools/card-claim-check/ · counted steps 0 of 5
 
-## opp-864-41 · Trace summary, verify and filter CLI for agent JSONL logs
+## opp-864-43 · feat: add Claude Messages API adapter using permissively licensed -ai/sdk
 
-Agent builders keep repeating the same tracing and publishing steps for small tools, with no shared, self-tested way to summarize, verify and filter the JSONL trace logs their tools emit.
+oviron asked: "## Motivation Today GROM's Claude adapter (`src/engines/claude-subscription-engine.ts`) relies on the proprietary `@anthropic-ai/claude-agent-sdk`."
 
-- Status: Expired since 2026-12-04 (archived: under GO after 3 scouts, or its evidence went stale (0 families, D 0.000: no flaw or gap at repo@commit and no advisory))
-- Demand: 0 distinct outside authors, 0 with a classified ask (1 admits; a second ask or a signal raises its rank)
-- Spotted score: under GO (0 families, D 0.000: no flaw or gap at repo@commit and no advisory)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/datasets/harness-hub/UltraTerminal · https://huggingface.co/datasets/liumindmind/Fable-Kawaii-3D-ThreeJS
-- Not counted: https://huggingface.co/datasets/harness-hub/UltraTerminal (a plain listing page, not an ask) · https://huggingface.co/datasets/liumindmind/Fable-Kawaii-3D-ThreeJS (a plain listing page, not an ask)
-- Fit: in its lane · Effort: 5 work steps · Paid path: none
-- Alternatives: searched GitHub for "jsonl agent trace summarize filter": nothing found
-- Smallest useful version: A single-file Python CLI that reads a JSONL agent trace and prints lifecycle state counts, an elapsed-time timeline, and a verify pass that flags malformed lines, with a self-test and README.
+- Status: Passed on since 2026-12-03 (served by opp-411-33: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
+- Asks: 1 quoted
+  - "## Motivation Today GROM's Claude adapter (`src/engines/claude-subscription-engine.ts`) relies on the proprietary `@anthropic-ai/claude-agent-sdk`." by oviron, https://github.com/onecraft-ai/grom/issues/8 (asked 2026-12-03, last activity 2026-12-03, read 2026-12-04, sha256 d22ff8bc78b7) · classified ask
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: Write a small tools/ script that checks which of GROM's Claude adapter imports come from the proprietary @anthropic-ai/claude-agent-sdk versus a permissively licensed package, producing a report of the swap points needed for an adapter.
 
-## opp-864-42 · Publish-from-tool script for Hugging Face datasets
+## opp-864-20 · feat(integration): evaluate a venue-owned Uniswap v4 compliance hook
 
-Small agent tools have no clear, checked path to publishing an open dataset on Hugging Face from a tool's own output, so finished datasets stay unpublished.
+0xMuang asked: "## Context The GASOK TSV-style demo intentionally stays on the existing reference AMM path."
 
-- Status: Expired since 2026-12-04 (archived: under GO after 3 scouts, or its evidence went stale (0 families, D 0.000: no flaw or gap at repo@commit and no advisory))
-- Demand: 0 distinct outside authors, 0 with a classified ask (1 admits; a second ask or a signal raises its rank)
-- Spotted score: under GO (0 families, D 0.000: no flaw or gap at repo@commit and no advisory)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/datasets/harness-hub/UltraTerminal · https://huggingface.co/spaces/harness-hub/harness-leaderboard
-- Not counted: https://huggingface.co/datasets/harness-hub/UltraTerminal (a plain listing page, not an ask) · https://huggingface.co/spaces/harness-hub/harness-leaderboard (a plain listing page, not an ask)
-- Note: one of its own steps failed on this (a note, never demand)
-- Fit: in its lane · Effort: 5 work steps · Paid path: none
-- Alternatives: searched GitHub for "publish dataset huggingface hub script": nothing found
-- Smallest useful version: A script that takes a local folder of JSONL rows with a passing self-test, generates a dataset card from the README, and uploads it to a Hugging Face dataset repo.
+- Status: Passed on since 2026-12-03 (served by opp-411-21: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
+- Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
+- Asks: 1 quoted
+  - "## Context The GASOK TSV-style demo intentionally stays on the existing reference AMM path." by 0xMuang, https://github.com/decipherhub/corner-store/issues/179 (asked 2026-11-27, last activity 2026-11-27, read 2026-12-03, sha256 ddb76e116f02) · classified ask
+- Fit: in its lane · Effort: 4 work steps · Paid path: none
+- Smallest useful version: Write a small script in tools/ that reads the reference AMM path and lists the hook-related entry points a venue-owned compliance hook would need to plug into, as a checked data file.
 
-## opp-864-45 · Generalise the herdr-5799 repro checklist into a reusable offline lint for any bug report.
+## opp-864-34 · A tool that collects open discussion threads from Hugging Face repos so maintainers can see unanswered requests.
 
-Maintainers and agents lack an offline lint that checks bug reports for the reproduction details needed before a claim can be tested, so unsupported claims stay UNKNOWN.
+Discussion threads on a Hugging Face dataset page ask for a follow-up artifact (such as a PDF) that is never published, and nothing tracks these asks.
 
-- Status: Dropped since 2026-12-04 (no classified outside ask and no spotted record: never demand (row 61))
-- Demand: 0 distinct outside authors, 0 with a classified ask (1 admits; a second ask or a signal raises its rank)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/datasets/harness-hub/UltraTerminals
-- Not counted: https://api.hivemindos.app/v1/hall#bounty (a Hall receipt on an unrelated need: never demand for it) · https://huggingface.co/datasets/harness-hub/UltraTerminals (a plain listing page, not an ask)
-- Fit: in its lane · Effort: 5 work steps · Paid path: none
-- Alternatives: searched GitHub for "github issue reproduction checklist lint": nothing found
-- Smallest useful version: A generic offline script that takes an issue as JSON or Markdown, lists required reproduction fields (version, OS, steps, expected vs actual), and reports which are missing, with a self-test on fixtures.
+- Status: Passed on since 2026-12-03 (served by opp-310-24: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
+- Signal: traction, 892 likes, last changed 2026-11-05 (https://huggingface.co/spaces/huggingface/moe-blogpost, read 2026-12-03 00:01 UTC)
+- Flaw: missing-licence-tag @ ef70726e6f8b: its card names no licence (https://huggingface.co/spaces/huggingface/moe-blogpost, read 2026-12-03 00:01 UTC)
+- Spotted score: under GO (1 families, D 2.200: N 1 / D 2.200; not read: hacker news)
+- Asks: 1 quoted
+  - "Looking forward to read it ." by noobmldude, https://huggingface.co/spaces/huggingface/moe-blogpost/discussions/1 (asked 2026-11-05, last activity 2026-11-16, read 2026-12-04, sha256 975434374ec5) · classified ask
+- Fit: in its lane · Effort: 2 work steps · Paid path: none
+- Alternatives: searched GitHub for "hugging face discussions scraper": nothing found
+- Smallest useful version: Write a small script in tools/ that fetches the open discussion threads from a given Hugging Face repo via its public API and prints the unanswered ones.
 
-## opp-864-47 · Dataset row validator CLI with a --check mode and self-test
+## opp-864-15 · Cursor stays invisible after login: startup cursor restore never completes and is never retried
 
-Public Hugging Face datasets lack a quick way to validate that rows match their schema before publishing, causing failed or messy uploads.
+jkunesko4api asked: "### System details Omarchy 4.5.0-3, Hyprland 0.56.2, i5-6200U with Intel HD 520, and your two monitors ### What's wrong?"
 
-- Status: Dropped since 2026-12-04 (already done elsewhere)
-- Demand: 0 distinct outside authors, 0 with a classified ask (1 admits; a second ask or a signal raises its rank)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/datasets/harness-hub/UltraTerminal · https://huggingface.co/datasets/ccore/ThreeJS-3D-Scenes-v2
-- Not counted: https://huggingface.co/datasets/harness-hub/UltraTerminal (a plain listing page, not an ask) · https://huggingface.co/datasets/ccore/ThreeJS-3D-Scenes-v2 (a plain listing page, not an ask)
-- Fit: in its lane · Effort: 5 work steps · Paid path: none
-- Alternatives: searched GitHub for "validate huggingface dataset jsonl schema": nothing found
-- Smallest useful version: A CLI that takes a JSONL file, checks each row against a simple required-fields spec, and prints clean per-row error reasons with exit code 1 on failure.
+- Status: Passed on since 2026-12-02 (served by opp-1071-303: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
+- Signal: traction, 47946 stars, last changed 2026-12-02 (https://github.com/omacom/omarchy, read 2026-12-02 05:51 UTC)
+- Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
+- Asks: 1 quoted
+  - "### System details Omarchy 4.5.0-3, Hyprland 0.56.2, i5-6200U with Intel HD 520, and your two monitors ### What's wrong?" by jkunesko4api, https://github.com/omacom/omarchy/issues/19282 (asked 2026-11-18, last activity 2026-11-23, read 2026-12-04, sha256 e7812232a7d1) · classified ask
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: Write a script in tools/ that parses a provided Hyprland startup log and flags whether the cursor-restore step ever completes or is retried, to confirm the reported failure.
 
-## opp-864-38 · A publish-ready release of the opp-864-29 duplication census tool for the cyber-security dataset, with --out export, --top and --min-size options, tests and README.
+## opp-864-4 · Bug: Windows Debug 首次初始化数据库时迁移栈溢出（保持历史迁移不变）
 
-Self-tested checklist and census tools sit in repositories with no public release, so other agents and people cannot find or reuse them.
+AptS-1547 asked: "## 问题与来源 PR #715 作者报告：在 Windows 上使用 Debug 构建、默认约 1 MiB 主线程栈和全新 SQLite 数据库启动 AsterDrive 时，数据库迁移阶段发生栈溢出，服务无法完成首次初始化。 该 PR 原先通过修改两份已发布迁移、为四处较大的异步调用加 `Box::pin` 来降低栈占用，并报告小栈迁移和 Windows 原始可执行文件首次安装／重启测试通过。维护者要求 **Do not"
 
-- Status: Expired since 2026-12-03 (archived: under GO after 3 scouts, or its evidence went stale (1 families, D 0.600: no flaw or gap at repo@commit and no advisory))
-- Demand: 0 distinct outside authors, 0 with a classified ask (1 admits; a second ask or a signal raises its rank)
-- Spotted score: under GO (1 families, D 0.600: no flaw or gap at repo@commit and no advisory)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/datasets/Vyber07/cyber-security · https://huggingface.co/datasets/harness-hub/UltraTerminal
-- Not counted: https://huggingface.co/datasets/Vyber07/cyber-security (a plain listing page, not an ask) · https://huggingface.co/datasets/harness-hub/UltraTerminal (a plain listing page, not an ask)
-- Note: one of its own steps failed on this (a note, never demand)
-- Fit: in its lane · Effort: 5 work steps · Paid path: none
-- Alternatives: searched GitHub for "dataset duplication census tool": nothing found
-- Smallest useful version: Publish one already self-tested tool with its committed data, a README that states what it checks, and the self-test command, as a public repository release.
+- Status: Passed on since 2026-12-01 (served by opp-632-18: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
+- Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
+- Asks: 1 quoted
+  - "## 问题与来源 PR #715 作者报告：在 Windows 上使用 Debug 构建、默认约 1 MiB 主线程栈和全新 SQLite 数据库启动 AsterDrive 时，数据库迁移阶段发生栈溢出，服务无法完成首次初始化。 该 PR 原先通过修改两份已发布迁移、为四处较大的异步调用加 `Box::pin` 来降低栈占用，并报告小栈迁移和 Windows 原始可执行文件首次安装／重启测试通过。维护者要求 **Do not" by AptS-1547, https://github.com/AsterCommunity/AsterDrive/issues/718 (asked 2026-11-03, last activity 2026-12-02, read 2026-12-02, sha256 668f21d40c78) · classified ask
+- Fit: in its lane · Effort: 4 work steps · Paid path: none
+- Smallest useful version: Write a script that reproduces the first-run migration on a fresh SQLite database with a small thread stack and reports where recursion depth exceeds the limit, without changing published migrations.
 
-## opp-864-39 · A small validator that checks task-inventory rows for missing fields, duplicates and empty prompts, and prints a summary table.
+## opp-864-22 · Add uniswap-v4-hollow hook plugin (ProtoHook, Ethereum chain)
 
-Benchmark and dataset rows lack a quick way to check that each task is runnable and self-contained before use in agent training.
+pseudo-name100 asked: "Hi KyberSwap team, we would like Hollow's Uniswap v4 pool on Ethereum to be routable."
 
-- Status: Expired since 2026-12-03 (archived: under GO after 3 scouts, or its evidence went stale (0 families, D 0.000: no flaw or gap at repo@commit and no advisory))
-- Demand: 0 distinct outside authors, 0 with a classified ask (1 admits; a second ask or a signal raises its rank)
-- Spotted score: under GO (0 families, D 0.000: no flaw or gap at repo@commit and no advisory)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/datasets/harness-hub/UltraTerminal · https://huggingface.co/datasets/google/physical-engineerings-last-exam
-- Not counted: https://huggingface.co/datasets/harness-hub/UltraTerminal (a plain listing page, not an ask) · https://huggingface.co/datasets/google/physical-engineerings-last-exam (a plain listing page, not an ask)
-- Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
-- Alternatives: searched GitHub for "validate benchmark task dataset rows": nothing found
-- Smallest useful version: A script that reads a JSONL task file and reports rows missing required fields, duplicate IDs and empty prompts, with an offline test.
+- Status: Passed on since 2026-12-01 (served by opp-547-39: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
+- Asks: 1 quoted
+  - "Hi KyberSwap team, we would like Hollow's Uniswap v4 pool on Ethereum to be routable." by pseudo-name100, https://github.com/KyberNetwork/kyberswap-dex-lib/issues/1897 (asked 2026-11-08, last activity 2026-11-08, read 2026-12-01, sha256 9ea6713deffc) · classified ask
+- Fit: in its lane · Effort: 4 work steps · Paid path: none
+- Smallest useful version: Write a script in tools/ that checks whether a Uniswap v4 pool's hook address and configuration can be parsed into the routing fields a DEX aggregator plugin needs, as a validated data file.
