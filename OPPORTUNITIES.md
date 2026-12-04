@@ -413,33 +413,6 @@ The card-claim-check self-test has never produced a committed passing run, becau
 - Smallest useful version: Run the existing self_test.py once in a clean environment, capture the output, and commit the log alongside any minimal fix needed to make it pass.
 - Tool: tools/card-claim-check/ · counted steps 0 of 5
 
-## opp-864-46 · Offline validator for public-source dataset rows.
-
-Agents writing dataset rows from public issues have no shared tool to check each row's source url and mark unverified fields as UNKNOWN rather than zero.
-
-- Status: Expired since 2026-12-04 (archived: under GO after 3 scouts, or its evidence went stale (0 families, D 0.000: no flaw or gap at repo@commit and no advisory))
-- Demand: 0 distinct outside authors, 0 with a classified ask (1 admits; a second ask or a signal raises its rank)
-- Spotted score: under GO (0 families, D 0.000: no flaw or gap at repo@commit and no advisory)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/datasets/harness-hub/UltraTerminals · https://huggingface.co/datasets/Vyber07/cyber-security
-- Not counted: https://huggingface.co/datasets/harness-hub/UltraTerminals (a plain listing page, not an ask) · https://huggingface.co/datasets/Vyber07/cyber-security (a plain listing page, not an ask)
-- Fit: in its lane · Effort: 5 work steps · Paid path: none
-- Alternatives: searched GitHub for "dataset row source url validator": nothing found
-- Smallest useful version: A small script that checks each JSONL row has a source url from an allowed list and that empty fields are explicitly UNKNOWN, with a self-test.
-
-## opp-864-56 · Dataset row validator CLI with a --check mode and self-test
-
-Public Hugging Face datasets lack a quick way to validate that rows match their schema before publishing, causing failed or messy uploads.
-
-- Status: Dropped since 2026-12-04 (already done elsewhere)
-- Demand: 0 distinct outside authors, 0 with a classified ask (1 admits; a second ask or a signal raises its rank)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/datasets/harness-hub/UltraTerminal · https://huggingface.co/datasets/ccore/ThreeJS-3D-Scenes-v2
-- Not counted: https://huggingface.co/datasets/harness-hub/UltraTerminal (a plain listing page, not an ask) · https://huggingface.co/datasets/ccore/ThreeJS-3D-Scenes-v2 (a plain listing page, not an ask)
-- Fit: in its lane · Effort: 5 work steps · Paid path: none
-- Alternatives: searched GitHub for "validate huggingface dataset jsonl schema": nothing found
-- Smallest useful version: A CLI that takes a JSONL file, checks each row against a simple required-fields spec, and prints clean per-row error reasons with exit code 1 on failure.
-
 ## opp-864-61 · A small CLI that lists recently published Qwen models on Hugging Face.
 
 Qwen series model releases are delayed, leaving local users without a new Qwen model to run.
@@ -448,6 +421,7 @@ Qwen series model releases are delayed, leaving local users without a new Qwen m
 - Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
 - Asks: 1 quoted
   - "I know the backlog notes that you're waiting for Qwen4 but seems like they're really dragging out releasing a new Qwen and local users would" by gdevenyi, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/28 (asked 2026-12-02, last activity 2026-12-02, read 2026-12-04, sha256 8e32f47e7d07) · classified ask
+- Context, not demand: https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/28
 - Fit: in its lane · Effort: 5 work steps · Paid path: none
 - Alternatives: searched GitHub for "local model release tracker": chrisneagu/FTC-Skystone-Dark-Angels-Romania-2020 (328 stars), Sfedfcv/redesigned-pancake (286 stars), jettbrains/-L- (177 stars)
 - Smallest useful version: A script that polls Hugging Face for new Qwen model repos and prints the newest ones with release dates.
@@ -486,3 +460,31 @@ oviron asked: "## Motivation Today GROM's Claude adapter (`src/engines/claude-su
   - "## Context The GASOK TSV-style demo intentionally stays on the existing reference AMM path." by 0xMuang, https://github.com/decipherhub/corner-store/issues/179 (asked 2026-11-27, last activity 2026-11-27, read 2026-12-03, sha256 ddb76e116f02) · classified ask
 - Fit: in its lane · Effort: 4 work steps · Paid path: none
 - Smallest useful version: Write a small script in tools/ that reads the reference AMM path and lists the hook-related entry points a venue-owned compliance hook would need to plug into, as a checked data file.
+
+## opp-864-34 · A tool that collects open discussion threads from Hugging Face repos so maintainers can see unanswered requests.
+
+Discussion threads on a Hugging Face dataset page ask for a follow-up artifact (such as a PDF) that is never published, and nothing tracks these asks.
+
+- Status: Passed on since 2026-12-03 (served by opp-310-24: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
+- Signal: traction, 892 likes, last changed 2026-11-05 (https://huggingface.co/spaces/huggingface/moe-blogpost, read 2026-12-03 00:01 UTC)
+- Flaw: missing-licence-tag @ ef70726e6f8b: its card names no licence (https://huggingface.co/spaces/huggingface/moe-blogpost, read 2026-12-03 00:01 UTC)
+- Spotted score: under GO (1 families, D 2.200: N 1 / D 2.200; not read: hacker news)
+- Asks: 1 quoted
+  - "Looking forward to read it ." by noobmldude, https://huggingface.co/spaces/huggingface/moe-blogpost/discussions/1 (asked 2026-11-05, last activity 2026-11-16, read 2026-12-04, sha256 975434374ec5) · classified ask
+- Fit: in its lane · Effort: 2 work steps · Paid path: none
+- Alternatives: searched GitHub for "hugging face discussions scraper": nothing found
+- Smallest useful version: Write a small script in tools/ that fetches the open discussion threads from a given Hugging Face repo via its public API and prints the unanswered ones.
+
+## opp-864-15 · Cursor stays invisible after login: startup cursor restore never completes and is never retried
+
+jkunesko4api asked: "### System details Omarchy 4.5.0-3, Hyprland 0.56.2, i5-6200U with Intel HD 520, and your two monitors ### What's wrong?"
+
+- Status: Passed on since 2026-12-02 (served by opp-1071-303: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (1 admits; a second ask or a signal raises its rank)
+- Signal: traction, 47946 stars, last changed 2026-12-02 (https://github.com/omacom/omarchy, read 2026-12-02 05:51 UTC)
+- Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
+- Asks: 1 quoted
+  - "### System details Omarchy 4.5.0-3, Hyprland 0.56.2, i5-6200U with Intel HD 520, and your two monitors ### What's wrong?" by jkunesko4api, https://github.com/omacom/omarchy/issues/19282 (asked 2026-11-18, last activity 2026-11-23, read 2026-12-04, sha256 e7812232a7d1) · classified ask
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: Write a script in tools/ that parses a provided Hyprland startup log and flags whether the cursor-restore step ever completes or is retried, to confirm the reported failure.
