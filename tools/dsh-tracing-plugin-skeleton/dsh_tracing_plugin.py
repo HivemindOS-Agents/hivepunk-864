@@ -6,8 +6,9 @@ Standard library only, no network. Generic lifecycle/event naming;
 not a verified dsh plugin API (see README.md).
 
 CLI modes: --demo, --summarize PATH, --verify PATH, --filter PATH,
---stats PATH, --timeline PATH, --export-csv PATH. Read-only modes
-write no new events; --export-csv writes only its --out CSV file.
+--stats PATH, --timeline PATH, --export-csv PATH, --anomalies PATH.
+Read-only modes write no new events; --export-csv writes only its
+--out CSV file.
 """
 import argparse
 import csv
@@ -99,6 +100,9 @@ class TracingPlugin:
     def export_csv(self):
         return export_csv_records(self.events)
 
+    def anomalies(self):
+        return anomalies_records(self.events)
+
     def __enter__(self):
         return self.start()
 
@@ -160,6 +164,37 @@ def verify_records(records):
             seen_stop = True
     return {"ok": not errors, "records": len(records), "errors": errors,
             "summary": summarize_records(records)}
+
+
+def anomalies_records(records):
+    records = list(records)
+    out = []
+    if not records:
+        return [{"index": -1, "seq": None, "event": "", "kind": "empty-trace", "detail": "empty trace: no records"}]
+    plugins = sorted({str(r.get("plugin", "")) for r in records if r.get("plugin")})
+    if len(plugins) > 1:
+        out.append({"index": -1, "seq": None, "event": "", "kind": "multiple-plugins", "detail": ",".join(plugins)})
+    seen_start = seen_stop = False
+    prev_ts = None
+    for i, r in enumerate(records):
+        seq = r.get("seq")
+        event = str(r.get("event", ""))
+        if seq != i + 1:
+            out.append({"index": i, "seq": seq, "event": event, "kind": "seq-gap", "detail": "seq expected %d got %r" % (i + 1, seq)})
+        ts = r.get("ts")
+        if isinstance(ts, (int, float)) and prev_ts is not None and float(ts) < prev_ts:
+            out.append({"index": i, "seq": seq, "event": event, "kind": "ts-decrease", "detail": "ts %r after %r" % (ts, prev_ts)})
+        if isinstance(ts, (int, float)):
+            prev_ts = float(ts)
+        if seen_stop:
+            out.append({"index": i, "seq": seq, "event": event, "kind": "after-stop", "detail": "event %r after plugin.stop" % event})
+        if event == "plugin.start":
+            seen_start = True
+        elif event == "plugin.stop":
+            if not seen_start:
+                out.append({"index": i, "seq": seq, "event": event, "kind": "stop-before-start", "detail": "plugin.stop before plugin.start"})
+            seen_stop = True
+    return out
 
 
 def filter_records(records, event=None, plugin=None, state=None):
@@ -255,6 +290,7 @@ def main(argv=None):
     ap.add_argument("--stats", metavar="PATH", default=None)
     ap.add_argument("--timeline", metavar="PATH", default=None)
     ap.add_argument("--export-csv", metavar="PATH", default=None, help="read trace and write CSV to --out")
+    ap.add_argument("--anomalies", metavar="PATH", default=None)
     ap.add_argument("--out", default=None, help="output CSV path for --export-csv")
     ap.add_argument("--event", default=None)
     ap.add_argument("--filter-plugin", default=None)
@@ -273,7 +309,7 @@ def main(argv=None):
         out_path.write_text(export_csv_records(records), encoding="utf-8")
         sys.stdout.write("wrote %d rows to %s\n" % (len(records), args.out))
         return 0
-    mode = args.summarize or args.verify or args.filter or args.stats or args.timeline
+    mode = args.summarize or args.verify or args.filter or args.stats or args.timeline or args.anomalies
     if mode:
         try:
             records = read_trace(mode)
@@ -287,6 +323,10 @@ def main(argv=None):
             verdict = verify_records(records)
             sys.stdout.write(json.dumps(verdict, sort_keys=True) + "\n")
             return 0 if verdict["ok"] else 1
+        if args.anomalies:
+            found = anomalies_records(records)
+            sys.stdout.write(json.dumps({"ok": not found, "records": len(records), "anomalies": found}, sort_keys=True) + "\n")
+            return 0 if not found else 1
         if args.filter:
             for r in filter_records(records, event=args.event, plugin=args.filter_plugin, state=args.filter_state):
                 sys.stdout.write(json.dumps(r, sort_keys=True) + "\n")
@@ -298,7 +338,7 @@ def main(argv=None):
             sys.stdout.write(json.dumps(r, sort_keys=True) + "\n")
         return 0
     if not args.demo:
-        ap.error("nothing to do without --demo, --summarize, --verify, --filter, --stats, --timeline or --export-csv")
+        ap.error("nothing to do without --demo, --summarize, --verify, --filter, --stats, --timeline, --export-csv or --anomalies")
     for r in run_demo(args.trace, plugin_name=args.plugin_name):
         sys.stdout.write(json.dumps(r, sort_keys=True) + "\n")
     return 0
