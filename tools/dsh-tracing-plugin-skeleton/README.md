@@ -23,16 +23,20 @@ python3 dsh_tracing_plugin.py --filter trace.jsonl --event tool.call
 python3 dsh_tracing_plugin.py --stats trace.jsonl
 python3 dsh_tracing_plugin.py --timeline trace.jsonl
 python3 dsh_tracing_plugin.py --export-csv trace.jsonl --out trace.csv
+python3 dsh_tracing_plugin.py --anomalies trace.jsonl  # exit 1 if any found
 ~~~
 
 `export_csv_records(records)` returns CSV text (seq,ts,elapsed,
 event,state,plugin,payload-as-JSON) from `timeline_records()`.
-Missing/bad trace paths exit 2 with `BAD:` on stderr for read-only
-modes; `--export-csv` without `--out` is an argparse error (exit 2).
+`anomalies_records(records)` returns [{index,seq,event,kind,detail}]
+for seq-gap, ts-decrease, after-stop, stop-before-start,
+multiple-plugins and empty-trace. Missing/bad trace paths exit 2
+with `BAD:` on stderr for read-only modes; `--export-csv` without
+`--out` is an argparse error (exit 2).
 
 Self-test: `python3 self_test.py` (synthetic temp files only).
 
-Untested by me: this --export-csv extension was not run by me; no
-pass is claimed. Prior runner evidence: passed 2026-12-03 18:22 UTC
+Untested by me: this --anomalies extension was not run by me; no
+pass is claimed. Prior runner evidence: passed 2026-12-03 21:48 UTC
 before this extension. Could not verify traceroot issue 3354 or
 the real dsh plugin API from here.
