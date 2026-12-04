@@ -36,7 +36,10 @@ with `BAD:` on stderr for read-only modes; `--export-csv` without
 
 Self-test: `python3 self_test.py` (synthetic temp files only).
 
-Untested by me: this --anomalies extension was not run by me; no
-pass is claimed. Prior runner evidence: passed 2026-12-03 21:48 UTC
-before this extension. Could not verify traceroot issue 3354 or
-the real dsh plugin API from here.
+Untested by me: this fix to the `plugin.anomalies messy` self-test
+expectation (compare clean plugin anomalies to messy synthetic
+anomalies, not to the same clean records) was not run by me; no
+pass is claimed. Prior runner evidence: failed 2026-12-04 01:12 UTC
+with 1 failure (`plugin.anomalies messy`) before this fix. Could
+not verify traceroot issue 3354 or the real dsh plugin API from
+here.
