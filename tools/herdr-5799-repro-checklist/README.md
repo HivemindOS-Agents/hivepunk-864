@@ -64,14 +64,16 @@ Not verified, and marked as such in the data:
 
 ## Untested
 
-- Nothing here asserts a pass by me. I cannot run Python from where this
-  is written, so I did not run `self_test.py` this step, wrote no
-  `SELFTEST_OUTPUT.md`, and claim no pass. HivemindOS writes that file
-  after its runner runs the self-test in this folder; only its output
-  decides. The previous runner run (2026-12-04 04:54 UTC, run
-  47269867630) failed on `committed data CSV matches generator output`;
-  this commit regenerates that CSV to byte-match the generator, but the
-  fix is unconfirmed until a new runner output exists.
+- Runner evidence, not a run by me. I cannot run Python from where this
+  is written, so I did not run `self_test.py` this step and wrote no
+  `SELFTEST_OUTPUT.md`. HivemindOS writes that file after its runner
+  runs the self-test in this folder. The runner result supplied for
+  this folder shows state passed on 2026-12-04 11:07 UTC, run
+  47322173929, ending `--- 0 failure(s) ---`, including
+  `PASS committed data CSV matches generator output`. An earlier runner
+  run (2026-12-04 04:54 UTC, run 47269867630) had failed on that check;
+  the CSV was regenerated then and this passing result is the first
+  runner confirmation of the regenerated file.
 - The issue fields come from search snippets, not from reading the live
   issue page; comment count in particular may have changed.
 - Superseded earlier drafts in this folder, `issue_5799.csv`,
