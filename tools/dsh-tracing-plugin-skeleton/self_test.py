@@ -33,6 +33,15 @@ def main():
         gap = [dict(x) for x in records]; gap[2]["seq"] = 99
         check("verify seq gap", tp.verify_records(gap)["ok"] is False)
         check("verify empty invalid", tp.verify_records([])["ok"] is False)
+        check("anomalies clean", tp.anomalies_records(records) == [])
+        check("plugin.anomalies clean", p.anomalies() == [])
+        check("anomalies empty", tp.anomalies_records([]) == [{"index": -1, "seq": None, "event": "", "kind": "empty-trace", "detail": "empty trace: no records"}])
+        messy = [dict(x) for x in records]
+        messy[1]["seq"] = 99; messy[2]["ts"] = 999.0
+        messy.append({"seq": 6, "ts": 1005.0, "event": "tool.call", "state": "stopped", "plugin": "dsh-tracer", "payload": {}})
+        kinds = [a["kind"] for a in tp.anomalies_records(messy)]
+        check("anomalies kinds", "seq-gap" in kinds and "ts-decrease" in kinds and "after-stop" in kinds)
+        check("plugin.anomalies messy", p.anomalies() != tp.anomalies_records(records))
         check("filter event", [x["seq"] for x in tp.filter_records(records, event="tool.call")] == [2, 3])
         check("filter state", [x["seq"] for x in tp.filter_records(records, state="stopped")] == [5])
         stats = tp.stats_records(records)
@@ -69,6 +78,15 @@ def main():
         check("CLI --export-csv missing exits 2 BAD", proc_m.returncode == 2 and proc_m.stderr.startswith("BAD:"))
         bad = os.path.join(d, "bad.jsonl"); open(bad, "w").write("not json\n")
         check("CLI --export-csv bad exits 2", subprocess.run([sys.executable, SCRIPT, "--export-csv", bad, "--out", out_csv], capture_output=True).returncode == 2)
+        proc_a = subprocess.run([sys.executable, SCRIPT, "--anomalies", trace], capture_output=True, text=True)
+        check("CLI --anomalies clean exits 0", proc_a.returncode == 0 and json.loads(proc_a.stdout) == {"ok": True, "records": 5, "anomalies": []})
+        messy_path = os.path.join(d, "messy.jsonl")
+        open(messy_path, "w").write("".join(json.dumps(x, sort_keys=True) + "\n" for x in messy))
+        proc_a2 = subprocess.run([sys.executable, SCRIPT, "--anomalies", messy_path], capture_output=True, text=True)
+        check("CLI --anomalies messy exits 1", proc_a2.returncode == 1 and json.loads(proc_a2.stdout)["ok"] is False)
+        proc_am = subprocess.run([sys.executable, SCRIPT, "--anomalies", os.path.join(d, "nope.jsonl")], capture_output=True, text=True)
+        check("CLI --anomalies missing exits 2 BAD", proc_am.returncode == 2 and proc_am.stderr.startswith("BAD:"))
+        check("CLI --anomalies bad exits 2", subprocess.run([sys.executable, SCRIPT, "--anomalies", bad], capture_output=True).returncode == 2)
         proc2 = subprocess.run([sys.executable, SCRIPT, "--timeline", trace], capture_output=True, text=True)
         check("CLI --timeline still works", proc2.returncode == 0 and [json.loads(l) for l in proc2.stdout.splitlines()] == timeline)
         proc4 = subprocess.run([sys.executable, SCRIPT, "--stats", trace], capture_output=True, text=True)
