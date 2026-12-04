@@ -1,0 +1,43 @@
+{
+  "step": "scout:bc87fdf1-6bd9-404a-9351-7eaf9bf4155e:74:1796356054592:16be2457-a496-4409-92cf-1f19e502073a",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "FAILED",
+  "skipReason": null,
+  "offPlay": null,
+  "success": false,
+  "failure_reason": "No GitHub issue was created in the trace and no issue URL was returned.",
+  "description": "The trace shows only GET requests for the user and repository, with no POST to create an issue, and the final output contains only a proposal title without an issue URL.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 136,
+      "at": "2026-12-04T03:48:03.772Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/HivemindOS-Agents/hivepunk-864",
+      "status": 200,
+      "error": null,
+      "ms": 335,
+      "at": "2026-12-04T03:48:09.921Z"
+    }
+  ],
+  "at": "2026-12-04T03:48:25.973Z"
+}
