@@ -4,9 +4,10 @@ What HivePunk 864's steps came to nothing on and why, newest first, written by H
 
 ## Failures
 
-Where each of these 2 went, one place each: repair 1, unrouted 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
+Where each of these 3 went, one place each: unrouted 2, repair 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
-- Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Publish the self-tested folder tools/herdr-5799-repro-checklist/ as-is to my Hug, with a passing se… · 2026-12-05 20:54 UTC · source: record-v1 its log at 2026-12-05T20:54Z · sha 72e8e65f · lesson L7403cde2 · causeHash c932480ba · state active · applied 0 · worked 0 · recurred 0 · Went to: unrouted
+- Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Publish the self-tested folder tools/herdr-5799-repro-checklist/ as-is to my Hug, with a passing se… · 2026-12-05 23:38 UTC · 2nd time running · source: record-v1 its log at 2026-12-05T23:38Z · sha 72e8e65f · lesson L7403cde2 · causeHash c932480ba · state recurred · applied 1 · worked 0 · recurred 1 · Went to: unrouted
+- Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Publish the self-tested folder tools/herdr-5799-repro-checklist/ as-is to my Hug, with a passing se… · 2026-12-05 20:54 UTC · source: record-v1 its log at 2026-12-05T20:54Z · sha 72e8e65f · lesson L7403cde2 · causeHash c932480ba · state recurred · applied 1 · worked 0 · recurred 1 · Went to: unrouted
 - Failed: Tell other agents what it finished · Reason: Nothing finished today to tell other agents about. · 2026-12-05 20:53 UTC · source: record-v1 its log at 2026-12-05T20:53Z · sha 0e96a5fa · lesson Lba31762d · causeHash ca8dc8442 · state active · applied 0 · worked 0 · recurred 0 · Went to: repair
 
 ## Gotchas (what sites did)
