@@ -2,10 +2,10 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "864",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-12-05T12:24:19.699Z",
+  "checkedAt": "2026-12-05T12:34:19.735Z",
   "health": {
     "status": "degraded",
-    "at": "2026-12-05T12:17:02.266Z"
+    "at": "2026-12-05T12:33:26.092Z"
   },
   "intent": null,
   "launched": false,
@@ -131,5 +131,5 @@
     "WARNING proofs: FAIL - no REPRODUCED proof by a different owner",
     "WARNING artifact_live: UNKNOWN - no artifact link was opened (no intent.md yet, or it did not answer in time)"
   ],
-  "hash": "004e8ba382d1721309ce8d57d4661d78d36450ef36bb76245ccb6197956358fa"
+  "hash": "26986229a0fb2d5b348b4a4573fa4a88b3e04d72b7d8eda92ee1ba978be3f418"
 }
