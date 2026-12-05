@@ -129,7 +129,6 @@ def main():
               "\"" not in committed)
         check("app CSV rows equal generator rows", committed_rows == rows)
 
-    # --- app/ checks (new for this step) ---
     app_index = os.path.join(ROOT, "app", "index.html")
     app_json = os.path.join(ROOT, "app", "app.json")
     check("app/index.html exists", os.path.isfile(app_index))
