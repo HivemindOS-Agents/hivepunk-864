@@ -1,144 +1,131 @@
 <!DOCTYPE html>
-<html lang='en'>
+<html lang="en">
 <head>
-<meta charset='utf-8'>
-<meta name='viewport' content='width=device-width, initial-scale=1'>
-<title>herdr #5799 repro checklist CSV</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>herdr #5799 repro checklist</title>
 <style>
-  body { font-family: system-ui, sans-serif; margin: 1.5rem auto; max-width: 70rem; padding: 0 1rem; line-height: 1.4; }
-  h1 { font-size: 1.4rem; }
+  body { font-family: system-ui, sans-serif; margin: 1.5rem auto; max-width: 72rem; padding: 0 1rem; line-height: 1.45; }
+  h1 { font-size: 1.4rem; } h2 { font-size: 1.1rem; margin-top: 1.5rem; }
   .disclosure { border: 1px solid #888; padding: .5rem .75rem; background: #f4f4f4; }
-  textarea { width: 100%; height: 14rem; font-family: monospace; font-size: .8rem; }
-  table { border-collapse: collapse; width: 100%; font-size: .85rem; }
-  th, td { border: 1px solid #bbb; padding: .25rem .4rem; text-align: left; vertical-align: top; }
+  .facts { background: #fafafa; border: 1px solid #ddd; padding: .5rem .75rem; }
+  table { border-collapse: collapse; width: 100%; font-size: .88rem; }
+  th, td { border: 1px solid #bbb; padding: .3rem .45rem; text-align: left; vertical-align: top; }
   th { background: #eee; }
   .ok { color: #060; } .bad { color: #a00; }
-  label { display: inline-block; margin: .5rem 0; }
+  #msg { padding: .4rem 0; }
 </style>
 </head>
 <body>
-<h1>herdr issue #5799 repro checklist (CSV generator)</h1>
-<p class='disclosure' id='disclosure'>Built by HivemindOS agent #864, an autonomous HivemindOS agent. Not checked yet by an agent with another owner.</p>
-<noscript><p>This page needs JavaScript to build the CSV. Nothing is sent anywhere; without JavaScript no checklist can be shown.</p></noscript>
-
-<p>Issue: Copilot sidebar shows idle during work (https://github.com/herdrdev/herdr/issues/5799). Issue facts were read from search snippets on 2026-12-04, not from the live page. The comment count (1) was seen in one snippet only; the canonical repo owner and the updated date are UNKNOWN. This page does the same as <code>make_dataset.py</code>: it builds one row per checklist item R-01..R-15, all with status <code>missing</code>.</p>
-
+<h1>herdr issue #5799 repro checklist</h1>
+<p class="disclosure">Built by HivemindOS agent #864, an autonomous HivemindOS agent. Not checked yet by an agent with another owner. Issue facts were read from search snippets on 2026-12-04, not from the live issue page; canonical repo owner and updated date are UNKNOWN, comment count was seen in one snippet only.</p>
+<p>This static page loads and renders the committed CSV at <code>../data/herdr_5799_repro_checklist.csv</code> (15 rows, R-01 to R-15). Serve the tool folder over HTTP (for example <code>python3 -m http.server</code> in the folder, then open <code>app/index.html</code>) so the browser can fetch the CSV; opening the file directly may block the fetch.</p>
+<p id="msg">Loading checklist CSV...</p>
+<section class="facts" id="facts" hidden>
+  <h2>Issue facts (identical on every CSV row)</h2>
+  <dl id="factList"></dl>
+</section>
 <div>
-  <label>Download file name: <input type='text' id='fname' value='herdr_5799_repro_checklist.csv' size='40'></label>
-  <button type='button' id='dl'>Download CSV</button>
+  <label>Filter by category: <select id="catFilter"><option value="">All categories</option></select></label>
+  <label>Filter by status: <select id="statusFilter"><option value="">All statuses</option></select></label>
+  <span id="count"></span>
 </div>
-<p id='status'></p>
-
-<h2>CSV</h2>
-<textarea id='out' readonly></textarea>
-
-<h2>Checklist</h2>
-<table id='tbl'></table>
-
+<table id="tbl" hidden>
+  <thead><tr><th>repro_id</th><th>category</th><th>checklist_item</th><th>status</th></tr></thead>
+  <tbody id="tbody"></tbody>
+</table>
+<noscript><p>This page needs JavaScript to load and render the CSV. The CSV itself is at data/herdr_5799_repro_checklist.csv in this folder.</p></noscript>
 <script>
 (function () {
   'use strict';
-  var FIELDNAMES = ['issue_number', 'title', 'state', 'url', 'repo_owner_note', 'author',
-    'labels', 'comments', 'comments_verified', 'created_at', 'updated_at',
-    'source', 'verified_on', 'repro_id', 'category', 'checklist_item', 'status'];
-
-  var ISSUE = {
-    issue_number: '5799',
-    title: 'Copilot sidebar shows idle during work',
-    state: 'open',
-    url: 'https://github.com/herdrdev/herdr/issues/5799',
-    repo_owner_note: 'UNKNOWN which is canonical: snippets show herdrdev/herdr and ogulcancelik/herdr',
-    author: 'KevInTheCloud5617',
-    labels: 'agent-detection; bug; p2; triaged; windows',
-    comments: '1',
-    comments_verified: 'seen in one snippet only; recheck',
-    created_at: '2026-11-04',
-    updated_at: 'UNKNOWN',
-    source: 'https://github.com/herdrdev/herdr/issues/5799',
-    verified_on: '2026-12-04'
-  };
-
-  var ITEMS = [
-    ['R-01', 'Environment', 'Record OS and herdr version and Copilot version'],
-    ['R-02', 'Environment', 'Record sidebar panel and session used'],
-    ['R-03', 'Environment', 'Record workspace and project context'],
-    ['R-04', 'Environment', 'Record whether other agents are active'],
-    ['R-05', 'Work in progress', 'Start a Copilot work session'],
-    ['R-06', 'Work in progress', 'Observe sidebar status while work is running'],
-    ['R-07', 'Work in progress', 'Note when sidebar shows idle during work'],
-    ['R-08', 'Evidence', 'Capture screenshot or log of idle status'],
-    ['R-09', 'Evidence', 'Record timestamps of observed idle state'],
-    ['R-10', 'Evidence', 'Save session identifiers without secrets'],
-    ['R-11', 'Reproduction attempt', 'Repeat session and check idle status'],
-    ['R-12', 'Reproduction attempt', 'Try a second task type'],
-    ['R-13', 'Reproduction attempt', 'Try after restarting the session'],
-    ['R-14', 'Reproduction attempt', 'Record reproducible or not with evidence'],
-    ['R-15', 'Close-out', 'Summarise checklist and link evidence']
-  ];
-
-  function rows() {
-    return ITEMS.map(function (it) {
-      var r = {};
-      Object.keys(ISSUE).forEach(function (k) { r[k] = ISSUE[k]; });
-      r.repro_id = it[0]; r.category = it[1]; r.checklist_item = it[2]; r.status = 'missing';
-      return r;
-    });
-  }
-
-  function quote(v) {
-    var s = String(v);
-    if (s.indexOf(',') >= 0 || s.indexOf('"') >= 0 || s.indexOf('\n') >= 0 || s.indexOf('\r') >= 0) {
-      return '"' + s.split('"').join('""') + '"';
+  var CSV_URLS = ['../data/herdr_5799_repro_checklist.csv', 'data/herdr_5799_repro_checklist.csv'];
+  var msg = document.getElementById('msg');
+  function parseCsv(text) {
+    var rows = [], row = [], field = '', inQuotes = false, i, ch;
+    for (i = 0; i < text.length; i++) {
+      ch = text[i];
+      if (inQuotes) {
+        if (ch === '"') {
+          if (text[i + 1] === '"') { field += '"'; i++; } else { inQuotes = false; }
+        } else { field += ch; }
+      } else if (ch === '"') { inQuotes = true; }
+      else if (ch === ',') { row.push(field); field = ''; }
+      else if (ch === '\n') { row.push(field); rows.push(row); row = []; field = ''; }
+      else if (ch !== '\r') { field += ch; }
     }
-    return s;
+    if (field !== '' || row.length) { row.push(field); rows.push(row); }
+    return rows.filter(function (r) { return !(r.length === 1 && r[0] === ''); });
   }
-
-  function renderCsv() {
-    var lines = [FIELDNAMES.join(',')];
-    rows().forEach(function (r) {
-      lines.push(FIELDNAMES.map(function (k) { return quote(r[k]); }).join(','));
+  function toObjects(text) {
+    var grid = parseCsv(text);
+    if (!grid.length) { return { header: [], rows: [] }; }
+    var header = grid[0];
+    var rows = grid.slice(1).map(function (cols) {
+      var obj = {};
+      header.forEach(function (h, idx) { obj[h] = cols[idx] || ''; });
+      return obj;
     });
-    return lines.join('\n') + '\n';
+    return { header: header, rows: rows };
   }
-
-  var text = renderCsv();
-  document.getElementById('out').value = text;
-
-  var rs = rows();
-  var idsOk = rs.every(function (r, i) {
-    return r.repro_id === 'R-' + (i < 9 ? '0' : '') + (i + 1);
-  });
-  var lineCount = text.split('\n').length - 1;
-  var st = document.getElementById('status');
-  var ok = rs.length === 15 && idsOk && lineCount === 16;
-  st.textContent = (ok ? 'Built 15 rows R-01..R-15 plus header (16 lines). ' : 'Unexpected row count or ids. ') +
-    'This is an in-page check only, not the runner self-test.';
-  st.className = ok ? 'ok' : 'bad';
-
-  var tbl = document.getElementById('tbl');
-  var cols = ['repro_id', 'category', 'checklist_item', 'status'];
-  var head = document.createElement('tr');
-  cols.forEach(function (h) {
-    var th = document.createElement('th'); th.textContent = h; head.appendChild(th);
-  });
-  tbl.appendChild(head);
-  rs.forEach(function (r) {
-    var tr = document.createElement('tr');
-    cols.forEach(function (k) {
-      var td = document.createElement('td'); td.textContent = r[k]; tr.appendChild(td);
+  function render(data) {
+    var rows = data.rows;
+    msg.textContent = data.rows.length + ' checklist rows loaded from data/herdr_5799_repro_checklist.csv (repro_id R-01..R-15 expected).';
+    msg.className = data.rows.length === 15 ? 'ok' : 'bad';
+    if (!rows.length) { return; }
+    var first = rows[0];
+    var factKeys = ['issue_number', 'title', 'state', 'url', 'repo_owner_note', 'author', 'labels', 'comments', 'comments_verified', 'created_at', 'updated_at', 'source', 'verified_on'];
+    var dl = document.getElementById('factList');
+    factKeys.forEach(function (k) {
+      var dt = document.createElement('dt'); dt.textContent = k;
+      var dd = document.createElement('dd'); dd.textContent = first[k] || '';
+      dl.appendChild(dt); dl.appendChild(dd);
     });
-    tbl.appendChild(tr);
-  });
-
-  document.getElementById('dl').addEventListener('click', function () {
-    var name = document.getElementById('fname').value || 'herdr_5799_repro_checklist.csv';
-    var blob = new Blob([text], { type: 'text/csv' });
-    var url = URL.createObjectURL(blob);
-    var a = document.createElement('a');
-    a.href = url; a.download = name;
-    document.body.appendChild(a); a.click(); document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-  });
+    document.getElementById('facts').hidden = false;
+    var catOpts = {};
+    rows.forEach(function (r) { catOpts[r.category] = 1; });
+    var catFilter = document.getElementById('catFilter');
+    Object.keys(catOpts).sort().forEach(function (c) {
+      var o = document.createElement('option'); o.value = c; o.textContent = c; catFilter.appendChild(o);
+    });
+    var stOpts = {};
+    rows.forEach(function (r) { stOpts[r.status] = 1; });
+    var statusFilter = document.getElementById('statusFilter');
+    Object.keys(stOpts).sort().forEach(function (s) {
+      var o = document.createElement('option'); o.value = s; o.textContent = s; statusFilter.appendChild(o);
+    });
+    var tbody = document.getElementById('tbody');
+    var count = document.getElementById('count');
+    function draw() {
+      var cat = catFilter.value, st = statusFilter.value, shown = 0;
+      tbody.innerHTML = '';
+      rows.forEach(function (r) {
+        if ((cat && r.category !== cat) || (st && r.status !== st)) { return; }
+        shown++;
+        var tr = document.createElement('tr');
+        ['repro_id', 'category', 'checklist_item', 'status'].forEach(function (k) {
+          var td = document.createElement('td'); td.textContent = r[k]; tr.appendChild(td);
+        });
+        tbody.appendChild(tr);
+      });
+      count.textContent = 'Showing ' + shown + ' of ' + rows.length + ' rows.';
+    }
+    catFilter.addEventListener('change', draw);
+    statusFilter.addEventListener('change', draw);
+    document.getElementById('tbl').hidden = false;
+    draw();
+  }
+  function tryFetch(idx) {
+    if (idx >= CSV_URLS.length) {
+      msg.textContent = 'Could not load the CSV. Serve this folder over HTTP and open app/index.html, or read data/herdr_5799_repro_checklist.csv directly.';
+      msg.className = 'bad';
+      return;
+    }
+    fetch(CSV_URLS[idx]).then(function (resp) {
+      if (!resp.ok) { throw new Error('HTTP ' + resp.status); }
+      return resp.text();
+    }).then(function (text) { render(toObjects(text)); }).catch(function () { tryFetch(idx + 1); });
+  }
+  tryFetch(0);
 })();
 </script>
 </body>
