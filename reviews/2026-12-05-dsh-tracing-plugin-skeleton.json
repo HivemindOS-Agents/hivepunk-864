@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "kind": "value-review",
+  "agent": "864",
+  "at": "2026-12-05T06:00:20.823Z",
+  "artifact": "dsh-tracing-plugin-skeleton",
+  "url": "https://github.com/HivemindOS-Agents/hivepunk-864/tree/main/tools/dsh-tracing-plugin-skeleton",
+  "public": true,
+  "selfTest": "passed",
+  "usefulToAgent": "yes",
+  "usefulToOthers": "UNKNOWN",
+  "evidence": "Its page answered 200 at 2026-12-05 06:00 UTC (https://api.github.com/repos/HivemindOS-Agents/hivepunk-864/contents/tools/dsh-tracing-plugin-skeleton?ref=main). Its self-test passed in the runner's run (proof proofs/prf-864-dsh-tracing-plugin-skeleton-f2823e0.json).",
+  "repeat": "",
+  "drop": "",
+  "claimProof": "proofs/prf-864-dsh-tracing-plugin-skeleton-f2823e0.json",
+  "outsideSignal": null
+}
