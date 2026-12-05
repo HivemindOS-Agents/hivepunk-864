@@ -5,8 +5,9 @@ Runs this folder's own generator code and CLI on synthetic temp files
 and compares what comes out with what should. No network, no files
 outside this folder. Exits 0 only when every check passes.
 Also verifies app/index.html and app/app.json exist, that the page
-loads/renders the committed CSV, and that the committed CSV still
-byte-matches the generator.
+loads/renders the committed CSV, that the committed CSV still
+byte-matches the generator, and that README.md carries valid Hugging
+Face dataset card front matter whose data_files path exists.
 """
 import csv
 import io
@@ -45,6 +46,67 @@ EXPECTED_ISSUE = {
     "verified_on": "2026-12-04",
 }
 ISSUE_COLS = EXPECTED_HEADER[:13]
+DATA_FILES = "data/herdr_5799_repro_checklist.csv"
+
+
+def parse_front_matter(text):
+    """Minimal stdlib parser for the YAML subset used in the dataset card.
+
+    Supports top-level 'key: value', 'key:' followed by '- item' lines,
+    and list items that are 'k: v' mappings with indented 'k: v'
+    continuation lines. Raises ValueError on anything else.
+    """
+    text = text.replace("\r\n", "\n")
+    if not text.startswith("---\n"):
+        raise ValueError("front matter must start with ---")
+    end = text.find("\n---\n", 3)
+    if end == -1:
+        if text.endswith("\n---"):
+            end = len(text) - 4
+        else:
+            raise ValueError("front matter has no closing ---")
+    block = text[4:end]
+    data = {}
+    current = None
+    for raw in block.split("\n"):
+        if not raw.strip() or raw.lstrip().startswith("#"):
+            continue
+        if raw.startswith("- "):
+            if current is None or not isinstance(data.get(current), list):
+                raise ValueError("list item without a list key: %r" % raw)
+            item = raw[2:].strip()
+            if ": " in item or item.endswith(":"):
+                k, _, v = item.partition(":")
+                data[current].append({k.strip(): v.strip()})
+            else:
+                data[current].append(item)
+        elif raw.startswith(" "):
+            if (current is None or not isinstance(data.get(current), list)
+                    or not data[current]
+                    or not isinstance(data[current][-1], dict)):
+                raise ValueError("unexpected indented line: %r" % raw)
+            k, sep, v = raw.strip().partition(":")
+            if not sep:
+                raise ValueError("bad mapping line: %r" % raw)
+            data[current][-1][k.strip()] = v.strip()
+        else:
+            k, sep, v = raw.partition(":")
+            if not sep or not k.strip():
+                raise ValueError("bad line: %r" % raw)
+            v = v.strip()
+            current = k.strip()
+            data[current] = v if v else []
+    return data
+
+
+def untested_section(text):
+    marker = "## Untested"
+    i = text.find(marker)
+    if i == -1:
+        return ""
+    rest = text[i + len(marker):]
+    j = rest.find("\n## ")
+    return rest if j == -1 else rest[:j]
 
 
 def main():
@@ -125,6 +187,10 @@ def main():
               all(all(r[k] == v for k, v in EXPECTED_ISSUE.items())
                   for r in committed_rows))
         check("app CSV rows equal generator rows", committed_rows == rows)
+        with open(csv_path, "rb") as fh:
+            raw_bytes = fh.read()
+        check("committed CSV raw bytes equal generator bytes (card step)",
+              raw_bytes == md.render_csv().encode("utf-8"))
 
     app_index = os.path.join(ROOT, "app", "index.html")
     app_json = os.path.join(ROOT, "app", "app.json")
@@ -156,6 +222,73 @@ def main():
                   meta.get("need_url") == "https://github.com/herdrdev/herdr/issues/5799")
         except Exception as exc:
             check("app/app.json parses as JSON (%s)" % exc, False)
+
+    # --- front matter parser, on synthetic cards ---
+    good = ("---\nlicense: mit\nlanguage:\n- en\nsize_categories:\n- n<1K\n"
+            "configs:\n- config_name: default\n  data_files: a/b.csv\n---\n# T\n")
+    try:
+        g = parse_front_matter(good)
+        check("parser: good synthetic card parses", True)
+        check("parser: scalar value", g.get("license") == "mit")
+        check("parser: list value", g.get("language") == ["en"])
+        check("parser: mapping list item",
+              g.get("configs") == [{"config_name": "default",
+                                    "data_files": "a/b.csv"}])
+    except ValueError as exc:
+        check("parser: good synthetic card parses (%s)" % exc, False)
+    for label, bad in (("no opening", "license: mit\n---\n"),
+                       ("no closing", "---\nlicense: mit\n# T\n"),
+                       ("orphan list item", "---\n- en\n---\n"),
+                       ("no colon", "---\njunk\n---\n")):
+        try:
+            parse_front_matter(bad)
+            check("parser rejects bad card: %s" % label, False)
+        except ValueError:
+            check("parser rejects bad card: %s" % label, True)
+
+    # --- README dataset card ---
+    readme_path = os.path.join(ROOT, "README.md")
+    check("README.md exists", os.path.isfile(readme_path))
+    if os.path.isfile(readme_path):
+        readme = open(readme_path, encoding="utf-8").read()
+        check("README starts with front matter delimiter",
+              readme.startswith("---\n"))
+        try:
+            fm = parse_front_matter(readme)
+            check("README front matter parses", True)
+        except ValueError as exc:
+            fm = {}
+            check("README front matter parses (%s)" % exc, False)
+        check("front matter license present", bool(fm.get("license")))
+        check("front matter license is mit", fm.get("license") == "mit")
+        check("front matter language is [en]", fm.get("language") == ["en"])
+        check("front matter size_categories is [n<1K]",
+              fm.get("size_categories") == ["n<1K"])
+        configs = fm.get("configs")
+        ok_cfg = (isinstance(configs, list) and len(configs) >= 1 and
+                  all(isinstance(c, dict) for c in configs))
+        check("front matter configs is a list of mappings", ok_cfg)
+        data_files = configs[0].get("data_files") if ok_cfg else None
+        check("configs data_files is the CSV path", data_files == DATA_FILES)
+        if isinstance(data_files, str):
+            check("data_files path is relative and stays in folder",
+                  not os.path.isabs(data_files) and
+                  ".." not in data_files.split("/"))
+            target = os.path.join(ROOT, *data_files.split("/"))
+            check("data_files path exists in the folder",
+                  os.path.isfile(target))
+        else:
+            check("data_files path exists in the folder", False)
+        check("CSV row count within size_categories n<1K",
+              os.path.exists(csv_path) and
+              len(list(csv.DictReader(open(csv_path, encoding="utf-8")))) < 1000)
+        sec = untested_section(readme)
+        check("README has Untested section", bool(sec.strip()))
+        check("Untested section cites run 47322173929", "47322173929" in sec)
+        check("README keeps publish-as-is note",
+              "hivepunk-864-6951a40d/herdr-5799-repro-checklist" in readme)
+        check("README has no triple-backtick fences",
+              ("`" * 3) not in readme)
 
     print("--- %d failure(s) ---" % len(failures))
     return 1 if failures else 0
