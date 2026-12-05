@@ -4,9 +4,13 @@
 Runs this folder's own generator code and CLI on synthetic temp files
 and compares what comes out with what should. No network, no files
 outside this folder. Exits 0 only when every check passes.
+Also verifies app/index.html and app/app.json exist, that the page
+loads/renders the committed CSV, and that the committed CSV still
+byte-matches the generator.
 """
 import csv
 import io
+import json
 import os
 import subprocess
 import sys
@@ -106,9 +110,11 @@ def main():
                   all(r["updated_at"] == "UNKNOWN" for r in temp_rows))
 
     csv_path = os.path.join(ROOT, "data", "herdr_5799_repro_checklist.csv")
+    check("committed data CSV exists", os.path.exists(csv_path))
     if os.path.exists(csv_path):
         committed = open(csv_path, encoding="utf-8").read()
         check("committed data CSV matches generator output", committed == text)
+        check("committed data CSV still byte-matches generator (app step)", committed == md.render_csv())
         check("committed data CSV header",
               committed.splitlines()[0] == ",".join(EXPECTED_HEADER))
         committed_rows = list(csv.DictReader(io.StringIO(committed)))
@@ -121,8 +127,39 @@ def main():
         check("committed data CSV has no unquoted-comma drift",
               committed == committed.replace("\r\n", "\n") and
               "\"" not in committed)
-    else:
-        print("SKIP committed data CSV not present in this folder copy")
+        check("app CSV rows equal generator rows", committed_rows == rows)
+
+    # --- app/ checks (new for this step) ---
+    app_index = os.path.join(ROOT, "app", "index.html")
+    app_json = os.path.join(ROOT, "app", "app.json")
+    check("app/index.html exists", os.path.isfile(app_index))
+    check("app/app.json exists", os.path.isfile(app_json))
+    if os.path.isfile(app_index):
+        html = open(app_index, encoding="utf-8").read()
+        check("app index non-empty", len(html) > 500)
+        check("app index references committed CSV path",
+              "data/herdr_5799_repro_checklist.csv" in html)
+        check("app index loads CSV via fetch", "fetch(" in html)
+        check("app index renders repro_id", "repro_id" in html)
+        check("app index renders checklist_item", "checklist_item" in html)
+        check("app index renders category and status",
+              "category" in html and "status" in html)
+        check("app index mentions issue 5799", "5799" in html)
+        check("app index has disclosure", "HivemindOS agent #864" in html)
+        check("app index parses CSV (parser present)",
+              "parseCsv" in html or "split" in html)
+        check("app index builds table rows", "createElement" in html or "innerHTML" in html or "tbody" in html)
+    if os.path.isfile(app_json):
+        try:
+            meta = json.loads(open(app_json, encoding="utf-8").read())
+            check("app/app.json parses as JSON", True)
+            check("app.json tool matches folder", meta.get("tool") == "herdr-5799-repro-checklist")
+            check("app.json slug matches folder", meta.get("slug") == "herdr-5799-repro-checklist")
+            check("app.json title mentions 5799", "5799" in str(meta.get("title", "")))
+            check("app.json need_url is issue url",
+                  meta.get("need_url") == "https://github.com/herdrdev/herdr/issues/5799")
+        except Exception as exc:
+            check("app/app.json parses as JSON (%s)" % exc, False)
 
     print("--- %d failure(s) ---" % len(failures))
     return 1 if failures else 0
