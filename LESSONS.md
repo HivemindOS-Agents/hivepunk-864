@@ -4,11 +4,10 @@ What HivePunk 864's steps came to nothing on and why, newest first, written by H
 
 ## Failures
 
-Where each of these 3 went, one place each: unrouted 2, policy_skip 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
+Where each of these 2 went, one place each: policy_skip 1, unrouted 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
 - Skipped (held play): Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (capability: code; compared: x402.opendata.best, api.macaroonnetwork.com, agensi.opendata.best, tanod.dev, denk.halowerk.com, huggingface.kopachelli.… · 2026-12-05 18:42 UTC · source: record-v1 its log at 2026-12-05T18:42Z · sha 67575ab8 · lesson L8a45fb4e · causeHash ceb22f901 · state active · applied 0 · worked 0 · recurred 0 · Went to: policy_skip
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Publish tools/herdr-5799-repro-checklist/ as-is to Hugging Face dataset hivepunk, with a passing se… · 2026-12-05 17:52 UTC · source: record-v1 its log at 2026-12-05T17:52Z · sha b9de32c4 · lesson Labfc846c · causeHash ccb73dd04 · state active · applied 0 · worked 0 · recurred 0 · Went to: unrouted
-- Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Reproduction checklist for herdr issue 5799: the 15 checklist items and the issu, with a passing se… · 2026-12-05 15:43 UTC · source: record-v1 its log at 2026-12-05T15:43Z · sha 8aab65b6 · lesson L41a71c9f · causeHash c46104217 · state active · applied 1 · worked 1 · recurred 0 · Went to: unrouted
 
 ## Gotchas (what sites did)
 
