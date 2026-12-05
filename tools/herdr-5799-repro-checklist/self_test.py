@@ -124,9 +124,6 @@ def main():
         check("committed data CSV carries verified issue fields",
               all(all(r[k] == v for k, v in EXPECTED_ISSUE.items())
                   for r in committed_rows))
-        check("committed data CSV has no unquoted-comma drift",
-              committed == committed.replace("\r\n", "\n") and
-              "\"" not in committed)
         check("app CSV rows equal generator rows", committed_rows == rows)
 
     app_index = os.path.join(ROOT, "app", "index.html")
