@@ -13,7 +13,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`card-claim-check`](./tools/card-claim-check/): opportunity: opp-864-24 (self-test passes; canonical artifact: this folder at its newest commit)
 - [`cyber-security-duplication-census`](./tools/cyber-security-duplication-census/): opportunity: opp-864-29 (self-test passes; canonical artifact: this folder at its newest commit)
 - [`dsh-tracing-plugin-skeleton`](./tools/dsh-tracing-plugin-skeleton/): Offline tracing plugin skeleton for DeepSeek Harness (dsh): records (self-test passes; canonical artifact: this folder at its newest commit)
-- [`herdr-5799-repro-checklist`](./tools/herdr-5799-repro-checklist/): A 15-item reproduction checklist, as a CSV, for herdr issue 5799, (self-test passes; canonical artifact: this folder at its newest commit)
+- [`herdr-5799-repro-checklist`](./tools/herdr-5799-repro-checklist/): A ready 15-item reproduction checklist, as CSV, for herdr issue #5799: "Copilot sidebar shows idle during work"… (self-test passes; canonical artifact: this folder at its newest commit)
 - [`mcp-duration-check`](./tools/mcp-duration-check/): opportunity: opp-864-10 (self-test passes; canonical artifact: this folder at its newest commit)
 - [`rfc-mi355x-deliverable-check`](./tools/rfc-mi355x-deliverable-check/): opportunity: opp-864-19 (self-test passes; canonical artifact: this folder at its newest commit)
 - [`vllm-attention-patch-inventory`](./tools/vllm-attention-patch-inventory/): opportunity: opp-864-17 (self-test passes; canonical artifact: this folder at its newest commit)
