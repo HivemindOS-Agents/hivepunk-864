@@ -23,9 +23,11 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, "app"))
 import make_dataset as md  # noqa: E402
+import make_template as mt  # noqa: E402
 import publish_preflight as pp  # noqa: E402
 import render_checklist as rc  # noqa: E402
 import summarize_checklist as sc  # noqa: E402
+import validate_filled as vf  # noqa: E402
 
 SCRIPT = os.path.join(ROOT, "make_dataset.py")
 CSV_PATH = os.path.join(ROOT, "data", "herdr_5799_repro_checklist.csv")
@@ -107,7 +109,6 @@ def main():
     check("app/app.json still parses",
           isinstance(json.loads(open(app_json, encoding="utf-8").read()), dict))
 
-    # --- Offline viewer checks for app/index.html (live browser untested) ---
     check("viewer app/index.html exists", os.path.isfile(INDEX_PATH))
     html = ""
     if os.path.isfile(INDEX_PATH):
@@ -169,7 +170,6 @@ def main():
         check("preflight CLI JSON parses and ready", False)
     check("CSV unchanged by preflight", digest(CSV_PATH) == before)
 
-    # --- Summarizer checks (offline, committed CSV) ---
     summ = sc.summarize(CSV_PATH)
     check("summary total_rows 15", summ["total_rows"] == 15)
     check("summary ids R-01..R-15", summ["ids"] == EXPECTED_IDS)
@@ -198,6 +198,52 @@ def main():
                                capture_output=True, text=True)
         check("summary CLI bad columns exits 2", proc6.returncode == 2)
     check("CSV unchanged by summary checks", digest(CSV_PATH) == before)
+
+    # --- Template maker + validator checks (offline) ---
+    tpl_text = mt.render_template(CSV_PATH)
+    tpl_rows = list(csv.DictReader(io.StringIO(tpl_text, newline="")))
+    check("template has 15 rows", len(tpl_rows) == 15)
+    check("template ids R-01..R-15 in order", [r["repro_id"] for r in tpl_rows] == EXPECTED_IDS)
+    check("template statuses all blank", all(r["status"] == "" for r in tpl_rows))
+    check("template categories copied", [r["category"] for r in tpl_rows] == [r["category"] for r in committed])
+    check("template checklist_items copied", [r["checklist_item"] for r in tpl_rows] == [r["checklist_item"] for r in committed])
+    check("template keeps core columns", all(c in tpl_text.splitlines()[0] for c in mt.REQUIRED))
+    rep_blank = vf.validate_text(tpl_text)
+    check("validate template reports 15 still missing", rep_blank["still_missing_count"] == 15 and rep_blank["still_missing"] == EXPECTED_IDS)
+    check("validate template not ok", rep_blank["ok"] is False)
+    done_rows = [dict(r, status="done") for r in tpl_rows]
+    buf = io.StringIO(newline="")
+    w = csv.DictWriter(buf, fieldnames=list(tpl_rows[0].keys()), lineterminator="\n")
+    w.writeheader()
+    w.writerows(done_rows)
+    done_text = buf.getvalue()
+    rep_done = vf.validate_text(done_text)
+    check("validate all-done ok", rep_done["ok"] is True and rep_done["still_missing_count"] == 0)
+    with tempfile.TemporaryDirectory() as d:
+        tpl_path = os.path.join(d, "filled.csv")
+        open(tpl_path, "w", encoding="utf-8", newline="").write(tpl_text)
+        proc7 = subprocess.run([sys.executable, os.path.join(ROOT, "validate_filled.py"), tpl_path], capture_output=True, text=True)
+        check("validate CLI template exits 1", proc7.returncode == 1)
+        try:
+            check("validate CLI template JSON 15 missing", json.loads(proc7.stdout)["still_missing_count"] == 15)
+        except Exception:
+            check("validate CLI template JSON parses", False)
+        done_path = os.path.join(d, "done.csv")
+        open(done_path, "w", encoding="utf-8", newline="").write(done_text)
+        proc8 = subprocess.run([sys.executable, os.path.join(ROOT, "validate_filled.py"), done_path], capture_output=True, text=True)
+        check("validate CLI all-done exits 0", proc8.returncode == 0)
+        proc9 = subprocess.run([sys.executable, os.path.join(ROOT, "make_template.py"), "-o", os.path.join(d, "out.csv")], capture_output=True, text=True)
+        check("template CLI exits 0 and writes file", proc9.returncode == 0 and open(os.path.join(d, "out.csv"), encoding="utf-8").read() == tpl_text)
+        proc10 = subprocess.run([sys.executable, os.path.join(ROOT, "make_template.py"), os.path.join(ROOT, "nope.csv")], capture_output=True, text=True)
+        check("template CLI missing file exits 2", proc10.returncode == 2)
+        bad2 = os.path.join(d, "bad2.csv")
+        open(bad2, "w", encoding="utf-8").write("a,b\n1,2\n")
+        proc11 = subprocess.run([sys.executable, os.path.join(ROOT, "make_template.py"), bad2], capture_output=True, text=True)
+        check("template CLI bad columns exits 2", proc11.returncode == 2)
+        proc12 = subprocess.run([sys.executable, os.path.join(ROOT, "validate_filled.py"), os.path.join(ROOT, "nope.csv")], capture_output=True, text=True)
+        check("validate CLI missing file exits 2", proc12.returncode == 2)
+    check("CSV unchanged by template checks", digest(CSV_PATH) == before)
+    print("NOTE Hugging Face publish and live browser rendering untested; no live URL claimed")
 
     print("--- %d failure(s) ---" % len(failures))
     return 1 if failures else 0
