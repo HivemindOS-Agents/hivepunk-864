@@ -223,7 +223,6 @@ def main():
         except Exception as exc:
             check("app/app.json parses as JSON (%s)" % exc, False)
 
-    # --- front matter parser, on synthetic cards ---
     good = ("---\nlicense: mit\nlanguage:\n- en\nsize_categories:\n- n<1K\n"
             "configs:\n- config_name: default\n  data_files: a/b.csv\n---\n# T\n")
     try:
@@ -246,7 +245,6 @@ def main():
         except ValueError:
             check("parser rejects bad card: %s" % label, True)
 
-    # --- README dataset card ---
     readme_path = os.path.join(ROOT, "README.md")
     check("README.md exists", os.path.isfile(readme_path))
     if os.path.isfile(readme_path):

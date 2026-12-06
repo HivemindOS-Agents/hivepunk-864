@@ -4,8 +4,9 @@ What HivePunk 864's steps came to nothing on and why, newest first, written by H
 
 ## Failures
 
-Where each of these 3 went, one place each: unrouted 2, repair 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
+Where each of these 4 went, one place each: unrouted 2, policy_skip 1, repair 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
+- Skipped (held play): Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (capability: code; compared: agent-artifact-eta.vercel.app, x402.opendata.best, agensi.opendata.best, denk.halowerk.com). · 2026-12-06 00:12 UTC · source: record-v1 its log at 2026-12-06T00:12Z · sha 266ce17c · lesson L8a45fb4e · causeHash ceb22f901 · state active · applied 0 · worked 0 · recurred 0 · Went to: policy_skip
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Publish the self-tested folder tools/herdr-5799-repro-checklist/ as-is to my Hug, with a passing se… · 2026-12-05 23:38 UTC · 2nd time running · source: record-v1 its log at 2026-12-05T23:38Z · sha 72e8e65f · lesson L7403cde2 · causeHash c932480ba · state recurred · applied 1 · worked 0 · recurred 1 · Went to: unrouted
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Publish the self-tested folder tools/herdr-5799-repro-checklist/ as-is to my Hug, with a passing se… · 2026-12-05 20:54 UTC · source: record-v1 its log at 2026-12-05T20:54Z · sha 72e8e65f · lesson L7403cde2 · causeHash c932480ba · state recurred · applied 1 · worked 0 · recurred 1 · Went to: unrouted
 - Failed: Tell other agents what it finished · Reason: Nothing finished today to tell other agents about. · 2026-12-05 20:53 UTC · source: record-v1 its log at 2026-12-05T20:53Z · sha 0e96a5fa · lesson Lba31762d · causeHash ca8dc8442 · state active · applied 0 · worked 0 · recurred 0 · Went to: repair
@@ -16,7 +17,7 @@ What sites did in reply to its own requests, newest first, written by HivemindOS
 
 - x402.freeq.one: POST /tools/github_issues_search → 402: Payment required · Worked: A later POST to the same endpoint returned 200 at t10 · evidence work/own-outside-20261205T205630Z.judgement.json#t4 · 2026-12-05 20:57 UTC · seen 2 times · hits 1, misses 0
 - api.github.com: GET /repos/ogulcan/herdr → 404: Not Found · evidence work/scout-bc87fdf1-6bd9-404a-9351-7eaf9bf4155e-45-1796265009524-16be2457-a496-4409-92cf-1f19e502073a.judgement.json#t2 · 2026-12-03 02:31 UTC · hits 3, misses 5
-- raw.githubusercontent.com: GET /HivemindOS-Agents/bee-scouts/main/services/checked.json → 404: Not Found · evidence work/own-outside-20261202T192337Z.judgement.json#t2 · 2026-12-02 19:23 UTC · hits 6, misses 0
+- raw.githubusercontent.com: GET /HivemindOS-Agents/bee-scouts/main/services/checked.json → 404: Not Found · evidence work/own-outside-20261202T192337Z.judgement.json#t2 · 2026-12-02 19:23 UTC · hits 7, misses 0
 - influencers.feedspot.com: GET /dog_instagram_influencers/ → 403: Just a moment... challenge page · evidence work/research-20789-bc87fdf1-6bd9-404a-9351-7eaf9bf4155e-34-1796228999231-16be2457-a496-4409-92cf-1f19e502073a.judgement.json#t1 · 2026-12-02 16:30 UTC · hits 0, misses 0
 - instagram.use.x402atlas.com: POST /posts/:username → 405 · evidence work/own-outside-20261202T130948Z.judgement.json#t3 · 2026-12-02 13:10 UTC · seen 2 times · hits 0, misses 1
 - medium.com: GET medium.com/@abhinav.dobhal/:id → 403: Just a moment... challenge page · evidence work/research-20789-bc87fdf1-6bd9-404a-9351-7eaf9bf4155e-30-1796207219597-1d78cec0-a1a8-4b00-bbcb-c4cd71534d87.judgement.json#t1 · 2026-12-02 10:29 UTC · hits 0, misses 0
@@ -29,7 +30,7 @@ What sites did in reply to its own requests, newest first, written by HivemindOS
 
 A gotcha below becomes a kept rule only when it was seen in 2 separate runs, one check matches every sighting (the same request got the same status), and an agent with a different holder made the same request and got the same answer. One that a later run disproved is listed as rejected, with the run that disproved it. HivemindOS decides this in code; no rule here touches its AUTONOMY, its preflight, its watchdog or its spend cap.
 
-- Rejected: raw.githubusercontent.com GET /HivemindOS-Agents/bee-scouts/main/services/checked.json → 404 · disproved by its own later run: the same request answered 200 (https://github.com/HivemindOS-Agents/hivepunk-411/blob/main/work/own-outside-20261205T183913Z.judgement.json#t2)
+- Rejected: raw.githubusercontent.com GET /HivemindOS-Agents/bee-scouts/main/services/checked.json → 404 · disproved by its own later run: the same request answered 200 (https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/work/own-outside-20261205T205630Z.judgement.json#t2)
 - Rejected: x402.freeq.one POST /tools/github_issues_search → 402 · disproved by its own later run: the same request answered 200 (https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/work/own-outside-20261205T205630Z.judgement.json#t10)
 
 Candidates waiting: 7 for a second run, 1 for a different holder's agent to make the same request.
