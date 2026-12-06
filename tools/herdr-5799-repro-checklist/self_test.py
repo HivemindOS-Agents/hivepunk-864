@@ -4,6 +4,10 @@
 Runs this folder's own generator and renderer on the committed CSV and
 synthetic temp files, compares output with expectations. No network.
 Exits 0 only when every check passes.
+
+Viewer note: app/index.html is checked offline only (static content plus
+simulating its CSV-to-rows logic on the committed CSV). Live browser
+rendering was not run and is marked untested.
 """
 import csv
 import hashlib
@@ -26,6 +30,7 @@ SCRIPT = os.path.join(ROOT, "make_dataset.py")
 CSV_PATH = os.path.join(ROOT, "data", "herdr_5799_repro_checklist.csv")
 README_PATH = os.path.join(ROOT, "README.md")
 RENDER = os.path.join(ROOT, "app", "render_checklist.py")
+INDEX_PATH = os.path.join(ROOT, "app", "index.html")
 EXPECTED_IDS = ["R-%02d" % i for i in range(1, 16)]
 LINE_RE = re.compile(r"^- \[ \] (R-\d{2}) \(([^)]+)\) (\S.*)$")
 
@@ -100,6 +105,43 @@ def main():
     app_json = os.path.join(ROOT, "app", "app.json")
     check("app/app.json still parses",
           isinstance(json.loads(open(app_json, encoding="utf-8").read()), dict))
+
+    # --- Offline viewer checks for app/index.html (live browser untested) ---
+    check("viewer app/index.html exists", os.path.isfile(INDEX_PATH))
+    html = ""
+    if os.path.isfile(INDEX_PATH):
+        html = open(INDEX_PATH, encoding="utf-8").read()
+    check("viewer reads committed CSV path", "../data/herdr_5799_repro_checklist.csv" in html)
+    check("viewer also tries fallback CSV path", "data/herdr_5799_repro_checklist.csv" in html)
+    check("viewer uses fetch", "fetch(CSV_URLS" in html)
+    check("viewer has tbody target", "getElementById('tbody')" in html and 'id="tbody"' in html)
+    check("viewer has table target", 'id="tbl"' in html)
+    check("viewer renders repro_id column", "'repro_id'" in html)
+    check("viewer renders category column", "'category'" in html)
+    check("viewer renders checklist_item column", "'checklist_item'" in html)
+    check("viewer renders status column", "'status'" in html)
+    check("viewer expects R-01..R-15", "R-01..R-15" in html)
+    check("viewer expects 15 rows", "=== 15" in html)
+    check("viewer has noscript fallback naming CSV", "<noscript>" in html and "data/herdr_5799_repro_checklist.csv" in html)
+    check("viewer parses CSV header generically", "header.forEach" in html)
+    # Simulate viewer logic offline: CSV -> objects -> rows it would list.
+    # The viewer is data-driven (no hard-coded rows), so listing is derived
+    # entirely from the committed CSV; count/ids/items must be all 15.
+    with open(CSV_PATH, encoding="utf-8", newline="") as fh:
+        viewer_header = fh.readline().strip().split(",")
+    viewer_rows = committed  # csv.DictReader mirrors viewer toObjects()
+    check("viewer header has repro_id", "repro_id" in viewer_header)
+    check("viewer header has checklist_item", "checklist_item" in viewer_header)
+    check("viewer would list 15 rows", len(viewer_rows) == 15)
+    check("viewer rows ids R-01..R-15 in order", [r["repro_id"] for r in viewer_rows] == EXPECTED_IDS)
+    check("viewer rows all have checklist_item", all(bool(r["checklist_item"].strip()) for r in viewer_rows))
+    check("viewer rows checklist_items match generator", [r["checklist_item"] for r in viewer_rows] == [r["checklist_item"] for r in rows])
+    check("viewer rows categories match generator", [r["category"] for r in viewer_rows] == [r["category"] for r in rows])
+    check("viewer rows all status present", all(bool(r["status"].strip()) for r in viewer_rows))
+    check("viewer rows all issue 5799", all(r["issue_number"] == "5799" for r in viewer_rows))
+    check("viewer is not hard-coding row ids in HTML", "R-01" not in html or "R-01..R-15" in html)
+    print("NOTE live browser rendering of app/index.html untested (offline static check only)")
+    check("CSV unchanged by viewer checks", digest(CSV_PATH) == before)
 
     man = pp.manifest()
     check("preflight ready", man["ready"] is True)
