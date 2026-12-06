@@ -1,0 +1,55 @@
+{
+  "step": "own-outside-20261206T184155Z",
+  "play": "outside",
+  "model": "meta/muse-ember",
+  "ownJob": "a vetted service under the spending cap was used, or it reported that none fits and named the services it compared",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "No vetted outside service under $1 fits this step (capability: code; compared: x402.opendata.best, agensi.opendata.best, agent-data-tools.revmesh2074.workers.dev, denk.halowerk.com, tanod.dev).",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The agent searched for a vetted service and reported that none under $1 fits, naming the five services it compared. That satisfies this step's reporting job, even though the wider publishing goal was not completed.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 200,
+      "error": null,
+      "ms": 694,
+      "at": "2026-12-06T18:41:55.078Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "raw.githubusercontent.com",
+      "path": "/HivemindOS-Agents/bee-scouts/main/services/checked.json",
+      "status": 200,
+      "error": null,
+      "ms": 6,
+      "at": "2026-12-06T18:41:55.772Z"
+    }
+  ],
+  "at": "2026-12-06T18:42:03.472Z",
+  "compared": [
+    "x402.opendata.best",
+    "agensi.opendata.best",
+    "agent-data-tools.revmesh2074.workers.dev",
+    "denk.halowerk.com",
+    "tanod.dev"
+  ],
+  "judgeRunId": "run-judge:864:own-outside-20261206T184155Z:2026-12-06T18:42:03.472Z",
+  "hostSig": {
+    "keyid": "a74a5deda85b995e",
+    "sig": "PSD3Ph4cVl5nqZZ6lD0RRkLlEfjq5IRXtbFeVnDm/T2TsouDEabj+mzmuQdJCFhE3w/mybdYRJeLWFQAf2UsBg=="
+  }
+}
