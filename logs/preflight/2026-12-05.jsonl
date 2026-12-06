@@ -1,0 +1,6 @@
+{"ts":"2026-12-05T02:58:48.319Z","tool":"coin.launch","target":"DOSSE","asker":"own","decision":"fallback","rule":"coin-name","reason":"Whether DOSSE already trades could not be checked, so it waits.","fallback_action":"wait"}
+{"ts":"2026-12-05T09:03:28.053Z","tool":"coin.launch","target":"DOSSE","asker":"own","decision":"fallback","rule":"coin-name","reason":"Whether DOSSE already trades could not be checked, so it waits.","fallback_action":"wait"}
+{"ts":"2026-12-05T15:10:43.366Z","tool":"coin.launch","target":"DOSSE","asker":"own","decision":"fallback","rule":"coin-name","reason":"Whether DOSSE already trades could not be checked, so it waits.","fallback_action":"wait"}
+{"ts":"2026-12-05T21:12:00.309Z","tool":"coin.launch","target":"DOSSE","asker":"own","decision":"fallback","rule":"coin-name","reason":"Whether DOSSE already trades could not be checked, so it waits.","fallback_action":"wait"}
+{"ts":"2026-12-05T20:56:36.559Z","check":"target-provenance","tool":"service.call","place":"outside:x402.freeq.one","mode":"enforce","outcome":"admit","targets":[{"kind":"payee","value":"0x90b0dC893406d6eA63bb077ED59F5e8340f98d84","admit":"typed:bazaar.payTo"}],"removed_spans":[]}
+{"day":"2026-12-05","go":9,"stopped":0,"fell_back":4,"target_provenance":{"checked":1,"would_refuse":0}}
