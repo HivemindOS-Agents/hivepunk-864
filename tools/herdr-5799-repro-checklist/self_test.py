@@ -25,6 +25,7 @@ sys.path.insert(0, os.path.join(ROOT, "app"))
 import make_dataset as md  # noqa: E402
 import publish_preflight as pp  # noqa: E402
 import render_checklist as rc  # noqa: E402
+import summarize_checklist as sc  # noqa: E402
 
 SCRIPT = os.path.join(ROOT, "make_dataset.py")
 CSV_PATH = os.path.join(ROOT, "data", "herdr_5799_repro_checklist.csv")
@@ -124,12 +125,9 @@ def main():
     check("viewer expects 15 rows", "=== 15" in html)
     check("viewer has noscript fallback naming CSV", "<noscript>" in html and "data/herdr_5799_repro_checklist.csv" in html)
     check("viewer parses CSV header generically", "header.forEach" in html)
-    # Simulate viewer logic offline: CSV -> objects -> rows it would list.
-    # The viewer is data-driven (no hard-coded rows), so listing is derived
-    # entirely from the committed CSV; count/ids/items must be all 15.
     with open(CSV_PATH, encoding="utf-8", newline="") as fh:
         viewer_header = fh.readline().strip().split(",")
-    viewer_rows = committed  # csv.DictReader mirrors viewer toObjects()
+    viewer_rows = committed
     check("viewer header has repro_id", "repro_id" in viewer_header)
     check("viewer header has checklist_item", "checklist_item" in viewer_header)
     check("viewer would list 15 rows", len(viewer_rows) == 15)
@@ -170,6 +168,36 @@ def main():
     except Exception:
         check("preflight CLI JSON parses and ready", False)
     check("CSV unchanged by preflight", digest(CSV_PATH) == before)
+
+    # --- Summarizer checks (offline, committed CSV) ---
+    summ = sc.summarize(CSV_PATH)
+    check("summary total_rows 15", summ["total_rows"] == 15)
+    check("summary ids R-01..R-15", summ["ids"] == EXPECTED_IDS)
+    check("summary ids_in_order", summ["ids_in_order"] is True)
+    check("summary issues 5799 only", summ["issues"] == {"5799": 15})
+    check("summary by_category counts",
+          summ["by_category"] == {"Close-out": 1, "Environment": 4, "Evidence": 3, "Reproduction attempt": 4, "Work in progress": 3})
+    check("summary by_status missing 15", summ["by_status"] == {"missing": 15})
+    check("summary all_items_nonempty", summ["all_items_nonempty"] is True)
+    proc4 = subprocess.run([sys.executable, os.path.join(ROOT, "summarize_checklist.py")],
+                           capture_output=True, text=True)
+    check("summary CLI exits 0", proc4.returncode == 0)
+    try:
+        cli_summ = json.loads(proc4.stdout)
+        check("summary CLI JSON total 15", cli_summ["total_rows"] == 15)
+        check("summary CLI JSON categories", cli_summ["by_category"]["Environment"] == 4)
+    except Exception:
+        check("summary CLI JSON parses", False)
+    proc5 = subprocess.run([sys.executable, os.path.join(ROOT, "summarize_checklist.py"), os.path.join(ROOT, "nope.csv")],
+                           capture_output=True, text=True)
+    check("summary CLI missing file exits 2", proc5.returncode == 2)
+    with tempfile.TemporaryDirectory() as d:
+        bad = os.path.join(d, "bad.csv")
+        open(bad, "w", encoding="utf-8").write("a,b\n1,2\n")
+        proc6 = subprocess.run([sys.executable, os.path.join(ROOT, "summarize_checklist.py"), bad],
+                               capture_output=True, text=True)
+        check("summary CLI bad columns exits 2", proc6.returncode == 2)
+    check("CSV unchanged by summary checks", digest(CSV_PATH) == before)
 
     print("--- %d failure(s) ---" % len(failures))
     return 1 if failures else 0
