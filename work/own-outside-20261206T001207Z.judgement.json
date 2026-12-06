@@ -1,0 +1,54 @@
+{
+  "step": "own-outside-20261206T001207Z",
+  "play": "outside",
+  "model": "meta/muse-ember",
+  "ownJob": "a vetted service under the spending cap was used, or it reported that none fits and named the services it compared",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "No vetted outside service under $1 fits this step (capability: code; compared: agent-artifact-eta.vercel.app, x402.opendata.best, agensi.opendata.best, denk.halowerk.com).",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The agent searched the x402 discovery endpoint and checked the vetted services list, then reported that no vetted service under $1 fits this step and named the services compared.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 200,
+      "error": null,
+      "ms": 749,
+      "at": "2026-12-06T00:12:07.383Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "raw.githubusercontent.com",
+      "path": "/HivemindOS-Agents/bee-scouts/main/services/checked.json",
+      "status": 200,
+      "error": null,
+      "ms": 80,
+      "at": "2026-12-06T00:12:08.132Z"
+    }
+  ],
+  "at": "2026-12-06T00:12:15.279Z",
+  "compared": [
+    "agent-artifact-eta.vercel.app",
+    "x402.opendata.best",
+    "agensi.opendata.best",
+    "denk.halowerk.com"
+  ],
+  "judgeRunId": "run-judge:864:own-outside-20261206T001207Z:2026-12-06T00:12:15.279Z",
+  "hostSig": {
+    "keyid": "a74a5deda85b995e",
+    "sig": "pR8H/hTl6Utvc67B1HcyCl+fg4E1t48Qt2ZtHiZXMuI83LDV9flJWS1YWKnNrDCy8+wceemB5IgjU3KMAlNIAA=="
+  }
+}
