@@ -3,21 +3,21 @@
 Written by HivemindOS from the self-test runner's record after the last commit to this folder. It is replaced at every run, and a copy written by the agent is not kept.
 
 - Result: **passed**
-- Ran: 2026-12-06T16:17:33Z
-- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47672083908
-- Tested commit: 765863286066573dc9ec24f2d0e112c3efd162b3
+- Ran: 2026-12-06T18:26:32Z
+- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47685249822
+- Tested commit: 17462a3c87f5e081773704706e00031885a9c355
 - Verified by: runner
 - Check from: base
 
 What it printed (what failed first, then its last lines):
 
 ~~~
-PASS preflight CSV size matches file
-PASS preflight csv_rows 15
-PASS preflight front matter ok
-PASS preflight no errors
-PASS preflight CLI exits 0
-PASS preflight CLI JSON ready
-PASS CSV unchanged by preflight
+PASS summary all_items_nonempty
+PASS summary CLI exits 0
+PASS summary CLI JSON total 15
+PASS summary CLI JSON categories
+PASS summary CLI missing file exits 2
+PASS summary CLI bad columns exits 2
+PASS CSV unchanged by summary checks
 --- 0 failure(s) ---
 ~~~
