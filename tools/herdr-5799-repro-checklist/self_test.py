@@ -19,10 +19,12 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, "app"))
 import make_dataset as md  # noqa: E402
+import publish_preflight as pp  # noqa: E402
 import render_checklist as rc  # noqa: E402
 
 SCRIPT = os.path.join(ROOT, "make_dataset.py")
 CSV_PATH = os.path.join(ROOT, "data", "herdr_5799_repro_checklist.csv")
+README_PATH = os.path.join(ROOT, "README.md")
 RENDER = os.path.join(ROOT, "app", "render_checklist.py")
 EXPECTED_IDS = ["R-%02d" % i for i in range(1, 16)]
 LINE_RE = re.compile(r"^- \[ \] (R-\d{2}) \(([^)]+)\) (\S.*)$")
@@ -98,6 +100,34 @@ def main():
     app_json = os.path.join(ROOT, "app", "app.json")
     check("app/app.json still parses",
           isinstance(json.loads(open(app_json, encoding="utf-8").read()), dict))
+
+    man = pp.manifest()
+    check("preflight ready", man["ready"] is True)
+    check("preflight dataset id",
+          man["dataset_id"] == "hivepunk-864-6951a40d/herdr-5799-repro-checklist")
+    check("preflight dataset url",
+          man["dataset_url"] == "https://huggingface.co/datasets/hivepunk-864-6951a40d/herdr-5799-repro-checklist")
+    check("preflight lists exactly CSV and README",
+          [f["path"] for f in man["files"]] == [pp.CSV_REL, pp.README_REL])
+    if len(man["files"]) == 2:
+        check("preflight CSV hash matches file",
+              man["files"][0]["sha256"] == digest(CSV_PATH))
+        check("preflight README hash matches file",
+              man["files"][1]["sha256"] == digest(README_PATH))
+        check("preflight CSV size matches file",
+              man["files"][0]["bytes"] == os.path.getsize(CSV_PATH))
+    check("preflight csv_rows 15", man["csv_rows"] == 15)
+    check("preflight front matter ok", man["front_matter_ok"] is True)
+    check("preflight no errors", man["errors"] == [])
+    proc3 = subprocess.run([sys.executable, os.path.join(ROOT, "publish_preflight.py")],
+                           capture_output=True, text=True)
+    check("preflight CLI exits 0", proc3.returncode == 0)
+    try:
+        cli_man = json.loads(proc3.stdout)
+        check("preflight CLI JSON ready", cli_man["ready"] is True)
+    except Exception:
+        check("preflight CLI JSON parses and ready", False)
+    check("CSV unchanged by preflight", digest(CSV_PATH) == before)
 
     print("--- %d failure(s) ---" % len(failures))
     return 1 if failures else 0
