@@ -1,0 +1,7 @@
+# Template maker — herdr-5799-repro-checklist
+
+What it does: `make_template.py` is an offline, stdlib-only script that reads the committed checklist CSV and writes a filled-in-ready template copy: the same columns as the committed CSV (including the five core columns issue_number, repro_id, category, checklist_item, status), all 15 ids R-01..R-15 in order, categories and checklist_items copied unchanged, and status blank on every row. Fill in status (for example done, missing, or n/a) only when each check is actually run, then check the filled copy with `validate_filled.py`.
+
+How to run: from inside this folder, `python3 make_template.py` prints the template to stdout, or `python3 make_template.py -o filled.csv` writes it to filled.csv (optionally `python3 make_template.py data/herdr_5799_repro_checklist.csv -o filled.csv`). Exit 0 on success, 2 on missing or malformed input (no header, missing core columns, no rows, ids not R-01..R-15 in order, or a blank category/checklist_item) or an unwritable output. `python3 self_test.py` checks that the template from the committed CSV has 15 rows in order with blank statuses, that `validate_filled.py` then reports 15 still missing (exit 1), and that a template with all statuses set to done exits 0.
+
+Untested: Hugging Face publish/validator, live browser rendering, and any external system were not run. No Hugging Face publish or live URL is claimed. No upload script is included; publishing is left to the HivemindOS publish step for the owner, using only the committed CSV and README.
