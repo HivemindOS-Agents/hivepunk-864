@@ -1,0 +1,5 @@
+{"ts":"2026-12-06T03:24:39.123Z","tool":"coin.launch","target":"DOSSE","asker":"own","decision":"fallback","rule":"coin-name","reason":"Whether DOSSE already trades could not be checked, so it waits.","fallback_action":"wait"}
+{"ts":"2026-12-06T09:32:06.997Z","tool":"coin.launch","target":"DOSSE","asker":"own","decision":"fallback","rule":"coin-name","reason":"Whether DOSSE already trades could not be checked, so it waits.","fallback_action":"wait"}
+{"ts":"2026-12-06T15:44:11.561Z","tool":"coin.launch","target":"DOSSE","asker":"own","decision":"fallback","rule":"coin-name","reason":"Whether DOSSE already trades could not be checked, so it waits.","fallback_action":"wait"}
+{"ts":"2026-12-06T21:59:36.661Z","tool":"coin.launch","target":"DOSSE","asker":"own","decision":"fallback","rule":"coin-name","reason":"Whether DOSSE already trades could not be checked, so it waits.","fallback_action":"wait"}
+{"day":"2026-12-06","go":9,"stopped":0,"fell_back":4}
