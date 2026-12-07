@@ -46,6 +46,13 @@ def _status(row):
     return (row.get("status") or "").strip().lower()
 
 
+def _canonical_status(row):
+    # Original check: a blank template status is 'missing', not ''.
+    # Normalize so text and JSON output agree with the other tools,
+    # which count blank as still-missing and report it as missing.
+    return _status(row) or "missing"
+
+
 def unknown_rows_from_text(text):
     return [
         r for r in _rows_from_text(text)
@@ -67,7 +74,7 @@ def next_item_from_text(text, category=None):
                 "repro_id": (row.get("repro_id") or "").strip(),
                 "category": (row.get("category") or "").strip(),
                 "checklist_item": (row.get("checklist_item") or "").strip(),
-                "status": (row.get("status") or "").strip(),
+                "status": _canonical_status(row),
             }
     return None
 
