@@ -1,9 +1,13 @@
 # export_open.py — export outstanding items
 
-Lists checklist rows that are not complete (status other than
-done/n/a), in one of three formats: `ids` (one repro_id per line,
-default), `tsv` (tab-separated repro_id, category, checklist_item,
-status), or `list` (Markdown task list). Offline, Python stdlib
+Lists checklist rows that are still missing (status missing/blank),
+in one of three formats: `ids` (one repro_id per line, default),
+`tsv` (tab-separated repro_id, category, checklist_item, status),
+or `list` (Markdown task list). Rows marked done/n/a are complete
+and not exported. Rows with any other status (for example
+in-progress) are unknown: they are not silently exported as open;
+the CLI flags and counts them on stderr, and
+`unknown_rows_from_text()` returns them. Offline, Python stdlib
 only, no network. Useful as a paste-ready work queue for repro
 notes without opening the full CSV.
 
