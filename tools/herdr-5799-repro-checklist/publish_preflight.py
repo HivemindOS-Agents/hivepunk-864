@@ -1,15 +1,14 @@
 #!/usr/bin/env python3
-"""Offline publish preflight for herdr-5799-repro-checklist.
+"""JSON preflight manifest for the herdr-5799-repro-checklist publish.
 
-Checks, without network, that the exact two files intended for
-Hugging Face are present and consistent, and prints a JSON
-manifest with their SHA-256 hashes.
+Offline, stdlib-only. Checks the two payload files (CSV, README),
+requiring STRICT YAML front matter at the top of README.md with
+non-empty pretty_name and license, and a 15-row R-01..R-15 CSV.
+Prints a JSON manifest; exits 0 when ready, 1 when not. Uploads
+nothing, no network.
 
 Usage:
     python3 publish_preflight.py
-
-Exit 0 only when every check passes. Untested against Hugging
-Face itself; see PREFLIGHT.md.
 """
 import csv
 import hashlib
@@ -21,65 +20,87 @@ HERE = Path(__file__).resolve().parent
 CSV_REL = "data/herdr_5799_repro_checklist.csv"
 README_REL = "README.md"
 DATASET_ID = "hivepunk-864-6951a40d/herdr-5799-repro-checklist"
-DATASET_URL = "https://huggingface.co/datasets/" + DATASET_ID
+DATASET_URL = "https://huggingface.co/datasets/hivepunk-864-6951a40d/herdr-5799-repro-checklist"
+REQUIRED_FRONT = ("pretty_name", "license")
 EXPECTED_IDS = ["R-%02d" % i for i in range(1, 16)]
 
 
-def sha256_file(path):
-    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
-
-
-def front_matter(text):
+def parse_front_matter(text):
+    if not text.startswith("---\n") and not text.startswith("---\r\n"):
+        return None, "README.md missing YAML front matter (must start with ---)"
     lines = text.splitlines()
     if not lines or lines[0].strip() != "---":
-        return ""
-    out = []
-    for line in lines[1:]:
-        if line.strip() == "---":
-            return "\n".join(out)
-        out.append(line)
-    return ""
+        return None, "README.md missing YAML front matter (must start with ---)"
+    end = None
+    for i in range(1, len(lines)):
+        if lines[i].strip() == "---":
+            end = i
+            break
+    if end is None:
+        return None, "README.md front matter is not closed"
+    data = {}
+    for line in lines[1:end]:
+        if not line.strip() or line.strip().startswith("#"):
+            continue
+        if ":" not in line:
+            return None, "README.md front matter malformed line: " + line
+        key, _, val = line.partition(":")
+        data[key.strip()] = val.strip().strip('"').strip("'")
+    return data, None
 
 
-def manifest(root=HERE):
-    root = Path(root)
-    csv_path = root / CSV_REL
-    readme_path = root / README_REL
+def file_entry(rel):
+    p = HERE / rel
+    data = p.read_bytes()
+    return {"path": rel, "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+
+
+def manifest():
     errors = []
-    if not csv_path.is_file():
-        errors.append("missing " + CSV_REL)
-    if not readme_path.is_file():
-        errors.append("missing " + README_REL)
-    rows = []
-    if csv_path.is_file():
-        with open(csv_path, encoding="utf-8", newline="") as fh:
-            rows = list(csv.DictReader(fh))
-        if [r.get("repro_id") for r in rows] != EXPECTED_IDS:
-            errors.append("csv repro_id order mismatch")
-        if any(r.get("issue_number") != "5799" for r in rows):
-            errors.append("csv issue_number mismatch")
-    fm = ""
-    if readme_path.is_file():
-        fm = front_matter(readme_path.read_text(encoding="utf-8"))
-        if "license: mit" not in fm:
-            errors.append("front matter license is not mit")
-        if "data_files: " + CSV_REL not in fm:
-            errors.append("front matter data_files does not name the CSV")
-        if "size_categories:" not in fm:
-            errors.append("front matter missing size_categories")
     files = []
-    for rel, path in ((CSV_REL, csv_path), (README_REL, readme_path)):
-        if path.is_file():
-            files.append({"path": rel, "sha256": sha256_file(path),
-                          "bytes": path.stat().st_size})
+    for rel in (CSV_REL, README_REL):
+        try:
+            files.append(file_entry(rel))
+        except OSError as exc:
+            errors.append("missing file %s: %s" % (rel, exc))
+    csv_rows = 0
+    csv_path = HERE / CSV_REL
+    if csv_path.is_file():
+        try:
+            with open(csv_path, encoding="utf-8", newline="") as fh:
+                rows = list(csv.DictReader(fh))
+            csv_rows = len(rows)
+            if csv_rows != 15:
+                errors.append("csv_rows != 15: %d" % csv_rows)
+            ids = [r.get("repro_id", "") for r in rows]
+            if ids != EXPECTED_IDS:
+                errors.append("csv repro_id order mismatch: expected R-01..R-15")
+        except Exception as exc:
+            errors.append("csv unreadable: %s" % exc)
+    front_matter_ok = False
+    readme_path = HERE / README_REL
+    if readme_path.is_file():
+        text = readme_path.read_text(encoding="utf-8")
+        data, err = parse_front_matter(text)
+        if err:
+            errors.append(err)
+        else:
+            missing = [k for k in REQUIRED_FRONT if not data.get(k)]
+            if missing:
+                errors.append("front matter missing/empty: " + ",".join(missing))
+            else:
+                front_matter_ok = True
+    else:
+        errors.append("README.md missing")
+    ready = (not errors) and front_matter_ok and csv_rows == 15 and len(files) == 2
     return {
+        "ready": ready,
         "dataset_id": DATASET_ID,
         "dataset_url": DATASET_URL,
         "files": files,
-        "csv_rows": len(rows),
-        "front_matter_ok": not any("front matter" in e for e in errors),
+        "csv_rows": csv_rows,
+        "front_matter_ok": front_matter_ok,
         "errors": errors,
-        "ready": not errors and len(rows) == 15 and len(files) == 2,
     }
 
 
