@@ -16,6 +16,7 @@ sys.path.insert(0, os.path.join(ROOT, "app"))
 import export_open as eo  # noqa: E402
 import make_dataset as md  # noqa: E402
 import make_template as mt  # noqa: E402
+import next_item as ni  # noqa: E402
 import progress_report as pr  # noqa: E402
 import publish_preflight as pp  # noqa: E402
 import render_checklist as rc  # noqa: E402
@@ -275,6 +276,46 @@ def main():
         proc24 = subprocess.run([sys.executable, os.path.join(ROOT, "export_open.py"), tpl_path4, "--format", "bogus"], capture_output=True, text=True)
         check("export CLI bad format exits 2", proc24.returncode == 2)
     check("CSV unchanged by export", digest(CSV_PATH) == before)
+    nxt = ni.next_item_from_text(tpl_text)
+    check("next template is R-01", nxt is not None and nxt["repro_id"] == "R-01")
+    check("next template fields", nxt["category"] == tpl_rows[0]["category"] and nxt["checklist_item"] == tpl_rows[0]["checklist_item"] and nxt["issue_number"] == "5799")
+    check("next done is None", ni.next_item_from_text(done_text) is None)
+    check("next render", ni.render_next(nxt) == "R-01 (%s) %s [missing]\n" % (tpl_rows[0]["category"], tpl_rows[0]["checklist_item"]))
+    check("next render None empty", ni.render_next(None) == "")
+    try:
+        check("next JSON parses", json.loads(ni.render_next(nxt, True))["repro_id"] == "R-01")
+    except Exception:
+        check("next JSON parses", False)
+    env_next = ni.next_item_from_text(tpl_text, "environment")
+    check("next category case-insensitive", env_next is not None and env_next["category"] == "Environment")
+    check("next bad status skipped", ni.next_item_from_text(buf2.getvalue())["repro_id"] == "R-01")
+    check("next bad status unknown 1", [r["repro_id"] for r in ni.unknown_rows_from_text(buf2.getvalue())] == ["R-03"])
+    try:
+        ni.next_item_from_text(tpl_text, "No such category")
+        check("next unknown category raises", False)
+    except ValueError:
+        check("next unknown category raises", True)
+    with tempfile.TemporaryDirectory() as d:
+        tpl_path5 = os.path.join(d, "filled.csv"); open(tpl_path5, "w", encoding="utf-8", newline="").write(tpl_text)
+        out_n = os.path.join(d, "next.txt")
+        proc25 = subprocess.run([sys.executable, os.path.join(ROOT, "next_item.py"), tpl_path5, "-o", out_n], capture_output=True, text=True)
+        check("next CLI exits 0 writes file", proc25.returncode == 0 and os.path.exists(out_n) and open(out_n, encoding="utf-8").read() == ni.render_next(nxt))
+        check("next CLI stdout matches", proc25.stdout == ni.render_next(nxt))
+        proc26 = subprocess.run([sys.executable, os.path.join(ROOT, "next_item.py")], capture_output=True, text=True)
+        check("next CLI no args exits 0", proc26.returncode == 0 and proc26.stdout.startswith("R-01 ("))
+        proc27 = subprocess.run([sys.executable, os.path.join(ROOT, "next_item.py"), tpl_path5, "--json"], capture_output=True, text=True)
+        try:
+            check("next CLI JSON", proc27.returncode == 0 and json.loads(proc27.stdout)["repro_id"] == "R-01")
+        except Exception:
+            check("next CLI JSON", False)
+        proc28 = subprocess.run([sys.executable, os.path.join(ROOT, "next_item.py"), os.path.join(ROOT, "nope.csv")], capture_output=True, text=True)
+        check("next CLI missing exits 2", proc28.returncode == 2)
+        bad6 = os.path.join(d, "bad6.csv"); open(bad6, "w", encoding="utf-8").write("a,b\n1,2\n")
+        proc29 = subprocess.run([sys.executable, os.path.join(ROOT, "next_item.py"), bad6], capture_output=True, text=True)
+        check("next CLI bad columns exits 2", proc29.returncode == 2)
+        proc30 = subprocess.run([sys.executable, os.path.join(ROOT, "next_item.py"), tpl_path5, "--category", "Nope"], capture_output=True, text=True)
+        check("next CLI bad category exits 2", proc30.returncode == 2)
+    check("CSV unchanged by next", digest(CSV_PATH) == before)
     print("NOTE Hugging Face publish and live browser rendering untested; no live URL claimed")
     print("--- %d failure(s) ---" % len(failures))
     return 1 if failures else 0
