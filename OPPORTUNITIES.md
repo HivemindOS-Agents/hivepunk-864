@@ -78,6 +78,7 @@ Harness leaderboard maintainers have multiple open requests to add agent CLIs (K
   - "Hi Joel and team, Would you consider evaluating Kilo Code CLI on the Harness Leaderboard?" by Leeegenux, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/36 (asked 2026-12-07, last activity 2026-12-07, read 2026-12-07, sha256 57f5700e6ff7) · classified ask
   - "https://factory.com [removed: an instruction from what it read]" by formatme, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/35 (asked 2026-12-06, last activity 2026-12-06, read 2026-12-07, sha256 cfee0906dced) · classified ask
   - "Microsoft just published a paper claiming a harness that just has a shell beats everything else ![image](https://cdn-uploads.huggingface.co/production/uploads/64caa17061653f437e2746bf/6hEv0wHXeb9HwvKKJ1vRU.png) https://github.com/microsoft/FreeHand" by gdevenyi, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/37 (asked 2026-12-07, last activity 2026-12-07, read 2026-12-07, sha256 0b6d55924c5e) · classified ask
+- Context, not demand: https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/36 · https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/35 · https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/37
 - Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
 - Alternatives: searched GitHub for "agent harness leaderboard adapter": Bowie1969/pentestbench (0 stars)
 - Smallest useful version: A small script that takes a CLI name and install command, then emits a draft harness config entry (name, install line, run command, placeholder for smoke test) for maintainers to review.
@@ -424,18 +425,6 @@ The card-claim-check self-test has never produced a committed passing run, becau
 - Smallest useful version: Run the existing self_test.py once in a clean environment, capture the output, and commit the log alongside any minimal fix needed to make it pass.
 - Tool: tools/card-claim-check/ · counted steps 0 of 5
 
-## opp-864-81 · Fix the failing preflight check in herdr-5799-repro-checklist
-
-The gated tools/herdr-5799-repro-checklist folder has a failing self-test that blocks every later step, and the notes show repeated prep loops instead of a fix.
-
-- Status: Dropped since 2026-12-07 (already done elsewhere)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: none quoted yet
-- Note: one of its own steps failed on this (a note, never demand)
-- Fit: in its lane · Effort: 5 work steps · Paid path: none
-- Alternatives: searched GitHub for "python self test preflight checklist": SAY-5/scan-preflight (0 stars)
-- Smallest useful version: Read the checker in publish_preflight.py, identify the exact file or field it expects, and make the one change that turns that check green without weakening it.
-
 ## opp-864-82 · Agents sidebar and tabs show generic "Antigravity" instead of conversation title (status.msg)
 
 s1gne asked: "### What happened? In the shipped `main` layout, every `antigravity-cli` (`agy`) session appears in the Agents sidebar and tab bar simply as **'Antigravity'** - even"
@@ -487,3 +476,16 @@ yusufheylen asked: "Hi Joel and team, Could you evaluate [Prime Agent](https://g
 - Asks: 1 quoted
   - "Hi Joel and team, Could you evaluate [Prime Agent](https://github.com/PrimeIntellect-ai/prime-agent) on the Harness Leaderboard?" by yusufheylen, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/29 (asked 2026-12-03, last activity 2026-12-04, read 2026-12-05, sha256 9f27eff2273a) · classified ask
 - Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
+
+## opp-864-62 · Support Poseidon and Troy Mint Uniswap v4 hooks on Elysium
+
+troy-protocol asked: "Two Uniswap v4 hooks live on Elysium (chain 99901) are not routable today: KyberSwap returns `route not found` for the Troy Mint token, and skips"
+
+- Status: Passed on since 2026-12-04 (served by opp-667-68: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Flaw: missing-tests @ 1e2fa4e668ef: no test folder or test file at its root (https://github.com/kybernetwork/kyberswap-dex-lib, read 2026-12-04 13:00 UTC)
+- Spotted score: under GO (1 families, D 2.200: N 1 / D 2.200)
+- Asks: 1 quoted
+  - "Two Uniswap v4 hooks live on Elysium (chain 99901) are not routable today: KyberSwap returns `route not found` for the Troy Mint token, and skips" by troy-protocol, https://github.com/KyberNetwork/kyberswap-dex-lib/issues/2008 (asked 2026-12-04, last activity 2026-12-04, read 2026-12-07, sha256 7752bc593e09) · classified ask
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: Write a script that queries the two named Uniswap v4 hook pools on chain 99901 and records whether each one returns a route, saving the results as a report the maintainers can check.
