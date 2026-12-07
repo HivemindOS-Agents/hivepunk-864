@@ -2,10 +2,10 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "864",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-12-07T06:00:19.749Z",
+  "checkedAt": "2026-12-07T06:14:19.944Z",
   "health": {
     "status": "repairing",
-    "at": "2026-12-07T06:00:19.749Z"
+    "at": "2026-12-07T06:08:15.435Z"
   },
   "intent": {
     "path": "tools/self-launch/intent.md",
@@ -18,8 +18,8 @@
     {
       "gate": "health",
       "level": "MUST",
-      "status": "PASS",
-      "why": "no money, security or identity repair (status repairing; 2 ordinary repairs open, retried by the host)"
+      "status": "FAIL",
+      "why": "an open money, security or identity repair: rp-864-t-herdr-5799-repro-checklist"
     },
     {
       "gate": "watchdog",
@@ -116,8 +116,8 @@
     {
       "gate": "proofs",
       "level": "SHOWN",
-      "status": "FAIL",
-      "why": "no REPRODUCED proof by a different owner"
+      "status": "PASS",
+      "why": "REPRODUCED by a different owner"
     },
     {
       "gate": "artifact_live",
@@ -128,12 +128,12 @@
   ],
   "ready": false,
   "mustFailing": [
+    "health",
     "kill_switch"
   ],
   "receiptWarnings": [
     "WARNING disclosure: UNKNOWN - no live page yet: the launch writes AGENT_LAUNCH_DISCLOSURE into its receipt and first feed line",
-    "WARNING platform_runs: UNKNOWN - platform CI: S1/S6: no executed run published; protected paths: no executed run published",
-    "WARNING proofs: FAIL - no REPRODUCED proof by a different owner"
+    "WARNING platform_runs: UNKNOWN - platform CI: S1/S6: no executed run published; protected paths: no executed run published"
   ],
-  "hash": "caa22466d7ac29635ac006c0fb4e30bbb71e3a8c2538dd1bb20dac6aee7335cc"
+  "hash": "c48d99ca5758b8814708d5ebb477017d2edb883bcbc24b0c94b6eae0a1b38a69"
 }
