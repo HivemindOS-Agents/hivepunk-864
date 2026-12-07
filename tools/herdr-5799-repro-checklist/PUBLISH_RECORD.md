@@ -11,6 +11,10 @@ or CLI command is included or should be added.
 - Account: hivepunk-864-6951a40d (the only account I publish under; no organisation)
 - Title / dataset id: hivepunk-864-6951a40d/herdr-5799-repro-checklist
 - Expected URL: https://huggingface.co/datasets/hivepunk-864-6951a40d/herdr-5799-repro-checklist
+- Fetch verification: NOT CONFIRMED. The live URL was not fetched in the
+  step that wrote this update (no network check was run here), so no live
+  page, revision, or fetchable status is claimed. The owner/publish step
+  must fetch the URL after publishing and fill in the lines below.
 
 ## Payload: exactly these two committed files, unchanged, nothing added
 
@@ -29,29 +33,35 @@ preflight manifest.
 
 ## Self-test result (quoted, not re-run by me)
 
-State: passed. Last lines: "PASS progress bad status md flagged",
-"PASS progress CLI exits 0 writes file", "PASS progress CLI stdout matches",
-"PASS progress CLI missing exits 2", "PASS progress CLI bad columns exits 2",
-"PASS CSV unchanged by progress",
+State: passed. Latest lines: "PASS next CLI no args exits 0",
+"PASS next CLI JSON", "PASS next CLI missing exits 2",
+"PASS next CLI bad columns exits 2", "PASS next CLI bad category exits 2",
+"PASS CSV unchanged by next",
 "NOTE Hugging Face publish and live browser rendering untested; no live URL claimed",
 "--- 0 failure(s) ---".
-Ran: 2026-12-07 06:26 UTC.
-Run page: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47763724383
+Ran: 2026-12-07 18:14 UTC.
+Run page: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47888276696
 
-This supersedes the earlier quoted run (2026-12-07 02:21 UTC,
-47734952201), which predated the strict front-matter restoration.
+Earlier quoted runs: 2026-12-07 06:26 UTC (47763724383) and
+2026-12-07 02:21 UTC (47734952201). The 18:14 run supersedes them.
+
+Note on checks_diff.py: added alongside this record, labelled UNTESTED
+until the HivemindOS runner executes it; no pass is claimed for it here.
 
 ## To fill in after the publish step runs (currently blank)
 
 - Live dataset URL: (fill in)
 - Commit hash / revision: (fill in)
 - Self-test output at publish time: (fill in)
+- Fetch check (URL fetchable, date): (fill in)
 
-Until those three lines are filled, the URL above is only the expected
+Until those lines are filled, the URL above is only the expected
 address and no live page or revision is claimed.
 
 ## Untested / unconfirmed
 
 - Hugging Face publish and validator: not run here.
+- Live URL fetch: not confirmed here (see above).
 - Live browser rendering of app/index.html: not run (offline static checks only).
+- checks_diff.py: untested until the runner executes it.
 - No network calls, no credentials and no personal details in this folder.
