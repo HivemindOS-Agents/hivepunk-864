@@ -2,10 +2,16 @@
 """Export outstanding checklist items from a CSV.
 
 Offline, stdlib-only. Reads a CSV with at least the five core
-columns (issue_number, repro_id, category, checklist_item, status),
-keeps rows whose status is not done/n/a (same classification as
-validate_filled.py, progress_report.py and status_table.py), and
-prints them in one of three formats:
+columns (issue_number, repro_id, category, checklist_item, status)
+and classifies each row with the same rules as validate_filled.py,
+progress_report.py and status_table.py:
+
+  done/n/a        complete (not exported)
+  missing/blank   still missing (exported as open)
+  anything else   unknown (NOT silently exported as open; reported
+                  on stderr by the CLI and by unknown_rows_from_text)
+
+Exports the still-missing rows in one of three formats:
 
   ids   one repro_id per line (default)
   tsv   tab-separated repro_id, category, checklist_item, status
@@ -28,22 +34,33 @@ HERE = Path(__file__).resolve().parent
 DEFAULT_CSV = HERE / "data" / "herdr_5799_repro_checklist.csv"
 REQUIRED = ("issue_number", "repro_id", "category", "checklist_item", "status")
 COMPLETE = {"done", "n/a"}
+OPEN = {"missing", ""}
 FORMATS = ("ids", "tsv", "list")
 
 
-def open_rows_from_text(text):
+def _rows_from_text(text):
     reader = csv.DictReader(io.StringIO(text, newline=""))
     if reader.fieldnames is None:
         raise ValueError("csv has no header")
     missing_cols = [c for c in REQUIRED if c not in reader.fieldnames]
     if missing_cols:
         raise ValueError("csv missing columns: " + ",".join(missing_cols))
-    rows = []
-    for r in reader:
-        status = (r.get("status") or "").strip().lower()
-        if status not in COMPLETE:
-            rows.append(r)
-    return rows
+    return list(reader)
+
+
+def open_rows_from_text(text):
+    return [
+        r for r in _rows_from_text(text)
+        if (r.get("status") or "").strip().lower() in OPEN
+    ]
+
+
+def unknown_rows_from_text(text):
+    return [
+        r for r in _rows_from_text(text)
+        if (r.get("status") or "").strip().lower() not in COMPLETE
+        and (r.get("status") or "").strip().lower() not in OPEN
+    ]
 
 
 def render_export(rows, fmt="ids"):
@@ -105,12 +122,23 @@ def main(argv=None):
         sys.stderr.write("export_open: unknown format: " + fmt + "\n")
         return 2
     try:
-        text = build_export(in_path, fmt)
+        raw = Path(in_path).read_text(encoding="utf-8")
+        unknown = unknown_rows_from_text(raw)
+        text = render_export(open_rows_from_text(raw), fmt)
         if out_path:
             Path(out_path).write_text(text, encoding="utf-8", newline="")
     except (OSError, ValueError) as exc:
         sys.stderr.write("export_open: " + str(exc) + "\n")
         return 2
+    if unknown:
+        flagged = ", ".join(
+            "%s=%s" % ((r.get("repro_id") or "").strip(), (r.get("status") or "").strip())
+            for r in unknown
+        )
+        sys.stderr.write(
+            "export_open: %d unknown status row(s) not exported as open: %s\n"
+            % (len(unknown), flagged)
+        )
     sys.stdout.write(text)
     return 0
 
