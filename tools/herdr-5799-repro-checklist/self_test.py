@@ -1,14 +1,5 @@
 #!/usr/bin/env python3
-"""Offline self-test for herdr-5799-repro-checklist.
-
-Runs this folder's own generator and renderer on the committed CSV and
-synthetic temp files, compares output with expectations. No network.
-Exits 0 only when every check passes.
-
-Viewer note: app/index.html is checked offline only (static content plus
-simulating its CSV-to-rows logic on the committed CSV). Live browser
-rendering was not run and is marked untested.
-"""
+"""Offline self-test for herdr-5799-repro-checklist. No network."""
 import csv
 import hashlib
 import io
@@ -24,6 +15,7 @@ sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, "app"))
 import make_dataset as md  # noqa: E402
 import make_template as mt  # noqa: E402
+import progress_report as pr  # noqa: E402
 import publish_preflight as pp  # noqa: E402
 import render_checklist as rc  # noqa: E402
 import summarize_checklist as sc  # noqa: E402
@@ -54,169 +46,117 @@ def main():
     rows = md.rows()
     check("generator has 15 rows", len(rows) == 15)
     check("generator ids in order", [r["repro_id"] for r in rows] == EXPECTED_IDS)
-    check("generator output header",
-          md.render_csv().splitlines()[0].startswith("issue_number,"))
-
+    check("generator output header", md.render_csv().splitlines()[0].startswith("issue_number,"))
     before = digest(CSV_PATH)
     text = rc.render(rc.load_rows())
-    after = digest(CSV_PATH)
-    check("CSV unchanged by rendering", before == after)
-    check("committed CSV matches generator bytes",
-          open(CSV_PATH, "rb").read() == md.render_csv().encode("utf-8"))
-
+    check("CSV unchanged by rendering", digest(CSV_PATH) == before)
+    check("committed CSV matches generator bytes", open(CSV_PATH, "rb").read() == md.render_csv().encode("utf-8"))
     lines = text.splitlines()
     items = [ln for ln in lines if ln.startswith("- [")]
     check("task-list has 15 items", len(items) == 15)
     parsed = [LINE_RE.match(ln) for ln in items]
-    check("every item is a valid '- [ ] R-NN (Cat) text' line",
-          all(parsed))
+    check("every item valid", all(parsed))
     if all(parsed):
-        check("item ids R-01..R-15 in order",
-              [m.group(1) for m in parsed] == EXPECTED_IDS)
-        check("item categories match CSV",
-              [m.group(2) for m in parsed] == [r["category"] for r in rows])
-        check("item text matches CSV checklist_item",
-              [m.group(3) for m in parsed] ==
-              [r["checklist_item"] for r in rows])
+        check("item ids in order", [m.group(1) for m in parsed] == EXPECTED_IDS)
+        check("item categories match CSV", [m.group(2) for m in parsed] == [r["category"] for r in rows])
+        check("item text matches CSV", [m.group(3) for m in parsed] == [r["checklist_item"] for r in rows])
     check("no checked boxes", "- [x]" not in text)
     check("no triple-backtick fences", ("`" * 3) not in text)
     check("header names issue 5799", "5799" in text.splitlines()[0])
-    check("header cites the issue url",
-          "https://github.com/herdrdev/herdr/issues/5799" in text)
-
+    check("header cites issue url", "https://github.com/herdrdev/herdr/issues/5799" in text)
     with tempfile.TemporaryDirectory() as d:
         out = os.path.join(d, "checklist.md")
-        proc = subprocess.run([sys.executable, RENDER, out],
-                              capture_output=True, text=True)
+        proc = subprocess.run([sys.executable, RENDER, out], capture_output=True, text=True)
         check("render CLI exits 0", proc.returncode == 0)
-        check("render CLI stdout matches render()", proc.stdout == text)
-        check("render CLI wrote the file",
-              os.path.exists(out) and open(out, encoding="utf-8").read() == text)
-        proc2 = subprocess.run([sys.executable, RENDER],
-                               capture_output=True, text=True)
-        check("render CLI without args exits 0", proc2.returncode == 0)
-        check("render CLI without args prints list",
-              proc2.stdout == text)
-
-    check("CSV still unchanged after CLI runs", digest(CSV_PATH) == before)
-
+        check("render CLI stdout matches", proc.stdout == text)
+        check("render CLI wrote file", os.path.exists(out) and open(out, encoding="utf-8").read() == text)
+        proc2 = subprocess.run([sys.executable, RENDER], capture_output=True, text=True)
+        check("render CLI no args exits 0", proc2.returncode == 0)
+        check("render CLI no args prints list", proc2.stdout == text)
+    check("CSV unchanged after CLI", digest(CSV_PATH) == before)
     with open(CSV_PATH, encoding="utf-8", newline="") as fh:
         committed = list(csv.DictReader(fh))
-    check("committed CSV still 15 rows", len(committed) == 15)
-    check("committed CSV equals generator rows", committed == rows)
-
+    check("committed CSV 15 rows equals generator", len(committed) == 15 and committed == rows)
     app_json = os.path.join(ROOT, "app", "app.json")
-    check("app/app.json still parses",
-          isinstance(json.loads(open(app_json, encoding="utf-8").read()), dict))
-
-    check("viewer app/index.html exists", os.path.isfile(INDEX_PATH))
-    html = ""
-    if os.path.isfile(INDEX_PATH):
-        html = open(INDEX_PATH, encoding="utf-8").read()
-    check("viewer reads committed CSV path", "../data/herdr_5799_repro_checklist.csv" in html)
-    check("viewer also tries fallback CSV path", "data/herdr_5799_repro_checklist.csv" in html)
+    check("app.json parses", isinstance(json.loads(open(app_json, encoding="utf-8").read()), dict))
+    check("viewer exists", os.path.isfile(INDEX_PATH))
+    html = open(INDEX_PATH, encoding="utf-8").read() if os.path.isfile(INDEX_PATH) else ""
+    check("viewer reads committed CSV", "../data/herdr_5799_repro_checklist.csv" in html)
+    check("viewer fallback CSV", "data/herdr_5799_repro_checklist.csv" in html)
     check("viewer uses fetch", "fetch(CSV_URLS" in html)
-    check("viewer has tbody target", "getElementById('tbody')" in html and 'id="tbody"' in html)
-    check("viewer has table target", 'id="tbl"' in html)
-    check("viewer renders repro_id column", "'repro_id'" in html)
-    check("viewer renders category column", "'category'" in html)
-    check("viewer renders checklist_item column", "'checklist_item'" in html)
-    check("viewer renders status column", "'status'" in html)
+    check("viewer tbody", "getElementById('tbody')" in html and 'id="tbody"' in html)
+    check("viewer table", 'id="tbl"' in html)
+    for col in ("repro_id", "category", "checklist_item", "status"):
+        check("viewer renders " + col, ("'%s'" % col) in html)
     check("viewer expects R-01..R-15", "R-01..R-15" in html)
     check("viewer expects 15 rows", "=== 15" in html)
-    check("viewer has noscript fallback naming CSV", "<noscript>" in html and "data/herdr_5799_repro_checklist.csv" in html)
-    check("viewer parses CSV header generically", "header.forEach" in html)
-    with open(CSV_PATH, encoding="utf-8", newline="") as fh:
-        viewer_header = fh.readline().strip().split(",")
-    viewer_rows = committed
-    check("viewer header has repro_id", "repro_id" in viewer_header)
-    check("viewer header has checklist_item", "checklist_item" in viewer_header)
-    check("viewer would list 15 rows", len(viewer_rows) == 15)
-    check("viewer rows ids R-01..R-15 in order", [r["repro_id"] for r in viewer_rows] == EXPECTED_IDS)
-    check("viewer rows all have checklist_item", all(bool(r["checklist_item"].strip()) for r in viewer_rows))
-    check("viewer rows checklist_items match generator", [r["checklist_item"] for r in viewer_rows] == [r["checklist_item"] for r in rows])
-    check("viewer rows categories match generator", [r["category"] for r in viewer_rows] == [r["category"] for r in rows])
-    check("viewer rows all status present", all(bool(r["status"].strip()) for r in viewer_rows))
-    check("viewer rows all issue 5799", all(r["issue_number"] == "5799" for r in viewer_rows))
-    check("viewer is not hard-coding row ids in HTML", "R-01" not in html or "R-01..R-15" in html)
-    print("NOTE live browser rendering of app/index.html untested (offline static check only)")
-    check("CSV unchanged by viewer checks", digest(CSV_PATH) == before)
-
+    check("viewer noscript", "<noscript>" in html and "data/herdr_5799_repro_checklist.csv" in html)
+    check("viewer header generic", "header.forEach" in html)
+    check("viewer rows 15 ids order", [r["repro_id"] for r in committed] == EXPECTED_IDS)
+    check("viewer rows items match", [r["checklist_item"] for r in committed] == [r["checklist_item"] for r in rows])
+    check("viewer rows cats match", [r["category"] for r in committed] == [r["category"] for r in rows])
+    check("viewer rows status present", all(bool(r["status"].strip()) for r in committed))
+    check("viewer rows issue 5799", all(r["issue_number"] == "5799" for r in committed))
+    print("NOTE live browser rendering untested (offline static check only)")
+    check("CSV unchanged by viewer", digest(CSV_PATH) == before)
     man = pp.manifest()
     check("preflight ready", man["ready"] is True)
-    check("preflight dataset id",
-          man["dataset_id"] == "hivepunk-864-6951a40d/herdr-5799-repro-checklist")
-    check("preflight dataset url",
-          man["dataset_url"] == "https://huggingface.co/datasets/hivepunk-864-6951a40d/herdr-5799-repro-checklist")
-    check("preflight lists exactly CSV and README",
-          [f["path"] for f in man["files"]] == [pp.CSV_REL, pp.README_REL])
+    check("preflight dataset id", man["dataset_id"] == "hivepunk-864-6951a40d/herdr-5799-repro-checklist")
+    check("preflight dataset url", man["dataset_url"] == "https://huggingface.co/datasets/hivepunk-864-6951a40d/herdr-5799-repro-checklist")
+    check("preflight exactly CSV+README", [f["path"] for f in man["files"]] == [pp.CSV_REL, pp.README_REL])
     if len(man["files"]) == 2:
-        check("preflight CSV hash matches file",
-              man["files"][0]["sha256"] == digest(CSV_PATH))
-        check("preflight README hash matches file",
-              man["files"][1]["sha256"] == digest(README_PATH))
-        check("preflight CSV size matches file",
-              man["files"][0]["bytes"] == os.path.getsize(CSV_PATH))
+        check("preflight CSV hash", man["files"][0]["sha256"] == digest(CSV_PATH))
+        check("preflight README hash", man["files"][1]["sha256"] == digest(README_PATH))
+        check("preflight CSV size", man["files"][0]["bytes"] == os.path.getsize(CSV_PATH))
     check("preflight csv_rows 15", man["csv_rows"] == 15)
     check("preflight front matter ok", man["front_matter_ok"] is True)
     check("preflight no errors", man["errors"] == [])
-    proc3 = subprocess.run([sys.executable, os.path.join(ROOT, "publish_preflight.py")],
-                           capture_output=True, text=True)
+    proc3 = subprocess.run([sys.executable, os.path.join(ROOT, "publish_preflight.py")], capture_output=True, text=True)
     check("preflight CLI exits 0", proc3.returncode == 0)
     try:
-        cli_man = json.loads(proc3.stdout)
-        check("preflight CLI JSON ready", cli_man["ready"] is True)
+        check("preflight CLI JSON ready", json.loads(proc3.stdout)["ready"] is True)
     except Exception:
-        check("preflight CLI JSON parses and ready", False)
+        check("preflight CLI JSON parses", False)
     check("CSV unchanged by preflight", digest(CSV_PATH) == before)
-
     summ = sc.summarize(CSV_PATH)
-    check("summary total_rows 15", summ["total_rows"] == 15)
-    check("summary ids R-01..R-15", summ["ids"] == EXPECTED_IDS)
+    check("summary total 15", summ["total_rows"] == 15)
+    check("summary ids", summ["ids"] == EXPECTED_IDS)
     check("summary ids_in_order", summ["ids_in_order"] is True)
-    check("summary issues 5799 only", summ["issues"] == {"5799": 15})
-    check("summary by_category counts",
-          summ["by_category"] == {"Close-out": 1, "Environment": 4, "Evidence": 3, "Reproduction attempt": 4, "Work in progress": 3})
-    check("summary by_status missing 15", summ["by_status"] == {"missing": 15})
+    check("summary issues", summ["issues"] == {"5799": 15})
+    check("summary by_category", summ["by_category"] == {"Close-out": 1, "Environment": 4, "Evidence": 3, "Reproduction attempt": 4, "Work in progress": 3})
+    check("summary by_status", summ["by_status"] == {"missing": 15})
     check("summary all_items_nonempty", summ["all_items_nonempty"] is True)
-    proc4 = subprocess.run([sys.executable, os.path.join(ROOT, "summarize_checklist.py")],
-                           capture_output=True, text=True)
+    proc4 = subprocess.run([sys.executable, os.path.join(ROOT, "summarize_checklist.py")], capture_output=True, text=True)
     check("summary CLI exits 0", proc4.returncode == 0)
     try:
-        cli_summ = json.loads(proc4.stdout)
-        check("summary CLI JSON total 15", cli_summ["total_rows"] == 15)
-        check("summary CLI JSON categories", cli_summ["by_category"]["Environment"] == 4)
+        cs = json.loads(proc4.stdout)
+        check("summary CLI JSON total 15", cs["total_rows"] == 15)
+        check("summary CLI JSON categories", cs["by_category"]["Environment"] == 4)
     except Exception:
         check("summary CLI JSON parses", False)
-    proc5 = subprocess.run([sys.executable, os.path.join(ROOT, "summarize_checklist.py"), os.path.join(ROOT, "nope.csv")],
-                           capture_output=True, text=True)
-    check("summary CLI missing file exits 2", proc5.returncode == 2)
+    proc5 = subprocess.run([sys.executable, os.path.join(ROOT, "summarize_checklist.py"), os.path.join(ROOT, "nope.csv")], capture_output=True, text=True)
+    check("summary CLI missing exits 2", proc5.returncode == 2)
     with tempfile.TemporaryDirectory() as d:
         bad = os.path.join(d, "bad.csv")
         open(bad, "w", encoding="utf-8").write("a,b\n1,2\n")
-        proc6 = subprocess.run([sys.executable, os.path.join(ROOT, "summarize_checklist.py"), bad],
-                               capture_output=True, text=True)
+        proc6 = subprocess.run([sys.executable, os.path.join(ROOT, "summarize_checklist.py"), bad], capture_output=True, text=True)
         check("summary CLI bad columns exits 2", proc6.returncode == 2)
-    check("CSV unchanged by summary checks", digest(CSV_PATH) == before)
-
-    # --- Template maker + validator checks (offline) ---
+    check("CSV unchanged by summary", digest(CSV_PATH) == before)
     tpl_text = mt.render_template(CSV_PATH)
     tpl_rows = list(csv.DictReader(io.StringIO(tpl_text, newline="")))
-    check("template has 15 rows", len(tpl_rows) == 15)
-    check("template ids R-01..R-15 in order", [r["repro_id"] for r in tpl_rows] == EXPECTED_IDS)
-    check("template statuses all blank", all(r["status"] == "" for r in tpl_rows))
-    check("template categories copied", [r["category"] for r in tpl_rows] == [r["category"] for r in committed])
-    check("template checklist_items copied", [r["checklist_item"] for r in tpl_rows] == [r["checklist_item"] for r in committed])
-    check("template keeps core columns", all(c in tpl_text.splitlines()[0] for c in mt.REQUIRED))
+    check("template 15 rows", len(tpl_rows) == 15)
+    check("template ids order", [r["repro_id"] for r in tpl_rows] == EXPECTED_IDS)
+    check("template statuses blank", all(r["status"] == "" for r in tpl_rows))
+    check("template cats copied", [r["category"] for r in tpl_rows] == [r["category"] for r in committed])
+    check("template items copied", [r["checklist_item"] for r in tpl_rows] == [r["checklist_item"] for r in committed])
+    check("template core columns", all(c in tpl_text.splitlines()[0] for c in mt.REQUIRED))
     rep_blank = vf.validate_text(tpl_text)
-    check("validate template reports 15 still missing", rep_blank["still_missing_count"] == 15 and rep_blank["still_missing"] == EXPECTED_IDS)
+    check("validate template 15 missing", rep_blank["still_missing_count"] == 15 and rep_blank["still_missing"] == EXPECTED_IDS)
     check("validate template not ok", rep_blank["ok"] is False)
     done_rows = [dict(r, status="done") for r in tpl_rows]
     buf = io.StringIO(newline="")
     w = csv.DictWriter(buf, fieldnames=list(tpl_rows[0].keys()), lineterminator="\n")
-    w.writeheader()
-    w.writerows(done_rows)
-    done_text = buf.getvalue()
+    w.writeheader(); w.writerows(done_rows); done_text = buf.getvalue()
     rep_done = vf.validate_text(done_text)
     check("validate all-done ok", rep_done["ok"] is True and rep_done["still_missing_count"] == 0)
     with tempfile.TemporaryDirectory() as d:
@@ -225,26 +165,56 @@ def main():
         proc7 = subprocess.run([sys.executable, os.path.join(ROOT, "validate_filled.py"), tpl_path], capture_output=True, text=True)
         check("validate CLI template exits 1", proc7.returncode == 1)
         try:
-            check("validate CLI template JSON 15 missing", json.loads(proc7.stdout)["still_missing_count"] == 15)
+            check("validate CLI JSON 15 missing", json.loads(proc7.stdout)["still_missing_count"] == 15)
         except Exception:
-            check("validate CLI template JSON parses", False)
+            check("validate CLI JSON parses", False)
         done_path = os.path.join(d, "done.csv")
         open(done_path, "w", encoding="utf-8", newline="").write(done_text)
         proc8 = subprocess.run([sys.executable, os.path.join(ROOT, "validate_filled.py"), done_path], capture_output=True, text=True)
         check("validate CLI all-done exits 0", proc8.returncode == 0)
         proc9 = subprocess.run([sys.executable, os.path.join(ROOT, "make_template.py"), "-o", os.path.join(d, "out.csv")], capture_output=True, text=True)
-        check("template CLI exits 0 and writes file", proc9.returncode == 0 and open(os.path.join(d, "out.csv"), encoding="utf-8").read() == tpl_text)
+        check("template CLI exits 0 writes file", proc9.returncode == 0 and open(os.path.join(d, "out.csv"), encoding="utf-8").read() == tpl_text)
         proc10 = subprocess.run([sys.executable, os.path.join(ROOT, "make_template.py"), os.path.join(ROOT, "nope.csv")], capture_output=True, text=True)
-        check("template CLI missing file exits 2", proc10.returncode == 2)
-        bad2 = os.path.join(d, "bad2.csv")
-        open(bad2, "w", encoding="utf-8").write("a,b\n1,2\n")
+        check("template CLI missing exits 2", proc10.returncode == 2)
+        bad2 = os.path.join(d, "bad2.csv"); open(bad2, "w", encoding="utf-8").write("a,b\n1,2\n")
         proc11 = subprocess.run([sys.executable, os.path.join(ROOT, "make_template.py"), bad2], capture_output=True, text=True)
         check("template CLI bad columns exits 2", proc11.returncode == 2)
         proc12 = subprocess.run([sys.executable, os.path.join(ROOT, "validate_filled.py"), os.path.join(ROOT, "nope.csv")], capture_output=True, text=True)
-        check("validate CLI missing file exits 2", proc12.returncode == 2)
-    check("CSV unchanged by template checks", digest(CSV_PATH) == before)
+        check("validate CLI missing exits 2", proc12.returncode == 2)
+    check("CSV unchanged by template", digest(CSV_PATH) == before)
+    # Progress report checks
+    rep_p = pr.report_from_text(tpl_text)
+    md_p = pr.render_report(rep_p)
+    check("progress template total 15", rep_p["total_rows"] == 15)
+    check("progress template still_missing 15", rep_p["still_missing_count"] == 15)
+    check("progress template complete 0", rep_p["complete_count"] == 0)
+    check("progress template lists all ids", [e["repro_id"] for e in rep_p["still_missing"]] == EXPECTED_IDS)
+    check("progress md has heading", "# herdr #5799 repro checklist" in md_p)
+    check("progress md lists R-07 unchecked", "- [ ] R-07" in md_p)
+    check("progress md counts", "Still missing: 15" in md_p and "Complete (done/n/a): 0" in md_p)
+    check("progress md no triple backticks", ("`" * 3) not in md_p)
+    rep_pd = pr.report_from_text(done_text)
+    md_pd = pr.render_report(rep_pd)
+    check("progress all-done complete 15", rep_pd["complete_count"] == 15 and rep_pd["still_missing_count"] == 0)
+    check("progress all-done md checked", "- [x] R-15" in md_pd and "None." in md_pd)
+    bad_rows = [dict(r) for r in tpl_rows]; bad_rows[2]["status"] = "in-progress"
+    buf2 = io.StringIO(newline=""); w2 = csv.DictWriter(buf2, fieldnames=list(tpl_rows[0].keys()), lineterminator="\n"); w2.writeheader(); w2.writerows(bad_rows)
+    rep_pb = pr.report_from_text(buf2.getvalue())
+    check("progress bad status unknown 1", rep_pb["unknown_count"] == 1 and rep_pb["unknown"][0]["repro_id"] == "R-03")
+    check("progress bad status md flagged", "R-03: in-progress" in pr.render_report(rep_pb))
+    with tempfile.TemporaryDirectory() as d:
+        tpl_path2 = os.path.join(d, "filled.csv"); open(tpl_path2, "w", encoding="utf-8", newline="").write(tpl_text)
+        out_md = os.path.join(d, "report.md")
+        proc13 = subprocess.run([sys.executable, os.path.join(ROOT, "progress_report.py"), tpl_path2, "-o", out_md], capture_output=True, text=True)
+        check("progress CLI exits 0 writes file", proc13.returncode == 0 and os.path.exists(out_md) and open(out_md, encoding="utf-8").read() == md_p)
+        check("progress CLI stdout matches", proc13.stdout == md_p)
+        proc14 = subprocess.run([sys.executable, os.path.join(ROOT, "progress_report.py"), os.path.join(ROOT, "nope.csv")], capture_output=True, text=True)
+        check("progress CLI missing exits 2", proc14.returncode == 2)
+        bad3 = os.path.join(d, "bad3.csv"); open(bad3, "w", encoding="utf-8").write("a,b\n1,2\n")
+        proc15 = subprocess.run([sys.executable, os.path.join(ROOT, "progress_report.py"), bad3], capture_output=True, text=True)
+        check("progress CLI bad columns exits 2", proc15.returncode == 2)
+    check("CSV unchanged by progress", digest(CSV_PATH) == before)
     print("NOTE Hugging Face publish and live browser rendering untested; no live URL claimed")
-
     print("--- %d failure(s) ---" % len(failures))
     return 1 if failures else 0
 
