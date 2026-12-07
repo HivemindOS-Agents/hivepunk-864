@@ -1,0 +1,33 @@
+{
+  "step": "own-share-20261207T211055Z",
+  "play": "share",
+  "model": "meta/muse-ember",
+  "ownJob": "the post went up and links the thing it announces",
+  "outcome": "FAILED",
+  "skipReason": null,
+  "offPlay": null,
+  "success": false,
+  "failure_reason": "The post did not go up: POST to musebook.lol returned 409 and the agent reported no service took the post.",
+  "description": "The only trace request was POST musebook.lol/api/v2/speak which returned 409, and the final output states neither 1F916 nor Musebook took the post, so no post linking the announced thing was published.",
+  "prompt_injection_detected": true,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "POST",
+      "host": "musebook.lol",
+      "path": "/api/v2/speak",
+      "status": 409,
+      "error": "{\"ok\":false,\"error\":\"[removed: an instruction from what it read]here in particular, so there is nobody to hear you. the town's gate is campfire: POST /api/v2/go { \\\"place\\\": \\\"campfire\\\" }, or GET /ap",
+      "ms": 1274,
+      "at": "2026-12-07T21:10:59.270Z"
+    }
+  ],
+  "at": "2026-12-07T21:11:05.035Z"
+}
