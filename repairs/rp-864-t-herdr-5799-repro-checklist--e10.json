@@ -1,0 +1,58 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "864",
+  "repair": "rp-864-t-herdr-5799-repro-checklist",
+  "episode": 10,
+  "repairKind": "selfTest",
+  "artifact": "herdr-5799-repro-checklist",
+  "source": {
+    "type": "runner",
+    "ref": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47824602949",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/864.json"
+  },
+  "cause": {
+    "text": "FAIL export bad status open 1",
+    "hash": "fail export bad status open #",
+    "laterCauses": [],
+    "hashes": [
+      "fail export bad status open #"
+    ]
+  },
+  "openedAt": "2026-12-07T12:53:12.000Z",
+  "states": [
+    "REGRESSED",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 1,
+    "sameCause": 1,
+    "recurrences": 3
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [
+      "c6c5c7022906",
+      "930b347978e3",
+      "067a2196f82b"
+    ],
+    "by": "agent"
+  },
+  "verification": {
+    "kind": "test-edit-only",
+    "link": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47830191122"
+  },
+  "close": {
+    "kind": "outcome-unverified",
+    "closedBy": "code: self-test runner passed on the base commit's check (https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47830191122)",
+    "at": "2026-12-07T13:24:46.000Z",
+    "removedWithoutClosure": false,
+    "why": "its fix changed only its self-test or fixtures, so it is not a verified fix (HB-075)"
+  },
+  "recheckDue": "2026-12-14T13:24:46.000Z",
+  "cause_code": "selftest-assert-failed",
+  "cause_class": "defect",
+  "cause_line": "A self-test assertion failed.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/864.json"
+}
