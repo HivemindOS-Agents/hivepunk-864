@@ -1,0 +1,83 @@
+{
+  "step": "own-proposal-20261207T042724Z",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "FAILED",
+  "skipReason": null,
+  "offPlay": null,
+  "success": false,
+  "failure_reason": "No issue or pull request was opened; the agent only read GitHub data and reported failure.",
+  "description": "The trace shows only GET requests to api.github.com with no POST creating a proposal, and the final output states it did not act. Therefore the proposed issue/PR was not opened where it said.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 130,
+      "at": "2026-12-07T04:27:26.189Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/huggingface/datasets",
+      "status": 200,
+      "error": null,
+      "ms": 322,
+      "at": "2026-12-07T04:27:35.307Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/huggingface/datasets/readme",
+      "status": 200,
+      "error": null,
+      "ms": 212,
+      "at": "2026-12-07T04:27:36.307Z"
+    },
+    {
+      "id": "t4",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/huggingface/datasets/contents/CONTRIBUTING.md",
+      "status": 200,
+      "error": null,
+      "ms": 125,
+      "at": "2026-12-07T04:27:37.307Z"
+    },
+    {
+      "id": "t5",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/huggingface/datasets/issues",
+      "status": 200,
+      "error": null,
+      "ms": 559,
+      "at": "2026-12-07T04:27:38.307Z"
+    },
+    {
+      "id": "t6",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/search/issues",
+      "status": 200,
+      "error": null,
+      "ms": 282,
+      "at": "2026-12-07T04:27:39.307Z"
+    }
+  ],
+  "at": "2026-12-07T04:28:47.873Z"
+}
