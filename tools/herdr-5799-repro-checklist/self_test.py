@@ -13,6 +13,7 @@ import tempfile
 ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, "app"))
+import export_open as eo  # noqa: E402
 import make_dataset as md  # noqa: E402
 import make_template as mt  # noqa: E402
 import progress_report as pr  # noqa: E402
@@ -244,6 +245,35 @@ def main():
         proc19 = subprocess.run([sys.executable, os.path.join(ROOT, "status_table.py"), bad4], capture_output=True, text=True)
         check("status table CLI bad columns exits 2", proc19.returncode == 2)
     check("CSV unchanged by status table", digest(CSV_PATH) == before)
+    open_tpl = eo.open_rows_from_text(tpl_text)
+    check("export template 15 open", [r["repro_id"] for r in open_tpl] == EXPECTED_IDS)
+    check("export ids template", eo.render_export(open_tpl, "ids") == "".join(i + "\n" for i in EXPECTED_IDS))
+    tsv_tpl = eo.render_export(open_tpl, "tsv")
+    check("export tsv header", tsv_tpl.splitlines()[0] == "repro_id\tcategory\tchecklist_item\tstatus")
+    check("export tsv 16 lines", len(tsv_tpl.splitlines()) == 16 and tsv_tpl.splitlines()[1].startswith("R-01\t"))
+    list_tpl = eo.render_export(open_tpl, "list")
+    check("export list 15 items", len(list_tpl.splitlines()) == 15 and list_tpl.splitlines()[0].startswith("- [ ] R-01 ("))
+    check("export done empty ids", eo.render_export(eo.open_rows_from_text(done_text), "ids") == "")
+    check("export done tsv header only", eo.render_export(eo.open_rows_from_text(done_text), "tsv") == "repro_id\tcategory\tchecklist_item\tstatus\n")
+    open_bad = eo.open_rows_from_text(buf2.getvalue())
+    check("export bad status open 1", [r["repro_id"] for r in open_bad] == ["R-03"])
+    check("export bad status list", eo.render_export(open_bad, "list").startswith("- [ ] R-03 ("))
+    with tempfile.TemporaryDirectory() as d:
+        tpl_path4 = os.path.join(d, "filled.csv"); open(tpl_path4, "w", encoding="utf-8", newline="").write(tpl_text)
+        out_e = os.path.join(d, "open.tsv")
+        proc20 = subprocess.run([sys.executable, os.path.join(ROOT, "export_open.py"), tpl_path4, "--format", "tsv", "-o", out_e], capture_output=True, text=True)
+        check("export CLI tsv exits 0 writes file", proc20.returncode == 0 and os.path.exists(out_e) and open(out_e, encoding="utf-8").read() == tsv_tpl)
+        check("export CLI stdout matches", proc20.stdout == tsv_tpl)
+        proc21 = subprocess.run([sys.executable, os.path.join(ROOT, "export_open.py")], capture_output=True, text=True)
+        check("export CLI no args exits 0", proc21.returncode == 0 and proc21.stdout.splitlines()[0] == "R-01" and len(proc21.stdout.splitlines()) == 15)
+        proc22 = subprocess.run([sys.executable, os.path.join(ROOT, "export_open.py"), os.path.join(ROOT, "nope.csv")], capture_output=True, text=True)
+        check("export CLI missing exits 2", proc22.returncode == 2)
+        bad5 = os.path.join(d, "bad5.csv"); open(bad5, "w", encoding="utf-8").write("a,b\n1,2\n")
+        proc23 = subprocess.run([sys.executable, os.path.join(ROOT, "export_open.py"), bad5], capture_output=True, text=True)
+        check("export CLI bad columns exits 2", proc23.returncode == 2)
+        proc24 = subprocess.run([sys.executable, os.path.join(ROOT, "export_open.py"), tpl_path4, "--format", "bogus"], capture_output=True, text=True)
+        check("export CLI bad format exits 2", proc24.returncode == 2)
+    check("CSV unchanged by export", digest(CSV_PATH) == before)
     print("NOTE Hugging Face publish and live browser rendering untested; no live URL claimed")
     print("--- %d failure(s) ---" % len(failures))
     return 1 if failures else 0
