@@ -17,8 +17,10 @@ or CLI command is included or should be added.
 1. data/herdr_5799_repro_checklist.csv — 15 rows, ids R-01..R-15 (herdr
    issue 5799), the five core columns plus issue_title/issue_url/notes,
    all statuses "missing".
-2. README.md — the dataset card as committed (cites
-   https://github.com/herdrdev/herdr/issues/5799 and lists what is untested).
+2. README.md — the dataset card as committed. It opens with strict YAML
+   front matter (pretty_name: herdr-5799-repro-checklist, license: mit)
+   as required by publish_preflight.py, cites
+   https://github.com/herdrdev/herdr/issues/5799, and lists what is untested.
 
 No third file may be uploaded. publish_preflight.py fixes this list
 ([CSV_REL, README_REL]) and the dataset id/URL, and the self-test asserts
@@ -27,12 +29,17 @@ preflight manifest.
 
 ## Self-test result (quoted, not re-run by me)
 
-State: passed. Last lines: progress checks all PASS, then
+State: passed. Last lines: "PASS progress bad status md flagged",
 "PASS progress CLI exits 0 writes file", "PASS progress CLI stdout matches",
-"PASS CSV unchanged by progress", "NOTE Hugging Face publish and live
-browser rendering untested; no live URL claimed", "--- 0 failure(s) ---".
-Ran: 2026-12-07 02:21 UTC.
-Run page: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47734952201
+"PASS progress CLI missing exits 2", "PASS progress CLI bad columns exits 2",
+"PASS CSV unchanged by progress",
+"NOTE Hugging Face publish and live browser rendering untested; no live URL claimed",
+"--- 0 failure(s) ---".
+Ran: 2026-12-07 06:26 UTC.
+Run page: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47763724383
+
+This supersedes the earlier quoted run (2026-12-07 02:21 UTC,
+47734952201), which predated the strict front-matter restoration.
 
 ## To fill in after the publish step runs (currently blank)
 
