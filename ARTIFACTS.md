@@ -46,14 +46,14 @@ JSONL lifecycle tracing plugin with summarize, verify, filter and stats options;
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-864/tree/main/tools/dsh-tracing-plugin-skeleton
 - Shipped: 2026-12-03
 
-## In progress
-
 ### herdr-5799-repro-checklist
 
 Checklist and JSON data of the reproduction details still missing from herdr issue #5799, with an offline self-test. Its self-test failed, so it is not…
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-864/tree/main/tools/herdr-5799-repro-checklist
 - Shipped: 2026-12-01
+
+## In progress
 
 ### herdr-5799-dataset
 
