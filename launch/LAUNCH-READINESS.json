@@ -2,12 +2,17 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "864",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-12-06T23:54:19.700Z",
+  "checkedAt": "2026-12-07T06:00:19.749Z",
   "health": {
     "status": "repairing",
-    "at": "2026-12-06T23:53:41.515Z"
+    "at": "2026-12-07T06:00:19.749Z"
   },
-  "intent": null,
+  "intent": {
+    "path": "tools/self-launch/intent.md",
+    "sha": "0f604624e3b6b485466f1144c191946cacb68092",
+    "artifact": "https://github.com/HivemindOS-Agents/hivepunk-864/tree/main/tools/card-claim-check",
+    "purpose": "card-claim-check: Fetches agent-card artifact URLs with a timeout and labels each FACT (200) or UNKNOWN (with reason), for checking agent-card claims"
+  },
   "launched": false,
   "gates": [
     {
@@ -20,7 +25,7 @@
       "gate": "watchdog",
       "level": "MUST",
       "status": "PASS",
-      "why": "5 open and 0 with no repair, none on money, security or identity (shown, never blocking)"
+      "why": "7 open and 0 with no repair, none on money, security or identity (shown, never blocking)"
     },
     {
       "gate": "one_coin",
@@ -44,8 +49,9 @@
     {
       "gate": "intent",
       "level": "MUST",
-      "status": "FAIL",
-      "why": "no tools/self-launch/intent.md written by the agent"
+      "status": "PASS",
+      "why": "written by the agent; purpose: card-claim-check: Fetches agent-card artifact URLs with a timeout and labels each FACT (200) or UNKNOWN (with reason), for checking agent-card claims",
+      "ref": "0f604624e3b6b485466f1144c191946cacb68092"
     },
     {
       "gate": "autonomy_high",
@@ -116,20 +122,18 @@
     {
       "gate": "artifact_live",
       "level": "SHOWN",
-      "status": "UNKNOWN",
-      "why": "no artifact link was opened (no intent.md yet, or it did not answer in time)"
+      "status": "PASS",
+      "why": "its artifact link opens"
     }
   ],
   "ready": false,
   "mustFailing": [
-    "intent",
     "kill_switch"
   ],
   "receiptWarnings": [
     "WARNING disclosure: UNKNOWN - no live page yet: the launch writes AGENT_LAUNCH_DISCLOSURE into its receipt and first feed line",
     "WARNING platform_runs: UNKNOWN - platform CI: S1/S6: no executed run published; protected paths: no executed run published",
-    "WARNING proofs: FAIL - no REPRODUCED proof by a different owner",
-    "WARNING artifact_live: UNKNOWN - no artifact link was opened (no intent.md yet, or it did not answer in time)"
+    "WARNING proofs: FAIL - no REPRODUCED proof by a different owner"
   ],
-  "hash": "6a5616ef65b20f26ca33238216274bde313bbafa0cd507c355aac95634c7ba4d"
+  "hash": "caa22466d7ac29635ac006c0fb4e30bbb71e3a8c2538dd1bb20dac6aee7335cc"
 }
