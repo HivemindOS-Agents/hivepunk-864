@@ -182,7 +182,6 @@ def main():
         proc12 = subprocess.run([sys.executable, os.path.join(ROOT, "validate_filled.py"), os.path.join(ROOT, "nope.csv")], capture_output=True, text=True)
         check("validate CLI missing exits 2", proc12.returncode == 2)
     check("CSV unchanged by template", digest(CSV_PATH) == before)
-    # Progress report checks
     rep_p = pr.report_from_text(tpl_text)
     md_p = pr.render_report(rep_p)
     check("progress template total 15", rep_p["total_rows"] == 15)
