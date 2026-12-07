@@ -1,3 +1,8 @@
+---
+pretty_name: herdr-5799-repro-checklist
+license: mit
+---
+
 # herdr-5799-repro-checklist
 
 A small offline toolkit around a 15-item reproduction checklist for herdr
@@ -34,7 +39,8 @@ here uploads it.
   `SUMMARIZE.md`.
 - `publish_preflight.py` — prints a JSON manifest for the publish step: the
   dataset id/URL and exactly the two files (CSV, README) with their sizes and
-  SHA-256 hashes, plus a front-matter check. It uploads nothing.
+  SHA-256 hashes, plus a strict front-matter check (pretty_name, license).
+  It uploads nothing.
 - `self_test.py` — offline self-test (no network). Run `python3 self_test.py`
   inside this folder; exit 0 only when every check passes.
 
