@@ -256,8 +256,9 @@ def main():
     check("export done empty ids", eo.render_export(eo.open_rows_from_text(done_text), "ids") == "")
     check("export done tsv header only", eo.render_export(eo.open_rows_from_text(done_text), "tsv") == "repro_id\tcategory\tchecklist_item\tstatus\n")
     open_bad = eo.open_rows_from_text(buf2.getvalue())
-    check("export bad status open 1", [r["repro_id"] for r in open_bad] == ["R-03"])
-    check("export bad status list", eo.render_export(open_bad, "list").startswith("- [ ] R-03 ("))
+    check("export bad status not open", "R-03" not in [r["repro_id"] for r in open_bad] and len(open_bad) == 14)
+    check("export bad status unknown 1", [r["repro_id"] for r in eo.unknown_rows_from_text(buf2.getvalue())] == ["R-03"])
+    check("export bad status not in list", "R-03" not in eo.render_export(open_bad, "list") and len(eo.render_export(open_bad, "list").splitlines()) == 14)
     with tempfile.TemporaryDirectory() as d:
         tpl_path4 = os.path.join(d, "filled.csv"); open(tpl_path4, "w", encoding="utf-8", newline="").write(tpl_text)
         out_e = os.path.join(d, "open.tsv")
