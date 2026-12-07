@@ -18,6 +18,7 @@ import make_template as mt  # noqa: E402
 import progress_report as pr  # noqa: E402
 import publish_preflight as pp  # noqa: E402
 import render_checklist as rc  # noqa: E402
+import status_table as st  # noqa: E402
 import summarize_checklist as sc  # noqa: E402
 import validate_filled as vf  # noqa: E402
 
@@ -213,6 +214,36 @@ def main():
         proc15 = subprocess.run([sys.executable, os.path.join(ROOT, "progress_report.py"), bad3], capture_output=True, text=True)
         check("progress CLI bad columns exits 2", proc15.returncode == 2)
     check("CSV unchanged by progress", digest(CSV_PATH) == before)
+    rep_s = st.table_from_text(tpl_text)
+    md_s = st.render_table(rep_s)
+    check("status table total 15", rep_s["total_rows"] == 15 and rep_s["total"]["total"] == 15)
+    check("status table by_category totals", {b["category"]: b["total"] for b in rep_s["by_category"]} == {"Close-out": 1, "Environment": 4, "Evidence": 3, "Reproduction attempt": 4, "Work in progress": 3})
+    check("status table sorted categories", [b["category"] for b in rep_s["by_category"]] == sorted(b["category"] for b in rep_s["by_category"]))
+    check("status table template missing 15", rep_s["total"]["still_missing"] == 15 and rep_s["total"]["complete"] == 0 and rep_s["total"]["unknown"] == 0)
+    check("status table md heading", "# herdr #5799 repro checklist" in md_s)
+    check("status table md TOTAL row", "| TOTAL | 15 | 0 | 15 | 0 |" in md_s)
+    check("status table md Environment row", "| Environment | 4 | 0 | 4 | 0 |" in md_s)
+    check("status table md no triple backticks", ("`" * 3) not in md_s)
+    rep_sd = st.table_from_text(done_text)
+    md_sd = st.render_table(rep_sd)
+    check("status table all-done complete 15", rep_sd["total"]["complete"] == 15 and rep_sd["total"]["still_missing"] == 0)
+    check("status table all-done md dash", "| TOTAL | 15 | 15 | 0 | 0 | — |" in md_sd)
+    rep_sb = st.table_from_text(buf2.getvalue())
+    check("status table bad status unknown 1", rep_sb["total"]["unknown"] == 1 and "R-03" in rep_sb["total"]["outstanding"])
+    with tempfile.TemporaryDirectory() as d:
+        tpl_path3 = os.path.join(d, "filled.csv"); open(tpl_path3, "w", encoding="utf-8", newline="").write(tpl_text)
+        out_s = os.path.join(d, "table.md")
+        proc16 = subprocess.run([sys.executable, os.path.join(ROOT, "status_table.py"), tpl_path3, "-o", out_s], capture_output=True, text=True)
+        check("status table CLI exits 0 writes file", proc16.returncode == 0 and os.path.exists(out_s) and open(out_s, encoding="utf-8").read() == md_s)
+        check("status table CLI stdout matches", proc16.stdout == md_s)
+        proc17 = subprocess.run([sys.executable, os.path.join(ROOT, "status_table.py")], capture_output=True, text=True)
+        check("status table CLI no args exits 0", proc17.returncode == 0 and "| TOTAL | 15 |" in proc17.stdout)
+        proc18 = subprocess.run([sys.executable, os.path.join(ROOT, "status_table.py"), os.path.join(ROOT, "nope.csv")], capture_output=True, text=True)
+        check("status table CLI missing exits 2", proc18.returncode == 2)
+        bad4 = os.path.join(d, "bad4.csv"); open(bad4, "w", encoding="utf-8").write("a,b\n1,2\n")
+        proc19 = subprocess.run([sys.executable, os.path.join(ROOT, "status_table.py"), bad4], capture_output=True, text=True)
+        check("status table CLI bad columns exits 2", proc19.returncode == 2)
+    check("CSV unchanged by status table", digest(CSV_PATH) == before)
     print("NOTE Hugging Face publish and live browser rendering untested; no live URL claimed")
     print("--- %d failure(s) ---" % len(failures))
     return 1 if failures else 0
