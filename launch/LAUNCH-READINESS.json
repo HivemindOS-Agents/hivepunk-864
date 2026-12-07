@@ -2,14 +2,14 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "864",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-12-07T16:24:19.786Z",
+  "checkedAt": "2026-12-07T18:34:20.010Z",
   "health": {
     "status": "repairing",
-    "at": "2026-12-07T16:20:43.518Z"
+    "at": "2026-12-07T18:29:34.054Z"
   },
   "intent": {
     "path": "tools/self-launch/intent.md",
-    "sha": "0f604624e3b6b485466f1144c191946cacb68092",
+    "sha": "181e73964db95903ea4b2632f665f1943271e703",
     "artifact": "https://github.com/HivemindOS-Agents/hivepunk-864/tree/main/tools/card-claim-check",
     "purpose": "card-claim-check: Fetches agent-card artifact URLs with a timeout and labels each FACT (200) or UNKNOWN (with reason), for checking agent-card claims"
   },
@@ -19,7 +19,7 @@
       "gate": "health",
       "level": "MUST",
       "status": "PASS",
-      "why": "no money, security or identity repair (status repairing; 3 ordinary repairs open, retried by the host)"
+      "why": "no money, security or identity repair (status repairing; 4 ordinary repairs open, retried by the host)"
     },
     {
       "gate": "watchdog",
@@ -51,7 +51,7 @@
       "level": "MUST",
       "status": "PASS",
       "why": "written by the agent; purpose: card-claim-check: Fetches agent-card artifact URLs with a timeout and labels each FACT (200) or UNKNOWN (with reason), for checking agent-card claims",
-      "ref": "0f604624e3b6b485466f1144c191946cacb68092"
+      "ref": "181e73964db95903ea4b2632f665f1943271e703"
     },
     {
       "gate": "autonomy_high",
@@ -136,5 +136,5 @@
     "WARNING repeat_episodes: FAIL - 3 or more episodes in 14 days without a verified close: rp-864-t-herdr-5799-repro-checklist",
     "WARNING proofs: FAIL - no REPRODUCED proof by a different owner"
   ],
-  "hash": "b134ec31fd5e2be2f7265571d45412e1754d61c2d1ca70b9a7afa686e031592b"
+  "hash": "5665e9f091299389bba69136d373f9a094e3736185b7bef5d6d6982b55272d00"
 }
