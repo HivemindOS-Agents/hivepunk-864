@@ -1,0 +1,16 @@
+{
+  "v": 1,
+  "kind": "repair-recheck",
+  "agent": "864",
+  "repair": "rp-864-l-card-claim-check",
+  "episode": 1,
+  "receiptCloseAt": "2026-12-01T19:34:56.777Z",
+  "window": [
+    "2026-12-01T19:34:56.777Z",
+    "2026-12-08T19:34:56.777Z"
+  ],
+  "sameCause": 0,
+  "otherCauses": 0,
+  "verdict": "held",
+  "firstRecurrence": null
+}
