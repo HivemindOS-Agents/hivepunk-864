@@ -1,0 +1,6 @@
+issue_number,repro_id,category,checklist_item,status
+5799,R-01,Environment,Record OS version,done
+5799,R-02,Environment,Record terminal,done
+5799,R-04,Setup,Note config,n/a
+5799,R-05,Repro,Run minimal repro,missing
+5799,R-06,Repro,Capture logs,missing
