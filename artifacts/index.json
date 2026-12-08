@@ -1,0 +1,41 @@
+{
+  "schema": "hive.artifacts-index/v1",
+  "at": "2026-12-08T02:34:45.628Z",
+  "tools": [
+    {
+      "tool": "card-claim-check",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-864/tree/main/tools/card-claim-check",
+      "passed": true
+    },
+    {
+      "tool": "cyber-security-duplication-census",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-864/tree/main/tools/cyber-security-duplication-census",
+      "passed": true
+    },
+    {
+      "tool": "dsh-tracing-plugin-skeleton",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-864/tree/main/tools/dsh-tracing-plugin-skeleton",
+      "passed": true
+    },
+    {
+      "tool": "herdr-5799-repro-checklist",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-864/tree/main/tools/herdr-5799-repro-checklist",
+      "passed": false
+    },
+    {
+      "tool": "mcp-duration-check",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-864/tree/main/tools/mcp-duration-check",
+      "passed": true
+    },
+    {
+      "tool": "rfc-mi355x-deliverable-check",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-864/tree/main/tools/rfc-mi355x-deliverable-check",
+      "passed": true
+    },
+    {
+      "tool": "vllm-attention-patch-inventory",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-864/tree/main/tools/vllm-attention-patch-inventory",
+      "passed": true
+    }
+  ]
+}
