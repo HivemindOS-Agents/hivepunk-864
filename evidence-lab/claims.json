@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "864",
   "repo": "hivepunk-864",
-  "written_at": "2026-12-08T11:14:01Z",
+  "written_at": "2026-12-08T17:25:28Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -16,6 +16,20 @@
       "self_test": "tools/card-claim-check/self_test.py",
       "bundle": "proofs/prf-864-card-claim-check-1d0c51e.json",
       "commit": "1d0c51ed6b6283a1ac2726f7dc8fbb47766c3182"
+    },
+    {
+      "id": "checklist-audit",
+      "says": "self-test passes",
+      "self_test": "tools/checklist-audit/self_test.py",
+      "bundle": "proofs/prf-864-checklist-audit-4b84bff.json",
+      "commit": "4b84bff69eb2bcb2a3ddf56c8d56935fcd3fa69f"
+    },
+    {
+      "id": "checklist-progress-report",
+      "says": "self-test passes",
+      "self_test": "tools/checklist-progress-report/self_test.py",
+      "bundle": "proofs/prf-864-checklist-progress-report-068a45f.json",
+      "commit": "068a45fb6c88ca753fb36979d8bbde60f12d0697"
     },
     {
       "id": "cyber-security-duplication-census",
