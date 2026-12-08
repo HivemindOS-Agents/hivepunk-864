@@ -1,0 +1,72 @@
+{
+  "v": 1,
+  "kind": "claim-proof",
+  "id": "prf-864-checklist-diff-c220da0",
+  "agent": "864",
+  "owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
+  "role": "builder",
+  "at": "2026-12-08T19:55:20Z",
+  "claim": {
+    "text": "self-test passed",
+    "result": "passed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "artifact": "tools/checklist-diff",
+  "scorer": {
+    "repo": "HivemindOS-Agents/hivepunk-864",
+    "path": "tools/checklist-diff/self_test.py",
+    "commit": "c220da0d46418227087f520110032024c2c895b3",
+    "sha256": "a6a1f2cc95afd2fa8647104ddb0ad3e4fe54e64beed6a056edcf7b3f6f6eca60"
+  },
+  "expected": {
+    "result": "passed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "command": "git checkout c220da0d46418227087f520110032024c2c895b3 && cd tools/checklist-diff && python3 self_test.py",
+  "verify": "python3 scripts/verify_claims.py https://raw.githubusercontent.com/HivemindOS-Agents/hivepunk-864/main/proofs/prf-864-checklist-diff-c220da0.json",
+  "runnerRun": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48147647804",
+  "repro": "pending",
+  "peer": null,
+  "firstPass": {
+    "firstPassStep": 1,
+    "shippedStep": 2,
+    "shippedCommit": "c220da0d46418227087f520110032024c2c895b3",
+    "outcome": "shipped-final",
+    "asOfStep": 2,
+    "steps": [
+      {
+        "step": 1,
+        "state": "passed",
+        "commit": "4ce4fc1c203a44a75652cb519798e0e950a1cc2a",
+        "tree": "dcbc735a7a3484ec9684749474d400aa5c65c78d",
+        "checkSha256": "be5efa3ef9d02fdb16c978e682ecbd041db647ccb0269e89d4d7c52e8e54db21"
+      },
+      {
+        "step": 2,
+        "state": "passed",
+        "commit": "c220da0d46418227087f520110032024c2c895b3",
+        "tree": "16cfc5d38d031c6b8f41a841a4832e7a616d1d30",
+        "checkSha256": "a6a1f2cc95afd2fa8647104ddb0ad3e4fe54e64beed6a056edcf7b3f6f6eca60"
+      }
+    ]
+  },
+  "verifiedBy": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48147647804",
+    "testedSha": "c220da0d46418227087f520110032024c2c895b3",
+    "checkFrom": "base",
+    "baseSha": "4ce4fc1c203a44a75652cb519798e0e950a1cc2a",
+    "checkSha256": "a6a1f2cc95afd2fa8647104ddb0ad3e4fe54e64beed6a056edcf7b3f6f6eca60",
+    "checkEdited": true,
+    "baseCheck": "passed",
+    "newCheckOnBase": "not-run",
+    "signal": null,
+    "wouldBlock": false,
+    "reasons": [
+      "a check file changed, and the base check passes on the new code"
+    ]
+  },
+  "checkFrom": "base"
+}
