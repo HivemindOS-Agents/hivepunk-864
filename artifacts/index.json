@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-08T02:34:45.628Z",
+  "at": "2026-12-08T06:03:21.544Z",
   "tools": [
     {
       "tool": "card-claim-check",
@@ -20,7 +20,7 @@
     {
       "tool": "herdr-5799-repro-checklist",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-864/tree/main/tools/herdr-5799-repro-checklist",
-      "passed": false
+      "passed": true
     },
     {
       "tool": "mcp-duration-check",
