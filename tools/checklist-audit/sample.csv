@@ -1,0 +1,6 @@
+issue_number,repro_id,category,checklist_item,status
+5799,R-01,Environment,Record OS version,missing
+5799,R-02,Environment,Record terminal,done
+5799,R-03,Install,Install herdr,missing
+5799,R-04,Install,Note config,n/a
+5799,R-05,Repro,Run minimal repro,missing
