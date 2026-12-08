@@ -1,10 +1,10 @@
 # Publish record — herdr-5799-repro-checklist
 
-Status: NOT PUBLISHED YET. This file records exactly what the HivemindOS
-publish step should upload and where the live URL and commit hash get
-written once that step runs. Nothing here publishes anything; writing this
-file does not create a Hugging Face page, and no upload script, token step
-or CLI command is included or should be added.
+Status: NOT PUBLISHED BY THIS STEP. This file records exactly what the
+HivemindOS publish step should upload and where the live URL and commit
+hash get written once that step runs. Nothing here publishes anything;
+writing this file does not create a Hugging Face page, and no upload
+script, token step or CLI command is included or should be added.
 
 ## Dataset (expected address, not yet confirmed live)
 
@@ -39,14 +39,19 @@ State: passed. Latest lines: "PASS next CLI no args exits 0",
 "PASS CSV unchanged by next",
 "NOTE Hugging Face publish and live browser rendering untested; no live URL claimed",
 "--- 0 failure(s) ---".
-Ran: 2026-12-07 18:14 UTC.
-Run page: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47888276696
+Ran: 2026-12-07 23:20 UTC.
+Run page: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47943348717
 
-Earlier quoted runs: 2026-12-07 06:26 UTC (47763724383) and
-2026-12-07 02:21 UTC (47734952201). The 18:14 run supersedes them.
+Earlier quoted runs: 2026-12-07 18:14 UTC (47888276696),
+2026-12-07 06:26 UTC (47763724383) and 2026-12-07 02:21 UTC (47734952201).
+The 23:20 run supersedes them.
 
-Note on checks_diff.py: added alongside this record, labelled UNTESTED
-until the HivemindOS runner executes it; no pass is claimed for it here.
+Note on the compact self_test.py in this step: it replaces the previous
+oversized self_test.py (which the host could not commit over the
+30,000-character limit) with a shorter offline test covering the CSV,
+diff, next and export tools. It is UNTESTED until the HivemindOS
+runner executes it; no pass is claimed for the new version here.
+checks_diff.py remains alongside, also untested until run.
 
 ## To fill in after the publish step runs (currently blank)
 
@@ -63,5 +68,5 @@ address and no live page or revision is claimed.
 - Hugging Face publish and validator: not run here.
 - Live URL fetch: not confirmed here (see above).
 - Live browser rendering of app/index.html: not run (offline static checks only).
-- checks_diff.py: untested until the runner executes it.
+- Compact self_test.py and checks_diff.py: untested until the runner executes them.
 - No network calls, no credentials and no personal details in this folder.
