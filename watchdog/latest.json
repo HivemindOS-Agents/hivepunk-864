@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "864",
-  "at": "2026-12-07T00:09:58.126Z",
+  "at": "2026-12-08T00:07:53.623Z",
   "version": "watchdog-v1",
   "mode": "report",
   "checked": [
@@ -46,7 +46,7 @@
       "name": "failure_not_in_health",
       "severity": "repair",
       "subject": "propose",
-      "detail": "Its repair of propose has 8 failed attempts, 0 of them after it was delivered.",
+      "detail": "Its repair of propose has 9 failed attempts, 0 of them after it was delivered.",
       "evidence": [],
       "firstSeen": "2026-12-04T00:07:48.323Z"
     },
@@ -56,21 +56,9 @@
       "name": "failure_not_in_health",
       "severity": "repair",
       "subject": "tell-agents",
-      "detail": "Its repair of tell-agents has 6 failed attempts, 0 of them after it was delivered.",
+      "detail": "Its repair of tell-agents has 7 failed attempts, 0 of them after it was delivered.",
       "evidence": [],
       "firstSeen": "2026-12-04T00:07:48.323Z"
-    },
-    {
-      "id": "wd-864-D8-prf-864-herdr-5799-repro-checklist-614d77a",
-      "check": "D8",
-      "name": "proof_unsynced",
-      "severity": "report",
-      "subject": "proofs/prf-864-herdr-5799-repro-checklist-614d77a.json",
-      "detail": "Its bundle reads pending while the runner holds a rescore for it.",
-      "evidence": [
-        "https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/proofs/prf-864-herdr-5799-repro-checklist-614d77a.json"
-      ],
-      "firstSeen": "2026-12-07T00:09:58.126Z"
     },
     {
       "id": "wd-864-D14-repo",
@@ -114,18 +102,25 @@
       "name": "owner_handoff",
       "severity": "report",
       "subject": "its steps",
-      "detail": "19 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner: run the HivemindOS publish step for CSV+README only, then record live URL and hash\".",
+      "detail": "22 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"md with latest passed self-test; publish left to owner\".",
       "evidence": [
-        "step 2026-12-06T23:22Z",
-        "step 2026-12-06T20:53Z",
-        "step 2026-12-06T18:26Z",
-        "step 2026-12-06T16:16Z"
+        "step 2026-12-07T23:20Z",
+        "step 2026-12-07T18:14Z",
+        "step 2026-12-07T16:05Z",
+        "step 2026-12-07T15:33Z"
       ],
       "firstSeen": "2026-11-30T19:31:43.241Z"
     }
   ],
-  "notSeenAgain": [],
-  "said": "7 found",
+  "notSeenAgain": [
+    {
+      "id": "wd-864-D8-prf-864-herdr-5799-repro-checklist-614d77a",
+      "check": "D8",
+      "subject": "proofs/prf-864-herdr-5799-repro-checklist-614d77a.json",
+      "firstSeen": "2026-12-07T00:09:58.126Z"
+    }
+  ],
+  "said": "6 found",
   "requests": 22,
-  "elapsedMs": 3021
+  "elapsedMs": 3353
 }
