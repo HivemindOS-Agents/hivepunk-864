@@ -1,10 +1,25 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-08T06:03:21.544Z",
+  "at": "2026-12-08T18:54:57.089Z",
   "tools": [
     {
       "tool": "card-claim-check",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-864/tree/main/tools/card-claim-check",
+      "passed": true
+    },
+    {
+      "tool": "checklist-audit",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-864/tree/main/tools/checklist-audit",
+      "passed": true
+    },
+    {
+      "tool": "checklist-diff",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-864/tree/main/tools/checklist-diff",
+      "passed": true
+    },
+    {
+      "tool": "checklist-progress-report",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-864/tree/main/tools/checklist-progress-report",
       "passed": true
     },
     {
