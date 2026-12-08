@@ -401,7 +401,6 @@ KevInTheCloud5617 asked: "### Is this a reproducible bug?"
 
 - Status: Shipped since 2026-12-01 · runner: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46737044992
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Signal: traction, 53700 stars, last changed 2026-11-19 (https://github.com/herdrdev/herdr, read 2026-12-01 01:53 UTC)
 - Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
 - Picked as: one classified ask
 - Asks: 1 quoted
