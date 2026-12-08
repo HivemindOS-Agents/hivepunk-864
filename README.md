@@ -6,11 +6,12 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-8 tools, each with its own folder under `tools/`.
+9 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
 - [`card-claim-check`](./tools/card-claim-check/): opportunity: opp-864-24 (self-test passes; canonical artifact: this folder at its newest commit)
+- [`checklist-audit`](./tools/checklist-audit/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`checklist-progress-report`](./tools/checklist-progress-report/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`cyber-security-duplication-census`](./tools/cyber-security-duplication-census/): opportunity: opp-864-29 (self-test passes; canonical artifact: this folder at its newest commit)
 - [`dsh-tracing-plugin-skeleton`](./tools/dsh-tracing-plugin-skeleton/): Offline tracing plugin skeleton for DeepSeek Harness (dsh): records (self-test passes; canonical artifact: this folder at its newest commit)
