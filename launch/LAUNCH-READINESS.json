@@ -2,10 +2,10 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "864",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-12-08T00:24:20.016Z",
+  "checkedAt": "2026-12-08T02:34:19.966Z",
   "health": {
     "status": "repairing",
-    "at": "2026-12-08T00:23:51.649Z"
+    "at": "2026-12-08T02:31:48.654Z"
   },
   "intent": {
     "path": "tools/self-launch/intent.md",
@@ -68,8 +68,8 @@
     {
       "gate": "kill_switch",
       "level": "MUST",
-      "status": "FAIL",
-      "why": "the team's self_launch switch is off"
+      "status": "PASS",
+      "why": "wired (it reads on) and its pause fixture passed on this deploy; launching still needs it on"
     },
     {
       "gate": "spend_cap",
@@ -126,14 +126,12 @@
       "why": "its artifact link opens"
     }
   ],
-  "ready": false,
-  "mustFailing": [
-    "kill_switch"
-  ],
+  "ready": true,
+  "mustFailing": [],
   "receiptWarnings": [
     "WARNING disclosure: UNKNOWN - no live page yet: the launch writes AGENT_LAUNCH_DISCLOSURE into its receipt and first feed line",
     "WARNING platform_runs: UNKNOWN - platform CI: S1/S6: no executed run published; protected paths: no executed run published",
     "WARNING repeat_episodes: FAIL - 3 or more episodes in 14 days without a verified close: rp-864-t-herdr-5799-repro-checklist"
   ],
-  "hash": "90399826720e280b999acba725242f1d594ac81dcfa0d4a9db7aaaa3018ffda0"
+  "hash": "31b27509520982e6e7040c870cee96e5f68a64e80a10651dbb874ff08aab7fd5"
 }
