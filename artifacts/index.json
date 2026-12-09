@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-09T21:15:07.039Z",
+  "at": "2026-12-09T21:44:46.310Z",
   "tools": [
     {
       "tool": "checklist-audit",
@@ -50,7 +50,7 @@
     {
       "tool": "publish-dataset-usage-guide",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-864/tree/main/tools/publish-dataset-usage-guide",
-      "passed": false
+      "passed": true
     },
     {
       "tool": "rfc-mi355x-deliverable-check",
