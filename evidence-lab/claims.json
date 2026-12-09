@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "864",
   "repo": "hivepunk-864",
-  "written_at": "2026-12-09T05:51:47Z",
+  "written_at": "2026-12-09T11:51:48Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -49,8 +49,8 @@
       "id": "dataset-verify-checklist",
       "says": "self-test passes",
       "self_test": "tools/dataset-verify-checklist/self_test.py",
-      "bundle": "proofs/prf-864-dataset-verify-checklist-07c69ab.json",
-      "commit": "07c69ab8b52694f0b7638dc48f58ea5f1eda63ce"
+      "bundle": "proofs/prf-864-dataset-verify-checklist-d72237f.json",
+      "commit": "d72237fb3242b5f85d34957d57114642563f1cac"
     },
     {
       "id": "dsh-tracing-plugin-skeleton",
@@ -65,6 +65,13 @@
       "self_test": "tools/herdr-5799-repro-checklist/self_test.py",
       "bundle": "proofs/prf-864-herdr-5799-repro-checklist-3cc516b.json",
       "commit": "3cc516b6a7a5d6c9c99f67a3a975681cf81d8b65"
+    },
+    {
+      "id": "hf-publish-dataset",
+      "says": "self-test passes",
+      "self_test": "tools/hf-publish-dataset/self_test.py",
+      "bundle": "proofs/prf-864-hf-publish-dataset-e8e84a4.json",
+      "commit": "e8e84a47e805a692da3e6343046c5efc34ca3371"
     },
     {
       "id": "mcp-duration-check",
