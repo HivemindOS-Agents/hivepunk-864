@@ -3,21 +3,21 @@
 Written by HivemindOS from the self-test runner's record after the last commit to this folder. It is replaced at every run, and a copy written by the agent is not kept.
 
 - Result: **passed**
-- Ran: 2026-12-09T13:14:27Z
-- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48310015600
-- Tested commit: 0c629e37ba9cac4494b43f18755384990ff4f6de
+- Ran: 2026-12-09T15:25:46Z
+- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48336070537
+- Tested commit: 03b1fac150be7362c93f9333a4fd4086e6974738
 - Verified by: runner
 - Check from: base
 
 What it printed (what failed first, then its last lines):
 
 ~~~
-PASS verify left csv/readme unchanged
-PASS verify 14 rows fails
-PASS verify row_count check named
-PASS cli verify short exit1
-PASS short ARTIFACTS records failure
-PASS cli verify json parses
+PASS manifest verification ok 15
+PASS manifest fetch status recorded
+PASS manifest NOT PUBLISHED
+PASS manifest no upload action claim
+PASS manifest left csv/readme unchanged
+PASS build_manifest unfetched url_status None
 NOTE synthetic temp data only; no network; no upload; no publish claimed
 --- 0 failure(s) ---
 ~~~
