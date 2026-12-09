@@ -1,6 +1,6 @@
 # hf-publish-dataset
 
-opportunity: none
+opportunity: opp-864-76
 
 Dry-run planner for publishing a tool folder as a small dataset, plus an
 optional read-only check of the dataset URL's HTTP status. Stdlib only.

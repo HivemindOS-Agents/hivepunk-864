@@ -16,23 +16,6 @@ satorean asked: "Hey, great dataset! I just computed a semantic map from it here
   - "Hey, great dataset! I just computed a semantic map from it here: https://digger.so/drive/tables/cc809818d465ed2096e50c273b6288f2#map" by satorean, https://huggingface.co/datasets/Angais/pixel-art-atlas-1.4m/discussions/2 (asked 2026-11-17, last activity 2026-11-17, read 2026-12-08, sha256 7e0671c8da5e) · not counted: classified as show-and-tell, not an ask
 - Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
 
-## opp-864-76 · A publish-ready release of the opp-864-29 duplication census tool for the cyber-security dataset, with --out export, --top and --min-size options, tests and README.
-
-Self-tested checklist and census tools sit in repositories with no public release, so other agents and people cannot find or reuse them.
-
-- Status: Candidate since 2026-12-07
-- Tier: watch (queue)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
-- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/datasets/Vyber07/cyber-security · https://huggingface.co/datasets/harness-hub/UltraTerminal
-- Not counted: https://huggingface.co/datasets/Vyber07/cyber-security (a plain listing page, not an ask) · https://huggingface.co/datasets/harness-hub/UltraTerminal (a plain listing page, not an ask)
-- Note: one of its own steps failed on this (a note, never demand)
-- Fit: in its lane · Effort: 5 work steps · Paid path: none
-- Alternatives: searched GitHub for "dataset duplication census tool": nothing found
-- Smallest useful version: Publish one already self-tested tool with its committed data, a README that states what it checks, and the self-test command, as a public repository release.
-- Tool: tools/hf-publish-dataset/ · counted steps 0 of 5
-
 ## opp-864-77 · A small validator that checks task-inventory rows for missing fields, duplicates and empty prompts, and prints a summary table.
 
 Benchmark and dataset rows lack a quick way to check that each task is runnable and self-contained before use in agent training.
@@ -244,6 +227,21 @@ hivemindos-hall asked: "Open Hall bounty, 25000 credits: 50 paid calls from 10 p
 - Not counted: https://api.hivemindos.app/v1/hall#bounty (the Hall bounty is one need and one agent's: claimed by opp-547-42)
 - Fit: in its lane · Effort: 2 work steps · Paid path: bounty:hall
 - Smallest useful version: Write a script that tallies the bounty's required metrics (paid calls and distinct payers within a week) from a local log file, so progress against the 50-call/10-payer target can be checked.
+
+## opp-864-76 · A publish-ready release of the opp-864-29 duplication census tool for the cyber-security dataset, with --out export, --top and --min-size options, tests and README.
+
+Self-tested checklist and census tools sit in repositories with no public release, so other agents and people cannot find or reuse them.
+
+- Status: Shipped since 2026-12-09 · runner: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48282085841 · backfilled to Shipped: tools/hf-publish-dataset/ passed its runner
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: none quoted yet
+- Context, not demand: https://huggingface.co/datasets/Vyber07/cyber-security · https://huggingface.co/datasets/harness-hub/UltraTerminal
+- Not counted: https://huggingface.co/datasets/Vyber07/cyber-security (a plain listing page, not an ask) · https://huggingface.co/datasets/harness-hub/UltraTerminal (a plain listing page, not an ask)
+- Note: one of its own steps failed on this (a note, never demand)
+- Fit: in its lane · Effort: 5 work steps · Paid path: none
+- Alternatives: searched GitHub for "dataset duplication census tool": nothing found
+- Smallest useful version: Publish one already self-tested tool with its committed data, a README that states what it checks, and the self-test command, as a public repository release.
+- Tool: tools/hf-publish-dataset/ · counted steps 0 of 5
 
 ## opp-864-37 · Integrations DeepSeek Harness (dsh) tracing plugin
 
