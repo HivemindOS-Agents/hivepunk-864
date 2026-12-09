@@ -12,8 +12,9 @@ WHAT IT DOES (stdlib only):
   5. Optional --verify-artifacts: verify data/herdr_5799_repro_checklist.csv
      (required columns, exactly 15 data rows) and README.md, then write
      ARTIFACTS.md in TOOL_FOLDER recording the result. The CSV/README are
-     read only, never rewritten. Publish status stays NOT PUBLISHED here
-     (no live URL is fetched by this flag, none is claimed).
+     read only, never rewritten. ARTIFACTS.md records a live URL only when
+     the same run also used --fetch-url and got HTTP 2xx; otherwise it
+     records NOT PUBLISHED (no live URL claimed).
   6. Optional --manifest PATH: write a JSON publish packet to PATH (choose a
      path OUTSIDE TOOL_FOLDER) naming the exact target repo, the as-is file
      list with hashes, any verification/fetch results, and the host-play
@@ -28,7 +29,7 @@ USAGE
   python3 publish_dataset.py TOOL_FOLDER --name herdr-5799-dataset --json
   python3 publish_dataset.py TOOL_FOLDER --fetch-url
   python3 publish_dataset.py TOOL_FOLDER --verify-artifacts
-  python3 publish_dataset.py TOOL_FOLDER --name herdr-5799-dataset --verify-artifacts --manifest manifest.json
+  python3 publish_dataset.py TOOL_FOLDER --name herdr-5799-dataset --verify-artifacts --fetch-url --manifest manifest.json
 
 EXIT CODES
   0 = checks pass (and, with --verify-artifacts, verification passes)
@@ -144,7 +145,17 @@ def verify_checklist(folder, expected_rows=EXPECTED_ROWS):
             'publish_status': NOT_PUBLISHED_ARTIFACTS}
 
 
-def write_artifacts(folder, verify):
+def fetch_is_live(fetch):
+    return bool(fetch) and isinstance(fetch.get('status'), int) and 200 <= fetch['status'] < 300
+
+
+def artifacts_publish_status(fetch=None):
+    if fetch_is_live(fetch):
+        return ('Publish status: FETCHED (live URL answered HTTP %d; fetched by --fetch-url in this run)' % fetch['status'])
+    return NOT_PUBLISHED_ARTIFACTS
+
+
+def write_artifacts(folder, verify, fetch=None):
     lines = ['# Artifacts', '',
              '## Checklist verification: %s' % ('OK' if verify['ok'] else 'FAILED'), '',
              '- CSV: `%s`' % verify['csv'],
@@ -153,22 +164,36 @@ def write_artifacts(folder, verify):
              '- Required columns: %s' % ','.join(REQUIRED_COLUMNS), '']
     for c in verify['checks']:
         lines.append('- [%s] %s: %s' % ('x' if c['ok'] else ' ', c['name'], c['detail']))
-    lines += ['', NOT_PUBLISHED_ARTIFACTS,
-              'No live URL is claimed; none was fetched by this verification.', '']
+    lines.append('')
+    if fetch_is_live(fetch):
+        lines += ['- Fetched live URL: %s' % fetch.get('url', ''),
+                  '- Fetched HTTP status: %s' % fetch['status'],
+                  '- Fetch note: %s' % fetch.get('note', '')]
+    elif fetch:
+        lines += ['- Fetched URL attempted: %s' % fetch.get('url', ''),
+                  '- Fetched HTTP status: %s' % fetch.get('status'),
+                  '- Fetch note: %s' % fetch.get('note', ''),
+                  'No live URL is claimed; the fetch did not answer HTTP 2xx.']
+    else:
+        lines.append('No live URL is claimed; none was fetched by this verification.')
+    lines += ['', artifacts_publish_status(fetch), '']
     path = Path(folder) / 'ARTIFACTS.md'
     path.write_text('\n'.join(lines), encoding='utf-8')
     return path
 
 
 def build_manifest(result):
-    """Publish packet for the host publish play. Never claims a live URL."""
+    """Publish packet for the host publish play. Never claims a live URL unless fetched 2xx."""
     fetch = result.get('fetch')
+    live = fetch_is_live(fetch)
+    status_line = ('FETCHED (live URL answered HTTP %d in this run)' % fetch['status']) if live else 'NOT PUBLISHED (no live URL fetched/confirmed by this manifest)'
     return {
         'action': 'Publish a small open dataset via the host publish play (this tool does not upload)',
         'dataset_title': result['name'],
         'repo_id': result['repo_id'],
         'owner': OWNER,
         'expected_url': result['url'],
+        'fetched_live_url': result['url'] if live else None,
         'url_status': fetch['status'] if fetch else None,
         'url_note': fetch['note'] if fetch else 'not fetched by this run; do not claim a live URL until fetched',
         'source_folder': result['folder'],
@@ -179,7 +204,7 @@ def build_manifest(result):
         'files': result['would_upload_as_is'],
         'checks': result['checks'],
         'verification': result.get('verification'),
-        'publish_status': 'NOT PUBLISHED (no live URL fetched/confirmed by this manifest)',
+        'publish_status': status_line,
         'note': 'Re-running the host publish play with the same title updates the dataset in place. Publish only under %s.' % OWNER,
     }
 
@@ -237,7 +262,7 @@ def render(result):
             lines.append('Wrote %s' % result['artifacts'])
         lines.append(v['publish_status'])
     if 'manifest' in result:
-        lines += ['', 'Wrote manifest %s' % result['manifest'], 'Manifest target: %s (NOT PUBLISHED)' % result['repo_id']]
+        lines += ['', 'Wrote manifest %s' % result['manifest'], 'Manifest target: %s (%s)' % (result['repo_id'], result.get('manifest_publish_status', 'see manifest'))]
     lines += ['', result['publish_status'], '']
     return '\n'.join(lines)
 
@@ -248,7 +273,7 @@ def main(argv=None, fetcher=None):
     p.add_argument('--name', default=None, help='dataset name under the owner account')
     p.add_argument('--fetch-url', action='store_true', help='GET the dataset URL and print the HTTP status')
     p.add_argument('--verify-artifacts', action='store_true',
-                   help='check the 15-row checklist CSV + README and write ARTIFACTS.md in the folder')
+                   help='check the 15-row checklist CSV + README and write ARTIFACTS.md in the folder; records the live URL only if --fetch-url answered 2xx')
     p.add_argument('--manifest', default=None, metavar='PATH',
                    help='write a JSON publish packet to PATH (outside the source folder); uploads nothing')
     p.add_argument('--json', action='store_true')
@@ -263,15 +288,19 @@ def main(argv=None, fetcher=None):
     result = plan(a.folder, name)
     if a.fetch_url:
         status, note = fetch_status(result['url'], fetcher)
-        result['fetch'] = {'status': status, 'note': note}
+        result['fetch'] = {'url': result['url'], 'status': status, 'note': note}
     verify_ok = True
     if a.verify_artifacts:
         v = verify_checklist(a.folder)
+        fetch = result.get('fetch')
+        v['fetch'] = fetch
+        v['publish_status'] = artifacts_publish_status(fetch)
         result['verification'] = v
-        result['artifacts'] = str(write_artifacts(a.folder, v))
+        result['artifacts'] = str(write_artifacts(a.folder, v, fetch))
         verify_ok = v['ok']
     if a.manifest:
         result['manifest'] = str(write_manifest(a.manifest, result))
+        result['manifest_publish_status'] = build_manifest(result)['publish_status']
     sys.stdout.write(json.dumps(result, indent=2) + '\n' if a.json else render(result))
     return 0 if (result['ok'] and verify_ok) else 1
 
