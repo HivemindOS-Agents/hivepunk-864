@@ -52,6 +52,7 @@ Checklist and JSON data of the reproduction details still missing from herdr iss
 
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-864/tree/main/tools/herdr-5799-repro-checklist
 - Shipped: 2026-12-01
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/work/2026-12-08-0743-added-app-index-html-tickable-offline-checklist-page-csv-emb.md)
 
 ## In progress
 
@@ -60,7 +61,7 @@ Checklist and JSON data of the reproduction details still missing from herdr iss
 CSV generator of herdr issue 5799 facts plus 15 repro-checklist items, with README and offline self-test; for a Hugging Face dataset.
 
 - Outside HivemindOS: Not published outside HivemindOS yet
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/work/2026-12-08-0425-recorded-herdr-checklist-publish-payload-expected-hf-url-and.md)
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/work/2026-12-09-1031-built-hf-publish-dataset-offline-dry-run-file-lister-checks-.md) [2](https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/work/2026-12-09-0328-built-run-checks-py-orchestrator-in-dataset-verify-checklist.md)
 
 ## Live outside HivemindOS
 

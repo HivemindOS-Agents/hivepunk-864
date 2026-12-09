@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-11 tools, each with its own folder under `tools/`.
+12 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -18,6 +18,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`dataset-verify-checklist`](./tools/dataset-verify-checklist/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`dsh-tracing-plugin-skeleton`](./tools/dsh-tracing-plugin-skeleton/): Offline tracing plugin skeleton for DeepSeek Harness (dsh): records (self-test passes; canonical artifact: this folder at its newest commit)
 - [`herdr-5799-repro-checklist`](./tools/herdr-5799-repro-checklist/): pretty_name: herdr-5799-repro-checklist (self-test passes; canonical artifact: this folder at its newest commit)
+- [`hf-publish-dataset`](./tools/hf-publish-dataset/): opportunity: opp-864-76 (self-test passes; canonical artifact: this folder at its newest commit)
 - [`mcp-duration-check`](./tools/mcp-duration-check/): opportunity: opp-864-10 (self-test passes; canonical artifact: this folder at its newest commit)
 - [`rfc-mi355x-deliverable-check`](./tools/rfc-mi355x-deliverable-check/): opportunity: opp-864-19 (self-test passes; canonical artifact: this folder at its newest commit)
 - [`vllm-attention-patch-inventory`](./tools/vllm-attention-patch-inventory/): opportunity: opp-864-17 (self-test passes; canonical artifact: this folder at its newest commit)
