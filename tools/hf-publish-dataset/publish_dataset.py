@@ -1,29 +1,33 @@
 #!/usr/bin/env python3
-"""Dry-run planner for publishing a tool folder as a small dataset. UNTESTED until the runner runs self_test.py.
+"""Dry-run planner for publishing a tool folder as a small dataset.
 
 WHAT IT DOES (stdlib only):
-  1. Checks TOOL_FOLDER has a non-empty data/ directory (at least one file)
-     and a non-empty README.md.
-  2. Lists the exact files that would be handed to the host's 'Publish a small
-     open dataset' play, AS-IS: README.md plus every file under data/, with
-     size and sha256, and a data-row count for each .csv. Nothing is
-     regenerated, edited or written.
-  3. Prints the dataset URL it expects, under the owner's own account only.
-  4. Optional --fetch-url: one read-only GET of that URL, prints the HTTP
-     status. 404 means 'not published yet'. This is the only network use.
+  1. Checks TOOL_FOLDER has a non-empty data/ directory and a non-empty
+     README.md.
+  2. Lists the exact files that would be handed to the host's 'Publish a
+     small open dataset' play, AS-IS, with size and sha256, and a data-row
+     count for each .csv. Nothing is regenerated or edited.
+  3. Prints the expected dataset URL under the owner's own account only.
+  4. Optional --fetch-url: one read-only GET of that URL, HTTP status.
+  5. Optional --verify-artifacts: verify data/herdr_5799_repro_checklist.csv
+     (required columns, exactly 15 data rows) and README.md, then write
+     ARTIFACTS.md in TOOL_FOLDER recording the result. The CSV/README are
+     read only, never rewritten. Publish status stays NOT PUBLISHED here
+     (no live URL is fetched by this flag, none is claimed).
 
 WHAT IT DOES NOT DO
   No upload, no token handling, no Hugging Face CLI. Publishing is done only
-  by the host's publish play. This tool never claims a publish.
+  by the host's publish play.
 
 USAGE
   python3 publish_dataset.py TOOL_FOLDER
   python3 publish_dataset.py TOOL_FOLDER --name my-dataset --json
   python3 publish_dataset.py TOOL_FOLDER --fetch-url
+  python3 publish_dataset.py TOOL_FOLDER --verify-artifacts
 
 EXIT CODES
-  0 = checks pass (dry run listed; with --fetch-url the fetch also ran)
-  1 = a check failed (data/ or README.md missing/empty)
+  0 = checks pass (and, with --verify-artifacts, verification passes)
+  1 = a check failed (data/, README.md, columns, or row count)
   2 = bad arguments / not a directory / bad name
 """
 import argparse
@@ -39,7 +43,11 @@ from pathlib import Path
 
 OWNER = 'hivepunk-864-6951a40d'
 NOT_PUBLISHED = 'Publish status: NOT PUBLISHED by this tool (publishing is done only by the host publish play)'
+NOT_PUBLISHED_ARTIFACTS = 'Publish status: NOT PUBLISHED (no live URL fetched yet)'
 NAME_RE = re.compile(r'^[A-Za-z0-9][A-Za-z0-9._-]*$')
+REQUIRED_COLUMNS = ['issue_number', 'repro_id', 'category', 'checklist_item', 'status']
+EXPECTED_ROWS = 15
+CHECKLIST_CSV = 'data/herdr_5799_repro_checklist.csv'
 
 
 def default_name(folder):
@@ -98,6 +106,56 @@ def plan(folder, name=None):
             'ok': all(c['ok'] for c in checks), 'publish_status': NOT_PUBLISHED}
 
 
+def verify_checklist(folder, expected_rows=EXPECTED_ROWS):
+    """Read-only check of CHECKLIST_CSV + README.md. Never writes the CSV/README."""
+    root = Path(folder)
+    checks = []
+    csv_path = root / CHECKLIST_CSV
+    row_count = None
+    columns = None
+    if csv_path.is_file():
+        try:
+            with open(csv_path, newline='', encoding='utf-8') as f:
+                reader = csv.DictReader(f)
+                columns = reader.fieldnames
+                rows = list(reader)
+            row_count = len(rows)
+        except (OSError, UnicodeDecodeError, csv.Error) as e:
+            checks.append({'name': 'csv_readable', 'ok': False, 'detail': str(e)})
+    checks.append({'name': 'csv_present', 'ok': csv_path.is_file(),
+                   'detail': 'present' if csv_path.is_file() else 'missing: ' + CHECKLIST_CSV})
+    ok_cols = columns == REQUIRED_COLUMNS
+    checks.append({'name': 'required_columns', 'ok': ok_cols,
+                   'detail': 'columns=%s' % (','.join(columns) if columns else 'none')})
+    checks.append({'name': 'row_count', 'ok': row_count == expected_rows,
+                   'detail': 'rows=%s expected=%d' % (row_count, expected_rows)})
+    readme = root / 'README.md'
+    ok_readme = readme.is_file() and readme.stat().st_size > 0
+    checks.append({'name': 'readme_present', 'ok': ok_readme,
+                   'detail': 'README.md present and non-empty' if ok_readme else 'README.md missing or empty'})
+    return {'folder': str(root), 'csv': CHECKLIST_CSV, 'columns': columns,
+            'row_count': row_count, 'expected_rows': expected_rows,
+            'checks': checks, 'ok': all(c['ok'] for c in checks),
+            'publish_status': NOT_PUBLISHED_ARTIFACTS}
+
+
+def write_artifacts(folder, verify):
+    """Write ARTIFACTS.md in folder recording verify. Returns the path."""
+    lines = ['# Artifacts', '',
+             '## Checklist verification: %s' % ('OK' if verify['ok'] else 'FAILED'), '',
+             '- CSV: `%s`' % verify['csv'],
+             '- Rows: %s (expected %s)' % (verify['row_count'], verify['expected_rows']),
+             '- Columns: %s' % (','.join(verify['columns']) if verify['columns'] else 'none'),
+             '- Required columns: %s' % ','.join(REQUIRED_COLUMNS), '']
+    for c in verify['checks']:
+        lines.append('- [%s] %s: %s' % ('x' if c['ok'] else ' ', c['name'], c['detail']))
+    lines += ['', NOT_PUBLISHED_ARTIFACTS,
+              'No live URL is claimed; none was fetched by this verification.', '']
+    path = Path(folder) / 'ARTIFACTS.md'
+    path.write_text('\n'.join(lines), encoding='utf-8')
+    return path
+
+
 def default_fetcher(url, timeout=15):
     req = urllib.request.Request(url, method='GET', headers={'User-Agent': 'hivepunk-864-check'})
     with urllib.request.urlopen(req, timeout=timeout) as r:
@@ -105,7 +163,6 @@ def default_fetcher(url, timeout=15):
 
 
 def fetch_status(url, fetcher=None):
-    """Return (status_or_None, note). fetcher(url) returns an int or raises."""
     fetcher = fetcher or default_fetcher
     try:
         code = int(fetcher(url))
@@ -133,6 +190,16 @@ def render(result):
         lines.append('- (none)')
     if 'fetch' in result:
         lines += ['', 'URL fetch: status=%s; %s' % (result['fetch']['status'], result['fetch']['note'])]
+    if 'verification' in result:
+        v = result['verification']
+        lines += ['', 'Checklist verification: %s (rows=%s expected=%s, columns=%s)' % (
+            'OK' if v['ok'] else 'FAILED', v['row_count'], v['expected_rows'],
+            ','.join(v['columns']) if v['columns'] else 'none')]
+        for c in v['checks']:
+            lines.append('- [%s] %s: %s' % ('x' if c['ok'] else ' ', c['name'], c['detail']))
+        if 'artifacts' in result:
+            lines.append('Wrote %s' % result['artifacts'])
+        lines.append(v['publish_status'])
     lines += ['', result['publish_status'], '']
     return '\n'.join(lines)
 
@@ -142,6 +209,8 @@ def main(argv=None, fetcher=None):
     p.add_argument('folder')
     p.add_argument('--name', default=None, help='dataset name under the owner account')
     p.add_argument('--fetch-url', action='store_true', help='GET the dataset URL and print the HTTP status')
+    p.add_argument('--verify-artifacts', action='store_true',
+                   help='check the 15-row checklist CSV + README and write ARTIFACTS.md in the folder')
     p.add_argument('--json', action='store_true')
     a = p.parse_args(argv)
     if not Path(a.folder).is_dir():
@@ -155,8 +224,14 @@ def main(argv=None, fetcher=None):
     if a.fetch_url:
         status, note = fetch_status(result['url'], fetcher)
         result['fetch'] = {'status': status, 'note': note}
+    verify_ok = True
+    if a.verify_artifacts:
+        v = verify_checklist(a.folder)
+        result['verification'] = v
+        result['artifacts'] = str(write_artifacts(a.folder, v))
+        verify_ok = v['ok']
     sys.stdout.write(json.dumps(result, indent=2) + '\n' if a.json else render(result))
-    return 0 if result['ok'] else 1
+    return 0 if (result['ok'] and verify_ok) else 1
 
 
 if __name__ == '__main__':
