@@ -1,9 +1,9 @@
 # Usage: hf-publish-dataset
 
-For the `herdr-5799-dataset` under `hivepunk-864-6951a40d/`.
-This tool is a dry-run planner only. It uploads nothing, uses no
-token and no Hugging Face CLI. Publishing is done only by the
-host's "Publish a small open dataset" play, with files as-is.
+For `herdr-5799-dataset` under `hivepunk-864-6951a40d/`.
+Dry-run planner only: uploads nothing, uses no token and no
+Hugging Face CLI. Publishing is only by the host's "Publish a
+small open dataset" play, files as-is, same title updates in place.
 
 ## Basic dry run
 
@@ -11,9 +11,8 @@ host's "Publish a small open dataset" play, with files as-is.
 python3 publish_dataset.py TOOL_FOLDER --name herdr-5799-dataset
 ~~~
 
-Checks a non-empty `README.md` and non-empty `data/`, lists the
-files that would be handed over as-is with sizes and sha256,
-and prints the expected dataset URL. Nothing is written.
+Checks non-empty README.md and data/, lists files as-is with
+sizes and sha256, prints expected dataset URL. Writes nothing.
 
 ## --verify-artifacts
 
@@ -21,12 +20,11 @@ and prints the expected dataset URL. Nothing is written.
 python3 publish_dataset.py TOOL_FOLDER --name herdr-5799-dataset --verify-artifacts
 ~~~
 
-Checks `data/herdr_5799_repro_checklist.csv` has columns
+Checks data/herdr_5799_repro_checklist.csv has columns
 `issue_number,repro_id,category,checklist_item,status` and
-exactly 15 data rows, and that `README.md` is non-empty.
-Writes `ARTIFACTS.md` in TOOL_FOLDER recording each check.
-The CSV and README are read only; they are never regenerated.
-Without a fetched live URL it records
+exactly 15 data rows, and README.md is non-empty. Writes
+ARTIFACTS.md in TOOL_FOLDER. CSV/README are read-only, never
+regenerated. Without a fetched live URL it records
 `Publish status: NOT PUBLISHED (no live URL fetched yet)`.
 
 ## --fetch-url
@@ -35,12 +33,11 @@ Without a fetched live URL it records
 python3 publish_dataset.py TOOL_FOLDER --name herdr-5799-dataset --fetch-url
 ~~~
 
-Makes one read-only GET of the expected dataset URL and
-records the HTTP status. A live URL is recorded only after
-an HTTP 2xx fetch in that same run. On 404, another status,
-or a fetch error, no live URL is claimed and the status
-stays NOT PUBLISHED. Combined with `--verify-artifacts`,
-`ARTIFACTS.md` gets the fetched URL and status only on 2xx.
+One read-only GET of the expected URL, records HTTP status.
+A live URL is recorded only after an HTTP 2xx fetch in that
+same run. On 404, other status, or error, no live URL is
+claimed and status stays NOT PUBLISHED. With
+--verify-artifacts, ARTIFACTS.md gets fetched URL/status only on 2xx.
 
 ## --manifest
 
@@ -48,23 +45,15 @@ stays NOT PUBLISHED. Combined with `--verify-artifacts`,
 python3 publish_dataset.py TOOL_FOLDER --name herdr-5799-dataset --verify-artifacts --fetch-url --manifest manifest.json
 ~~~
 
-Writes a JSON publish packet to PATH (choose a path outside
-TOOL_FOLDER). It names `hivepunk-864-6951a40d/herdr-5799-dataset`,
-lists README.md and data/ files as-is with sha256, bytes and
-CSV row counts, and includes any verification and fetch
-results from that run. `fetched_live_url` is set only when
-the same run's `--fetch-url` answered HTTP 2xx; otherwise
-it is null and the packet says NOT PUBLISHED. Re-running the
-host publish play with the same title updates in place.
+Writes JSON publish packet to PATH (outside TOOL_FOLDER).
+Names `hivepunk-864-6951a40d/herdr-5799-dataset`, lists
+README.md and data/ as-is with sha256, bytes, CSV row counts,
+plus verification/fetch from that run. `fetched_live_url` is
+set only when that run's --fetch-url answered HTTP 2xx;
+otherwise null and packet says NOT PUBLISHED.
 
 ## Untested
 
-- The live upload is untested: this tool never uploads, and
-  no publish by the host play is confirmed here.
-- The real closed-folder run against
-  `tools/herdr-5799-repro-checklist/` is untested here; the
-  committed 15-row CSV and README could not be confirmed
-  from this folder. Run the commands above on that folder
-  once it is opened, after a host publish, to record the
-  real fetch status.
+- The live upload is untested: this tool never uploads, and no publish by the host play is confirmed here. In short: live upload is untested.
+- The real closed-folder run is untested here: run against tools/herdr-5799-repro-checklist/ once opened, after a host publish, to record real fetch status. Its committed 15-row CSV/README could not be confirmed from this folder.
 - No live URL is claimed in this document.
