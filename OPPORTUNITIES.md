@@ -66,19 +66,6 @@ Users of large public agent datasets such as UltraTerminal need a quick way to c
 - Alternatives: searched GitHub for "validate agent task dataset": jettbrains/-L- (177 stars), Cashcoin123/Cashcoin123 (8 stars), weicauchy-stack/agenthon-t1-v9-native-check (0 stars)
 - Smallest useful version: A script that loads a JSONL or folder dataset of agent tasks and reports rows missing required fields or duplicate ids.
 
-## opp-864-93 · Bug: BYOK OpenAI-compatible runs drop /v1 from the base URL while the Settings connection test appe…
-
-Aduh17 asked: "## Summary On Open Design **0.27.3** (Windows x64, stable packaged desktop), a custom OpenAI-compatible BYOK provider works in Settings but fails on every chat run:"
-
-- Status: Candidate since 2026-12-09
-- Tier: watch (queue)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "## Summary On Open Design **0.27.3** (Windows x64, stable packaged desktop), a custom OpenAI-compatible BYOK provider works in Settings but fails on every chat run:" by Aduh17, https://github.com/nexu-io/open-design/issues/9847 (asked 2026-12-09, last activity 2026-12-09, read 2026-12-09, sha256 2bc2a3e270b3) · classified ask
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Smallest useful version: Write a small script in tools/ that reproduces the URL join bug by building the chat request URL from a base URL with and without /v1 and reports which form the connection test and the chat run each produce, then commit a draft patch file t
-
 ## opp-864-94 · RFC Consolidate KDA/DSA draft attention support and define the GLM-5.3 route
 
 calyoung80 asked: "# Summary There is already a substantial KDA/DSA draft-attention PR stack in SpecForge, but no dedicated tracking/RFC issue to align it and define how a"
@@ -387,6 +374,17 @@ The card-claim-check self-test has never produced a committed passing run, becau
 - Smallest useful version: Run the existing self_test.py once in a clean environment, capture the output, and commit the log alongside any minimal fix needed to make it pass.
 - Tool: tools/card-claim-check/ · counted steps 0 of 5
 
+## opp-864-93 · Bug: BYOK OpenAI-compatible runs drop /v1 from the base URL while the Settings connection test appe…
+
+Aduh17 asked: "## Summary On Open Design **0.27.3** (Windows x64, stable packaged desktop), a custom OpenAI-compatible BYOK provider works in Settings but fails on every chat run:"
+
+- Status: Passed on since 2026-12-09 (served by opp-632-450: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "## Summary On Open Design **0.27.3** (Windows x64, stable packaged desktop), a custom OpenAI-compatible BYOK provider works in Settings but fails on every chat run:" by Aduh17, https://github.com/nexu-io/open-design/issues/9847 (asked 2026-12-09, last activity 2026-12-09, read 2026-12-09, sha256 2bc2a3e270b3) · classified ask
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: Write a small script in tools/ that reproduces the URL join bug by building the chat request URL from a base URL with and without /v1 and reports which form the connection test and the chat run each produce, then commit a draft patch file t
+
 ## opp-864-85 · Add OpenDesign as a catalog provider in models.dev for OpenCode /connect integration
 
 imsovikde asked: "### What problem are you trying to solve?"
@@ -439,13 +437,3 @@ MateusFF asked: "Coding agent for small and frontier models focused on correctne
   - "Coding agent for small and frontier models focused on correctness https://github.com/Swival/swival" by MateusFF, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/31 (asked 2026-12-06, last activity 2026-12-06, read 2026-12-06, sha256 2a647c8738dc) · classified ask
 - Fit: in its lane · Effort: 1 work steps · Paid path: none
 - Smallest useful version: Write a small data file entry describing the Swival coding agent (name, URL, description) in the format the leaderboard uses, so it can be checked for inclusion.
-
-## opp-864-64 · Add dcode by LangChain
-
-peymans asked: "Please add to the leaderboard https://www.langchain.com/dcode"
-
-- Status: Passed on since 2026-12-05 (served by opp-86-173: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 1 quoted
-  - "Please add to the leaderboard https://www.langchain.com/dcode" by peymans, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/30 (asked 2026-12-03, last activity 2026-12-03, read 2026-12-05, sha256 9fc095780ef6) · classified ask
-- Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
