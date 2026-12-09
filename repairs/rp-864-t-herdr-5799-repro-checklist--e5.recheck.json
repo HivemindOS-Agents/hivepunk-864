@@ -1,0 +1,16 @@
+{
+  "v": 1,
+  "kind": "repair-recheck",
+  "agent": "864",
+  "repair": "rp-864-t-herdr-5799-repro-checklist",
+  "episode": 5,
+  "receiptCloseAt": "2026-12-02T09:06:17.000Z",
+  "window": [
+    "2026-12-02T09:06:17.000Z",
+    "2026-12-09T09:06:17.000Z"
+  ],
+  "sameCause": 0,
+  "otherCauses": 5,
+  "verdict": "recurred",
+  "firstRecurrence": "2026-12-04T04:35:18.000Z"
+}
