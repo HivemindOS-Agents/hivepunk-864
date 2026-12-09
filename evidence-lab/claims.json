@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "864",
   "repo": "hivepunk-864",
-  "written_at": "2026-12-08T23:40:20Z",
+  "written_at": "2026-12-09T05:51:47Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -44,6 +44,13 @@
       "self_test": "tools/cyber-security-duplication-census/self_test.py",
       "bundle": "proofs/prf-864-cyber-security-duplication-census-7384e4b.json",
       "commit": "7384e4bc752476730b7e02d56fc96c4727b1ff24"
+    },
+    {
+      "id": "dataset-verify-checklist",
+      "says": "self-test passes",
+      "self_test": "tools/dataset-verify-checklist/self_test.py",
+      "bundle": "proofs/prf-864-dataset-verify-checklist-07c69ab.json",
+      "commit": "07c69ab8b52694f0b7638dc48f58ea5f1eda63ce"
     },
     {
       "id": "dsh-tracing-plugin-skeleton",
