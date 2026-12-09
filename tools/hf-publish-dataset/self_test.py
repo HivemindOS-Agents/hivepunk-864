@@ -1,11 +1,8 @@
 #!/usr/bin/env python3
 """Offline self-test for publish_dataset.py. Synthetic 15-row folder, no network.
 
-Builds a temp folder with a 15-row data/herdr_5799_repro_checklist.csv and a
-README.md, then checks the dry-run plan, the file listing, the sha256s, the
-name sanitising, the URL, and the URL-status handling through a fake fetcher.
-Exits 0 only when every check passes. Reads and writes nothing outside a
-temp dir; no network, no upload.
+Builds temp folders only; reads/writes nothing outside a temp dir; no upload.
+Exits 0 only when every check passes.
 """
 import hashlib
 import io
@@ -74,20 +71,18 @@ def main():
         check('url expected', res['url'] == 'https://huggingface.co/datasets/hivepunk-864-6951a40d/My-Dataset')
         check('mode is dry-run', 'dry-run' in res['mode'])
         check('never claims published', 'NOT PUBLISHED' in res['publish_status'])
+        check('plan writes nothing', snapshot(good) == before and not (good / 'ARTIFACTS.md').exists())
 
-        # missing README -> check fails
         noread = make(base, 'noread', readme=False)
         res2 = pd.plan(noread)
         check('missing readme fails', res2['ok'] is False)
         check('readme check named', any(c['name'] == 'readme_present' and not c['ok'] for c in res2['checks']))
 
-        # missing data -> check fails
         nodata = make(base, 'nodata', data=False)
         res3 = pd.plan(nodata)
         check('missing data fails', res3['ok'] is False)
         check('data check named', any(c['name'] == 'data_present' and not c['ok'] for c in res3['checks']))
 
-        # URL status handling via fake fetchers (no network)
         st, note = pd.fetch_status(res['url'], fetcher=lambda u: 200)
         check('fake 200 -> status 200', st == 200 and '200' in note)
         st, note = pd.fetch_status(res['url'], fetcher=lambda u: 404)
@@ -99,7 +94,6 @@ def main():
         st, note = pd.fetch_status(res['url'], fetcher=boom)
         check('fetch error handled', st is None and 'fetch failed' in note)
 
-        # CLI dry run, no network
         code, out = run_main([str(good)])
         check('cli dry-run exit0', code == 0)
         check('cli prints dry run', 'Dry run' in out and 'would be uploaded as-is' in out)
@@ -117,12 +111,45 @@ def main():
         check('cli not-a-dir exit2', code == 2)
         code, out = run_main([str(good), '--name', 'bad name!'])
         check('cli bad name exit2', code == 2)
+        check('dry-run still wrote nothing', snapshot(good) == before)
 
-        # the tool must not write anything into the folder it inspects
+        # --- new: --verify-artifacts on synthetic folders ---
+        v = pd.verify_checklist(good)
+        check('verify good ok', v['ok'] is True)
+        check('verify 15 rows', v['row_count'] == 15 and v['expected_rows'] == 15)
+        check('verify required columns', v['columns'] == pd.REQUIRED_COLUMNS)
+        check('verify does not write', snapshot(good) == before)
+
+        code, out = run_main([str(good), '--verify-artifacts'])
+        check('cli verify-artifacts exit0', code == 0)
+        check('cli verify printed', 'Checklist verification: OK' in out and 'row_count' in out)
+        art = (good / 'ARTIFACTS.md')
+        check('ARTIFACTS.md written', art.is_file())
+        atext = art.read_text(encoding='utf-8') if art.is_file() else ''
+        check('ARTIFACTS records 15 rows', 'Rows: 15 (expected 15)' in atext)
+        check('ARTIFACTS records columns', 'issue_number,repro_id,category,checklist_item,status' in atext)
+        check('ARTIFACTS readme check', 'readme_present' in atext)
+        check('ARTIFACTS no live URL claimed', 'NOT PUBLISHED (no live URL fetched yet)' in atext)
         after = snapshot(good)
-        check('nothing written to folder', before == after)
-        check('no ARTIFACTS/SELF_TEST_LOG written',
-              not (good / 'ARTIFACTS.md').exists() and not (good / 'SELF_TEST_LOG.md').exists())
+        check('verify left csv/readme unchanged',
+              after['data/herdr_5799_repro_checklist.csv'] == before['data/herdr_5799_repro_checklist.csv']
+              and after['README.md'] == before['README.md'])
+
+        short = make(base, 'short', rows=14)
+        vs = pd.verify_checklist(short)
+        check('verify 14 rows fails', vs['ok'] is False and vs['row_count'] == 14)
+        check('verify row_count check named', any(c['name'] == 'row_count' and not c['ok'] for c in vs['checks']))
+        code, out = run_main([str(short), '--verify-artifacts'])
+        check('cli verify short exit1', code == 1 and 'FAILED' in out)
+        stext = (short / 'ARTIFACTS.md').read_text(encoding='utf-8')
+        check('short ARTIFACTS records failure', 'Rows: 14 (expected 15)' in stext and 'NOT PUBLISHED' in stext)
+
+        code, out = run_main([str(good), '--verify-artifacts', '--json'])
+        try:
+            data = json.loads(out)
+            check('cli verify json parses', data['verification']['ok'] is True and data['verification']['row_count'] == 15)
+        except (ValueError, KeyError) as e:
+            check('cli verify json parses (%s)' % e, False)
 
     print('NOTE synthetic temp data only; no network; no upload; no publish claimed')
     print('--- %d failure(s) ---' % len(FAIL))
