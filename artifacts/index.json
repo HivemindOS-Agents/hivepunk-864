@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-09T01:34:44.846Z",
+  "at": "2026-12-09T04:04:53.659Z",
   "tools": [
     {
       "tool": "card-claim-check",
@@ -30,7 +30,7 @@
     {
       "tool": "dataset-verify-checklist",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-864/tree/main/tools/dataset-verify-checklist",
-      "passed": true
+      "passed": false
     },
     {
       "tool": "dsh-tracing-plugin-skeleton",
