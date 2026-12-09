@@ -114,7 +114,25 @@ def main():
         try:
             data = json.loads(out); check('cli verify json parses', data['verification']['ok'] is True)
         except (ValueError, KeyError): check('cli verify json parses', False)
-        # --- new: --manifest publish packet (outside source folder) ---
+        # --- new: fetched-live recording in ARTIFACTS.md (only on 2xx) ---
+        code, out = run_main([str(good), '--verify-artifacts', '--fetch-url'], fetcher=lambda u: 200)
+        check('cli verify+fetch200 exit0', code == 0 and 'FETCHED' in out)
+        atext = (good / 'ARTIFACTS.md').read_text(encoding='utf-8')
+        check('ARTIFACTS fetched records live url', 'Fetched live URL: https://huggingface.co/datasets/hivepunk-864-6951a40d/My-Dataset' in atext)
+        check('ARTIFACTS fetched records HTTP 200', 'Fetched HTTP status: 200' in atext)
+        check('ARTIFACTS fetched status line', 'Publish status: FETCHED' in atext and 'NOT PUBLISHED (no live URL fetched yet)' not in atext)
+        code, out = run_main([str(good), '--verify-artifacts', '--fetch-url'], fetcher=lambda u: 404)
+        check('cli verify+fetch404 exit0', code == 0)
+        atext = (good / 'ARTIFACTS.md').read_text(encoding='utf-8')
+        check('ARTIFACTS 404 stays NOT PUBLISHED', 'NOT PUBLISHED (no live URL fetched yet)' in atext and 'Fetched live URL' not in atext)
+        check('ARTIFACTS 404 records fetch status', 'Fetched HTTP status: 404' in atext)
+        def boom2(u):
+            raise urllib.error.URLError('no network')
+        code, out = run_main([str(good), '--verify-artifacts', '--fetch-url'], fetcher=boom2)
+        atext = (good / 'ARTIFACTS.md').read_text(encoding='utf-8')
+        check('ARTIFACTS fetch-error stays NOT PUBLISHED', code == 0 and 'NOT PUBLISHED (no live URL fetched yet)' in atext and 'Fetched live URL' not in atext)
+        check('helper fetch_is_live', pd.fetch_is_live({'status': 200}) is True and pd.fetch_is_live({'status': 404}) is False and pd.fetch_is_live({'status': None}) is False and pd.fetch_is_live(None) is False)
+        # --- --manifest publish packet (outside source folder) ---
         manifest_path = base / 'out' / 'herdr-5799-dataset-manifest.json'
         code, out = run_main([str(good), '--name', 'herdr-5799-dataset', '--verify-artifacts', '--fetch-url', '--manifest', str(manifest_path)], fetcher=lambda u: 404)
         check('cli manifest exit0', code == 0 and 'Wrote manifest' in out)
@@ -127,6 +145,7 @@ def main():
         check('manifest json parses', bool(m))
         check('manifest target repo', m.get('repo_id') == 'hivepunk-864-6951a40d/herdr-5799-dataset')
         check('manifest expected url', m.get('expected_url') == 'https://huggingface.co/datasets/hivepunk-864-6951a40d/herdr-5799-dataset')
+        check('manifest 404 fetched_live_url None', m.get('fetched_live_url') is None)
         check('manifest as-is flag', m.get('publish_as_is') is True)
         check('manifest do-not-regenerate', m.get('do_not_regenerate') == ['data/herdr_5799_repro_checklist.csv', 'README.md'])
         check('manifest required columns', m.get('required_csv_columns') == pd.REQUIRED_COLUMNS)
@@ -143,6 +162,17 @@ def main():
         check('manifest left csv/readme unchanged', msnap['data/herdr_5799_repro_checklist.csv'] == before['data/herdr_5799_repro_checklist.csv'] and msnap['README.md'] == before['README.md'])
         bm = pd.build_manifest(pd.plan(good, 'herdr-5799-dataset'))
         check('build_manifest unfetched url_status None', bm['url_status'] is None and 'do not claim' in bm['url_note'])
+        # manifest with a fetched 2xx records FETCHED + fetched_live_url
+        m2path = base / 'out2' / 'manifest200.json'
+        code, out = run_main([str(good), '--name', 'herdr-5799-dataset', '--manifest', str(m2path)], fetcher=lambda u: 200)
+        # note: no --fetch-url above, so still unfetched; do the fetched variant properly:
+        code, out = run_main([str(good), '--name', 'herdr-5799-dataset', '--fetch-url', '--manifest', str(m2path)], fetcher=lambda u: 200)
+        try:
+            m2 = json.loads(m2path.read_text(encoding='utf-8'))
+        except ValueError:
+            m2 = {}
+        check('manifest200 FETCHED', m2.get('url_status') == 200 and 'FETCHED' in str(m2.get('publish_status', '')))
+        check('manifest200 fetched_live_url', m2.get('fetched_live_url') == 'https://huggingface.co/datasets/hivepunk-864-6951a40d/herdr-5799-dataset')
     print('NOTE synthetic temp data only; no network; no upload; no publish claimed')
     print('--- %d failure(s) ---' % len(FAIL))
     return 1 if FAIL else 0
