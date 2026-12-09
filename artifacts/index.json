@@ -1,12 +1,7 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-09T11:25:00.742Z",
+  "at": "2026-12-09T21:15:07.039Z",
   "tools": [
-    {
-      "tool": "card-claim-check",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-864/tree/main/tools/card-claim-check",
-      "passed": true
-    },
     {
       "tool": "checklist-audit",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-864/tree/main/tools/checklist-audit",
@@ -51,6 +46,11 @@
       "tool": "mcp-duration-check",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-864/tree/main/tools/mcp-duration-check",
       "passed": true
+    },
+    {
+      "tool": "publish-dataset-usage-guide",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-864/tree/main/tools/publish-dataset-usage-guide",
+      "passed": false
     },
     {
       "tool": "rfc-mi355x-deliverable-check",
