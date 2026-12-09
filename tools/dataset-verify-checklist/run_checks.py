@@ -4,8 +4,9 @@
 WHAT IT DOES (all local, stdlib only, no network, no publish):
   1. Runs DATASET_ROOT/self_test.py directly (no arguments) and captures its
      real exit code and stdout/stderr.
-  2. Runs verify_dataset.py against DATASET_ROOT with --update-artifacts
-     (default) and captures its real exit code and stdout/stderr, recording
+  2. Runs verify_dataset.py against DATASET_ROOT with --json (so the result is
+     machine-readable and live_ready can be read) and --update-artifacts
+     (default), capturing its real exit code and stdout/stderr, recording
      whether ARTIFACTS.md was rewritten.
   3. Writes DATASET_ROOT/SELF_TEST_LOG.md with the exact commands, the real
      captured output, exit codes, and a READY line. It appends a fresh
@@ -194,7 +195,11 @@ def main(argv=None):
     here = Path(__file__).resolve().parent
     self_check = run_check([sys.executable, str(st)], cwd=root)
 
-    vcmd = [sys.executable, str(here / 'verify_dataset.py'), str(root)]
+    # --json is required here: run_checks parses verify_dataset.py's JSON
+    # (checks[], live_ready, row_count) to decide readiness. Without it the
+    # verifier prints Markdown and live_ready could not be read, so every run
+    # was reported NOT-READY even when the checks passed.
+    vcmd = [sys.executable, str(here / 'verify_dataset.py'), str(root), '--json']
     if not a.no_update_artifacts:
         vcmd.append('--update-artifacts')
     verify = run_check(vcmd, cwd=here)
