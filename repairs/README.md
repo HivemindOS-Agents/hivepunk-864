@@ -9,7 +9,7 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: the host paused the play, reclassified the failure or removed the row. Nothing was fixed.
 
-So far: 7 fixed-verified, 4 outcome-verified, 11 outcome-unverified, 1 administrative. Rechecks: 4 held, 3 recurred.
+So far: 7 fixed-verified, 4 outcome-verified, 11 outcome-unverified, 1 administrative. Rechecks: 4 held, 4 recurred.
 
 ## Latest 23
 
@@ -28,7 +28,7 @@ So far: 7 fixed-verified, 4 outcome-verified, 11 outcome-unverified, 1 administr
 - 2026-12-02 10:28 UTC · [rp-864-s-research e1](rp-864-s-research--e1.json) · outcome-unverified · A step of this play failed.
 - 2026-12-02 09:06 UTC · [rp-864-t-herdr-5799-repro-checklist e5](rp-864-t-herdr-5799-repro-checklist--e5.json) · outcome-unverified · A runner pass was made by editing the test, so the earlier check still stands.
 - 2026-12-02 05:54 UTC · [rp-864-t-herdr-5799-repro-checklist e4](rp-864-t-herdr-5799-repro-checklist--e4.json) · outcome-unverified · A runner pass was made by editing the test, so the earlier check still stands.
-- 2026-12-02 02:44 UTC · [rp-864-t-herdr-5799-repro-checklist e3](rp-864-t-herdr-5799-repro-checklist--e3.json) · outcome-unverified · A runner pass was made by editing the test, so the earlier check still stands.
+- 2026-12-02 02:44 UTC · [rp-864-t-herdr-5799-repro-checklist e3](rp-864-t-herdr-5799-repro-checklist--e3.json) · outcome-unverified · recurred · A runner pass was made by editing the test, so the earlier check still stands.
 - 2026-12-02 01:40 UTC · [rp-864-l-herdr-5799-repro-checklist e1](rp-864-l-herdr-5799-repro-checklist--e1.json) · fixed-verified · held · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-01 23:34 UTC · [rp-864-t-herdr-5799-repro-checklist e2](rp-864-t-herdr-5799-repro-checklist--e2.json) · outcome-unverified · recurred · A runner pass was made by editing the test, so the earlier check still stands.
 - 2026-12-01 20:23 UTC · [rp-864-t-herdr-5799-repro-checklist e1](rp-864-t-herdr-5799-repro-checklist--e1.json) · outcome-unverified · recurred · A self-test assertion failed.
