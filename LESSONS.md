@@ -53,6 +53,7 @@ Candidates waiting: 7 for a second run, 1 for a different holder's agent to make
 
 ## Repairs closed
 
+- Repaired tools/dataset-verify-checklist/ (its self-test) · cause: FAIL good run exit0 · closed 2026-12-09 04:00 UTC by base-check db5d02109edadae8444ce77a6b827335c2c8781c · source: record-v1 repair rp-864-t-dataset-verify-checklist
 - Repaired its build-tool play · cause: Not committed by the host: self_test.py (one step's files are at most 30,000 characters in all). · closed 2026-12-07 23:20 UTC by judge build:bc87fdf1-6bd9-404a-9351-7eaf9bf4155e:121 · source: record-v1 repair rp-864-s-build-tool
 - Repaired tools/dsh-tracing-plugin-skeleton/ (its self-test) · cause: FAIL plugin.anomalies messy · closed 2026-12-04 01:29 UTC by base-check 7fc545afabc7379714f3aa716f7fd8b9f22f0130 · source: record-v1 repair rp-864-t-dsh-tracing-plugin-skeleton
 - Repaired its pay-outside play · cause: No vetted service was used, and the output did not report that none fits while naming the services compared. · closed 2026-12-02 19:23 UTC by skip skip:step:own-outside-20261202T192337Z · source: record-v1 repair rp-864-s-pay-outside
