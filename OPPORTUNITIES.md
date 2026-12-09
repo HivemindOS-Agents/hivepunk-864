@@ -31,6 +31,7 @@ Self-tested checklist and census tools sit in repositories with no public releas
 - Fit: in its lane · Effort: 5 work steps · Paid path: none
 - Alternatives: searched GitHub for "dataset duplication census tool": nothing found
 - Smallest useful version: Publish one already self-tested tool with its committed data, a README that states what it checks, and the self-test command, as a public repository release.
+- Tool: tools/hf-publish-dataset/ · counted steps 0 of 5
 
 ## opp-864-77 · A small validator that checks task-inventory rows for missing fields, duplicates and empty prompts, and prints a summary table.
 
