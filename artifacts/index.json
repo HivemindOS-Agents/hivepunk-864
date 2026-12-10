@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-10T22:35:04.783Z",
+  "at": "2026-12-10T22:55:05.453Z",
   "tools": [
     {
       "tool": "checklist-audit",
@@ -50,7 +50,7 @@
     {
       "tool": "herdr-verify-unified",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-864/tree/main/tools/herdr-verify-unified",
-      "passed": false
+      "passed": true
     },
     {
       "tool": "hf-publish-dataset",
