@@ -164,6 +164,38 @@ def check_artifacts(tmp, src):
         code = art.main(["--manifest", str(tmp / "missing.json"), "--source", str(src), "--out", str(tmp / "x.md")])
     check("artifacts cli missing manifest exit2", code == 2 and not (tmp / "x.md").exists())
     check("artifacts source unchanged", snapshot(src) == before_src)
+    # Protected publish-as-is path: tools/herdr-5799-dataset/ must never
+    # be written into, even when --source is omitted. Full run with an
+    # outside --out must leave the synthetic source byte-identical.
+    prot = tmp / "tools" / "herdr-5799-dataset"
+    make(prot)
+    prot_before = snapshot(prot)
+    check("artifacts protected snapshot covers csv", "data/herdr_5799_repro_checklist.csv" in prot_before)
+    check("artifacts protected path recognised", art._is_protected_out((prot / "ARTIFACTS.md").resolve()))
+    pout = tmp / "protected-out" / "ARTIFACTS.md"
+    buf = io.StringIO()
+    with redirect_stdout(buf):
+        code = art.main(["--manifest", str(man), "--observed-http", "404", "--source", str(prot), "--out", str(pout)])
+    check("artifacts protected full run ok outside", code == 0 and pout.is_file() and "NOT PUBLISHED" in pout.read_text(encoding="utf-8"))
+    check("artifacts source unchanged byte-identical after full run", snapshot(prot) == prot_before)
+    pinside = prot / "ARTIFACTS.md"
+    buf = io.StringIO()
+    with redirect_stdout(buf):
+        code = art.main(["--manifest", str(man), "--source", str(prot), "--out", str(pinside)])
+    check("artifacts protected in-source out refused exit2", code == 2 and not pinside.exists())
+    check("artifacts source unchanged byte-identical after protected refusal", snapshot(prot) == prot_before)
+    # Same refusal with NO --source at all: built-in protection applies.
+    buf = io.StringIO()
+    with redirect_stdout(buf):
+        code = art.main(["--manifest", str(man), "--out", str(pinside)])
+    check("artifacts protected in-source out refused without --source", code == 2 and not pinside.exists())
+    pnested = prot / "data" / "ARTIFACTS.md"
+    buf = io.StringIO()
+    with redirect_stdout(buf):
+        code = art.main(["--manifest", str(man), "--out", str(pnested)])
+    check("artifacts protected nested out refused without --source", code == 2 and not pnested.exists())
+    check("artifacts source unchanged byte-identical after no-source refusals", snapshot(prot) == prot_before)
+    check("artifacts out==protected dir refused", art._is_protected_out(prot.resolve()))
 
 
 def main():
