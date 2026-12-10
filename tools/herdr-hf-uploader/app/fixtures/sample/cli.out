@@ -1,0 +1,7 @@
+PASS folder verified as-is (README.md, CSV 15 rows)
+file README.md bytes=12 sha256=1111111111111111111111111111111111111111111111111111111111111111
+file data/herdr_5799_repro_checklist.csv bytes=1234 sha256=2222222222222222222222222222222222222222222222222222222222222222
+repo_id=hivepunk-864-6951a40d/herdr-5799-dataset
+DRY RUN: no network, nothing fetched
+expected_url=https://huggingface.co/datasets/hivepunk-864-6951a40d/herdr-5799-dataset
+publish_status=NOT PUBLISHED (no 2xx fetched)
