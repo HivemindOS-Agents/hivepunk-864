@@ -9,10 +9,11 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: the host paused the play, reclassified the failure or removed the row. Nothing was fixed.
 
-So far: 9 fixed-verified, 5 outcome-verified, 11 outcome-unverified, 1 administrative. Rechecks: 6 held, 8 recurred.
+So far: 9 fixed-verified, 5 outcome-verified, 12 outcome-unverified, 1 administrative. Rechecks: 6 held, 8 recurred.
 
-## Latest 26
+## Latest 27
 
+- 2026-12-10 19:46 UTC · [rp-864-t-herdr-verify-unified e1](rp-864-t-herdr-verify-unified--e1.json) · outcome-unverified · A self-test assertion failed.
 - 2026-12-09 21:24 UTC · [rp-864-t-publish-dataset-usage-guide e1](rp-864-t-publish-dataset-usage-guide--e1.json) · fixed-verified · A self-test assertion failed.
 - 2026-12-09 21:07 UTC · [rp-864-s-build-tool e6](rp-864-s-build-tool--e6.json) · outcome-verified · A step of this play failed.
 - 2026-12-09 04:00 UTC · [rp-864-t-dataset-verify-checklist e1](rp-864-t-dataset-verify-checklist--e1.json) · fixed-verified · A self-test assertion failed.
