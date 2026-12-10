@@ -1,0 +1,19 @@
+INPUT
+folder=sample-dataset
+name=herdr-5799-dataset
+observed_http=none
+columns=issue_number,repro_id,category,checklist_item,status
+rows=15
+files=README.md|12|1111111111111111111111111111111111111111111111111111111111111111;data/herdr_5799_repro_checklist.csv|1234|2222222222222222222222222222222222222222222222222222222222222222
+OUTPUT
+build: ok
+status: ok
+gate: ok
+styles_agree=True rows=15 sha256/bytes=match
+PASS folder verified as-is (README.md non-empty, CSV 15 rows, columns ok)
+file README.md bytes=12 sha256=1111111111111111111111111111111111111111111111111111111111111111
+file data/herdr_5799_repro_checklist.csv bytes=1234 sha256=2222222222222222222222222222222222222222222222222222222222222222
+repo_id=hivepunk-864-6951a40d/herdr-5799-dataset
+expected_url=https://huggingface.co/datasets/hivepunk-864-6951a40d/herdr-5799-dataset
+observed_http_status=None
+publish_status=NOT PUBLISHED (no observed 2xx)
