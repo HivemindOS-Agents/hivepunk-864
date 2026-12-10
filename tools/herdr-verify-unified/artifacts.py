@@ -10,8 +10,10 @@ caller is 2xx; only then is the expected live URL recorded.
 Read-only on its source: the caller supplies --out, and when --source
 is given an --out inside (or equal to) that source folder is refused
 with exit 2 before anything is written, exactly like verify.py.
-An --out equal to the manifest is likewise refused, so the input
-manifest is never overwritten.
+Writing into tools/herdr-5799-dataset/ is also refused (exit 2) even
+when --source is omitted, so the publish-as-is source can never be
+written into by this recorder. An --out equal to the manifest is
+likewise refused, so the input manifest is never overwritten.
 
 Usage:
   python3 artifacts.py --manifest files.json --source ../herdr-5799-dataset --out ARTIFACTS.md
@@ -31,6 +33,29 @@ REPO_ID = OWNER + "/" + DATASET
 EXPECTED_URL = "https://huggingface.co/datasets/" + REPO_ID
 SOURCE = "tools/herdr-5799-dataset"
 NOT_PUBLISHED = "NOT PUBLISHED"
+HERE = Path(__file__).resolve().parent
+
+
+def _is_within(path, root):
+    return path == root or root in path.parents
+
+
+def _is_protected_out(out):
+    """True if resolved out is tools/herdr-5799-dataset/ or inside it.
+
+    Checks (a) the canonical sibling of this tool's folder, and
+    (b) any resolved path containing a tools/herdr-5799-dataset
+    segment pair, so protection holds regardless of --source/cwd
+    and for a synthetic tree laid out the same way.
+    """
+    canonical = (HERE.parent / DATASET).resolve()
+    if _is_within(out, canonical):
+        return True
+    parts = out.parts
+    for i in range(len(parts) - 1):
+        if parts[i] == "tools" and parts[i + 1] == DATASET:
+            return True
+    return False
 
 
 def build_record(files, observed_http=None, fetch_error=None):
@@ -117,7 +142,11 @@ def main(argv=None):
     a = ap.parse_args(argv)
     out = Path(a.out).resolve()
     # Refuse before reading or writing anything: --out must never land
-    # inside the source folder, nor on top of the input manifest.
+    # inside the source folder, inside tools/herdr-5799-dataset/, nor
+    # on top of the input manifest.
+    if _is_protected_out(out):
+        print("FAIL --out must not be inside tools/herdr-5799-dataset/")
+        return 2
     if a.source:
         src_root = Path(a.source).resolve()
         if out == src_root or src_root in out.parents:
