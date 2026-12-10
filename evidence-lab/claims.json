@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "864",
   "repo": "hivepunk-864",
-  "written_at": "2026-12-10T12:27:08Z",
+  "written_at": "2026-12-10T18:36:22Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -81,6 +81,13 @@
       "commit": "b1b4ffb95abf8d37761ab9ba50a582d655937973"
     },
     {
+      "id": "herdr-verify-unified",
+      "says": "self-test passes",
+      "self_test": "tools/herdr-verify-unified/self_test.py",
+      "bundle": "proofs/prf-864-herdr-verify-unified-aea7968.json",
+      "commit": "aea7968befa44ee272e0a23ed640199a9f4eda18"
+    },
+    {
       "id": "hf-publish-dataset",
       "says": "self-test passes",
       "self_test": "tools/hf-publish-dataset/self_test.py",
@@ -103,7 +110,7 @@
     },
     {
       "id": "rfc-mi355x-deliverable-check",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/rfc-mi355x-deliverable-check/self_test.py",
       "bundle": "proofs/prf-864-rfc-mi355x-deliverable-check-ec63eb5.json",
       "commit": "ec63eb5e77573d35900b56676929a1a97458dee9"
