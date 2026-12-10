@@ -1,0 +1,7 @@
+folder=../herdr-5799-repro-checklist
+name=herdr-5799-dataset
+readme_bytes=12
+columns=issue_number,repro_id,category,checklist_item,status
+rows=15
+files=README.md|12|1111111111111111111111111111111111111111111111111111111111111111;data/herdr_5799_repro_checklist.csv|1234|2222222222222222222222222222222222222222222222222222222222222222
+fetch_status=none
