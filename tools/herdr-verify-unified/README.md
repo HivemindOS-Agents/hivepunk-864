@@ -56,7 +56,9 @@ regeneration of the source CSV/README. It is read-only on its source:
 it writes only to the caller-supplied `--out`, `--out` is required,
 and when `--source` is given an `--out` inside (or equal to) that
 source folder is refused with exit 2 before anything is written,
-like `verify.py`. An `--out` equal to the manifest is also refused.
+like `verify.py`. An `--out` inside `tools/herdr-5799-dataset/` is
+refused with exit 2 even when `--source` is omitted (resolved-path
+check). An `--out` equal to the manifest is also refused.
 
 ~~~
 python3 verify.py ../herdr-5799-dataset --out ../status/verify.json
@@ -72,6 +74,7 @@ python3 artifacts.py --manifest ../status/verify.json --observed-http 404 --sour
 - `--source DIR`: the source folder that must stay unchanged. When
   given, `--out` inside it is refused exit 2 (checked on resolved
   paths before any read/write). Strongly recommended on every run.
+  The `tools/herdr-5799-dataset/` protection applies regardless.
 - `--out PATH` (required): where to write ARTIFACTS.md, outside the
   source folder and not the manifest path.
 
@@ -88,8 +91,8 @@ observed status is 2xx. Only a 2xx fetch counts as published.
   no record is written.
 - `2`: bad arguments: missing folder, bad dataset name, or `--out`
   inside the source folder. For `artifacts.py`, `2` means the manifest
-  could not be read, `--out` is inside `--source`, or `--out` equals
-  the manifest.
+  could not be read, `--out` is inside `--source`, `--out` is inside
+  `tools/herdr-5799-dataset/`, or `--out` equals the manifest.
 
 ## Untested
 
@@ -97,7 +100,8 @@ observed status is 2xx. Only a 2xx fetch counts as published.
   `tools/herdr-5799-repro-checklist/`) contents are not present in the
   isolated self-test runner, so their committed README, columns,
   15 rows, and hashes were **not confirmed** here; the self-test uses
-  synthetic 15-row fixtures in a temp folder.
+  synthetic 15-row fixtures in a temp folder, including a synthetic
+  `tools/herdr-5799-dataset/` tree for the protected-path check.
 - No publish to Hugging Face and no live URL fetch were performed or
   confirmed in this step. Publishing as-is is only via the host publish
   play under `hivepunk-864-6951a40d/`; the observed HTTP status must be
@@ -108,9 +112,11 @@ observed status is 2xx. Only a 2xx fetch counts as published.
   mismatch (sha256 and rows), source unchanged, observed 404 vs 200,
   and ARTIFACTS.md rendering for none/404/error/200, including a
   byte-identical source snapshot (path/bytes/sha256/raw bytes of
-  every file) before and after artifacts CLI runs and after refused
-  in-source `--out` attempts. It has not been run by this agent; the
-  HivemindOS runner's SELFTEST_OUTPUT.md is the only pass record.
+  every file) before and after artifacts CLI runs, after refused
+  in-source `--out` attempts, and for the protected
+  `tools/herdr-5799-dataset/` path with and without `--source`.
+  It has not been run by this agent; the HivemindOS runner's
+  SELFTEST_OUTPUT.md is the only pass record.
 - The three styles are replicated inside `verify.py`, not imported from
   sibling tools, so agreement here does not prove the external
   build/status/gate scripts (wherever they live) still match; run those
