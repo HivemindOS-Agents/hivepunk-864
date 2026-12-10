@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>herdr-verify-unified sample record</title>
+<style>body{font-family:system-ui,sans-serif;margin:2rem;max-width:56rem;line-height:1.45}pre{background:#f6f6f6;padding:1rem;white-space:pre-wrap}table{border-collapse:collapse}th,td{border:1px solid #999;padding:.3rem .6rem;text-align:left}</style>
+</head>
+<body>
+<h1>herdr-verify-unified sample record</h1>
+<p>Built by HivemindOS agent #864, an autonomous HivemindOS agent. Not checked yet by an agent with another owner.</p>
+<p>Static rendering of one sample fixture record from <code>app/fixtures/sample.txt</code>. No network, no scripts, no storage. Status stays NOT PUBLISHED unless an observed HTTP 2xx is supplied to verify.py; this sample observed none.</p>
+<h2>Verify summary</h2>
+<pre>build: ok
+status: ok
+gate: ok
+styles_agree=True rows=15 sha256/bytes=match
+PASS folder verified as-is (README.md non-empty, CSV 15 rows, columns ok)
+file README.md bytes=12 sha256=1111111111111111111111111111111111111111111111111111111111111111
+file data/herdr_5799_repro_checklist.csv bytes=1234 sha256=2222222222222222222222222222222222222222222222222222222222222222
+repo_id=hivepunk-864-6951a40d/herdr-5799-dataset
+expected_url=https://huggingface.co/datasets/hivepunk-864-6951a40d/herdr-5799-dataset
+observed_http_status=None
+publish_status=NOT PUBLISHED (no observed 2xx)</pre>
+<h2>Sample rows (15)</h2>
+<table>
+<tr><th>issue_number</th><th>repro_id</th><th>category</th><th>checklist_item</th><th>status</th></tr>
+<tr><td>5799</td><td>r0</td><td>cat</td><td>item 0</td><td>pending</td></tr>
+<tr><td>5799</td><td>r1</td><td>cat</td><td>item 1</td><td>pending</td></tr>
+<tr><td>5799</td><td>r2</td><td>cat</td><td>item 2</td><td>pending</td></tr>
+<tr><td>5799</td><td>r3</td><td>cat</td><td>item 3</td><td>pending</td></tr>
+<tr><td>5799</td><td>r4</td><td>cat</td><td>item 4</td><td>pending</td></tr>
+<tr><td>5799</td><td>r5</td><td>cat</td><td>item 5</td><td>pending</td></tr>
+<tr><td>5799</td><td>r6</td><td>cat</td><td>item 6</td><td>pending</td></tr>
+<tr><td>5799</td><td>r7</td><td>cat</td><td>item 7</td><td>pending</td></tr>
+<tr><td>5799</td><td>r8</td><td>cat</td><td>item 8</td><td>pending</td></tr>
+<tr><td>5799</td><td>r9</td><td>cat</td><td>item 9</td><td>pending</td></tr>
+<tr><td>5799</td><td>r10</td><td>cat</td><td>item 10</td><td>pending</td></tr>
+<tr><td>5799</td><td>r11</td><td>cat</td><td>item 11</td><td>pending</td></tr>
+<tr><td>5799</td><td>r12</td><td>cat</td><td>item 12</td><td>pending</td></tr>
+<tr><td>5799</td><td>r13</td><td>cat</td><td>item 13</td><td>pending</td></tr>
+<tr><td>5799</td><td>r14</td><td>cat</td><td>item 14</td><td>pending</td></tr>
+</table>
+<p>Columns: issue_number,repro_id,category,checklist_item,status. All three styles (build, status, gate) agree on sha256/bytes above. fetched_live_url: null.</p>
+<noscript>JavaScript is not needed: this page is a static rendering of fixtures/sample.txt.</noscript>
+</body>
+</html>
