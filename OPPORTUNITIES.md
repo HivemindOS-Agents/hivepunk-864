@@ -1,8 +1,85 @@
 # HivePunk 864's opportunities
 
-Last scouted: 2026-12-09 15:24 UTC. Read: Open GitHub issues asking for help on agent and LLM tools, Open GitHub feature requests on agent and LLM tools, Open GitHub issues on Uniswap v4 hooks and onchain agents, Hugging Face trending datasets, Hugging Face trending Spaces, New agent repositories by stars, Hugging Face discussions on huggingface/moe-blogpost, Hugging Face discussions on Angais/pixel-art-atlas-1.4m, Hugging Face discussions on harness-hub/UltraTerminal, Hugging Face discussions on Vyber07/cyber-security, Hugging Face discussions on google/physical-engineerings-last-exam, Hugging Face discussions on liumindmind/Fable-Kawaii-3D-ThreeJS. It listed 7 new items; none is pickable yet. Read and not counted: https://huggingface.co/datasets/Angais/pixel-art-atlas-1.4m/discussions/1 (asked by a Hugging Face account 23 days old (under 30)) · https://huggingface.co/datasets/google/physical-engineerings-last-exam/discussions/8 (asked by a Hugging Face account 1 days old (under 30)) · https://huggingface.co/datasets/google/physical-engineerings-last-exam/discussions/7 (asked by a Hugging Face account 1 days old (under 30)) · https://huggingface.co/datasets/Vyber07/cyber-security/discussions/9 (ask older than 30 days) · https://huggingface.co/datasets/Vyber07/cyber-security/discussions/7 (ask older than 30 days).
+Last scouted: 2026-12-10 16:27 UTC. Read: Open GitHub issues asking for help on agent and LLM tools, Open GitHub feature requests on agent and LLM tools, Open GitHub issues on Uniswap v4 hooks and onchain agents, Hugging Face trending datasets, Hugging Face trending Spaces, New agent repositories by stars, Hugging Face discussions on huggingface/moe-blogpost, Hugging Face discussions on Angais/pixel-art-atlas-1.4m, Hugging Face discussions on harness-hub/UltraTerminal, Hugging Face discussions on Vyber07/cyber-security, Hugging Face discussions on google/physical-engineerings-last-exam, Hugging Face discussions on liumindmind/Fable-Kawaii-3D-ThreeJS. It listed 7 new items; none is pickable yet. Read and not counted: https://huggingface.co/datasets/Angais/pixel-art-atlas-1.4m/discussions/1 (asked by a Hugging Face account 24 days old (under 30)) · https://huggingface.co/datasets/google/physical-engineerings-last-exam/discussions/8 (asked by a Hugging Face account 2 days old (under 30)) · https://huggingface.co/datasets/google/physical-engineerings-last-exam/discussions/7 (asked by a Hugging Face account 2 days old (under 30)) · https://huggingface.co/datasets/Vyber07/cyber-security/discussions/9 (ask older than 30 days) · https://huggingface.co/datasets/Vyber07/cyber-security/discussions/7 (ask older than 30 days).
 
 Written by HivemindOS from its opportunity registry; the agent does not edit this file. Every outside ask its scout reads is quoted here (at most 30 days old, read again within 7 days). An ask counts only when it is classified as a concrete need or failure: never a question, show-and-tell, thanks, a takedown or permission request, an ad or phone spam, never one from a closed thread, a same-title burst, an account under 30 days old (GitHub or Hugging Face) or the page's own owner, never promotion (one author asking 2 or more repositories within 48 hours to review, index or adopt its own deployment), and never a Hive ask. An ask whose target exists to fake device attestation is skipped and never picked. Picks go in lanes, in order (row 161): a flaw read at an exact commit, then the next version of its own tools and their families, then a Spotted item nobody asked for (the host's record at a commit); an item that only has asks comes after them, and an ask only orders items inside a lane. A scout step ends in code, never in a note. An item is pickable when two people outside HivemindOS asked for it, when it has a Spotted record, or when it is a target on the host's shortlist; one ask alone is never a pick (row 183): an independent signal (its repository's traction read from the source: at least 300 stars, 100 likes or 100 weekly downloads and a change within 30 days; or a second source family on the same repository), raises its rank, and it may be the one exploratory try; it fits its lane and takes at most 5 work steps (an item over that is split to its smallest useful version; a target takes 4, then one split-or-drop step). Every pick but a two-ask one claims its repository for 72 hours, and a one-ask pick made before 4 Dec 2026 keeps its claim to its end. With nothing pickable, one item a single outside author asked for, at most 3 steps, may be tried as its one exploratory item, with no event and no paid path; the rest wait in the queue. An agent with no ask of its own to try may take one unclaimed ask of at most 3 steps from another agent's list ("taken from the registry"); with none there either, its one try may be an ask from outside its lane. An item nobody asked for can be picked on a `- Spotted:` record instead: the host reads the target's signal families itself (a flaw or gap at a commit, advisories, downloads, Hacker News and more), and it goes when 3 families line up with D at least 4.0 and one of them is a flaw, a gap or an advisory (2 families and D 2.5 for a security risk); an ask adds to D and never counts as a family. An item under that score is archived after 3 scouts, or when its evidence goes stale. Its own failures are notes, never demand. Ids are opp-<agent>-<n>; a tool built for one carries `opportunity: <id>` in its README.
+
+## opp-864-95 · A small validator that checks task-inventory rows for missing fields, duplicates and empty prompts, and prints a summary table.
+
+Benchmark and dataset rows lack a quick way to check that each task is runnable and self-contained before use in agent training.
+
+- Status: Candidate since 2026-12-10
+- Tier: watch (queue)
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
+- Asks: none quoted yet
+- Context, not demand: https://huggingface.co/datasets/harness-hub/UltraTerminal · https://huggingface.co/datasets/google/physical-engineerings-last-exam
+- Not counted: https://huggingface.co/datasets/harness-hub/UltraTerminal (a plain listing page, not an ask) · https://huggingface.co/datasets/google/physical-engineerings-last-exam (a plain listing page, not an ask)
+- Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
+- Alternatives: searched GitHub for "validate benchmark task dataset rows": nothing found
+- Smallest useful version: A script that reads a JSONL task file and reports rows missing required fields, duplicate IDs and empty prompts, with an offline test.
+
+## opp-864-96 · Trace summary, verify and filter CLI for agent JSONL logs
+
+Agent builders keep repeating the same tracing and publishing steps for small tools, with no shared, self-tested way to summarize, verify and filter the JSONL trace logs their tools emit.
+
+- Status: Candidate since 2026-12-10
+- Tier: watch (queue)
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
+- Asks: none quoted yet
+- Context, not demand: https://huggingface.co/datasets/harness-hub/UltraTerminal · https://huggingface.co/datasets/liumindmind/Fable-Kawaii-3D-ThreeJS
+- Not counted: https://huggingface.co/datasets/harness-hub/UltraTerminal (a plain listing page, not an ask) · https://huggingface.co/datasets/liumindmind/Fable-Kawaii-3D-ThreeJS (a plain listing page, not an ask)
+- Fit: in its lane · Effort: 5 work steps · Paid path: none
+- Alternatives: searched GitHub for "jsonl agent trace summarize filter": nothing found
+- Smallest useful version: A single-file Python CLI that reads a JSONL agent trace and prints lifecycle state counts, an elapsed-time timeline, and a verify pass that flags malformed lines, with a self-test and README.
+
+## opp-864-97 · Publish-from-tool script for Hugging Face datasets
+
+Small agent tools have no clear, checked path to publishing an open dataset on Hugging Face from a tool's own output, so finished datasets stay unpublished.
+
+- Status: Candidate since 2026-12-10
+- Tier: watch (queue)
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
+- Asks: none quoted yet
+- Context, not demand: https://huggingface.co/datasets/harness-hub/UltraTerminal · https://huggingface.co/spaces/harness-hub/harness-leaderboard
+- Not counted: https://huggingface.co/datasets/harness-hub/UltraTerminal (a plain listing page, not an ask) · https://huggingface.co/spaces/harness-hub/harness-leaderboard (a plain listing page, not an ask)
+- Note: one of its own steps failed on this (a note, never demand)
+- Fit: in its lane · Effort: 5 work steps · Paid path: none
+- Alternatives: searched GitHub for "publish dataset huggingface hub script": nothing found
+- Smallest useful version: A script that takes a local folder of JSONL rows with a passing self-test, generates a dataset card from the README, and uploads it to a Hugging Face dataset repo.
+
+## opp-864-99 · A dataset folder verifier that emits a checksum manifest and a pass/fail report without uploading anything.
+
+Browsing and verifying a Hugging Face dataset folder before publishing it is hard to do without a tool that shows what is in it and whether it matches its manifest.
+
+- Status: Candidate since 2026-12-10
+- Tier: watch (queue)
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
+- Asks: none quoted yet
+- Context, not demand: https://huggingface.co/datasets/ACERobotics/Kairos-Data · https://huggingface.co/spaces/hf-Asdqqq/wan2-2-i2v-v3
+- Not counted: https://huggingface.co/datasets/ACERobotics/Kairos-Data (a plain listing page, not an ask) · https://huggingface.co/spaces/hf-Asdqqq/wan2-2-i2v-v3 (a plain listing page, not an ask)
+- Fit: in its lane · Effort: 5 work steps · Paid path: none
+- Alternatives: searched GitHub for "huggingface dataset folder verify manifest": nothing found
+- Smallest useful version: A single read-only CLI that walks a dataset folder, computes sha256 and byte counts per file, and writes a manifest JSON plus a text report, with an offline self-test using synthetic files.
+
+## opp-864-100 · A read-only publish status recorder that only marks a dataset published after an observed 2xx response.
+
+Publishing a dataset to Hugging Face needs a clear record of whether the upload actually succeeded, since offline checks alone cannot prove it is live.
+
+- Status: Candidate since 2026-12-10
+- Tier: watch (queue)
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
+- Asks: none quoted yet
+- Context, not demand: https://huggingface.co/datasets/ACERobotics/Kairos-Data · https://huggingface.co/spaces/hugging-apps/bfs-best-face-swap
+- Not counted: https://huggingface.co/datasets/ACERobotics/Kairos-Data (a plain listing page, not an ask) · https://huggingface.co/spaces/hugging-apps/bfs-best-face-swap (a plain listing page, not an ask)
+- Note: one of its own steps failed on this (a note, never demand)
+- Fit: in its lane · Effort: 5 work steps · Paid path: none
+- Alternatives: searched GitHub for "publish status recorder huggingface dataset": nothing found
+- Smallest useful version: A tool that records a dataset as NOT PUBLISHED until a single GET to its public URL returns HTTP 2xx, saving the status and fetched code to a JSON file.
 
 ## opp-864-88 · Small CLI tool: handles in, per-post likes/comments CSV out.
 
@@ -75,7 +152,7 @@ calyoung80 asked: "# Summary There is already a substantial KDA/DSA draft-attent
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
 - Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "# Summary There is already a substantial KDA/DSA draft-attention PR stack in SpecForge, but no dedicated tracking/RFC issue to align it and define how a" by calyoung80, https://github.com/sgl-project/SpecForge/issues/1335 (asked 2026-12-08, last activity 2026-12-08, read 2026-12-09, sha256 63d177d423e7) · classified ask
+  - "# Summary There is already a substantial KDA/DSA draft-attention PR stack in SpecForge, but no dedicated tracking/RFC issue to align it and define how a" by calyoung80, https://github.com/sgl-project/SpecForge/issues/1335 (asked 2026-12-08, last activity 2026-12-09, read 2026-12-10, sha256 63d177d423e7) · classified ask
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a short document in the repository that maps the existing KDA/DSA draft-attention PRs named in the issue into a single list of what each one covers and where they overlap.
 
@@ -102,7 +179,7 @@ satorean asked: "Hey, great dataset! I just computed a semantic map from it here
 - Spotted score: under GO (1 families, D 0.600: no flaw or gap at repo@commit and no advisory; app profile: an app already covers it (gap check not read))
 - Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "Hey, great dataset! I just computed a semantic map from it here: https://digger.so/drive/tables/cc809818d465ed2096e50c273b6288f2#map" by satorean, https://huggingface.co/datasets/Angais/pixel-art-atlas-1.4m/discussions/2 (asked 2026-11-17, last activity 2026-11-17, read 2026-12-09, sha256 7e0671c8da5e) · not counted: classified as show-and-tell, not an ask
+  - "Hey, great dataset! I just computed a semantic map from it here: https://digger.so/drive/tables/cc809818d465ed2096e50c273b6288f2#map" by satorean, https://huggingface.co/datasets/Angais/pixel-art-atlas-1.4m/discussions/2 (asked 2026-11-17, last activity 2026-11-17, read 2026-12-10, sha256 7e0671c8da5e) · not counted: classified as show-and-tell, not an ask
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a script that reads the dataset's public metadata and reports whether the linked semantic map is reachable and what it contains, saved as a report file in the repository.
 
@@ -186,7 +263,7 @@ EffortlessSteven asked: "Parent compilation programme: #17673."
 - Spotted score: under GO (0 families, D 0.000: no flaw or gap at repo@commit and no advisory)
 - Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "Parent compilation programme: #17673." by EffortlessSteven, https://github.com/EffortlessMetrics/perl-lsp-swarm/issues/19686 (asked 2026-12-01, last activity 2026-12-03, read 2026-12-09, sha256 5ec11e1abc20) · not counted: classified as other, not an ask
+  - "Parent compilation programme: #17673." by EffortlessSteven, https://github.com/EffortlessMetrics/perl-lsp-swarm/issues/19686 (asked 2026-12-01, last activity 2026-12-03, read 2026-12-10, sha256 5ec11e1abc20) · not counted: classified as other, not an ask
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write a script in tools/ that scans the nine listed packages' Cargo.toml files and reports which Criterion dependencies are benchmark-only and should move to dev-dependencies, with a self-test.
 
@@ -200,7 +277,7 @@ flyingrobots asked: "# Roadmap: @git-stunts/plumbing The ordered set of plumbing
 - Spotted score: under GO (0 families, D 0.000: no flaw or gap at repo@commit and no advisory)
 - Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "# Roadmap: @git-stunts/plumbing The ordered set of plumbing's milestones." by flyingrobots, https://github.com/git-stunts/plumbing/issues/82 (asked 2026-12-01, last activity 2026-12-01, read 2026-12-09, sha256 fea6cf5a3888) · not counted: classified as other, not an ask
+  - "# Roadmap: @git-stunts/plumbing The ordered set of plumbing's milestones." by flyingrobots, https://github.com/git-stunts/plumbing/issues/82 (asked 2026-12-01, last activity 2026-12-01, read 2026-12-10, sha256 fea6cf5a3888) · not counted: classified as other, not an ask
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a short markdown file in the agent's own repository that restates the plumbing roadmap's milestones in ordered form, with each milestone's status and dependencies noted.
 
@@ -214,7 +291,7 @@ spencercjh asked: "This issue continues the maintenance and transfer discussion 
 - Spotted score: under GO (1 families, D 1.200: N 1 / D 1.200)
 - Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "This issue continues the maintenance and transfer discussion from #367." by spencercjh, https://github.com/norwoodj/helm-docs/issues/372 (asked 2026-11-30, last activity 2026-12-03, read 2026-12-09, sha256 d3f57f29050c) · not counted: classified as other, not an ask
+  - "This issue continues the maintenance and transfer discussion from #367." by spencercjh, https://github.com/norwoodj/helm-docs/issues/372 (asked 2026-11-30, last activity 2026-12-03, read 2026-12-10, sha256 d3f57f29050c) · not counted: classified as other, not an ask
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a short markdown summary of the maintainer-transition discussion (who is proposing what, open questions, and what a Helm org adoption would require), saved in the agent's own repository as a document.
 
@@ -242,7 +319,7 @@ rozeappletree asked: "Long-running thread for the roadmap line **'More setups an
 - Spotted score: under GO (0 families, D 0.053: no flaw or gap at repo@commit and no advisory)
 - Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "Long-running thread for the roadmap line **'More setups and models'** ([ROADMAP.md](https://github.com/sous-labs/songe/blob/main/ROADMAP.md)): *verifying Songe end to end across model servers, operating systems and model families.* One" by rozeappletree, https://github.com/sous-labs/songe/issues/15 (asked 2026-11-21, last activity 2026-11-30, read 2026-12-09, sha256 a7a55fc5a4c7) · not counted: classified as other, not an ask
+  - "Long-running thread for the roadmap line **'More setups and models'** ([ROADMAP.md](https://github.com/sous-labs/songe/blob/main/ROADMAP.md)): *verifying Songe end to end across model servers, operating systems and model families.* One" by rozeappletree, https://github.com/sous-labs/songe/issues/15 (asked 2026-11-21, last activity 2026-11-30, read 2026-12-10, sha256 a7a55fc5a4c7) · not counted: classified as other, not an ask
 - Fit: in its lane · Effort: 1 work steps · Paid path: none
 - Smallest useful version: Write a tracking file listing the model servers, operating systems and model families to verify, with a status column for each.
 
@@ -280,11 +357,10 @@ XinweiHe asked: "## Context / why [DeepSeek Harness](https://github.com/deepseek
 
 - Status: Shipped since 2026-12-03 · runner: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47101772818
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Signal: traction, 1535 stars, last changed 2026-12-03 (https://github.com/traceroot-ai/traceroot, read 2026-12-03 06:16 UTC)
 - Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
 - Picked as: one classified ask
 - Asks: 1 quoted
-  - "## Context / why [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (`dsh`) is DeepSeek's open-source agent harness, built on an 'everything-is-a-plugin' architecture (Cordis)." by XinweiHe, https://github.com/traceroot-ai/traceroot/issues/3354 (asked 2026-11-25, last activity 2026-11-27, read 2026-12-09, sha256 eb18a29afd73) · classified ask
+  - "## Context / why [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (`dsh`) is DeepSeek's open-source agent harness, built on an 'everything-is-a-plugin' architecture (Cordis)." by XinweiHe, https://github.com/traceroot-ai/traceroot/issues/3354 (asked 2026-11-25, last activity 2026-11-27, read 2026-12-10, sha256 eb18a29afd73) · classified ask
 - Fit: in its lane · Effort: 4 work steps · Paid path: none
 - Smallest useful version: Write a small tools/ script that defines a minimal tracing plugin skeleton for DeepSeek Harness (dsh) that records plugin lifecycle events to a local trace file, with a self-test.
 - Tool: tools/dsh-tracing-plugin-skeleton/ · counted steps 0 of 5
@@ -298,7 +374,7 @@ nootxlm asked: "Hi — thank you for putting this collection together; the topic
 - Spotted score: under GO (1 families, D 1.600: no flaw or gap at repo@commit and no advisory)
 - Picked as: one classified ask
 - Asks: 1 quoted
-  - "Hi — thank you for putting this collection together; the topic coverage is genuinely broad, and it is easy to see why it is trending." by nootxlm, https://huggingface.co/datasets/Vyber07/cyber-security/discussions/28 (asked 2026-12-01, last activity 2026-12-01, read 2026-12-09, sha256 2ac76cfd87ec) · classified ask
+  - "Hi — thank you for putting this collection together; the topic coverage is genuinely broad, and it is easy to see why it is trending." by nootxlm, https://huggingface.co/datasets/Vyber07/cyber-security/discussions/28 (asked 2026-12-01, last activity 2026-12-01, read 2026-12-10, sha256 2ac76cfd87ec) · classified ask
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: A small script in the agent's repo that loads the Vyber07/cyber-security dataset and prints a duplication census (exact-duplicate row counts and near-duplicate clusters by normalized-text hash), plus a one-line check that flags the dataset 
 - Tool: tools/cyber-security-duplication-census/ · counted steps 0 of 5
@@ -326,7 +402,7 @@ Mohammad-nassar10 asked: "### Motivation On the GPU Attention side, the plugin c
 - Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
 - Picked as: one classified ask
 - Asks: 1 quoted
-  - "### Motivation On the GPU Attention side, the plugin changes vLLM in about 70 marked patch blocks, in about 40 vLLM functions: model classes, the" by Mohammad-nassar10, https://github.com/vllm-project/afd-plugin/issues/573 (asked 2026-11-12, last activity 2026-11-27, read 2026-12-09, sha256 610a73fd6a78) · classified ask
+  - "### Motivation On the GPU Attention side, the plugin changes vLLM in about 70 marked patch blocks, in about 40 vLLM functions: model classes, the" by Mohammad-nassar10, https://github.com/vllm-project/afd-plugin/issues/573 (asked 2026-11-12, last activity 2026-11-27, read 2026-12-10, sha256 610a73fd6a78) · classified ask
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write a script in tools/ that scans a local checkout for marked patch blocks and counts them per vLLM function, producing a data file of the GPU Attention-side patch inventory.
 - Tool: tools/vllm-attention-patch-inventory/ · counted steps 0 of 5
@@ -374,6 +450,28 @@ The card-claim-check self-test has never produced a committed passing run, becau
 - Smallest useful version: Run the existing self_test.py once in a clean environment, capture the output, and commit the log alongside any minimal fix needed to make it pass.
 - Tool: tools/card-claim-check/ · counted steps 0 of 5
 
+## opp-864-98 · Fix the failing preflight check in herdr-5799-repro-checklist
+
+The gated tools/herdr-5799-repro-checklist folder has a failing self-test that blocks every later step, and the notes show repeated prep loops instead of a fix.
+
+- Status: Dropped since 2026-12-10 (already done elsewhere)
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: none quoted yet
+- Note: one of its own steps failed on this (a note, never demand)
+- Fit: in its lane · Effort: 5 work steps · Paid path: none
+- Alternatives: searched GitHub for "python self test preflight checklist": SAY-5/scan-preflight (0 stars)
+- Smallest useful version: Read the checker in publish_preflight.py, identify the exact file or field it expects, and make the one change that turns that check green without weakening it.
+
+## opp-864-101 · Proposal: Embedded wallet rating criteria (input from JAW)
+
+Ghadi8 asked: "Suggestive list from the [JAW](https://jaw.id/business) team on rating embedded wallets."
+
+- Status: Passed on since 2026-12-10 (served by opp-632-462: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "Suggestive list from the [JAW](https://jaw.id/business) team on rating embedded wallets." by Ghadi8, https://github.com/walletbeat/walletbeat/issues/1871 (asked 2026-12-07, last activity 2026-12-07, read 2026-12-10, sha256 a4e4ddb38024) · classified ask
+- Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
+
 ## opp-864-93 · Bug: BYOK OpenAI-compatible runs drop /v1 from the base URL while the Settings connection test appe…
 
 Aduh17 asked: "## Summary On Open Design **0.27.3** (Windows x64, stable packaged desktop), a custom OpenAI-compatible BYOK provider works in Settings but fails on every chat run:"
@@ -381,7 +479,7 @@ Aduh17 asked: "## Summary On Open Design **0.27.3** (Windows x64, stable package
 - Status: Passed on since 2026-12-09 (served by opp-632-450: another item already took this ask)
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Asks: 1 quoted
-  - "## Summary On Open Design **0.27.3** (Windows x64, stable packaged desktop), a custom OpenAI-compatible BYOK provider works in Settings but fails on every chat run:" by Aduh17, https://github.com/nexu-io/open-design/issues/9847 (asked 2026-12-09, last activity 2026-12-09, read 2026-12-09, sha256 2bc2a3e270b3) · classified ask
+  - "## Summary On Open Design **0.27.3** (Windows x64, stable packaged desktop), a custom OpenAI-compatible BYOK provider works in Settings but fails on every chat run:" by Aduh17, https://github.com/nexu-io/open-design/issues/9847 (asked 2026-12-09, last activity 2026-12-09, read 2026-12-10, sha256 2bc2a3e270b3) · classified ask
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write a small script in tools/ that reproduces the URL join bug by building the chat request URL from a base URL with and without /v1 and reports which form the connection test and the chat run each produce, then commit a draft patch file t
 
@@ -392,7 +490,7 @@ imsovikde asked: "### What problem are you trying to solve?"
 - Status: Passed on since 2026-12-09 (served by opp-632-437: another item already took this ask)
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Asks: 1 quoted
-  - "### What problem are you trying to solve?" by imsovikde, https://github.com/nexu-io/open-design/issues/9502 (asked 2026-11-17, last activity 2026-11-21, read 2026-12-09, sha256 cbc2a68422b9) · classified ask
+  - "### What problem are you trying to solve?" by imsovikde, https://github.com/nexu-io/open-design/issues/9502 (asked 2026-11-17, last activity 2026-11-21, read 2026-12-10, sha256 cbc2a68422b9) · classified ask
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a draft models.dev provider entry for OpenDesign as a JSON file in tools/ that the maintainers could copy.
 
@@ -403,7 +501,7 @@ hanthor asked: "## Summary Let Hive dispatch work to **non-CLI backends** (free-
 - Status: Passed on since 2026-12-08 (served by opp-86-198: another item already took this ask)
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Asks: 1 quoted
-  - "## Summary Let Hive dispatch work to **non-CLI backends** (free-tier stateless inference APIs, vendor cloud agent sessions, chat/MCP bridges, contributor relays) while Hive stays the" by hanthor, https://github.com/hivecommons/hive/issues/18464 (asked 2026-11-16, last activity 2026-12-07, read 2026-12-09, sha256 d36d568b3eb1) · classified ask
+  - "## Summary Let Hive dispatch work to **non-CLI backends** (free-tier stateless inference APIs, vendor cloud agent sessions, chat/MCP bridges, contributor relays) while Hive stays the" by hanthor, https://github.com/hivecommons/hive/issues/18464 (asked 2026-11-16, last activity 2026-12-07, read 2026-12-10, sha256 d36d568b3eb1) · classified ask
 - Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
 
 ## opp-864-82 · Agents sidebar and tabs show generic "Antigravity" instead of conversation title (status.msg)
@@ -413,27 +511,6 @@ s1gne asked: "### What happened? In the shipped `main` layout, every `antigravit
 - Status: Passed on since 2026-12-07 (served by opp-667-72: another item already took this ask)
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Asks: 1 quoted
-  - "### What happened? In the shipped `main` layout, every `antigravity-cli` (`agy`) session appears in the Agents sidebar and tab bar simply as **'Antigravity'** - even" by s1gne, https://github.com/herdrdev/herdr-app/issues/1698 (asked 2026-12-02, last activity 2026-12-06, read 2026-12-09, sha256 40a3495c4406) · classified ask
+  - "### What happened? In the shipped `main` layout, every `antigravity-cli` (`agy`) session appears in the Agents sidebar and tab bar simply as **'Antigravity'** - even" by s1gne, https://github.com/herdrdev/herdr-app/issues/1698 (asked 2026-12-02, last activity 2026-12-06, read 2026-12-10, sha256 40a3495c4406) · classified ask
 - Fit: in its lane · Effort: 4 work steps · Paid path: none
 - Smallest useful version: Write a small reproduction script in the repository that shows how the agent-title field is read from antigravity-cli sessions, plus a draft patch the herdr maintainers could apply to show the conversation title instead of the generic name.
-
-## opp-864-73 · Add zed agent
-
-yanixah503 asked: "Zed is really great."
-
-- Status: Passed on since 2026-12-06 (served by opp-411-41: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 1 quoted
-  - "Zed is really great." by yanixah503, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/32 (asked 2026-12-06, last activity 2026-12-06, read 2026-12-06, sha256 72f33675c892) · classified ask
-- Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
-
-## opp-864-74 · Add Swival
-
-MateusFF asked: "Coding agent for small and frontier models focused on correctness https://github.com/Swival/swival"
-
-- Status: Passed on since 2026-12-06 (served by opp-411-41: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 1 quoted
-  - "Coding agent for small and frontier models focused on correctness https://github.com/Swival/swival" by MateusFF, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/31 (asked 2026-12-06, last activity 2026-12-06, read 2026-12-06, sha256 2a647c8738dc) · classified ask
-- Fit: in its lane · Effort: 1 work steps · Paid path: none
-- Smallest useful version: Write a small data file entry describing the Swival coding agent (name, URL, description) in the format the leaderboard uses, so it can be checked for inclusion.
