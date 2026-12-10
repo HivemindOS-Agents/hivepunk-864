@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
-"""Offline self-test: USAGE checks plus build_packet on synthetic temp data."""
+"""Offline self-test: USAGE checks plus build_packet/real_run on synthetic temp data.
+
+If the sibling tools/herdr-5799-repro-checklist/ folder is present (full-repo
+run), also runs real_run.read-only against it with packet output in this
+folder. In the isolated self-test runner that sibling is absent; that is
+reported as skipped, never as a real verification.
+"""
 import csv
 import hashlib
 import io
@@ -13,6 +19,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import build_packet as bp  # noqa: E402
 import check_usage as cu  # noqa: E402
+import real_run as rr  # noqa: E402
 
 FAIL = []
 
@@ -94,7 +101,32 @@ def main():
             check('rejects %s exit1 no packet' % label, code == 1 and 'FAIL' in txt and not o.exists())
         code, txt = run(bp.main, [str(Path(t) / 'nope'), '--out', str(Path(t) / 'x.json')])
         check('missing folder exit2', code == 2)
-    print('NOTE synthetic temp data only; no network; no upload; no publish or live URL claimed')
+        # --- real_run.py on synthetic data (same code path as the real run) ---
+        rout = Path(t) / 'real' / 'real_run_packet.json'
+        code, rpacket, rfail = rr.run_real_check(src, rout)
+        check('real_run synthetic exit0', code == 0 and rfail == [] and rout.is_file())
+        check('real_run synthetic NOT PUBLISHED no url', bool(rpacket) and rpacket['publish_status'].startswith('NOT PUBLISHED') and rpacket['fetched_live_url'] is None)
+        check('real_run synthetic source unchanged', bool(rpacket) and rpacket['source_unchanged'] is True and rpacket['snapshot_before'] == rpacket['snapshot_after'])
+        check('real_run synthetic hashes recorded', bool(rpacket) and rpacket['snapshot_before'][bp.CSV_REL]['sha256'] == before[bp.CSV_REL] and rpacket['snapshot_before'][bp.CSV_REL]['bytes'] > 0)
+        code2, _, _ = rr.run_real_check(src, src / 'packet.json')
+        check('real_run inside-source out refused exit2', code2 == 2)
+        code3, _, _ = rr.run_real_check(Path(t) / 'nope', Path(t) / 'y.json')
+        check('real_run missing source exit2', code3 == 2)
+    # --- real sibling folder, only in a full-repo run ---
+    sibling = HERE.parent / 'herdr-5799-repro-checklist'
+    if sibling.is_dir():
+        before_real = rr.snapshot(sibling)
+        rout = HERE / 'real_run_packet.json'
+        code, rpacket, rfail = rr.run_real_check(sibling, rout)
+        check('real sibling verification ok', code == 0 and rpacket is not None and rpacket['verification_ok'] is True)
+        check('real sibling NOT PUBLISHED no live url', bool(rpacket) and rpacket['publish_status'].startswith('NOT PUBLISHED') and rpacket['fetched_live_url'] is None)
+        check('real sibling unchanged', before_real == rr.snapshot(sibling))
+        if rpacket:
+            for entry in rpacket['files']:
+                print('REAL as-is %s bytes=%d sha256=%s' % (entry['path'], entry['bytes'], entry['sha256']))
+    else:
+        print('NOTE real sibling absent in isolated runner; real closed-folder run NOT confirmed here, skipped (not counted as real verification)')
+    print('NOTE synthetic temp data only unless REAL lines above; no network; no upload; no publish or live URL claimed')
     print('--- %d failure(s) ---' % len(FAIL))
     return 1 if FAIL else 0
 
