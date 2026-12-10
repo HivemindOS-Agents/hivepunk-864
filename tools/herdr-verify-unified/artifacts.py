@@ -7,9 +7,15 @@ source data, makes no network call, and uploads nothing. Publish status
 stays NOT PUBLISHED unless an observed HTTP status supplied by the
 caller is 2xx; only then is the expected live URL recorded.
 
+Read-only on its source: the caller supplies --out, and when --source
+is given an --out inside (or equal to) that source folder is refused
+with exit 2 before anything is written, exactly like verify.py.
+An --out equal to the manifest is likewise refused, so the input
+manifest is never overwritten.
+
 Usage:
-  python3 artifacts.py --manifest files.json --observed-http 404 --out ARTIFACTS.md
-  python3 artifacts.py --manifest files.json --out ARTIFACTS.md
+  python3 artifacts.py --manifest files.json --source ../herdr-5799-dataset --out ARTIFACTS.md
+  python3 artifacts.py --manifest files.json --observed-http 404 --source ../herdr-5799-dataset --out ARTIFACTS.md
 
 files.json: a JSON list of {"path": ..., "bytes": int, "sha256": ...}
 or an object with a "files" list in that shape (as verify.py writes).
@@ -104,17 +110,32 @@ def main(argv=None):
     ap.add_argument("--observed-http", type=int, default=None,
                     help="HTTP status actually observed for the live URL")
     ap.add_argument("--fetch-error", default=None, help="fetch error text, if the fetch failed")
-    ap.add_argument("--out", default="ARTIFACTS.md")
+    ap.add_argument("--source", default=None,
+                    help="source folder that must stay unchanged; --out inside it is refused")
+    ap.add_argument("--out", required=True,
+                    help="where to write ARTIFACTS.md (outside --source, not the manifest)")
     a = ap.parse_args(argv)
+    out = Path(a.out).resolve()
+    # Refuse before reading or writing anything: --out must never land
+    # inside the source folder, nor on top of the input manifest.
+    if a.source:
+        src_root = Path(a.source).resolve()
+        if out == src_root or src_root in out.parents:
+            print("FAIL --out must be outside the source folder")
+            return 2
+    if out == Path(a.manifest).resolve():
+        print("FAIL --out must not overwrite the manifest")
+        return 2
     try:
         files = load_files(a.manifest)
     except (OSError, ValueError) as exc:
         print("FAIL cannot read manifest: %s" % exc)
         return 2
     rec = build_record(files, a.observed_http, a.fetch_error)
-    Path(a.out).write_text(render_artifacts_md(rec), encoding="utf-8")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(render_artifacts_md(rec), encoding="utf-8")
     print(render_artifacts_md(rec), end="")
-    print("record written: %s" % a.out)
+    print("record written: %s" % out)
     return 0
 
 
