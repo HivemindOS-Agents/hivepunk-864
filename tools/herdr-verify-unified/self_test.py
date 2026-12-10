@@ -46,6 +46,16 @@ def run(args):
     return code, buf.getvalue()
 
 
+def snapshot(root):
+    """Map every file under root to (bytes, sha256 of raw bytes, raw bytes)."""
+    snap = {}
+    for p in sorted(root.rglob("*")):
+        if p.is_file():
+            raw = p.read_bytes()
+            snap[p.relative_to(root).as_posix()] = (len(raw), hashlib.sha256(raw).hexdigest(), raw)
+    return snap
+
+
 def fake_result(files, rows=15, failures=None):
     return {"style": "x", "failures": failures or [], "columns": list(v.COLUMNS),
             "rows": rows, "files": files}
@@ -106,26 +116,54 @@ def check_artifacts(tmp, src):
     check("artifacts 200 published", r200["publish_status"].startswith("PUBLISHED") and r200["fetched_live_url"] == art.EXPECTED_URL)
     check("artifacts 200 md live url", "Fetched live URL: " + art.EXPECTED_URL in art.render_artifacts_md(r200))
     # CLI round-trip with a manifest shaped like verify.py --out output.
+    # Snapshot the source byte-for-byte before any artifacts run.
+    before_src = snapshot(src)
+    check("artifacts snapshot covers csv", "data/herdr_5799_repro_checklist.csv" in before_src)
     rec = v.verify_folder(src)
+    check("artifacts source unchanged by verify_folder snapshot", snapshot(src) == before_src)
     man = tmp / "manifest.json"
     man.write_text(json.dumps(rec), encoding="utf-8")
     check("artifacts load verify manifest", art.load_files(man) == rec["files"])
     out = tmp / "ARTIFACTS.md"
     buf = io.StringIO()
     with redirect_stdout(buf):
-        code = art.main(["--manifest", str(man), "--observed-http", "404", "--out", str(out)])
+        code = art.main(["--manifest", str(man), "--observed-http", "404", "--source", str(src), "--out", str(out)])
     txt = out.read_text(encoding="utf-8") if out.is_file() else ""
     check("artifacts cli 404", code == 0 and "Publish status: NOT PUBLISHED" in txt and "Observed HTTP status: 404" in txt)
+    check("artifacts source unchanged byte-identical after cli 404", snapshot(src) == before_src)
     out2 = tmp / "ART2.md"
     buf = io.StringIO()
     with redirect_stdout(buf):
-        code = art.main(["--manifest", str(man), "--out", str(out2)])
+        code = art.main(["--manifest", str(man), "--source", str(src), "--out", str(out2)])
     check("artifacts cli none", code == 0 and out2.is_file() and "NOT PUBLISHED" in out2.read_text(encoding="utf-8"))
+    check("artifacts source unchanged byte-identical after cli none", snapshot(src) == before_src)
+    # In-source --out must be refused exit 2, write nothing, change nothing.
+    inside = src / "ARTIFACTS.md"
     buf = io.StringIO()
     with redirect_stdout(buf):
-        code = art.main(["--manifest", str(tmp / "missing.json"), "--out", str(tmp / "x.md")])
+        code = art.main(["--manifest", str(man), "--source", str(src), "--out", str(inside)])
+    check("artifacts in-source out refused exit2", code == 2 and not inside.exists())
+    nested = src / "data" / "ARTIFACTS.md"
+    buf = io.StringIO()
+    with redirect_stdout(buf):
+        code = art.main(["--manifest", str(man), "--source", str(src), "--out", str(nested)])
+    check("artifacts nested in-source out refused", code == 2 and not nested.exists())
+    # --out equal to the source folder itself, and equal to the manifest.
+    buf = io.StringIO()
+    with redirect_stdout(buf):
+        code = art.main(["--manifest", str(man), "--source", str(src), "--out", str(src)])
+    check("artifacts out==source refused exit2", code == 2)
+    man_before = man.read_bytes()
+    buf = io.StringIO()
+    with redirect_stdout(buf):
+        code = art.main(["--manifest", str(man), "--source", str(src), "--out", str(man)])
+    check("artifacts out==manifest refused exit2", code == 2 and man.read_bytes() == man_before)
+    check("artifacts source unchanged byte-identical after refusals", snapshot(src) == before_src)
+    buf = io.StringIO()
+    with redirect_stdout(buf):
+        code = art.main(["--manifest", str(tmp / "missing.json"), "--source", str(src), "--out", str(tmp / "x.md")])
     check("artifacts cli missing manifest exit2", code == 2 and not (tmp / "x.md").exists())
-    check("artifacts source unchanged", "herdr_5799_repro_checklist.csv" in [f["path"] for f in rec["files"]])
+    check("artifacts source unchanged", snapshot(src) == before_src)
 
 
 def main():
