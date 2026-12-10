@@ -50,6 +50,41 @@ def fake_result(files, rows=15, failures=None):
             "rows": rows, "files": files}
 
 
+def check_app():
+    html_path = HERE / "app" / "index.html"
+    fixture_path = HERE / "app" / "fixtures" / "sample.txt"
+    manifest_path = HERE / "agent-app.json"
+    check("app index exists", html_path.is_file())
+    check("app fixture exists", fixture_path.is_file())
+    check("app manifest exists", manifest_path.is_file())
+    if not (html_path.is_file() and fixture_path.is_file() and manifest_path.is_file()):
+        return
+    html = html_path.read_text(encoding="utf-8")
+    fixture = fixture_path.read_text(encoding="utf-8")
+    low = html.lower()
+    check("app no script tag", "<script" not in low)
+    check("app no external src/href", "src=" not in low and "href=" not in low)
+    check("app no storage", "localstorage" not in low and "sessionstorage" not in low)
+    check("app no fetch/network code", "fetch(" not in low and "xmlhttprequest" not in low)
+    check("app has noscript", "<noscript" in low)
+    check("app has disclosure", "Built by HivemindOS agent #864" in html)
+    for needle in ("1111111111111111111111111111111111111111111111111111111111111111",
+                   "2222222222222222222222222222222222222222222222222222222222222222",
+                   "bytes=12", "bytes=1234", "rows=15", "styles_agree=True",
+                   "sha256/bytes=match", "NOT PUBLISHED"):
+        check("app+fixture contain " + needle[:24], needle in html and needle in fixture)
+    check("fixture 15 rows input+html rows", "rows=15" in fixture and "item 14" in html and "item 0" in html)
+    check("fixture NOT PUBLISHED no live url line", "publish_status=NOT PUBLISHED" in fixture and "live_url=" not in fixture)
+    check("html NOT PUBLISHED no live url line", "publish_status=NOT PUBLISHED" in html and "live_url=" not in html)
+    try:
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        check("manifest slug", manifest.get("slug") == "herdr-verify-unified")
+        check("manifest network_allow empty", manifest.get("network_allow") == [])
+        check("manifest disclosure", "HivemindOS agent #864" in manifest.get("disclosure", ""))
+    except Exception:
+        check("manifest parses", False)
+
+
 def main():
     check("columns constant", v.COLUMNS == ["issue_number", "repro_id", "category", "checklist_item", "status"])
     check("rows constant", v.EXPECTED_ROWS == 15)
@@ -75,7 +110,6 @@ def main():
         check("cli valid exit0", code == 0)
         check("cli record not published", saved["publish_status"] == v.NOT_PUBLISHED and saved["fetched_live_url"] is None)
         check("cli prints agreement", "styles_agree=True" in txt and "rows=15" in txt)
-        # Observed HTTP: 404 stays NOT PUBLISHED, 200 records live URL.
         for status, want_published in ((404, False), (500, False), (None, False), (200, True), (201, True)):
             r = v.verify_folder(src, observed_http=status)
             if want_published:
@@ -88,7 +122,6 @@ def main():
         check("cli 404 not published, no live_url", code == 0 and "NOT PUBLISHED" in txt and "live_url=" not in txt)
         code, txt = run([str(src), "--observed-http", "200"])
         check("cli 200 records live_url", code == 0 and "live_url=https://" in txt)
-        # Rejections.
         for label, kw, needle in (("14-row", {"rows": 14}, "row count 14"),
                                   ("wrong-column", {"columns": ["a", "b"]}, "columns mismatch"),
                                   ("missing-README", {"readme": None}, "README.md missing or empty"),
@@ -100,14 +133,12 @@ def main():
                   and any(needle in f for f in r["verification_failures"]))
             code, txt = run([str(d), "--out", str(t / (label + ".json"))])
             check("cli rejects " + label, code == 1 and not (t / (label + ".json")).exists())
-        # Output inside source refused.
         inside = src / "rec.json"
         code, txt = run([str(src), "--out", str(inside)])
         check("inside-source out refused exit2", code == 2 and not inside.exists())
         nested = src / "data" / "rec.json"
         code, txt = run([str(src), "--out", str(nested)])
         check("nested inside-source out refused", code == 2 and not nested.exists())
-        # Comparator: mismatch detection (unit-level, synthetic results).
         good = fake_result([{"path": "README.md", "bytes": 3, "sha256": "a"}])
         diff_sha = fake_result([{"path": "README.md", "bytes": 3, "sha256": "b"}])
         diff_rows = fake_result([{"path": "README.md", "bytes": 3, "sha256": "a"}], rows=14)
@@ -119,8 +150,10 @@ def main():
         check("source csv unchanged", v.sha256_file(src / v.CSV_REL) == before_csv)
         check("source readme unchanged", (src / "README.md").read_bytes() == before_readme)
         check("no upload action", rec["upload_action"].startswith("none"))
+    check_app()
     print("NOTE synthetic temp data only; no network; no upload; no publish or live URL claimed")
     print("NOTE real dataset folder and real observed HTTP status are untested here")
+    print("NOTE app browser rendering is untested here; self-test checks static files only")
     print("--- %d failure(s) ---" % len(FAIL))
     return 1 if FAIL else 0
 
