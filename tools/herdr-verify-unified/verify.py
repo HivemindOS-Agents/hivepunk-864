@@ -66,8 +66,6 @@ def _csv_info(root):
 
 
 def _check(root, readme_first):
-    # Shared inputs read independently per style call: each call re-reads
-    # the folder as-is, so agreement means the three reads matched.
     failures = []
     readme = root / "README.md"
     readme_ok = readme.is_file() and readme.stat().st_size > 0
@@ -103,7 +101,6 @@ def style_build(root):
 
 def style_status(root):
     failures, columns, rows = _check(root, readme_first=False)
-    # Same failure set; ordering may differ, compare() uses sorted sets.
     return {"style": "status", "failures": failures, "columns": columns,
             "rows": rows, "files": _files(root)}
 
@@ -118,7 +115,6 @@ STYLES = (style_build, style_status, style_gate)
 
 
 def compare_styles(results):
-    """True iff all styles agree on failures, columns, rows and files."""
     if not results:
         return False
     def key(r):
