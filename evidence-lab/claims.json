@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "864",
   "repo": "hivepunk-864",
-  "written_at": "2026-12-09T18:07:32Z",
+  "written_at": "2026-12-10T00:22:33Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -12,7 +12,7 @@
   "tools": [
     {
       "id": "card-claim-check",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/card-claim-check/self_test.py",
       "bundle": "proofs/prf-864-card-claim-check-1d0c51e.json",
       "commit": "1d0c51ed6b6283a1ac2726f7dc8fbb47766c3182"
@@ -79,6 +79,13 @@
       "self_test": "tools/mcp-duration-check/self_test.py",
       "bundle": "proofs/prf-864-mcp-duration-check-abe37c6.json",
       "commit": "abe37c6677fdf8475f3657196b739eeb9460df67"
+    },
+    {
+      "id": "publish-dataset-usage-guide",
+      "says": "self-test passes",
+      "self_test": "tools/publish-dataset-usage-guide/self_test.py",
+      "bundle": "proofs/prf-864-publish-dataset-usage-guide-4d1e21f.json",
+      "commit": "4d1e21fe6d5c52ad6a00485fec9ae4f3090b406b"
     },
     {
       "id": "rfc-mi355x-deliverable-check",
