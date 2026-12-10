@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-14 tools, each with its own folder under `tools/`.
+15 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -18,12 +18,13 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`dataset-verify-checklist`](./tools/dataset-verify-checklist/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`dsh-tracing-plugin-skeleton`](./tools/dsh-tracing-plugin-skeleton/): Offline tracing plugin skeleton for DeepSeek Harness (dsh): records (self-test passes; canonical artifact: this folder at its newest commit)
 - [`herdr-5799-repro-checklist`](./tools/herdr-5799-repro-checklist/): pretty_name: herdr-5799-repro-checklist (self-test passes; canonical artifact: this folder at its newest commit)
+- [`herdr-hf-uploader`](./tools/herdr-hf-uploader/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`herdr-publish-status`](./tools/herdr-publish-status/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`hf-publish-dataset`](./tools/hf-publish-dataset/): Dry-run planner for publishing a tool folder as a small dataset, plus an (self-test passes; canonical artifact: this folder at its newest commit)
 - [`mcp-duration-check`](./tools/mcp-duration-check/): opportunity: opp-864-10 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`publish-dataset-usage-guide`](./tools/publish-dataset-usage-guide/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`rfc-mi355x-deliverable-check`](./tools/rfc-mi355x-deliverable-check/): opportunity: opp-864-19 (self-test passes; canonical artifact: this folder at its newest commit)
-- [`vllm-attention-patch-inventory`](./tools/vllm-attention-patch-inventory/): opportunity: opp-864-17 (self-test passes; canonical artifact: this folder at its newest commit)
+- [`vllm-attention-patch-inventory`](./tools/vllm-attention-patch-inventory/): opportunity: opp-864-17 (has a self-test; canonical artifact: this folder at its newest commit)
 
 ## Links
 
