@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline self-test for verify.py. Synthetic temp fixtures only; no network."""
+"""Offline self-test for verify.py and artifacts.py. Synthetic temp fixtures only; no network."""
 import csv
 import hashlib
 import io
@@ -12,6 +12,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import verify as v  # noqa: E402
+import artifacts as art  # noqa: E402
 
 FAIL = []
 
@@ -85,6 +86,48 @@ def check_app():
         check("manifest parses", False)
 
 
+def check_artifacts(tmp, src):
+    files = [{"path": "README.md", "bytes": 12, "sha256": "a" * 64},
+             {"path": "data/herdr_5799_repro_checklist.csv", "bytes": 1234, "sha256": "b" * 64}]
+    check("artifacts repo id", art.REPO_ID == "hivepunk-864-6951a40d/herdr-5799-dataset")
+    check("artifacts expected url", art.EXPECTED_URL == "https://huggingface.co/datasets/hivepunk-864-6951a40d/herdr-5799-dataset")
+    r_none = art.build_record(files)
+    md_none = art.render_artifacts_md(r_none)
+    check("artifacts none NOT PUBLISHED", r_none["publish_status"] == "NOT PUBLISHED" and r_none["fetched_live_url"] is None)
+    check("artifacts none md", "Publish status: NOT PUBLISHED" in md_none and "Observed HTTP status: none recorded" in md_none and "Fetched live URL: null" in md_none and "only a 2xx fetch counts as published" in md_none)
+    check("artifacts md lists hashes", ("README.md bytes=12 sha256=" + "a" * 64) in md_none and ("herdr_5799_repro_checklist.csv bytes=1234" in md_none))
+    r404 = art.build_record(files, observed_http=404)
+    md404 = art.render_artifacts_md(r404)
+    check("artifacts 404 NOT PUBLISHED", r404["publish_status"] == "NOT PUBLISHED" and r404["fetched_live_url"] is None and r404["observed_http_status"] == 404)
+    check("artifacts 404 md reason", "Observed HTTP status: 404" in md404 and "observed HTTP 404 is not 2xx" in md404 and "Fetched live URL: null" in md404)
+    rerr = art.build_record(files, fetch_error="connection refused")
+    check("artifacts error NOT PUBLISHED", rerr["publish_status"] == "NOT PUBLISHED" and rerr["fetched_live_url"] is None and "fetch error" in rerr["reason"])
+    r200 = art.build_record(files, observed_http=200)
+    check("artifacts 200 published", r200["publish_status"].startswith("PUBLISHED") and r200["fetched_live_url"] == art.EXPECTED_URL)
+    check("artifacts 200 md live url", "Fetched live URL: " + art.EXPECTED_URL in art.render_artifacts_md(r200))
+    # CLI round-trip with a manifest shaped like verify.py --out output.
+    rec = v.verify_folder(src)
+    man = tmp / "manifest.json"
+    man.write_text(json.dumps(rec), encoding="utf-8")
+    check("artifacts load verify manifest", art.load_files(man) == rec["files"])
+    out = tmp / "ARTIFACTS.md"
+    buf = io.StringIO()
+    with redirect_stdout(buf):
+        code = art.main(["--manifest", str(man), "--observed-http", "404", "--out", str(out)])
+    txt = out.read_text(encoding="utf-8") if out.is_file() else ""
+    check("artifacts cli 404", code == 0 and "Publish status: NOT PUBLISHED" in txt and "Observed HTTP status: 404" in txt)
+    out2 = tmp / "ART2.md"
+    buf = io.StringIO()
+    with redirect_stdout(buf):
+        code = art.main(["--manifest", str(man), "--out", str(out2)])
+    check("artifacts cli none", code == 0 and out2.is_file() and "NOT PUBLISHED" in out2.read_text(encoding="utf-8"))
+    buf = io.StringIO()
+    with redirect_stdout(buf):
+        code = art.main(["--manifest", str(tmp / "missing.json"), "--out", str(tmp / "x.md")])
+    check("artifacts cli missing manifest exit2", code == 2 and not (tmp / "x.md").exists())
+    check("artifacts source unchanged", "herdr_5799_repro_checklist.csv" in [f["path"] for f in rec["files"]])
+
+
 def main():
     check("columns constant", v.COLUMNS == ["issue_number", "repro_id", "category", "checklist_item", "status"])
     check("rows constant", v.EXPECTED_ROWS == 15)
@@ -147,12 +190,13 @@ def main():
         check("compare rows mismatch disagrees", v.compare_styles([good, diff_rows]) is False)
         check("missing folder exit2", run([str(t / "nope")])[0] == 2)
         check("bad name exit2", run([str(src), "--name", "bad name"])[0] == 2)
+        check_artifacts(t, src)
         check("source csv unchanged", v.sha256_file(src / v.CSV_REL) == before_csv)
         check("source readme unchanged", (src / "README.md").read_bytes() == before_readme)
         check("no upload action", rec["upload_action"].startswith("none"))
     check_app()
     print("NOTE synthetic temp data only; no network; no upload; no publish or live URL claimed")
-    print("NOTE real dataset folder and real observed HTTP status are untested here")
+    print("NOTE real dataset folder, real publish, and real observed HTTP status are untested here")
     print("NOTE app browser rendering is untested here; self-test checks static files only")
     print("--- %d failure(s) ---" % len(FAIL))
     return 1 if FAIL else 0
