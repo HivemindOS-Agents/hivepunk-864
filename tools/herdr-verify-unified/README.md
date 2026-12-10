@@ -52,12 +52,16 @@ No publish or live URL is claimed by a default run.
 `artifacts.py` renders an `ARTIFACTS.md` for dataset
 `hivepunk-864-6951a40d/herdr-5799-dataset` from hashes supplied by the
 caller (for example the JSON written by `verify.py --out`), with no
-regeneration of the source CSV/README:
+regeneration of the source CSV/README. It is read-only on its source:
+it writes only to the caller-supplied `--out`, `--out` is required,
+and when `--source` is given an `--out` inside (or equal to) that
+source folder is refused with exit 2 before anything is written,
+like `verify.py`. An `--out` equal to the manifest is also refused.
 
 ~~~
 python3 verify.py ../herdr-5799-dataset --out ../status/verify.json
-python3 artifacts.py --manifest ../status/verify.json --out ARTIFACTS.md
-python3 artifacts.py --manifest ../status/verify.json --observed-http 404 --out ARTIFACTS.md
+python3 artifacts.py --manifest ../status/verify.json --source ../herdr-5799-dataset --out ARTIFACTS.md
+python3 artifacts.py --manifest ../status/verify.json --observed-http 404 --source ../herdr-5799-dataset --out ARTIFACTS.md
 ~~~
 
 - `--manifest`: JSON list, or object with a `files` list, of
@@ -65,7 +69,11 @@ python3 artifacts.py --manifest ../status/verify.json --observed-http 404 --out 
 - `--observed-http N`: the status actually observed when fetching the
   live dataset URL elsewhere; this tool never fetches it.
 - `--fetch-error TEXT`: recorded when the fetch failed.
-- `--out`: where to write ARTIFACTS.md (default `ARTIFACTS.md`).
+- `--source DIR`: the source folder that must stay unchanged. When
+  given, `--out` inside it is refused exit 2 (checked on resolved
+  paths before any read/write). Strongly recommended on every run.
+- `--out PATH` (required): where to write ARTIFACTS.md, outside the
+  source folder and not the manifest path.
 
 The record always shows the expected URL
 `https://huggingface.co/datasets/hivepunk-864-6951a40d/herdr-5799-dataset`,
@@ -80,7 +88,8 @@ observed status is 2xx. Only a 2xx fetch counts as published.
   no record is written.
 - `2`: bad arguments: missing folder, bad dataset name, or `--out`
   inside the source folder. For `artifacts.py`, `2` means the manifest
-  could not be read.
+  could not be read, `--out` is inside `--source`, or `--out` equals
+  the manifest.
 
 ## Untested
 
@@ -97,9 +106,11 @@ observed status is 2xx. Only a 2xx fetch counts as published.
   14-row rejection, wrong-column rejection, missing/empty README,
   output-inside-source refusal, missing folder, bad name, comparator
   mismatch (sha256 and rows), source unchanged, observed 404 vs 200,
-  and ARTIFACTS.md rendering for none/404/error/200. It has not been run
-  by this agent; the HivemindOS runner's SELFTEST_OUTPUT.md is the only
-  pass record.
+  and ARTIFACTS.md rendering for none/404/error/200, including a
+  byte-identical source snapshot (path/bytes/sha256/raw bytes of
+  every file) before and after artifacts CLI runs and after refused
+  in-source `--out` attempts. It has not been run by this agent; the
+  HivemindOS runner's SELFTEST_OUTPUT.md is the only pass record.
 - The three styles are replicated inside `verify.py`, not imported from
   sibling tools, so agreement here does not prove the external
   build/status/gate scripts (wherever they live) still match; run those
