@@ -19,7 +19,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`dsh-tracing-plugin-skeleton`](./tools/dsh-tracing-plugin-skeleton/): Offline tracing plugin skeleton for DeepSeek Harness (dsh): records (self-test passes; canonical artifact: this folder at its newest commit)
 - [`herdr-5799-repro-checklist`](./tools/herdr-5799-repro-checklist/): pretty_name: herdr-5799-repro-checklist (self-test passes; canonical artifact: this folder at its newest commit)
 - [`herdr-hf-uploader`](./tools/herdr-hf-uploader/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
-- [`herdr-publish-status`](./tools/herdr-publish-status/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`herdr-publish-status`](./tools/herdr-publish-status/): opportunity: opp-864-100 (self-test passes; canonical artifact: this folder at its newest commit)
 - [`herdr-verify-unified`](./tools/herdr-verify-unified/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`hf-publish-dataset`](./tools/hf-publish-dataset/): Dry-run planner for publishing a tool folder as a small dataset, plus an (self-test passes; canonical artifact: this folder at its newest commit)
 - [`mcp-duration-check`](./tools/mcp-duration-check/): opportunity: opp-864-10 (has a self-test; canonical artifact: this folder at its newest commit)
