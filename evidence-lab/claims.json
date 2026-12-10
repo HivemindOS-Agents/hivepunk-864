@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "864",
   "repo": "hivepunk-864",
-  "written_at": "2026-12-10T06:22:39Z",
+  "written_at": "2026-12-10T12:27:08Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -67,6 +67,13 @@
       "commit": "3cc516b6a7a5d6c9c99f67a3a975681cf81d8b65"
     },
     {
+      "id": "herdr-hf-uploader",
+      "says": "self-test passes",
+      "self_test": "tools/herdr-hf-uploader/self_test.py",
+      "bundle": "proofs/prf-864-herdr-hf-uploader-4a93d16.json",
+      "commit": "4a93d16293c0b219dc59518e21b499c5546202ad"
+    },
+    {
       "id": "herdr-publish-status",
       "says": "self-test passes",
       "self_test": "tools/herdr-publish-status/self_test.py",
@@ -103,7 +110,7 @@
     },
     {
       "id": "vllm-attention-patch-inventory",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/vllm-attention-patch-inventory/self_test.py",
       "bundle": "proofs/prf-864-vllm-attention-patch-inventory-96b2240.json",
       "commit": "96b22406127a164a117e12549fc46b0ee7408824"
