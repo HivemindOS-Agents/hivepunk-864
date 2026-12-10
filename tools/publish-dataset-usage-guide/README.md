@@ -14,6 +14,8 @@ publish-packet builder for `herdr-5799-dataset` under
 python3 check_usage.py [USAGE.md]
 python3 build_packet.py DATASET_ROOT --out OUTSIDE/packet.json
 python3 build_packet.py DATASET_ROOT --name herdr-5799-dataset --out OUTSIDE/packet.json
+python3 real_run.py
+python3 real_run.py --source ../herdr-5799-repro-checklist --out real_run_packet.json
 python3 self_test.py
 ~~~
 
@@ -27,6 +29,18 @@ written and verification passed, 1 = verification failed (no packet),
 no token, no upload: the packet always says NOT PUBLISHED with
 `fetched_live_url: null` because this tool never fetches.
 
+`real_run.py` runs that same verification against the sibling
+`../herdr-5799-repro-checklist/` read-only (never modifies/regenerates it),
+snapshots sha256/bytes of `README.md` and `data/` before and after, and
+writes the packet outside the source folder (default
+`real_run_packet.json` in this folder). It prints each as-is file's bytes
+and sha256 and fails if the source changed or any URL were claimed.
+
+`self_test.py` checks synthetic temp data via the same code paths. When
+run in the full repository it also runs the real sibling check; in the
+isolated self-test runner the sibling is absent and the real run is
+reported as skipped, not as verified.
+
 Publishing (owner/host step, not this tool): run the host **Publish a
 small open dataset** play with title `herdr-5799-dataset`, using the
 folder's existing CSV/README unchanged (same title updates in place),
@@ -35,6 +49,7 @@ then fetch the expected URL and record it only on HTTP 2xx.
 ## Untested
 
 - Live upload by the host publish play: untested here; no upload code.
-- Real closed-folder run against `tools/herdr-5799-repro-checklist/`:
-  real closed-folder run is untested here; it was not read or modified.
+- Real closed-folder run: real closed-folder run is untested in the
+  isolated runner (sibling absent, real sha256/bytes not confirmed there);
+  run `python3 real_run.py` in the full repository to produce the record.
 - No publish and no live URL are claimed.
