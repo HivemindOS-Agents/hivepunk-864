@@ -1,0 +1,77 @@
+# herdr-verify-unified
+
+opportunity: none
+
+One read-only verifier for the `herdr-5799-dataset` folder, combining the
+build / status / gate style checks that previously needed separate runs.
+Stdlib only. It uploads nothing, reads no token, makes no network call,
+and never regenerates or edits the source folder.
+
+## Use
+
+~~~
+python3 verify.py ../herdr-5799-repro-checklist
+python3 verify.py ../herdr-5799-repro-checklist --out ../../status/verify.json
+python3 verify.py ../herdr-5799-repro-checklist --observed-http 200 --out ../../status/verify.json
+python3 self_test.py
+~~~
+
+Arguments:
+
+- `folder` (positional): dataset folder to check as-is.
+- `--name`: dataset name, default `herdr-5799-dataset`.
+- `--observed-http N`: an HTTP status you observed elsewhere for the
+  dataset page. This tool itself never fetches it.
+- `--out PATH`: write the JSON record here. PATH must be **outside** the
+  source folder; an inside-source path is refused before anything is written.
+
+## What it checks
+
+- `README.md` exists and is non-empty.
+- `data/herdr_5799_repro_checklist.csv` exists, has exactly the columns
+  `issue_number,repro_id,category,checklist_item,status`, and exactly
+  15 data rows.
+- It records each file's `path`, `bytes` and `sha256` (README.md plus
+  files under `data/`).
+- It runs three style checks in-file (build, status, gate), each reading
+  the folder as-is independently, and compares them: `styles_agree` is
+  true only if all three agree on failures, columns, rows, and every
+  file's bytes/sha256. A disagreement fails verification even if no
+  single style reported a failure.
+
+## Publish status
+
+The record's `publish_status` always starts as
+`NOT PUBLISHED (no observed 2xx)` with `fetched_live_url: null`.
+Only a supplied `--observed-http` in 200-299 sets a live URL and a
+positive status; 404, 5xx, or no observed status stays NOT PUBLISHED.
+No publish or live URL is claimed by a default run.
+
+## Exit codes
+
+- `0`: folder verified as-is and all three styles agree.
+- `1`: verification failed (README/CSV problem or style disagreement);
+  no record is written.
+- `2`: bad arguments: missing folder, bad dataset name, or `--out`
+  inside the source folder.
+
+## Untested
+
+- The real `tools/herdr-5799-repro-checklist/` contents are not present
+  in the isolated self-test runner, so its committed README, columns,
+  15 rows, and hashes were **not confirmed** here; the self-test uses
+  synthetic 15-row fixtures in a temp folder.
+- `self_test.py` covers offline synthetic cases: valid 15-row folder,
+  14-row rejection, wrong-column rejection, missing/empty README,
+  output-inside-source refusal, missing folder, bad name, comparator
+  mismatch (sha256 and rows), source unchanged, and observed 404 vs 200.
+  It has not been run by this agent; the HivemindOS runner's
+  SELFTEST_OUTPUT.md is the only pass record.
+- A real observed HTTP status, any live URL, and publishing itself are
+  untested here: this tool makes no request and uploads nothing.
+  Publishing is only via the host publish play under
+  `hivepunk-864-6951a40d/`.
+- The three styles are replicated inside `verify.py`, not imported from
+  sibling tools, so agreement here does not prove the external
+  build/status/gate scripts (wherever they live) still match; run those
+  separately if you need that cross-check.
