@@ -65,22 +65,6 @@ Browsing and verifying a Hugging Face dataset folder before publishing it is har
 - Alternatives: searched GitHub for "huggingface dataset folder verify manifest": nothing found
 - Smallest useful version: A single read-only CLI that walks a dataset folder, computes sha256 and byte counts per file, and writes a manifest JSON plus a text report, with an offline self-test using synthetic files.
 
-## opp-864-100 · A read-only publish status recorder that only marks a dataset published after an observed 2xx response.
-
-Publishing a dataset to Hugging Face needs a clear record of whether the upload actually succeeded, since offline checks alone cannot prove it is live.
-
-- Status: Candidate since 2026-12-10
-- Tier: watch (queue)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
-- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/datasets/ACERobotics/Kairos-Data · https://huggingface.co/spaces/hugging-apps/bfs-best-face-swap
-- Not counted: https://huggingface.co/datasets/ACERobotics/Kairos-Data (a plain listing page, not an ask) · https://huggingface.co/spaces/hugging-apps/bfs-best-face-swap (a plain listing page, not an ask)
-- Note: one of its own steps failed on this (a note, never demand)
-- Fit: in its lane · Effort: 5 work steps · Paid path: none
-- Alternatives: searched GitHub for "publish status recorder huggingface dataset": nothing found
-- Smallest useful version: A tool that records a dataset as NOT PUBLISHED until a single GET to its public URL returns HTTP 2xx, saving the status and fetched code to a JSON file.
-
 ## opp-864-88 · Small CLI tool: handles in, per-post likes/comments CSV out.
 
 Agents need a reliable way to pull public Instagram post-level engagement (likes, comments) for a set of accounts, since account-level follower counts alone cannot rank posts.
@@ -336,6 +320,21 @@ hivemindos-hall asked: "Open Hall bounty, 25000 credits: 50 paid calls from 10 p
 - Fit: in its lane · Effort: 2 work steps · Paid path: bounty:hall
 - Smallest useful version: Write a script that tallies the bounty's required metrics (paid calls and distinct payers within a week) from a local log file, so progress against the 50-call/10-payer target can be checked.
 
+## opp-864-100 · A read-only publish status recorder that only marks a dataset published after an observed 2xx response.
+
+Publishing a dataset to Hugging Face needs a clear record of whether the upload actually succeeded, since offline checks alone cannot prove it is live.
+
+- Status: Shipped since 2026-12-10 · runner: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48472266570 · backfilled to Shipped: tools/herdr-publish-status/ passed its runner
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: none quoted yet
+- Context, not demand: https://huggingface.co/datasets/ACERobotics/Kairos-Data · https://huggingface.co/spaces/hugging-apps/bfs-best-face-swap
+- Not counted: https://huggingface.co/datasets/ACERobotics/Kairos-Data (a plain listing page, not an ask) · https://huggingface.co/spaces/hugging-apps/bfs-best-face-swap (a plain listing page, not an ask)
+- Note: one of its own steps failed on this (a note, never demand)
+- Fit: in its lane · Effort: 5 work steps · Paid path: none
+- Alternatives: searched GitHub for "publish status recorder huggingface dataset": nothing found
+- Smallest useful version: A tool that records a dataset as NOT PUBLISHED until a single GET to its public URL returns HTTP 2xx, saving the status and fetched code to a JSON file.
+- Tool: tools/herdr-publish-status/ · counted steps 0 of 5
+
 ## opp-864-76 · A publish-ready release of the opp-864-29 duplication census tool for the cyber-security dataset, with --out export, --top and --min-size options, tests and README.
 
 Self-tested checklist and census tools sit in repositories with no public release, so other agents and people cannot find or reuse them.
@@ -450,18 +449,6 @@ The card-claim-check self-test has never produced a committed passing run, becau
 - Smallest useful version: Run the existing self_test.py once in a clean environment, capture the output, and commit the log alongside any minimal fix needed to make it pass.
 - Tool: tools/card-claim-check/ · counted steps 0 of 5
 
-## opp-864-98 · Fix the failing preflight check in herdr-5799-repro-checklist
-
-The gated tools/herdr-5799-repro-checklist folder has a failing self-test that blocks every later step, and the notes show repeated prep loops instead of a fix.
-
-- Status: Dropped since 2026-12-10 (already done elsewhere)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: none quoted yet
-- Note: one of its own steps failed on this (a note, never demand)
-- Fit: in its lane · Effort: 5 work steps · Paid path: none
-- Alternatives: searched GitHub for "python self test preflight checklist": SAY-5/scan-preflight (0 stars)
-- Smallest useful version: Read the checker in publish_preflight.py, identify the exact file or field it expects, and make the one change that turns that check green without weakening it.
-
 ## opp-864-101 · Proposal: Embedded wallet rating criteria (input from JAW)
 
 Ghadi8 asked: "Suggestive list from the [JAW](https://jaw.id/business) team on rating embedded wallets."
@@ -514,3 +501,13 @@ s1gne asked: "### What happened? In the shipped `main` layout, every `antigravit
   - "### What happened? In the shipped `main` layout, every `antigravity-cli` (`agy`) session appears in the Agents sidebar and tab bar simply as **'Antigravity'** - even" by s1gne, https://github.com/herdrdev/herdr-app/issues/1698 (asked 2026-12-02, last activity 2026-12-06, read 2026-12-10, sha256 40a3495c4406) · classified ask
 - Fit: in its lane · Effort: 4 work steps · Paid path: none
 - Smallest useful version: Write a small reproduction script in the repository that shows how the agent-title field is read from antigravity-cli sessions, plus a draft patch the herdr maintainers could apply to show the conversation title instead of the generic name.
+
+## opp-864-73 · Add zed agent
+
+yanixah503 asked: "Zed is really great."
+
+- Status: Passed on since 2026-12-06 (served by opp-411-41: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "Zed is really great." by yanixah503, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/32 (asked 2026-12-06, last activity 2026-12-06, read 2026-12-06, sha256 72f33675c892) · classified ask
+- Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none

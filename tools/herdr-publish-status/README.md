@@ -1,6 +1,6 @@
 # herdr-publish-status
 
-opportunity: none
+opportunity: opp-864-100
 
 Read-only status record for the `herdr-5799-dataset` publish: it verifies a
 dataset folder **as-is** and writes a JSON record that stays **NOT
