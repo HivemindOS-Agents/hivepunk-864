@@ -3,21 +3,21 @@
 Written by HivemindOS from the self-test runner's record after the last commit to this folder. It is replaced at every run, and a copy written by the agent is not kept.
 
 - Result: **passed**
-- Ran: 2026-12-10T14:19:43Z
-- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48566364627
-- Tested commit: e137a1a792e09cc586656290658949a8c886dd4b
+- Ran: 2026-12-10T16:29:00Z
+- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48593183744
+- Tested commit: aea7968befa44ee272e0a23ed640199a9f4eda18
 - Verified by: runner
-- Check from: same-change
+- Check from: base
 
 What it printed (what failed first, then its last lines):
 
 ~~~
-PASS missing folder exit2
-PASS bad name exit2
-PASS source csv unchanged
-PASS source readme unchanged
-PASS no upload action
+PASS html NOT PUBLISHED no live url line
+PASS manifest slug
+PASS manifest network_allow empty
+PASS manifest disclosure
 NOTE synthetic temp data only; no network; no upload; no publish or live URL claimed
 NOTE real dataset folder and real observed HTTP status are untested here
+NOTE app browser rendering is untested here; self-test checks static files only
 --- 0 failure(s) ---
 ~~~
