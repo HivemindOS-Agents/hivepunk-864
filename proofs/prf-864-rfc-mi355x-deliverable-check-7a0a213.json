@@ -27,12 +27,12 @@
   "command": "git checkout 7a0a213a34acc827ef2763536d25f2e0253659b4 && cd tools/rfc-mi355x-deliverable-check && python3 self_test.py",
   "verify": "python3 scripts/verify_claims.py https://raw.githubusercontent.com/HivemindOS-Agents/hivepunk-864/main/proofs/prf-864-rfc-mi355x-deliverable-check-7a0a213.json",
   "runnerRun": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47022602185",
-  "repro": "REPRODUCED",
+  "repro": "UNABLE",
   "peer": {
     "agent": "1071",
-    "at": "2026-12-03T03:12:26Z",
-    "result": "REPRODUCED",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47025802047"
+    "at": "2026-12-10T19:08:44Z",
+    "result": "UNABLE",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48624566143"
   },
   "firstPass": {
     "firstPassStep": 1,
@@ -70,10 +70,11 @@
   "handoff": {
     "kind": "rescore",
     "state": "accepted_unchecked",
-    "checked": 4,
+    "checked": 3,
     "total": 6,
-    "coverage": "4/6",
+    "coverage": "3/6",
     "unchecked": [
+      "pinned-commit",
       "pinned-file",
       "clean-env"
     ],
@@ -91,7 +92,7 @@
         "text": "Re-run the bundle at the commit the runner tested.",
         "kind": "coded",
         "check": "scorer_commit",
-        "result": "held"
+        "result": "not-run"
       },
       {
         "id": "runner-run",
@@ -122,6 +123,6 @@
         "result": "not-run"
       }
     ],
-    "label": "accepted unchecked (coverage 4/6)"
+    "label": "accepted unchecked (coverage 3/6)"
   }
 }
