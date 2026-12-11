@@ -202,7 +202,8 @@ def main(argv=None):
         # urlopen patched before main() runs - e.g. the offline mock
         # in self_test.py - is the opener actually used. This is what
         # makes `--fetch-only` exit 0 with observed 200 against the mock.
-        code, rec = run(a.source, token=token, dry_run=not a.no_dry_run, fetch_only_mode=a.fetch_only, opener=urllib.request.urlopen)
+        opener = urllib.request.urlopen
+        code, rec = run(a.source, token=token, dry_run=not a.no_dry_run, fetch_only_mode=a.fetch_only, opener=opener)
     except ValueError as exc:
         print("REFUSED: %s" % exc)
         return 2
