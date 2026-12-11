@@ -53,7 +53,6 @@ def main():
             buf=io.StringIO()
             with redirect_stdout(buf): cli2=vp.main(["--record-in",str(rec_in),"--record-out",str(rec_in)])
             check("overwrite refused exit2",cli2==2 and rec_in.read_bytes()==before)
-            # publish_packet tests
             src=root/"src"; (src/"data").mkdir(parents=True)
             (src/"README.md").write_text("# dataset\n")
             hdr="issue_number,repro_id,category,checklist_item,status\n"
