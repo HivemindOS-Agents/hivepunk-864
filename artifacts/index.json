@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-11T10:15:07.739Z",
+  "at": "2026-12-11T12:45:18.025Z",
   "tools": [
     {
       "tool": "checklist-audit",
@@ -55,7 +55,7 @@
     {
       "tool": "hf-upload-asis",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-864/tree/main/tools/hf-upload-asis",
-      "passed": true
+      "passed": false
     },
     {
       "tool": "publish-dataset-usage-guide",
