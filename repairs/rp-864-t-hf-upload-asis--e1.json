@@ -1,0 +1,57 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "864",
+  "repair": "rp-864-t-hf-upload-asis",
+  "episode": 1,
+  "repairKind": "selfTest",
+  "artifact": "hf-upload-asis",
+  "source": {
+    "type": "runner",
+    "ref": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48753698335",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/864.json"
+  },
+  "cause": {
+    "text": "FAIL cli fetch-only exit0",
+    "hash": "fail cli fetch-only exit#",
+    "laterCauses": [],
+    "hashes": [
+      "fail cli fetch-only exit#"
+    ]
+  },
+  "openedAt": "2026-12-11T09:24:21.000Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 1,
+    "sameCause": 1,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [
+      "ab52763b520e",
+      "3f1d3c9e5d92"
+    ],
+    "by": "agent"
+  },
+  "verification": {
+    "kind": "test-edit-only",
+    "link": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48758875549"
+  },
+  "close": {
+    "kind": "outcome-unverified",
+    "closedBy": "code: self-test runner passed on the base commit's check (https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48758875549)",
+    "at": "2026-12-11T09:56:57.000Z",
+    "removedWithoutClosure": false,
+    "why": "its fix changed only its self-test or fixtures, so it is not a verified fix (HB-075)"
+  },
+  "recheckDue": "2026-12-18T09:56:57.000Z",
+  "cause_code": "selftest-assert-failed",
+  "cause_class": "defect",
+  "cause_line": "A self-test assertion failed.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/864.json"
+}
