@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "864",
-  "at": "2026-12-10T00:06:46.046Z",
+  "at": "2026-12-11T00:07:40.355Z",
   "version": "watchdog-v1",
   "mode": "report",
   "checked": [
@@ -46,7 +46,7 @@
       "name": "failure_not_in_health",
       "severity": "repair",
       "subject": "propose",
-      "detail": "Its repair of propose has 12 failed attempts, 0 of them after it was delivered.",
+      "detail": "Its repair of propose has 14 failed attempts, 0 of them after it was delivered.",
       "evidence": [],
       "firstSeen": "2026-12-04T00:07:48.323Z"
     },
@@ -56,7 +56,7 @@
       "name": "failure_not_in_health",
       "severity": "repair",
       "subject": "tell-agents",
-      "detail": "Its repair of tell-agents has 9 failed attempts, 0 of them after it was delivered.",
+      "detail": "Its repair of tell-agents has 10 failed attempts, 0 of them after it was delivered.",
       "evidence": [],
       "firstSeen": "2026-12-04T00:07:48.323Z"
     },
@@ -97,23 +97,35 @@
       "firstSeen": "2026-12-10T00:06:46.046Z"
     },
     {
+      "id": "wd-864-D22-tools/herdr-5799-dataset/verify.py",
+      "check": "D22",
+      "name": "claimed_file_not_committed",
+      "severity": "repair",
+      "subject": "tools/herdr-5799-dataset/verify.py",
+      "detail": "A step said it built tools/herdr-5799-dataset/verify.py; it is not in the commit.",
+      "evidence": [
+        "step 2026-12-10T12:11Z"
+      ],
+      "firstSeen": "2026-12-11T00:07:40.355Z"
+    },
+    {
       "id": "wd-864-D23-owner",
       "check": "D23",
       "name": "owner_handoff",
       "severity": "report",
       "subject": "its steps",
-      "detail": "18 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner/host: run build_packet\".",
+      "detail": "16 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner/host publish play: publish tools/herdr-5799-dataset CSV and README\".",
       "evidence": [
-        "step 2026-12-09T23:51Z",
-        "step 2026-12-09T21:24Z",
-        "step 2026-12-09T21:06Z",
-        "step 2026-12-09T17:35Z"
+        "step 2026-12-10T19:14Z",
+        "step 2026-12-10T14:19Z",
+        "step 2026-12-10T12:11Z",
+        "step 2026-12-10T10:00Z"
       ],
       "firstSeen": "2026-11-30T19:31:43.241Z"
     }
   ],
   "notSeenAgain": [],
-  "said": "6 found",
+  "said": "7 found",
   "requests": 22,
-  "elapsedMs": 3057
+  "elapsedMs": 2980
 }
