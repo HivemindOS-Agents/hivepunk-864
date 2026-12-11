@@ -126,6 +126,7 @@ def fetch_status(url, opener=None):
 
 
 def _apply_fetch(record, opener):
+    opener = _resolve(opener)
     observed, err = fetch_status(LIVE_URL, opener)
     record["observed_http_status"] = observed
     record["fetch_error"] = err
@@ -145,12 +146,12 @@ def fetch_only(source, opener=None):
               "dry_run": False, "fetch_only": True, "files": describe(files),
               "observed_http_status": None, "fetch_error": None, "fetched_live_url": None,
               "publish_status": NOT_PUBLISHED, "reason": "fetch-only: not fetched yet"}
-    return _apply_fetch(record, opener)
+    return _apply_fetch(record, _resolve(opener))
 
 
 def run(source, token=None, dry_run=True, opener=None, fetch_only_mode=False):
     if fetch_only_mode:
-        return fetch_only(source, opener)
+        return fetch_only(source, _resolve(opener))
     files = collect_files(source)
     record = {"repo_id": REPO_ID, "live_url": LIVE_URL, "authenticated": bool(token),
               "dry_run": bool(dry_run), "fetch_only": False, "files": describe(files),
@@ -161,12 +162,12 @@ def run(source, token=None, dry_run=True, opener=None, fetch_only_mode=False):
     if not token:
         record["reason"] = "refused: %s is not set; a live upload needs a token" % TOKEN_ENV
         return 2, record
-    status, _ = _put(COMMIT_URL, build_commit_payload(files), token, opener)
+    status, _ = _put(COMMIT_URL, build_commit_payload(files), token, _resolve(opener))
     if not (200 <= status < 300):
         record["reason"] = "commit API returned HTTP %d; NOT PUBLISHED" % status
         record["observed_http_status"] = status
         return 1, record
-    return _apply_fetch(record, opener)
+    return _apply_fetch(record, _resolve(opener))
 
 
 def record_inside_source(record_out, source):
@@ -196,7 +197,12 @@ def main(argv=None):
         return 2
     token = os.environ.get(TOKEN_ENV) or None
     try:
-        code, rec = run(a.source, token=token, dry_run=not a.no_dry_run, fetch_only_mode=a.fetch_only)
+        # Evaluate urllib.request.urlopen HERE, at CLI call time (not
+        # at import/definition time via a default argument), so a
+        # urlopen patched before main() runs - e.g. the offline mock
+        # in self_test.py - is the opener actually used. This is what
+        # makes `--fetch-only` exit 0 with observed 200 against the mock.
+        code, rec = run(a.source, token=token, dry_run=not a.no_dry_run, fetch_only_mode=a.fetch_only, opener=urllib.request.urlopen)
     except ValueError as exc:
         print("REFUSED: %s" % exc)
         return 2
