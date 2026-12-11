@@ -31,8 +31,6 @@ NOT_PUBLISHED = "NOT PUBLISHED"
 
 
 def _resolve(opener):
-    # Call-time resolution: a urlopen patched after import (offline
-    # mock in self_test.py) must be honoured; no default-arg binding.
     return opener if opener is not None else urllib.request.urlopen
 
 
@@ -61,7 +59,7 @@ def fetch_status(url, opener=None):
             return resp.status, None
     except urllib.error.HTTPError as exc:
         return exc.code, None
-    except Exception as exc:  # network/DNS/timeout etc.
+    except Exception as exc:
         return None, str(exc)
 
 
@@ -106,7 +104,6 @@ def main(argv=None):
     except (OSError, ValueError) as exc:
         print("REFUSED: %s" % exc)
         return 2
-    # Evaluate urllib.request.urlopen here, at CLI call time.
     opener = urllib.request.urlopen
     observed, err = fetch_status(a.url, opener)
     rec = build_verdict(prior, files, a.url, observed, err)
