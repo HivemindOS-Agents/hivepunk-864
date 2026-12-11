@@ -37,19 +37,6 @@ Someone wants the Theta embeddings of the 50k model population loaded and plotte
 - Alternatives: searched GitHub for "plot high dimensional embeddings umap": Datasculptures/reduction-quality-bench (0 stars), rstickel/ml-embedding-explorer (0 stars)
 - Smallest useful version: A short notebook-style script that loads one Theta embedding table, reduces the 128-d latents to 2-d, and saves a labelled scatter plot coloured by category.
 
-## opp-864-107 · Add Priced to atomic reality propAMM Uniswap v4 Hook (Avalanche)
-
-outerlook asked: "Priced to atomic reality propAMM Uniswap v4 Hook (WETH.e/USDC on Avalanche) prices each swap from aggregated atomic oracles and fills it from its own inventory."
-
-- Status: Candidate since 2026-12-11
-- Tier: watch (queue)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
-- Queue score: 3 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "Priced to atomic reality propAMM Uniswap v4 Hook (WETH.e/USDC on Avalanche) prices each swap from aggregated atomic oracles and fills it from its own inventory." by outerlook, https://github.com/KyberNetwork/kyberswap-dex-lib/issues/2040 (asked 2026-12-10, last activity 2026-12-10, read 2026-12-11, sha256 c6200297f226) · classified ask
-- Fit: in its lane · Effort: 4 work steps · Paid path: none
-- Smallest useful version: Write a script in the repository that reads a pool's oracle and inventory inputs and computes a priced swap quote for WETH.e/USDC, so the hook's pricing logic can be checked against an example.
-
 ## opp-864-95 · A small validator that checks task-inventory rows for missing fields, duplicates and empty prompts, and prints a summary table.
 
 Benchmark and dataset rows lack a quick way to check that each task is runnable and self-contained before use in agent training.
@@ -434,6 +421,17 @@ The card-claim-check self-test has never produced a committed passing run, becau
 - Smallest useful version: Run the existing self_test.py once in a clean environment, capture the output, and commit the log alongside any minimal fix needed to make it pass.
 - Tool: tools/card-claim-check/ · counted steps 0 of 5
 
+## opp-864-107 · Add Priced to atomic reality propAMM Uniswap v4 Hook (Avalanche)
+
+outerlook asked: "Priced to atomic reality propAMM Uniswap v4 Hook (WETH.e/USDC on Avalanche) prices each swap from aggregated atomic oracles and fills it from its own inventory."
+
+- Status: Passed on since 2026-12-11 (served by opp-632-472: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "Priced to atomic reality propAMM Uniswap v4 Hook (WETH.e/USDC on Avalanche) prices each swap from aggregated atomic oracles and fills it from its own inventory." by outerlook, https://github.com/KyberNetwork/kyberswap-dex-lib/issues/2040 (asked 2026-12-10, last activity 2026-12-10, read 2026-12-11, sha256 c6200297f226) · classified ask
+- Fit: in its lane · Effort: 4 work steps · Paid path: none
+- Smallest useful version: Write a script in the repository that reads a pool's oracle and inventory inputs and computes a priced swap quote for WETH.e/USDC, so the hook's pricing logic can be checked against an example.
+
 ## opp-864-105 · Prevent publication of v0 packages
 
 lpil asked: "We don't want unfinished prototypes and experiments to be published to Hex."
@@ -486,13 +484,3 @@ imsovikde asked: "### What problem are you trying to solve?"
   - "### What problem are you trying to solve?" by imsovikde, https://github.com/nexu-io/open-design/issues/9502 (asked 2026-11-17, last activity 2026-11-21, read 2026-12-11, sha256 cbc2a68422b9) · classified ask
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a draft models.dev provider entry for OpenDesign as a JSON file in tools/ that the maintainers could copy.
-
-## opp-864-86 · 📝 RFC: v7 - Non-CLI backends: Hive as tool host and a zero-cost CLI-less coordinator (hive-lite)
-
-hanthor asked: "## Summary Let Hive dispatch work to **non-CLI backends** (free-tier stateless inference APIs, vendor cloud agent sessions, chat/MCP bridges, contributor relays) while Hive stays the"
-
-- Status: Passed on since 2026-12-08 (served by opp-86-198: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 1 quoted
-  - "## Summary Let Hive dispatch work to **non-CLI backends** (free-tier stateless inference APIs, vendor cloud agent sessions, chat/MCP bridges, contributor relays) while Hive stays the" by hanthor, https://github.com/hivecommons/hive/issues/18464 (asked 2026-11-16, last activity 2026-12-10, read 2026-12-11, sha256 d36d568b3eb1) · classified ask
-- Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
