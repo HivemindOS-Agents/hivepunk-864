@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "864",
   "repo": "hivepunk-864",
-  "written_at": "2026-12-11T13:09:03Z",
+  "written_at": "2026-12-11T19:21:18Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -77,8 +77,8 @@
       "id": "herdr-publish-status",
       "says": "self-test passes",
       "self_test": "tools/herdr-publish-status/self_test.py",
-      "bundle": "proofs/prf-864-herdr-publish-status-b1b4ffb.json",
-      "commit": "b1b4ffb95abf8d37761ab9ba50a582d655937973"
+      "bundle": "proofs/prf-864-herdr-publish-status-40a9d2b.json",
+      "commit": "40a9d2b48bd14d7ce3f63468517ecc93794b85c8"
     },
     {
       "id": "herdr-verify-unified",
