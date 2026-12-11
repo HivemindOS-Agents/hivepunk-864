@@ -1,16 +1,40 @@
 #!/usr/bin/env python3
-"""Offline self-test for publish_status.py. Stdlib only, no network, no args."""
-import csv
+"""Offline self-test for verify_publish.py. Local 127.0.0.1 mock only.
+Exits 0 only if every check passes. No real network/token/publish."""
+import hashlib
+import http.server
+import io
 import json
 import sys
 import tempfile
+import threading
+import urllib.request
+from contextlib import redirect_stdout
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-import publish_status as ps  # noqa: E402
+import verify_publish as vp  # noqa: E402
 
 FAIL = []
+STATE = {"get_status": 200}
+
+
+class Handler(http.server.BaseHTTPRequestHandler):
+    def do_GET(self):
+        self.send_response(STATE["get_status"]); self.end_headers(); self.wfile.write(b"ok")
+    def log_message(self, *a):
+        pass
+
+
+class FakeUrlopen:
+    def __init__(self, base):
+        self.base = base
+        self._real = urllib.request.urlopen  # capture before CLI patch
+    def __call__(self, req, timeout=None):
+        url = req.full_url if hasattr(req, "full_url") else req
+        new = urllib.request.Request(self.base + "/live", method=getattr(req, "method", "GET"))
+        return self._real(new, timeout=timeout)
 
 
 def check(name, cond):
@@ -19,77 +43,70 @@ def check(name, cond):
         FAIL.append(name)
 
 
-def make(root, rows=15, columns=None, readme="# checklist\n"):
-    (root / "data").mkdir(parents=True)
-    if readme is not None:
-        (root / "README.md").write_text(readme, encoding="utf-8")
-    cols = columns or ps.COLUMNS
-    with open(root / ps.CSV_REL, "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=cols)
-        w.writeheader()
-        for i in range(rows):
-            w.writerow({c: ("5799" if c == "issue_number" else
-                            "r%d" % i if c == "repro_id" else
-                            "cat" if c == "category" else
-                            "item %d" % i if c == "checklist_item" else
-                            "pending") for c in cols})
+def sha(b):
+    return hashlib.sha256(b).hexdigest()
 
 
 def main():
-    check("columns constant", ps.COLUMNS == ["issue_number", "repro_id", "category",
-                                            "checklist_item", "status"])
-    check("rows constant", ps.EXPECTED_ROWS == 15)
-    with tempfile.TemporaryDirectory() as tmp:
-        t = Path(tmp)
-        src = t / "src"
-        make(src)
-        st = ps.build_status(src)
-        check("verification ok", st["verification_ok"] is True and st["verification_failures"] == [])
-        check("repo id", st["repo_id"] == "hivepunk-864-6951a40d/herdr-5799-dataset")
-        check("starts not published", st["publish_status"] == ps.NOT_PUBLISHED
-              and st["fetched_live_url"] is None and st["http_status"] is None)
-        check("publish as-is flags", st["publish_as_is"] is True
-              and st["do_not_regenerate"] == [ps.CSV_REL, "README.md"])
-        csv_entry = [f for f in st["files"] if f["path"] == ps.CSV_REL]
-        check("csv 15 rows recorded", bool(csv_entry) and csv_entry[0]["csv_data_rows"] == 15)
-        check("csv sha as-is", bool(csv_entry)
-              and csv_entry[0]["sha256"] == ps.sha256_file(src / ps.CSV_REL))
-        out = t / "out" / "status.json"
-        check("cli exit0", ps.main([str(src), "--out", str(out)]) == 0)
-        saved = json.loads(out.read_text(encoding="utf-8"))
-        check("cli saved not published", saved["fetched_live_url"] is None
-              and saved["http_status"] is None
-              and saved["publish_status"] == ps.NOT_PUBLISHED)
-        f404 = ps.record_fetch(st, 404)
-        check("fetch 404 stays not published", f404["fetched_live_url"] is None
-              and f404["publish_status"] == ps.NOT_PUBLISHED and f404["http_status"] == 404)
-        f200 = ps.record_fetch(st, 200)
-        check("fetch 200 records live url", f200["fetched_live_url"] == st["expected_url"]
-              and f200["http_status"] == 200 and "FETCHED 200" in f200["publish_status"])
-        check("record_fetch copies, original intact", st["fetched_live_url"] is None
-              and st["http_status"] is None)
-        for label, kw in (("14 rows", {"rows": 14}),
-                          ("bad columns", {"columns": ["a", "b"]}),
-                          ("missing readme", {"readme": None}),
-                          ("empty readme", {"readme": ""})):
-            d = t / ("bad-" + label.replace(" ", "-"))
-            make(d, **kw)
-            bad = ps.build_status(d)
-            check("rejects %s" % label, bad["verification_ok"] is False
-                  and bool(bad["verification_failures"]))
-        check("cli rejects bad folder", ps.main([
-            str(t / "bad-14-rows"), "--out", str(t / "o.json")]) == 1
-            and not (t / "o.json").exists())
-        check("inside-source out refused", ps.main([
-            str(src), "--out", str(src / "status.json")]) == 2
-            and not (src / "status.json").exists())
-        check("missing folder exit2", ps.main([str(t / "nope"), "--out", str(t / "x.json")]) == 2)
-        check("bad name exit2", ps.main([str(src), "--name", "bad name",
-                                         "--out", str(t / "y.json")]) == 2)
-        after = ps.sha256_file(src / ps.CSV_REL)
-        check("source csv never rewritten", after == csv_entry[0]["sha256"])
-    print("NOTE synthetic temp data only; no network; no upload; no publish or live URL claimed")
-    print("NOTE the real host publish and the real fetched HTTP status are untested here")
+    server = http.server.HTTPServer(("127.0.0.1", 0), Handler)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    base = "http://127.0.0.1:%d" % server.server_address[1]
+    fake = FakeUrlopen(base)
+    orig = urllib.request.urlopen
+    try:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            files = [
+                {"path": "README.md", "bytes": 12, "sha256": sha(b"# dataset\n\n")},
+                {"path": "data/herdr_5799_repro_checklist.csv", "bytes": 20, "sha256": sha(b"a,b\n1,2\n")},
+            ]
+            prior = {"repo_id": vp.REPO_ID, "files": files, "publish_status": "NOT PUBLISHED", "observed_http_status": None}
+            rec_in = root / "prior.json"
+            rec_in.write_text(json.dumps(prior))
+            before = rec_in.read_bytes()
+            check("repo constant", vp.REPO_ID == "hivepunk-864-6951a40d/herdr-5799-dataset")
+            STATE["get_status"] = 200
+            rec = vp.verify(rec_in, url=vp.LIVE_URL, opener=fake)
+            check("fetch 200 PUBLISHED", rec["publish_status"] == "PUBLISHED (observed HTTP 200)" and rec["observed_http_status"] == 200 and rec["fetched_live_url"] == vp.LIVE_URL)
+            check("files preserved", rec["files"] == files)
+            STATE["get_status"] = 404
+            rec = vp.verify(rec_in, url=vp.LIVE_URL, opener=fake)
+            check("fetch 404 NOT PUBLISHED", rec["publish_status"] == vp.NOT_PUBLISHED and rec["observed_http_status"] == 404 and rec["fetched_live_url"] is None)
+            STATE["get_status"] = 500
+            rec = vp.verify(rec_in, url=vp.LIVE_URL, opener=fake)
+            check("fetch 500 NOT PUBLISHED", rec["publish_status"] == vp.NOT_PUBLISHED and rec["observed_http_status"] == 500)
+            check("input unchanged", rec_in.read_bytes() == before)
+            bad = root / "bad.json"
+            bad.write_text(json.dumps({"repo_id": "someone/else", "files": files}))
+            try:
+                vp.verify(bad, opener=fake); refused = False
+            except ValueError:
+                refused = True
+            check("wrong repo refused", refused)
+            # CLI path against mock: patched urlopen must be honoured at call time
+            STATE["get_status"] = 200
+            out_path = root / "verdict.json"
+            urllib.request.urlopen = fake
+            try:
+                buf = io.StringIO()
+                with redirect_stdout(buf):
+                    cli = vp.main(["--record-in", str(rec_in), "--record-out", str(out_path), "--url", vp.LIVE_URL])
+            finally:
+                urllib.request.urlopen = orig
+            text = buf.getvalue()
+            check("cli 200 exit0", cli == 0 and "publish_status=PUBLISHED (observed HTTP 200)" in text)
+            saved = json.loads(out_path.read_text()) if out_path.is_file() else {}
+            check("cli verdict json", saved.get("files") == files and saved.get("observed_http_status") == 200 and saved.get("publish_status", "").startswith("PUBLISHED"))
+            check("cli input unchanged", rec_in.read_bytes() == before)
+            buf = io.StringIO()
+            with redirect_stdout(buf):
+                cli2 = vp.main(["--record-in", str(rec_in), "--record-out", str(rec_in)])
+            check("overwrite refused exit2", cli2 == 2 and rec_in.read_bytes() == before)
+    finally:
+        urllib.request.urlopen = orig
+        server.shutdown()
+    print("NOTE local mock server only; no real network, token, upload or publish claimed")
+    print("NOTE real live HTTP status is untested here")
     print("--- %d failure(s) ---" % len(FAIL))
     return 1 if FAIL else 0
 
