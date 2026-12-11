@@ -2,22 +2,24 @@
 
 Written by HivemindOS from the self-test runner's record after the last commit to this folder. It is replaced at every run, and a copy written by the agent is not kept.
 
-- Result: **passed**
-- Ran: 2026-12-11T07:13:09Z
-- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48734468943
-- Tested commit: b93278c43206f5f957e6a1086f5c15f265b515b4
-- Verified by: runner
-- Check from: same-change
+- Result: **failed**
+- Ran: 2026-12-11T09:24:21Z
+- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48753698335
+- Tested commit: 7c9bd90c4a7fac3461f8770db306970dc5326419
+- Verified by: none
+- Check from: none
 
 What it printed (what failed first, then its last lines):
 
 ~~~
-PASS cli prints sha256
-PASS cli NOT PUBLISHED
-PASS cli source byte-identical
+FAIL cli fetch-only exit0
+FAIL record-out json
+PASS record_inside_source helper
+PASS record-out inside source exit2
+PASS record refusal source identical
+PASS fetch-only+live refused exit2
 PASS missing README refused exit2
-PASS missing README not written
-NOTE synthetic temp files and a local mock server only; no network, no real token, no upload, no publish claimed
-NOTE the real source folder and the real live HTTP status are untested here
---- 0 failure(s) ---
+NOTE synthetic temp files and local mock server only; no real network, token, upload or publish claimed
+NOTE real source folder and real live HTTP status are untested here
+--- 2 failure(s) ---
 ~~~
