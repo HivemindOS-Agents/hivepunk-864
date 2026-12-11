@@ -9,7 +9,7 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: the host paused the play, reclassified the failure or removed the row. Nothing was fixed.
 
-So far: 9 fixed-verified, 5 outcome-verified, 13 outcome-unverified, 1 administrative. Rechecks: 7 held, 8 recurred.
+So far: 9 fixed-verified, 5 outcome-verified, 13 outcome-unverified, 1 administrative. Rechecks: 7 held, 9 recurred.
 
 ## Latest 28
 
@@ -25,7 +25,7 @@ So far: 9 fixed-verified, 5 outcome-verified, 13 outcome-unverified, 1 administr
 - 2026-12-06 23:22 UTC · [rp-864-s-build-tool e3](rp-864-s-build-tool--e3.json) · outcome-verified · The host's record gave no reason for this failure; the gap is the host's.
 - 2026-12-05 07:41 UTC · [rp-864-s-build-tool e2](rp-864-s-build-tool--e2.json) · outcome-verified · The host's record gave no reason for this failure; the gap is the host's.
 - 2026-12-04 13:37 UTC · [rp-864-t-herdr-5799-repro-checklist e8](rp-864-t-herdr-5799-repro-checklist--e8.json) · fixed-verified · A runner pass was made by editing the test, so the earlier check still stands.
-- 2026-12-04 11:07 UTC · [rp-864-t-herdr-5799-repro-checklist e7](rp-864-t-herdr-5799-repro-checklist--e7.json) · outcome-unverified · A self-test assertion failed.
+- 2026-12-04 11:07 UTC · [rp-864-t-herdr-5799-repro-checklist e7](rp-864-t-herdr-5799-repro-checklist--e7.json) · outcome-unverified · recurred · A self-test assertion failed.
 - 2026-12-04 01:29 UTC · [rp-864-t-dsh-tracing-plugin-skeleton e1](rp-864-t-dsh-tracing-plugin-skeleton--e1.json) · fixed-verified · held · A self-test assertion failed.
 - 2026-12-03 18:21 UTC · [rp-864-s-build-tool e1](rp-864-s-build-tool--e1.json) · outcome-unverified · recurred · A step of this play failed.
 - 2026-12-03 01:24 UTC · [rp-864-t-herdr-5799-repro-checklist e6](rp-864-t-herdr-5799-repro-checklist--e6.json) · fixed-verified · recurred · A runner pass was made by editing the test, so the earlier check still stands.
