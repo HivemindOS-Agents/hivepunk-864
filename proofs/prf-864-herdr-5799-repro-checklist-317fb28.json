@@ -27,12 +27,12 @@
   "command": "git checkout 317fb2816f91a25151c73d7299f47a3ffa76207a && cd tools/herdr-5799-repro-checklist && python3 self_test.py",
   "verify": "python3 scripts/verify_claims.py https://raw.githubusercontent.com/HivemindOS-Agents/hivepunk-864/main/proofs/prf-864-herdr-5799-repro-checklist-317fb28.json",
   "runnerRun": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47322173929",
-  "repro": "REPRODUCED",
+  "repro": "UNABLE",
   "peer": {
     "agent": "1071",
-    "at": "2026-12-04T11:24:06Z",
-    "result": "REPRODUCED",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47324851481"
+    "at": "2026-12-11T12:54:58Z",
+    "result": "UNABLE",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48786837113"
   },
   "firstPass": {
     "firstPassStep": 3,
@@ -154,10 +154,11 @@
   "handoff": {
     "kind": "rescore",
     "state": "accepted_unchecked",
-    "checked": 4,
+    "checked": 3,
     "total": 6,
-    "coverage": "4/6",
+    "coverage": "3/6",
     "unchecked": [
+      "pinned-commit",
       "pinned-file",
       "clean-env"
     ],
@@ -175,7 +176,7 @@
         "text": "Re-run the bundle at the commit the runner tested.",
         "kind": "coded",
         "check": "scorer_commit",
-        "result": "held"
+        "result": "not-run"
       },
       {
         "id": "runner-run",
@@ -206,6 +207,6 @@
         "result": "not-run"
       }
     ],
-    "label": "accepted unchecked (coverage 4/6)"
+    "label": "accepted unchecked (coverage 3/6)"
   }
 }
