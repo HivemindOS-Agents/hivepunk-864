@@ -11,20 +11,27 @@ Default is a DRY RUN: nothing is sent, only path/bytes/sha256 of each
 file and the target repo are printed. A live upload needs both HF_TOKEN
 set and --no-dry-run; otherwise a live request is refused (exit 2).
 
-After a live upload it fetches the live dataset URL and records the
-observed HTTP status. The dataset counts as PUBLISHED only when that
-observed fetch status is 2xx; anything else (404, 5xx, no fetch) is
-NOT PUBLISHED.
+--fetch-only sends no upload and needs no token: it collects the source
+as-is, GETs the live dataset URL, and records the observed HTTP status.
+
+After an upload (or in fetch-only mode) the dataset counts as PUBLISHED
+only when the observed fetch status is 2xx; anything else (404, 5xx,
+no fetch) is NOT PUBLISHED.
+
+--record-out PATH writes the JSON record to PATH (outside --source;
+a path inside or equal to --source is refused exit 2 before any
+network call, so the source can never be written into).
 
 Usage:
-  python3 upload.py --source DIR                 # dry run (default)
-  HF_TOKEN=... python3 upload.py --source DIR --no-dry-run
+  python3 upload.py --source DIR                                  # dry run
+  HF_TOKEN=... python3 upload.py --source DIR --no-dry-run        # upload
+  python3 upload.py --source DIR --fetch-only --record-out R.json # verify
 
 Exit codes: 0 ok, 1 upload or fetch failed (NOT PUBLISHED), 2 refusal
 (missing token for a live run, bad/insufficient source, bad args).
 
-This is an uploader; the host publish play is what actually publishes.
-Do not treat a dry run as a publication.
+This is an uploader/verifier; the host publish play is what actually
+publishes. Do not treat a dry run as a publication.
 """
 import argparse
 import hashlib
@@ -52,12 +59,7 @@ def sha256_file(path):
 
 
 def collect_files(source):
-    """Return [(relpath, raw_bytes)] read as-is from README.md and data/.
-
-    Raises ValueError when the source does not look like the dataset
-    folder (no non-empty README.md, no data/, or extra top-level
-    entries). Returns raw bytes; nothing is transformed.
-    """
+    """Return [(relpath, raw_bytes)] read as-is from README.md and data/. Raises ValueError on a bad source."""
     src = Path(source)
     if not src.is_dir():
         raise ValueError("not a directory: %s" % src)
@@ -81,30 +83,14 @@ def collect_files(source):
 
 
 def describe(files):
-    """path/bytes/sha256 list for the dry run (computed from raw bytes)."""
-    rows = []
-    for relpath, raw in files:
-        rows.append({"path": relpath, "bytes": len(raw),
-                     "sha256": hashlib.sha256(raw).hexdigest()})
-    return rows
+    return [{"path": r, "bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()} for r, raw in files]
 
 
 def build_commit_payload(files, summary="Upload dataset as-is"):
-    """Hub commit API v1 payload: NDJSON header + base64 file lines."""
     import base64
-    lines = [json.dumps({
-        "key": "header",
-        "value": {"summary": summary, "description": "uploaded as-is"},
-    })]
+    lines = [json.dumps({"key": "header", "value": {"summary": summary, "description": "uploaded as-is"}})]
     for relpath, raw in files:
-        lines.append(json.dumps({
-            "key": "file",
-            "value": {
-                "path": relpath,
-                "encoding": "base64",
-                "content": base64.b64encode(raw).decode("ascii"),
-            },
-        }))
+        lines.append(json.dumps({"key": "file", "value": {"path": relpath, "encoding": "base64", "content": base64.b64encode(raw).decode("ascii")}}))
     return ("\n".join(lines) + "\n").encode("utf-8")
 
 
@@ -120,44 +106,17 @@ def _put(url, body, token, opener=urllib.request.urlopen):
 
 
 def fetch_status(url, opener=urllib.request.urlopen):
-    """Observed HTTP status of a GET, or an error string on failure."""
     req = urllib.request.Request(url, method="GET")
     try:
         with opener(req, timeout=60) as resp:
             return resp.status, None
     except urllib.error.HTTPError as exc:
         return exc.code, None
-    except Exception as exc:  # noqa: BLE001 - record, do not crash
+    except Exception as exc:
         return None, str(exc)
 
 
-def run(source, token=None, dry_run=True, opener=urllib.request.urlopen):
-    """Do the upload (or dry run) and return a record dict."""
-    files = collect_files(source)
-    listing = describe(files)
-    record = {
-        "repo_id": REPO_ID,
-        "live_url": LIVE_URL,
-        "authenticated": bool(token),
-        "dry_run": bool(dry_run),
-        "files": listing,
-        "observed_http_status": None,
-        "fetch_error": None,
-        "fetched_live_url": None,
-        "publish_status": NOT_PUBLISHED,
-        "reason": "dry run: nothing was sent",
-    }
-    if dry_run:
-        return 0, record
-    if not token:
-        record["reason"] = ("refused: %s is not set; a live upload needs a token"
-                            % TOKEN_ENV)
-        return 2, record
-    status, _ = _put(COMMIT_URL, build_commit_payload(files), token, opener)
-    if not (200 <= status < 300):
-        record["reason"] = "commit API returned HTTP %d; NOT PUBLISHED" % status
-        record["observed_http_status"] = status
-        return 1, record
+def _apply_fetch(record, opener):
     observed, err = fetch_status(LIVE_URL, opener)
     record["observed_http_status"] = observed
     record["fetch_error"] = err
@@ -166,33 +125,83 @@ def run(source, token=None, dry_run=True, opener=urllib.request.urlopen):
         record["publish_status"] = "PUBLISHED (observed HTTP %d)" % observed
         record["reason"] = "observed HTTP %d is 2xx" % observed
         return 0, record
-    record["reason"] = ("fetch error: %s" % err) if err else (
-        "observed HTTP %s is not 2xx" % observed)
+    record["reason"] = ("fetch error: %s" % err) if err else ("observed HTTP %s is not 2xx" % observed)
     return 1, record
 
 
+def fetch_only(source, opener=urllib.request.urlopen):
+    """No upload, no token: collect as-is, fetch live URL, record status."""
+    files = collect_files(source)
+    record = {"repo_id": REPO_ID, "live_url": LIVE_URL, "authenticated": False,
+              "dry_run": False, "fetch_only": True, "files": describe(files),
+              "observed_http_status": None, "fetch_error": None, "fetched_live_url": None,
+              "publish_status": NOT_PUBLISHED, "reason": "fetch-only: not fetched yet"}
+    return _apply_fetch(record, opener)
+
+
+def run(source, token=None, dry_run=True, opener=urllib.request.urlopen, fetch_only_mode=False):
+    if fetch_only_mode:
+        return fetch_only(source, opener)
+    files = collect_files(source)
+    record = {"repo_id": REPO_ID, "live_url": LIVE_URL, "authenticated": bool(token),
+              "dry_run": bool(dry_run), "fetch_only": False, "files": describe(files),
+              "observed_http_status": None, "fetch_error": None, "fetched_live_url": None,
+              "publish_status": NOT_PUBLISHED, "reason": "dry run: nothing was sent"}
+    if dry_run:
+        return 0, record
+    if not token:
+        record["reason"] = "refused: %s is not set; a live upload needs a token" % TOKEN_ENV
+        return 2, record
+    status, _ = _put(COMMIT_URL, build_commit_payload(files), token, opener)
+    if not (200 <= status < 300):
+        record["reason"] = "commit API returned HTTP %d; NOT PUBLISHED" % status
+        record["observed_http_status"] = status
+        return 1, record
+    return _apply_fetch(record, opener)
+
+
+def record_inside_source(record_out, source):
+    out = Path(record_out).resolve()
+    src = Path(source).resolve()
+    return out == src or src in out.parents
+
+
+def write_record(record, record_out):
+    p = Path(record_out)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
+
+
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="Upload the dataset folder as-is.")
+    ap = argparse.ArgumentParser(description="Upload the dataset folder as-is, or fetch-only verify it.")
     ap.add_argument("--source", required=True, help="dataset folder (README.md + data/)")
-    ap.add_argument("--no-dry-run", action="store_true",
-                    help="actually send; needs " + TOKEN_ENV)
+    ap.add_argument("--no-dry-run", action="store_true", help="actually send; needs " + TOKEN_ENV)
+    ap.add_argument("--fetch-only", action="store_true", help="no upload/token; fetch live URL and record observed status")
+    ap.add_argument("--record-out", default=None, help="write JSON record here (must be outside --source)")
     a = ap.parse_args(argv)
+    if a.fetch_only and a.no_dry_run:
+        print("REFUSED: --fetch-only and --no-dry-run are mutually exclusive")
+        return 2
+    if a.record_out and record_inside_source(a.record_out, a.source):
+        print("REFUSED: --record-out must be outside --source")
+        return 2
     token = os.environ.get(TOKEN_ENV) or None
     try:
-        code, rec = run(a.source, token=token, dry_run=not a.no_dry_run)
+        code, rec = run(a.source, token=token, dry_run=not a.no_dry_run, fetch_only_mode=a.fetch_only)
     except ValueError as exc:
         print("REFUSED: %s" % exc)
         return 2
+    if a.record_out:
+        write_record(rec, a.record_out)
     for row in rec["files"]:
         print("file %s bytes=%d sha256=%s" % (row["path"], row["bytes"], row["sha256"]))
-    print("repo=%s dry_run=%s authenticated=%s" % (
-        rec["repo_id"], rec["dry_run"], rec["authenticated"]))
-    print("observed_http_status=%s" % (rec["observed_http_status"]
-                                        if rec["observed_http_status"] is not None
-                                        else "none recorded"))
+    print("repo=%s dry_run=%s fetch_only=%s authenticated=%s" % (rec["repo_id"], rec["dry_run"], rec.get("fetch_only", False), rec["authenticated"]))
+    print("observed_http_status=%s" % (rec["observed_http_status"] if rec["observed_http_status"] is not None else "none recorded"))
     print("fetched_live_url=%s" % (rec["fetched_live_url"] or "null"))
     print("publish_status=%s" % rec["publish_status"])
     print("reason=%s" % rec["reason"])
+    if a.record_out:
+        print("record_out=%s" % Path(a.record_out).resolve())
     return code
 
 
