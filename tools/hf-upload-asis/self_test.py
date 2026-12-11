@@ -38,6 +38,10 @@ class Handler(http.server.BaseHTTPRequestHandler):
 class FakeUrlopen:
     def __init__(self, base):
         self.base = base
+        # Capture the real opener before any test patches
+        # urllib.request.urlopen globally; otherwise the CLI patch
+        # would make this fake call itself recursively.
+        self._real = urllib.request.urlopen
     def __call__(self, req, timeout=None):
         url = req.full_url if hasattr(req, "full_url") else req
         if url.startswith(up.COMMIT_URL):
@@ -47,7 +51,7 @@ class FakeUrlopen:
         new = urllib.request.Request(url, data=getattr(req, "data", None), method=getattr(req, "method", "GET"))
         for k, v in getattr(req, "headers", {}).items():
             new.add_header(k, v)
-        return urllib.request.urlopen(new, timeout=timeout)
+        return self._real(new, timeout=timeout)
 
 
 def check(name, cond):
@@ -79,46 +83,37 @@ def main():
     threading.Thread(target=server.serve_forever, daemon=True).start()
     base = "http://127.0.0.1:%d" % server.server_address[1]
     fake = FakeUrlopen(base)
-    # patch the module default opener path used by fetch_only/run via explicit opener in API tests;
-    # CLI tests patch urllib.request.urlopen temporarily.
     orig_urlopen = up.urllib.request.urlopen
     try:
         with tempfile.TemporaryDirectory() as tmp:
             src = Path(tmp) / "src"; make_source(src)
             before = snapshot(src)
             check("repo constant", up.REPO_ID == "hivepunk-864-6951a40d/herdr-5799-dataset")
-            # dry run
             STATE["put_body"] = None
             code, rec = up.run(src, token=None, dry_run=True, opener=fake)
             check("dry run exit0", code == 0)
             check("dry run sends nothing", STATE["put_body"] is None)
             check("dry run NOT PUBLISHED", rec["publish_status"] == up.NOT_PUBLISHED and rec["fetched_live_url"] is None)
             check("dry run source identical", snapshot(src) == before)
-            # live 2xx
             STATE["put_status"] = 200; STATE["get_status"] = 200; STATE["put_body"] = None
             code, rec = up.run(src, token="test-throwaway", dry_run=False, opener=fake)
             check("live 2xx exit0+published", code == 0 and rec["publish_status"].startswith("PUBLISHED") and rec["observed_http_status"] == 200)
             check("live payload+auth", bool(STATE["put_body"]) and STATE.get("auth") == "Bearer test-throwaway" and b'"encoding": "base64"' in STATE["put_body"])
             check("live source identical", snapshot(src) == before)
-            # live fetch 404
             STATE["get_status"] = 404
             code, rec = up.run(src, token="test-throwaway", dry_run=False, opener=fake)
             check("fetch404 exit1 NOT PUBLISHED", code == 1 and rec["publish_status"] == up.NOT_PUBLISHED and rec["observed_http_status"] == 404)
-            # missing token
             STATE["put_body"] = None
             code, rec = up.run(src, token=None, dry_run=False, opener=fake)
             check("missing token exit2 nothing sent", code == 2 and STATE["put_body"] is None)
-            # NEW: fetch-only 200 (no token, no PUT)
             STATE["get_status"] = 200; STATE["put_body"] = None
             code, rec = up.run(src, token=None, dry_run=True, opener=fake, fetch_only_mode=True)
             check("fetch-only 200 published", code == 0 and rec["fetch_only"] is True and rec["publish_status"].startswith("PUBLISHED") and rec["fetched_live_url"] == up.LIVE_URL)
             check("fetch-only sends no PUT", STATE["put_body"] is None)
             check("fetch-only source identical", snapshot(src) == before)
-            # NEW: fetch-only 500
             STATE["get_status"] = 500
             code, rec = up.run(src, token=None, opener=fake, fetch_only_mode=True)
             check("fetch-only 500 NOT PUBLISHED", code == 1 and rec["publish_status"] == up.NOT_PUBLISHED and rec["observed_http_status"] == 500 and rec["fetched_live_url"] is None)
-            # NEW: CLI fetch-only + record-out (outside source)
             STATE["get_status"] = 200; STATE["put_body"] = None
             rec_out = Path(tmp) / "record.json"
             up.urllib.request.urlopen = fake
@@ -134,7 +129,6 @@ def main():
             saved = json.loads(rec_out.read_text()) if rec_out.is_file() else {}
             check("record-out json", saved.get("observed_http_status") == 200 and saved.get("fetched_live_url") == up.LIVE_URL and any(f["path"] == "data/herdr_5799_repro_checklist.csv" for f in saved.get("files", [])))
             check("cli fetch-only source identical", snapshot(src) == before)
-            # NEW: record-out inside source refused exit2, nothing written, no fetch PUT
             inside = src / "record.json"
             check("record_inside_source helper", up.record_inside_source(inside, src) is True and up.record_inside_source(rec_out, src) is False)
             buf = io.StringIO()
@@ -142,12 +136,10 @@ def main():
                 cli = up.main(["--source", str(src), "--fetch-only", "--record-out", str(inside)])
             check("record-out inside source exit2", cli == 2 and not inside.exists())
             check("record refusal source identical", snapshot(src) == before)
-            # NEW: fetch-only + no-dry-run mutually exclusive
             buf = io.StringIO()
             with redirect_stdout(buf):
                 cli = up.main(["--source", str(src), "--fetch-only", "--no-dry-run"])
             check("fetch-only+live refused exit2", cli == 2)
-            # bad source
             bad = Path(tmp) / "bad"; bad.mkdir(); (bad / "data").mkdir()
             buf = io.StringIO()
             with redirect_stdout(buf):
