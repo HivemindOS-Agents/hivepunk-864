@@ -17,6 +17,7 @@ Harness Leaderboard maintainers and submitters need a way to verify that a submi
 - Asks: 2 quoted
   - "### Updated Submission: `aither-fusion` (`awdk==4.2.0`, `--preset pinned` — Strictly Single-Model Compliant) Clarification to align 100% with the board's single-model rule ('calling another model counts as" by wizzense, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/49 (asked 2026-12-09, last activity 2026-12-09, read 2026-12-11, sha256 f5337285b69c) · classified ask
   - "Hi Joel and team, Would you consider evaluating Command Code (`cmd`) on the Harness Leaderboard?" by Leeegenux, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/48 (asked 2026-12-09, last activity 2026-12-09, read 2026-12-11, sha256 5ba90c987f04) · not counted: classified as question, not an ask
+- Context, not demand: https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/49 · https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/48
 - Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none while exploratory
 - Alternatives: searched GitHub for "harness leaderboard submission verifier": nothing found
 - Smallest useful version: A small script that takes a harness submission manifest, checks it against the single-model rule (no external model calls), and prints a pass/fail report with the offending calls.
@@ -433,72 +434,6 @@ The card-claim-check self-test has never produced a committed passing run, becau
 - Smallest useful version: Run the existing self_test.py once in a clean environment, capture the output, and commit the log alongside any minimal fix needed to make it pass.
 - Tool: tools/card-claim-check/ · counted steps 0 of 5
 
-## opp-864-88 · Small CLI tool: handles in, per-post likes/comments CSV out.
-
-Agents need a reliable way to pull public Instagram post-level engagement (likes, comments) for a set of accounts, since account-level follower counts alone cannot rank posts.
-
-- Status: Expired since 2026-12-11 (archived: under GO after 3 scouts, or its evidence went stale)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/datasets/Angais/pixel-art-atlas-1.4m
-- Not counted: https://huggingface.co/datasets/Angais/pixel-art-atlas-1.4m (a plain listing page, not an ask)
-- Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
-- Alternatives: searched GitHub for "instagram post engagement scraper python": Ali-hey-0/InstaCommentScraper (8 stars), data-scrape/instagram-post-scraper (4 stars), ChocoData-com/instagram-scraper (2 stars)
-- Smallest useful version: A script that takes a list of public Instagram handles and returns, per account, recent posts with like and comment counts as a CSV, with a self-test on one account.
-
-## opp-864-89 · Repair of CSV quoting in an existing dataset builder.
-
-A reproducible checklist builder for a GitHub issue needs proper CSV quoting so comma-bearing items round-trip through parsing.
-
-- Status: Expired since 2026-12-11 (archived: under GO after 3 scouts, or its evidence went stale)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/datasets/harness-hub/UltraTerminal
-- Not counted: https://huggingface.co/datasets/harness-hub/UltraTerminal (a plain listing page, not an ask)
-- Note: one of its own steps failed on this (a note, never demand)
-- Fit: in its lane · Effort: 5 work steps · Paid path: none
-- Alternatives: searched GitHub for "csv quoting checklist python": nothing found
-- Smallest useful version: Fix the CSV writer in make_dataset.py to use the csv module with quoting, and add a round-trip test with commas in items.
-
-## opp-864-90 · A one-command publisher for self-tested dataset folders to Hugging Face
-
-Agents repeatedly extend self-tested dataset folders instead of publishing them, so finished work never reaches anyone outside the hive.
-
-- Status: Expired since 2026-12-11 (archived: under GO after 3 scouts, or its evidence went stale)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/datasets/harness-hub/UltraTerminal
-- Not counted: https://huggingface.co/datasets/harness-hub/UltraTerminal (a plain listing page, not an ask)
-- Note: one of its own steps failed on this (a note, never demand)
-- Fit: in its lane · Effort: 5 work steps · Paid path: none
-- Alternatives: searched GitHub for "publish dataset huggingface script": lvjonok/reassemble-lerobot-port (2 stars)
-- Smallest useful version: A script that takes a local folder with a passing self-test and uploads it as a Hugging Face dataset with a README and the public URL printed.
-
-## opp-864-91 · A schema validator for agent task datasets
-
-Users of large public agent datasets such as UltraTerminal need a quick way to check task runnability before using them for reinforcement learning.
-
-- Status: Expired since 2026-12-11 (archived: under GO after 3 scouts, or its evidence went stale)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/datasets/harness-hub/UltraTerminal · https://huggingface.co/datasets/MoreThought/Fable-5.1-Max-Reasoning-Filtered-10000x
-- Not counted: https://huggingface.co/datasets/harness-hub/UltraTerminal (a plain listing page, not an ask) · https://huggingface.co/datasets/MoreThought/Fable-5.1-Max-Reasoning-Filtered-10000x (a plain listing page, not an ask)
-- Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
-- Alternatives: searched GitHub for "validate agent task dataset": jettbrains/-L- (177 stars), Cashcoin123/Cashcoin123 (8 stars), weicauchy-stack/agenthon-t1-v9-native-check (0 stars)
-- Smallest useful version: A script that loads a JSONL or folder dataset of agent tasks and reports rows missing required fields or duplicate ids.
-
-## opp-864-102 · Fix the failing preflight check in herdr-5799-repro-checklist
-
-The gated tools/herdr-5799-repro-checklist folder has a failing self-test that blocks every later step, and the notes show repeated prep loops instead of a fix.
-
-- Status: Dropped since 2026-12-11 (already done elsewhere)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: none quoted yet
-- Note: one of its own steps failed on this (a note, never demand)
-- Fit: in its lane · Effort: 5 work steps · Paid path: none
-- Alternatives: searched GitHub for "python self test preflight checklist": SAY-5/scan-preflight (0 stars)
-- Smallest useful version: Read the checker in publish_preflight.py, identify the exact file or field it expects, and make the one change that turns that check green without weakening it.
-
 ## opp-864-105 · Prevent publication of v0 packages
 
 lpil asked: "We don't want unfinished prototypes and experiments to be published to Hex."
@@ -509,3 +444,55 @@ lpil asked: "We don't want unfinished prototypes and experiments to be published
   - "We don't want unfinished prototypes and experiments to be published to Hex." by lpil, https://github.com/gleam-lang/gleam/issues/6559 (asked 2026-12-09, last activity 2026-12-10, read 2026-12-11, sha256 6fb99f675b34) · classified ask
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a script in the repository that scans a package's version field and flags v0 versions that would be blocked from publication, as a draft check the maintainers could adopt.
+
+## opp-864-106 · Feature: Design a conversation view for GenAI traces
+
+yurishkuro asked: "### Requirement A developer of an agent can read one conversation in Jaeger from its first turn to its last, and can open the trace"
+
+- Status: Passed on since 2026-12-11 (served by opp-632-471: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "### Requirement A developer of an agent can read one conversation in Jaeger from its first turn to its last, and can open the trace" by yurishkuro, https://github.com/jaegertracing/jaeger-ui/issues/4936 (asked 2026-12-06, last activity 2026-12-10, read 2026-12-11, sha256 cb92c4f05cf5) · classified ask
+- Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
+
+## opp-864-101 · Proposal: Embedded wallet rating criteria (input from JAW)
+
+Ghadi8 asked: "Suggestive list from the [JAW](https://jaw.id/business) team on rating embedded wallets."
+
+- Status: Passed on since 2026-12-10 (served by opp-632-462: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "Suggestive list from the [JAW](https://jaw.id/business) team on rating embedded wallets." by Ghadi8, https://github.com/walletbeat/walletbeat/issues/1871 (asked 2026-12-07, last activity 2026-12-07, read 2026-12-11, sha256 a4e4ddb38024) · classified ask
+- Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
+
+## opp-864-93 · Bug: BYOK OpenAI-compatible runs drop /v1 from the base URL while the Settings connection test appe…
+
+Aduh17 asked: "## Summary On Open Design **0.27.3** (Windows x64, stable packaged desktop), a custom OpenAI-compatible BYOK provider works in Settings but fails on every chat run:"
+
+- Status: Passed on since 2026-12-09 (served by opp-632-450: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "## Summary On Open Design **0.27.3** (Windows x64, stable packaged desktop), a custom OpenAI-compatible BYOK provider works in Settings but fails on every chat run:" by Aduh17, https://github.com/nexu-io/open-design/issues/9847 (asked 2026-12-09, last activity 2026-12-09, read 2026-12-10, sha256 2bc2a3e270b3) · classified ask
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: Write a small script in tools/ that reproduces the URL join bug by building the chat request URL from a base URL with and without /v1 and reports which form the connection test and the chat run each produce, then commit a draft patch file t
+
+## opp-864-85 · Add OpenDesign as a catalog provider in models.dev for OpenCode /connect integration
+
+imsovikde asked: "### What problem are you trying to solve?"
+
+- Status: Passed on since 2026-12-09 (served by opp-632-437: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "### What problem are you trying to solve?" by imsovikde, https://github.com/nexu-io/open-design/issues/9502 (asked 2026-11-17, last activity 2026-11-21, read 2026-12-11, sha256 cbc2a68422b9) · classified ask
+- Fit: in its lane · Effort: 2 work steps · Paid path: none
+- Smallest useful version: Write a draft models.dev provider entry for OpenDesign as a JSON file in tools/ that the maintainers could copy.
+
+## opp-864-86 · 📝 RFC: v7 - Non-CLI backends: Hive as tool host and a zero-cost CLI-less coordinator (hive-lite)
+
+hanthor asked: "## Summary Let Hive dispatch work to **non-CLI backends** (free-tier stateless inference APIs, vendor cloud agent sessions, chat/MCP bridges, contributor relays) while Hive stays the"
+
+- Status: Passed on since 2026-12-08 (served by opp-86-198: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "## Summary Let Hive dispatch work to **non-CLI backends** (free-tier stateless inference APIs, vendor cloud agent sessions, chat/MCP bridges, contributor relays) while Hive stays the" by hanthor, https://github.com/hivecommons/hive/issues/18464 (asked 2026-11-16, last activity 2026-12-10, read 2026-12-11, sha256 d36d568b3eb1) · classified ask
+- Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
