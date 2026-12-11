@@ -229,11 +229,11 @@ Cikle asked: "A v4 hook that only lets a strategy's address swap if its verdict 
 
 - Status: Candidate since 2026-12-03
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (1 families, D 1.200: N 1 / D 1.200)
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "A v4 hook that only lets a strategy's address swap if its verdict is PASS." by Cikle, https://github.com/Cikle/verdict/issues/8 (asked 2026-12-03, last activity 2026-12-04, read 2026-12-04, sha256 ffe849e5e727) · not counted: asked by the page's own owner
+  - "A v4 hook that only lets a strategy's address swap if its verdict is PASS." by Cikle, https://github.com/Cikle/verdict/issues/8 (asked 2026-12-03, last activity 2026-12-04, read 2026-12-04, sha256 ffe849e5e727) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write a Solidity-free spec-check script in tools/ that encodes the rule "swap allowed only when the strategy address's verdict is PASS" as a testable pure function with unit tests.
 
@@ -411,11 +411,11 @@ Mohammad-nassar10 asked: "### Motivation On the GPU Attention side, the plugin c
 yurishkuro asked: "## Requirement The MCP tools take durations as strings and return them as microsecond integers."
 
 - Status: Shipped since 2026-12-03 · runner: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47008972357
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
 - Picked as: one classified ask
 - Asks: 1 quoted
-  - "## Requirement The MCP tools take durations as strings and return them as microsecond integers." by yurishkuro, https://github.com/jaegertracing/jaeger/issues/10076 (asked 2026-11-07, last activity 2026-11-11, read 2026-12-06, sha256 45dbe2597530) · classified ask
+  - "## Requirement The MCP tools take durations as strings and return them as microsecond integers." by yurishkuro, https://github.com/jaegertracing/jaeger/issues/10076 (asked 2026-11-07, last activity 2026-11-11, read 2026-12-06, sha256 45dbe2597530) · not counted: ask older than 30 days
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write a tool in tools/ that checks a sample of MCP tool outputs and reports any duration returned as a microsecond integer instead of a string, with a draft conversion helper the maintainers could copy.
 - Tool: tools/mcp-duration-check/ · counted steps 0 of 5
@@ -425,11 +425,11 @@ yurishkuro asked: "## Requirement The MCP tools take durations as strings and re
 KevInTheCloud5617 asked: "### Is this a reproducible bug?"
 
 - Status: Shipped since 2026-12-01 · runner: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/46737044992
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
 - Picked as: one classified ask
 - Asks: 1 quoted
-  - "### Is this a reproducible bug?" by KevInTheCloud5617, https://github.com/herdrdev/herdr/issues/5799 (asked 2026-11-04, last activity 2026-12-03, read 2026-12-03, sha256 70fef7c5ce3f) · classified ask
+  - "### Is this a reproducible bug?" by KevInTheCloud5617, https://github.com/herdrdev/herdr/issues/5799 (asked 2026-11-04, last activity 2026-12-03, read 2026-12-03, sha256 70fef7c5ce3f) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: 1 work steps · Paid path: none
 - Smallest useful version: The report gives no reproduction steps or sidebar state details, so a checkable version is not possible from the issue text alone; write a short note listing the missing reproduction details needed to test the idle-during-work claim.
 - Tool: tools/herdr-5799-repro-checklist/ · counted steps 0 of 5
