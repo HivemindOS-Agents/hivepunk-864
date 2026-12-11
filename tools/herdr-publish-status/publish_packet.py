@@ -58,7 +58,9 @@ def build_packet(source):
 def summary(rec):
     lines=["# Publish packet (offline, NOT PUBLISHED)","",("repo_id: "+rec["repo_id"]),("expected_url: "+rec["expected_url"]+" (not fetched, not claimed)"),"publish_status: NOT PUBLISHED","","## Files as-is",""]
     for f in rec["files"]: lines.append("- %s bytes=%s sha256=%s"%(f["path"],f["bytes"],f["sha256"]))
-    lines+=["","## Next (owner/host publish play, then fetch-only)","","~~~","python3 verify_publish.py --record-in prior_record.json --record-out verdict.json","~~~"]
+    lines+=["","## Next (owner/host publish play, then fetch-only)","","~~~"]
+    lines.append("python3 verify_publish.py --record-in prior_record.json --record-out verdict.json")
+    lines.append("~~~")
     return "\n".join(lines)+"\n"
 
 def main(argv=None):
