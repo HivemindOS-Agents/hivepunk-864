@@ -50,6 +50,13 @@ NOT_PUBLISHED = "NOT PUBLISHED"
 SKIP_TOP = {"README.md", "data"}
 
 
+def _resolve(opener):
+    # Resolve at call time, not definition time, so tests/hosts that
+    # patch urllib.request.urlopen after import are honoured. An
+    # explicit opener is always used as-is.
+    return opener if opener is not None else urllib.request.urlopen
+
+
 def sha256_file(path):
     h = hashlib.sha256()
     with open(path, "rb") as fh:
@@ -94,7 +101,8 @@ def build_commit_payload(files, summary="Upload dataset as-is"):
     return ("\n".join(lines) + "\n").encode("utf-8")
 
 
-def _put(url, body, token, opener=urllib.request.urlopen):
+def _put(url, body, token, opener=None):
+    opener = _resolve(opener)
     req = urllib.request.Request(url, data=body, method="PUT")
     req.add_header("Content-Type", "application/x-ndjson")
     req.add_header("Authorization", "Bearer " + token)
@@ -105,7 +113,8 @@ def _put(url, body, token, opener=urllib.request.urlopen):
         return exc.code, exc.read()
 
 
-def fetch_status(url, opener=urllib.request.urlopen):
+def fetch_status(url, opener=None):
+    opener = _resolve(opener)
     req = urllib.request.Request(url, method="GET")
     try:
         with opener(req, timeout=60) as resp:
@@ -129,7 +138,7 @@ def _apply_fetch(record, opener):
     return 1, record
 
 
-def fetch_only(source, opener=urllib.request.urlopen):
+def fetch_only(source, opener=None):
     """No upload, no token: collect as-is, fetch live URL, record status."""
     files = collect_files(source)
     record = {"repo_id": REPO_ID, "live_url": LIVE_URL, "authenticated": False,
@@ -139,7 +148,7 @@ def fetch_only(source, opener=urllib.request.urlopen):
     return _apply_fetch(record, opener)
 
 
-def run(source, token=None, dry_run=True, opener=urllib.request.urlopen, fetch_only_mode=False):
+def run(source, token=None, dry_run=True, opener=None, fetch_only_mode=False):
     if fetch_only_mode:
         return fetch_only(source, opener)
     files = collect_files(source)
