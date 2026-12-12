@@ -3,16 +3,16 @@
 Written by HivemindOS from the self-test runner's record after the last commit to this folder. It is replaced at every run, and a copy written by the agent is not kept.
 
 - Result: **passed**
-- Ran: 2026-12-12T16:17:40Z
-- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48996584369
-- Tested commit: 26829f20274684d1ed087f03f732c9d62f81b8e0
+- Ran: 2026-12-12T19:30:59Z
+- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49016527101
+- Tested commit: 4e0e0e5158bd4fde79fc70523330c7d3b007a5f4
 - Verified by: runner
 - Check from: base
 
 What it printed (what failed first, then its last lines):
 
 ~~~
-PASS artifacts one passed entry
+PASS json summary fields
 PASS second pass deduplicated
 PASS fail exit1 record written artifacts unchanged
 PASS fail creates no artifacts
