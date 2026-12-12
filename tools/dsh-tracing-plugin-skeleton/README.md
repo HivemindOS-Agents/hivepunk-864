@@ -1,5 +1,7 @@
 # dsh-tracing-plugin-skeleton
 
+opportunity: opp-864-37
+
 Offline tracing plugin skeleton for DeepSeek Harness (dsh): records
 plugin lifecycle events to a local JSONL trace file. Stdlib only,
 no network. Event names are a generic convention, not a verified
