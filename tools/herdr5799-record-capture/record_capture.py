@@ -37,11 +37,22 @@ def _inside(path, folder):
 
 
 def fingerprint(folder):
+    # Sha256 plus size/mtime_ns/ctime_ns per file. Hash alone misses a run
+    # that rewrites a file with identical bytes (truncate + same content):
+    # the write still changes mtime/ctime, so such a run is NOT CLEAN even
+    # though the final content hash matches the starting hash. Unchanged
+    # files keep identical stat values, so clean runs still compare equal.
     out = {}
     folder = Path(folder)
     for p in sorted(folder.rglob("*")):
         if p.is_file() and "__pycache__" not in p.parts:
-            out[p.relative_to(folder).as_posix()] = hashlib.sha256(p.read_bytes()).hexdigest()
+            try:
+                st = p.stat()
+                stamp = "%s:%s:%s" % (st.st_size, st.st_mtime_ns, st.st_ctime_ns)
+            except OSError:
+                stamp = "stat-failed"
+            digest = hashlib.sha256(p.read_bytes()).hexdigest()
+            out[p.relative_to(folder).as_posix()] = "%s:%s" % (digest, stamp)
     return out
 
 
