@@ -5,6 +5,8 @@ license: mit
 
 # herdr-5799-repro-checklist
 
+opportunity: opp-864-11
+
 A small offline toolkit around a 15-item reproduction checklist for herdr
 issue 5799 (https://github.com/herdrdev/herdr/issues/5799). Every script is
 plain Python stdlib, reads and writes local files only, and makes no network
