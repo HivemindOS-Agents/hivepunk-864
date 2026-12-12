@@ -20,6 +20,20 @@ python3 tools/selftest-capture/self_test.py
 * `--out` or `--json-out` inside or equal to `--folder` is refused exit 2 before anything runs. The tested folder is never written into.
 * `--json-out` is optional; the JSON holds the same fields.
 
+## herdr-5799 wrapper (run_herdr5799.py)
+
+~~~
+# prepare only (default): writes a PENDING / NOT RUN / untested record outside the source
+python3 tools/selftest-capture/run_herdr5799.py --out records/herdr5799-selftest.md
+# actually run the source self_test.py alone and overwrite --out with the verbatim record
+python3 tools/selftest-capture/run_herdr5799.py --execute --out records/herdr5799-selftest.md
+~~~
+
+* Default source is `tools/herdr-5799-repro-checklist` relative to `--repo-root` (default `.`); default out is `records/herdr5799-selftest.md` relative to `--repo-root`. `--source`/`--out` override for tests.
+* Pending mode does not run anything: verdict `NOT RUN (PENDING OWNER EXECUTION)`, `untested: true`, exact command included. Do not treat it as a result.
+* `--execute` delegates to `capture_selftest.capture()`; exit 0 only on PASSED, else 1 with the record still written, 2 on refusal (out inside source, or no `self_test.py`).
+* On failure it only reports. It never edits the generator, `self_test.py` or data rows; the 15 herdr-5799 checklist rows are never regenerated or edited here.
+
 ## Verdicts
 
 * `PASSED` - exit 0 and the folder is byte-identical after the run (SHA-256 per file, `__pycache__` ignored).
@@ -32,10 +46,10 @@ are never regenerated or edited here.
 
 ## What is untested
 
-* **The tool has not been run against the real `herdr-5799-repro-checklist` folder**, and it has not been run by the host yet, so its own self-test result is unknown. No output from that folder was captured or committed in this step.
+* **The tool has not been run against the real `herdr-5799-repro-checklist` folder in this repo step.** That folder is closed for its own work and is not reachable from this tool's isolated self-test, so no verbatim output from it was captured or committed here. The wrapper's pending mode and fixture `--execute` mode are tested only on throwaway folders.
 * No live fetch or publication is made or claimed. No Hugging Face upload exists here and none is attempted.
 * `capture_selftest.py` cannot block network access. If the tested self-test reaches the network, this tool will still report its exit code and output.
-* Its own `self_test.py` uses throwaway fixture folders in a temp directory and checks: pass verdict and verbatim stdout/hash, Markdown contents, no `__pycache__`, fail verdict with captured stderr, NOT CLEAN on folder mutation, fence longer than embedded tildes, timeout verdict, CLI pass with record and json-out, tested folder byte-identical afterwards, out-inside-folder refusal, folder-without-self_test refusal, missing folder refusal, and CLI fail exit 1 with the record still written. It does not test the real folder above.
+* Its own `self_test.py` uses throwaway fixture folders in a temp directory and checks: pass verdict and verbatim stdout/hash, Markdown contents, no `__pycache__`, fail verdict with captured stderr, NOT CLEAN on folder mutation, fence longer than embedded tildes, timeout verdict, CLI pass with record and json-out, tested folder byte-identical afterwards, out-inside-folder refusal, folder-without-self_test refusal, missing folder refusal, CLI fail exit 1 with the record still written, wrapper pending record (not-run/untested, exact command, source unchanged), wrapper inside-source and missing-self-test refusals, and wrapper execute pass/fail records. It does not test the real folder above.
 
 ## Example record
 
