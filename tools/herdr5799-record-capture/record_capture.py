@@ -10,10 +10,16 @@ the 15 checklist rows; never fetches or publishes.
 
 Default (no --execute): PENDING record only, nothing is run.
 --execute: run, write record, append ARTIFACTS entry only if PASSED.
---json-summary: on an executed run, also print one JSON_SUMMARY line with
-verdict, exit_code, folder_changed_by_run and stdout_sha256.
+--json-summary: on an executed run, also print one JSON_SUMMARY line and
+write the same object as a standalone JSON file beside the record
+(default: the record path plus ".json", e.g.
+records/herdr5799-selftest.md -> records/herdr5799-selftest.json);
+--json-summary-out overrides the path, or "none" prints the line only.
+The JSON file is outside the source folder; a path inside/equal to the
+source is refused (exit 2) before anything is written.
 Refusals (exit 2, nothing written): --out/--artifacts-out inside/equal
-to source, or source has no self_test.py.
+to source, --json-summary file inside/equal to source, or source has no
+self_test.py.
 Exit: 0 PASSED/pending, 1 executed non-PASSED (record still written), 2 refusal.
 """
 import argparse
@@ -28,6 +34,7 @@ from pathlib import Path
 SOURCE_REL = "tools/herdr-5799-repro-checklist"
 DEFAULT_OUT_REL = "records/herdr5799-selftest.md"
 ARTIFACTS_REL = "ARTIFACTS.md"
+JSON_SUFFIX = ".json"
 HEADING = "## herdr-5799 self-test capture"
 EXACT_COMMAND = ("python3 tools/herdr5799-record-capture/record_capture.py "
                  "--execute --out records/herdr5799-selftest.md")
@@ -198,16 +205,26 @@ def write_out(out, text):
     p.write_text(text, encoding="utf-8")
 
 
-def summary_line(rec):
-    return "JSON_SUMMARY " + json.dumps({
+def summary_obj(rec):
+    """The one summary object: printed as JSON_SUMMARY and written as JSON."""
+    return {
         "verdict": rec["verdict"],
         "exit_code": rec["exit_code"],
         "folder_changed_by_run": rec["folder_changed"],
         "stdout_sha256": rec["stdout_sha256"],
-    }, sort_keys=True)
+    }
 
 
-def run(source, out, execute=False, timeout=300, artifacts_out=None, json_summary=False):
+def summary_line(rec):
+    return "JSON_SUMMARY " + json.dumps(summary_obj(rec), sort_keys=True)
+
+
+def default_json_path(out):
+    return str(out) + JSON_SUFFIX
+
+
+def run(source, out, execute=False, timeout=300, artifacts_out=None,
+        json_summary=False, json_summary_out=None):
     src = Path(source)
     if _inside(out, src):
         print("REFUSED: --out must be outside the source folder: %s" % out)
@@ -215,6 +232,12 @@ def run(source, out, execute=False, timeout=300, artifacts_out=None, json_summar
     if artifacts_out is not None and _inside(artifacts_out, src):
         print("REFUSED: --artifacts-out must be outside the source folder: %s" % artifacts_out)
         return 2
+    json_path = None
+    if json_summary and execute:
+        json_path = json_summary_out if json_summary_out else default_json_path(out)
+        if _inside(json_path, src):
+            print("REFUSED: --json-summary file must be outside the source folder: %s" % json_path)
+            return 2
     if not (src / "self_test.py").is_file():
         print("REFUSED: %s has no self_test.py" % src)
         return 2
@@ -243,6 +266,8 @@ def run(source, out, execute=False, timeout=300, artifacts_out=None, json_summar
     elif deduped:
         print("artifacts already recorded (deduplicated, no new entry): %s" % Path(artifacts_out).resolve())
     if json_summary:
+        write_out(json_path, json.dumps(summary_obj(rec), indent=2, sort_keys=True) + "\n")
+        print("json_summary_file=%s" % Path(json_path).resolve())
         print(summary_line(rec))
     return 0 if passed else 1
 
@@ -254,7 +279,8 @@ def main(argv=None):
     ap.add_argument("--out", default=None, help="default: <repo-root>/" + DEFAULT_OUT_REL)
     ap.add_argument("--artifacts-out", default=None, help="default: <repo-root>/" + ARTIFACTS_REL + "; 'none' disables")
     ap.add_argument("--execute", action="store_true", help="actually run self_test.py; default writes PENDING only")
-    ap.add_argument("--json-summary", action="store_true", help="on --execute also print one JSON_SUMMARY line")
+    ap.add_argument("--json-summary", action="store_true", help="on --execute also print one JSON_SUMMARY line and write the same object as a JSON file beside the record")
+    ap.add_argument("--json-summary-out", default=None, help="path of that JSON file (default: <out> + .json); 'none' prints the line only")
     ap.add_argument("--timeout", type=float, default=300)
     a = ap.parse_args(argv)
     root = Path(a.repo_root)
@@ -266,7 +292,11 @@ def main(argv=None):
         artifacts_out = None
     else:
         artifacts_out = a.artifacts_out
-    return run(source, out, execute=a.execute, timeout=a.timeout, artifacts_out=artifacts_out, json_summary=a.json_summary)
+    json_summary_out = None if a.json_summary_out == "none" else a.json_summary_out
+    write_json = a.json_summary and a.json_summary_out != "none"
+    return run(source, out, execute=a.execute, timeout=a.timeout, artifacts_out=artifacts_out,
+               json_summary=write_json or a.json_summary,
+               json_summary_out=json_summary_out if write_json else default_json_path(out))
 
 
 if __name__ == "__main__":
