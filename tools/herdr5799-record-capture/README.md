@@ -28,10 +28,12 @@ python3 tools/herdr5799-record-capture/self_test.py
   artifacts `<repo-root>/ARTIFACTS.md`. `--source`, `--out`, and
   `--artifacts-out` (or `none` to disable) override them.
 * `--execute` runs `python3 self_test.py` with the source as cwd and no
-  arguments, fingerprinting every file (sha256, `__pycache__` ignored)
-  before and after. The record holds verbatim stdout/stderr (tilde fences
-  longer than any tilde run in the output), exit code, command,
-  timestamps, python version, `folder_changed_by_run`, and stdout sha256.
+  arguments, fingerprinting every file (sha256, size, mtime_ns and
+  ctime_ns, `__pycache__` ignored) before and after. Hash-plus-stat means
+  a run that rewrites a file with identical bytes is still NOT CLEAN.
+  The record holds verbatim stdout/stderr (tilde fences longer than any
+  tilde run in the output), exit code, command, timestamps, python
+  version, `folder_changed_by_run`, and stdout sha256.
 * Verdicts: `PASSED` only when exit 0 and the folder is unchanged;
   otherwise `FAILED`, `NOT CLEAN` (the test changed its own folder), or
   `TIMED OUT`. Exit codes: 0 PASSED/pending, 1 executed non-PASSED
