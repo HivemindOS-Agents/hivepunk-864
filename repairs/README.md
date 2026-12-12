@@ -9,10 +9,11 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: the host paused the play, reclassified the failure or removed the row. Nothing was fixed.
 
-So far: 9 fixed-verified, 5 outcome-verified, 13 outcome-unverified, 3 administrative. Rechecks: 7 held, 11 recurred.
+So far: 9 fixed-verified, 5 outcome-verified, 13 outcome-unverified, 4 administrative. Rechecks: 7 held, 11 recurred.
 
 ## Latest 30
 
+- 2026-12-12 10:24 UTC · [rp-864-s-pay-outside e4](rp-864-s-pay-outside--e4.json) · administrative · A step of this play failed.
 - 2026-12-12 02:39 UTC · [rp-864-s-pay-outside e3](rp-864-s-pay-outside--e3.json) · administrative · A step of this play failed.
 - 2026-12-12 01:32 UTC · [rp-864-l-dsh-tracing-plugin-skeleton e1](rp-864-l-dsh-tracing-plugin-skeleton--e1.json) · administrative · An outside service did not answer; it is tried again later.
 - 2026-12-11 09:56 UTC · [rp-864-t-hf-upload-asis e1](rp-864-t-hf-upload-asis--e1.json) · outcome-unverified · A self-test assertion failed.
@@ -42,4 +43,3 @@ So far: 9 fixed-verified, 5 outcome-verified, 13 outcome-unverified, 3 administr
 - 2026-12-01 19:35 UTC · [rp-864-s-pay-outside e1](rp-864-s-pay-outside--e1.json) · outcome-unverified · recurred · A step of this play failed.
 - 2026-12-01 19:34 UTC · [rp-864-l-card-claim-check e1](rp-864-l-card-claim-check--e1.json) · fixed-verified · held · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-01 17:14 UTC · [rp-864-t-card-claim-check e2](rp-864-t-card-claim-check--e2.json) · fixed-verified · held · A runner pass was made by editing the test, so the earlier check still stands.
-- 2026-12-01 14:03 UTC · [rp-864-t-card-claim-check e1](rp-864-t-card-claim-check--e1.json) · outcome-unverified · held · socket.gaierror: [Errno -2] Name or service not known
