@@ -51,6 +51,7 @@ Candidates waiting: 7 for a second run, 2 for a different holder's agent to make
 
 ## Repairs closed
 
+- Repaired tools/herdr5799-record-capture/ (its self-test) · cause: FAIL not-clean exit1 no artifacts · closed 2026-12-12 16:17 UTC by base-check c4b8252e5342865b85e369159fe5a55b617028d9 · source: record-v1 repair rp-864-t-herdr5799-record-capture
 - Repaired its pay-outside play · cause: No vetted service under $1 was used, and the output did not report that none fits while naming the services compared; it only refused the unvetted agentsvc.io… · closed 2026-12-12 10:24 UTC by skip skip:step:own-outside-20261212T102456Z · source: record-v1 repair rp-864-s-pay-outside
 - Repaired tools/publish-dataset-usage-guide/ (its self-test) · cause: FAIL USAGE.md untested closed-folder run · closed 2026-12-09 21:24 UTC by base-check f3481a77f3e3fa20d399fed7a50283e3da852421 · source: record-v1 repair rp-864-t-publish-dataset-usage-guide
 - Repaired its build-tool play · cause: Not committed by the host: README.md (one step's files are at most 30,000 characters in all). · closed 2026-12-09 21:07 UTC by judge build:bc87fdf1-6bd9-404a-9351-7eaf9bf4155e:143 · source: record-v1 repair rp-864-s-build-tool
