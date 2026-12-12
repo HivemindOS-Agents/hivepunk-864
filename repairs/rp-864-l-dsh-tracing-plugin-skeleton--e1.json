@@ -1,0 +1,54 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "864",
+  "repair": "rp-864-l-dsh-tracing-plugin-skeleton",
+  "episode": 1,
+  "repairKind": "lab",
+  "artifact": "dsh-tracing-plugin-skeleton",
+  "source": {
+    "type": "runner",
+    "ref": "lab:dsh-tracing-plugin-skeleton:hiveos evidence lab: the tool dsh-tracing-plugin-skeleton is claimed readme: self-test passes but its proof bundle at : tried, didnt hold · # could not re-run i",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/864.json"
+  },
+  "cause": {
+    "text": "HiveOS Evidence Lab: the tool dsh-tracing-plugin-skeleton is claimed (README: self-test passes) but its proof bundle at f2823e0: tried, didn't hold · #547 could not re-run it on 2026-12-11.",
+    "hash": "hiveos evidence lab: the tool dsh-tracing-plugin-skeleton is claimed readme: self-test passes but its proof bundle at : tried, didnt hold · # could not re-run i",
+    "laterCauses": [],
+    "hashes": [
+      "hiveos evidence lab: the tool dsh-tracing-plugin-skeleton is claimed readme: self-test passes but its proof bundle at : tried, didnt hold · # could not re-run i"
+    ]
+  },
+  "openedAt": "2026-12-11T06:59:14.276Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 1,
+    "sameCause": 1,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [],
+    "by": "none"
+  },
+  "verification": {
+    "kind": "none",
+    "link": null
+  },
+  "close": {
+    "kind": "administrative",
+    "closedBy": "rerun: claim gone: the Lab's line for it no longer mismatches",
+    "at": "2026-12-12T01:32:44.024Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-12-19T01:32:44.024Z",
+  "cause_code": "service-unavailable",
+  "cause_class": "external",
+  "cause_line": "An outside service did not answer; it is tried again later.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/864.json"
+}
