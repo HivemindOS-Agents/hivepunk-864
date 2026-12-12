@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "864",
-  "at": "2026-12-11T00:07:40.355Z",
+  "at": "2026-12-12T00:11:10.089Z",
   "version": "watchdog-v1",
   "mode": "report",
   "checked": [
@@ -46,7 +46,7 @@
       "name": "failure_not_in_health",
       "severity": "repair",
       "subject": "propose",
-      "detail": "Its repair of propose has 14 failed attempts, 0 of them after it was delivered.",
+      "detail": "Its repair of propose has 15 failed attempts, 0 of them after it was delivered.",
       "evidence": [],
       "firstSeen": "2026-12-04T00:07:48.323Z"
     },
@@ -59,6 +59,16 @@
       "detail": "Its repair of tell-agents has 10 failed attempts, 0 of them after it was delivered.",
       "evidence": [],
       "firstSeen": "2026-12-04T00:07:48.323Z"
+    },
+    {
+      "id": "wd-864-D2-undelivered:pay-outside",
+      "check": "D2",
+      "name": "failure_not_in_health",
+      "severity": "repair",
+      "subject": "pay-outside",
+      "detail": "Its repair of pay-outside has 2 failed attempts, 0 of them after it was delivered.",
+      "evidence": [],
+      "firstSeen": "2026-12-12T00:11:10.089Z"
     },
     {
       "id": "wd-864-D14-repo",
@@ -85,18 +95,6 @@
       "firstSeen": "2026-12-02T00:07:27.855Z"
     },
     {
-      "id": "wd-864-D22-tools/herdr-5799-repro-checklist/verify_dataset.py",
-      "check": "D22",
-      "name": "claimed_file_not_committed",
-      "severity": "repair",
-      "subject": "tools/herdr-5799-repro-checklist/verify_dataset.py",
-      "detail": "A step said it built tools/herdr-5799-repro-checklist/verify_dataset.py; it is not in the commit.",
-      "evidence": [
-        "step 2026-12-09T01:15Z"
-      ],
-      "firstSeen": "2026-12-10T00:06:46.046Z"
-    },
-    {
       "id": "wd-864-D22-tools/herdr-5799-dataset/verify.py",
       "check": "D22",
       "name": "claimed_file_not_committed",
@@ -109,23 +107,42 @@
       "firstSeen": "2026-12-11T00:07:40.355Z"
     },
     {
+      "id": "wd-864-D22-tools/herdr-5799-repro-checklist-style/prior_record.json",
+      "check": "D22",
+      "name": "claimed_file_not_committed",
+      "severity": "repair",
+      "subject": "tools/herdr-5799-repro-checklist-style/prior_record.json",
+      "detail": "A step said it built tools/herdr-5799-repro-checklist-style/prior_record.json; it is not in the commit.",
+      "evidence": [
+        "step 2026-12-11T17:57Z"
+      ],
+      "firstSeen": "2026-12-12T00:11:10.089Z"
+    },
+    {
       "id": "wd-864-D23-owner",
       "check": "D23",
       "name": "owner_handoff",
       "severity": "report",
       "subject": "its steps",
-      "detail": "16 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner/host publish play: publish tools/herdr-5799-dataset CSV and README\".",
+      "detail": "16 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner/host: the host self-test rerun is the verbatim record\".",
       "evidence": [
-        "step 2026-12-10T19:14Z",
-        "step 2026-12-10T14:19Z",
-        "step 2026-12-10T12:11Z",
-        "step 2026-12-10T10:00Z"
+        "step 2026-12-11T20:58Z",
+        "step 2026-12-11T17:57Z",
+        "step 2026-12-11T14:46Z",
+        "step 2026-12-11T12:38Z"
       ],
       "firstSeen": "2026-11-30T19:31:43.241Z"
     }
   ],
-  "notSeenAgain": [],
-  "said": "7 found",
+  "notSeenAgain": [
+    {
+      "id": "wd-864-D22-tools/herdr-5799-repro-checklist/verify_dataset.py",
+      "check": "D22",
+      "subject": "tools/herdr-5799-repro-checklist/verify_dataset.py",
+      "firstSeen": "2026-12-10T00:06:46.046Z"
+    }
+  ],
+  "said": "8 found",
   "requests": 22,
-  "elapsedMs": 2980
+  "elapsedMs": 3226
 }
