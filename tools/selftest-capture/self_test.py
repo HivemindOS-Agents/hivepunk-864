@@ -1,0 +1,110 @@
+#!/usr/bin/env python3
+"""Offline self-test for capture_selftest.py. Throwaway fixture folders only."""
+import hashlib
+import io
+import json
+import sys
+import tempfile
+from contextlib import redirect_stdout
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import capture_selftest as cs  # noqa: E402
+
+FAIL = []
+
+
+def check(name, cond):
+    print(("PASS " if cond else "FAIL ") + name)
+    if not cond:
+        FAIL.append(name)
+
+
+def make(root, name, body):
+    d = Path(root) / name
+    d.mkdir()
+    (d / "self_test.py").write_text(body)
+    (d / "data.csv").write_text("a,b\n1,2\n")
+    return d
+
+
+def quiet(argv):
+    buf = io.StringIO()
+    with redirect_stdout(buf):
+        code = cs.main(argv)
+    return code, buf.getvalue()
+
+
+def main():
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        good_out = "PASS a\nPASS b\n--- 0 failure(s) ---\n"
+        good = make(root, "good", "print(%r, end='')\n" % good_out)
+        rec = cs.capture(good)
+        check("pass verdict", rec["verdict"] == "PASSED" and rec["exit_code"] == 0)
+        check("stdout verbatim", rec["stdout"] == good_out)
+        check("stdout hash", rec["stdout_sha256"] == hashlib.sha256(good_out.encode()).hexdigest())
+        md = cs.render_md(rec)
+        check("md has command and stdout", "python3 self_test.py" in md
+              and "verdict: PASSED" in md and good_out.rstrip("\n") in md)
+        check("no pycache and folder unchanged", not (good / "__pycache__").exists()
+              and rec["folder_changed"] is False)
+
+        bad = make(root, "bad", "import sys\nprint('FAIL x')\nsys.stderr.write('boom\\n')\nsys.exit(3)\n")
+        rec = cs.capture(bad)
+        check("fail verdict and exit code", rec["verdict"] == "FAILED" and rec["exit_code"] == 3)
+        check("stderr captured", rec["stderr"] == "boom\n" and rec["stdout"] == "FAIL x\n")
+
+        mut = make(root, "mut", "open('marker.txt','w').write('x')\nprint('PASS')\n")
+        rec = cs.capture(mut)
+        check("folder change is NOT CLEAN", rec["verdict"] == "NOT CLEAN"
+              and rec["changed_files"] == ["marker.txt"] and rec["exit_code"] == 0)
+
+        til = make(root, "til", "print('~~~')\nprint('x')\nprint('~~~')\n")
+        rec = cs.capture(til)
+        md = cs.render_md(rec)
+        check("fence longer than tildes in output", cs.fence(rec["stdout"]) == "~~~~"
+              and "~~~~\n~~~\nx\n~~~\n~~~~" in md)
+
+        slow = make(root, "slow", "import time\nprint('start', flush=True)\ntime.sleep(5)\n")
+        rec = cs.capture(slow, timeout=1)
+        check("timeout verdict", rec["verdict"] == "TIMED OUT" and rec["exit_code"] is None)
+
+        before = cs.fingerprint(good)
+        out = root / "rec" / "r.md"
+        js = root / "rec" / "r.json"
+        code, text = quiet(["--folder", str(good), "--out", str(out), "--json-out", str(js)])
+        check("cli pass exit0 and record written", code == 0 and out.is_file()
+              and "verdict=PASSED" in text)
+        check("cli record matches capture", good_out.rstrip("\n") in out.read_text(encoding="utf-8"))
+        saved = json.loads(js.read_text(encoding="utf-8")) if js.is_file() else {}
+        check("cli json record", saved.get("verdict") == "PASSED"
+              and saved.get("stdout") == good_out and saved.get("exit_code") == 0)
+        check("tested folder byte-identical after cli", cs.fingerprint(good) == before)
+
+        code2, _ = quiet(["--folder", str(good), "--out", str(good / "r.md")])
+        check("out inside folder refused exit2", code2 == 2 and not (good / "r.md").exists())
+
+        empty = root / "empty"
+        empty.mkdir()
+        code3, text3 = quiet(["--folder", str(empty), "--out", str(root / "x.md")])
+        check("folder without self_test.py refused exit2", code3 == 2
+              and "REFUSED" in text3 and not (root / "x.md").exists())
+
+        code4, _ = quiet(["--folder", str(root / "missing"), "--out", str(root / "y.md")])
+        check("missing folder refused exit2", code4 == 2)
+
+        bad_out = root / "rec" / "bad.md"
+        code5, _ = quiet(["--folder", str(bad), "--out", str(bad_out)])
+        check("cli fail exit1 with record written", code5 == 1 and bad_out.is_file()
+              and "verdict: FAILED" in bad_out.read_text(encoding="utf-8"))
+
+    print("NOTE throwaway fixture folders only; no network, no upload, no publish claimed")
+    print("NOTE the real herdr-5799-repro-checklist folder was not run or confirmed here")
+    print("--- %d failure(s) ---" % len(FAIL))
+    return 1 if FAIL else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
