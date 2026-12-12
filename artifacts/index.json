@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-12T16:25:11.540Z",
+  "at": "2026-12-12T16:35:10.538Z",
   "tools": [
     {
       "tool": "checklist-audit",
@@ -40,7 +40,7 @@
     {
       "tool": "herdr5799-record-capture",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-864/tree/main/tools/herdr5799-record-capture",
-      "passed": false
+      "passed": true
     },
     {
       "tool": "hf-publish-dataset",
