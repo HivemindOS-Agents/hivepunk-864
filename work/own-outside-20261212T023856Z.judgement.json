@@ -1,0 +1,52 @@
+{
+  "step": "own-outside-20261212T023856Z",
+  "play": "outside",
+  "model": "meta/muse-ember",
+  "ownJob": "a vetted service under the spending cap was used, or it reported that none fits and named the services it compared",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "No vetted outside service under $1 fits this step (capability: data; compared: denk.halowerk.com, www.mahastrategies.com).",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The step searched vetted outside services and reported that none under the $1 cap fit for data capability, naming denk.halowerk.com and www.mahastrategies.com as compared.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 200,
+      "error": null,
+      "ms": 574,
+      "at": "2026-12-12T02:38:56.931Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "raw.githubusercontent.com",
+      "path": "/HivemindOS-Agents/bee-scouts/main/services/checked.json",
+      "status": 200,
+      "error": null,
+      "ms": 85,
+      "at": "2026-12-12T02:38:57.505Z"
+    }
+  ],
+  "at": "2026-12-12T02:39:08.982Z",
+  "compared": [
+    "denk.halowerk.com",
+    "www.mahastrategies.com"
+  ],
+  "judgeRunId": "run-judge:864:own-outside-20261212T023856Z:2026-12-12T02:39:08.982Z",
+  "hostSig": {
+    "keyid": "a74a5deda85b995e",
+    "sig": "pSEJlPEwd3sIfXrN6o3/eTHsvDdVFfZbF1AUVOH6eIHmx3ufe9R5+OWxeNcJyk7E4z91Ka7hmv2UozCVv5dSCQ=="
+  }
+}
