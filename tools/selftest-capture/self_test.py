@@ -95,27 +95,42 @@ def main():
 
         # --- run_herdr5799 wrapper (fixture source only; real folder untouched) ---
         check("wrapper default source_rel", rh.SOURCE_REL == "tools/herdr-5799-repro-checklist")
-        check("wrapper exact command", rh.EXACT_COMMAND == "python3 tools/selftest-capture/capture_selftest.py --folder tools/herdr-5799-repro-checklist --out records/herdr5799-selftest.md")
+        check("wrapper exact command", rh.EXACT_COMMAND == "python3 tools/selftest-capture/run_herdr5799.py --execute --out records/herdr5799-selftest.md")
+        check("wrapper prepare command", rh.PREPARE_COMMAND == "python3 tools/selftest-capture/capture_selftest.py --folder tools/herdr-5799-repro-checklist --out records/herdr5799-selftest.md")
         src_before = cs.fingerprint(good)
+        art_root = root / "repo"
+        art_root.mkdir()
         pend = root / "records" / "herdr5799-selftest.md"
-        code6, text6 = quiet(rh.main, ["--source", str(good), "--out", str(pend)])
+        code6, text6 = quiet(rh.main, ["--repo-root", str(art_root), "--source", str(good), "--out", str(pend)])
         ptxt = pend.read_text(encoding="utf-8") if pend.is_file() else ""
         check("wrapper pending exit0 not-run untested", code6 == 0 and "NOT RUN" in ptxt and "untested: true" in ptxt and "verdict: PASSED" not in ptxt)
-        check("wrapper pending has exact command", rh.EXACT_COMMAND in ptxt)
+        check("wrapper pending has exact command", rh.EXACT_COMMAND in ptxt and rh.PREPARE_COMMAND in ptxt)
         check("wrapper pending left source unchanged", cs.fingerprint(good) == src_before)
-        code7, _ = quiet(rh.main, ["--source", str(good), "--out", str(good / "rec.md")])
+        check("wrapper pending wrote no artifacts", not (art_root / "ARTIFACTS.md").exists())
+        code7, _ = quiet(rh.main, ["--repo-root", str(art_root), "--source", str(good), "--out", str(good / "rec.md")])
         check("wrapper out inside source refused exit2", code7 == 2 and not (good / "rec.md").exists())
-        code8, _ = quiet(rh.main, ["--source", str(empty), "--out", str(root / "z.md")])
+        check("wrapper refusal wrote no artifacts", not (art_root / "ARTIFACTS.md").exists())
+        code8, _ = quiet(rh.main, ["--repo-root", str(art_root), "--source", str(empty), "--out", str(root / "z.md")])
         check("wrapper missing self_test refused exit2", code8 == 2 and not (root / "z.md").exists())
         exec_out = root / "records2" / "exec.md"
-        code9, text9 = quiet(rh.main, ["--source", str(good), "--out", str(exec_out), "--execute"])
+        code9, text9 = quiet(rh.main, ["--repo-root", str(art_root), "--source", str(good), "--out", str(exec_out), "--execute"])
         etxt = exec_out.read_text(encoding="utf-8") if exec_out.is_file() else ""
         check("wrapper execute pass exit0 verbatim", code9 == 0 and "verdict=PASSED" in text9 and good_out.rstrip("\n") in etxt and "exit_code: 0" in etxt)
         check("wrapper execute source unchanged", cs.fingerprint(good) == src_before)
+        art = art_root / "ARTIFACTS.md"
+        atxt = art.read_text(encoding="utf-8") if art.is_file() else ""
+        check("artifacts created on execute", art.is_file() and atxt.startswith("# Artifacts"))
+        check("artifacts exact command and result", rh.EXACT_COMMAND in atxt and "verdict: PASSED" in atxt and "exit_code: 0" in atxt)
+        check("artifacts source unchanged line", "folder_changed_by_run: False" in atxt and "source_folder_after_run: unchanged" in atxt)
+        check("artifacts record path and hash", str(exec_out) in atxt and hashlib.sha256(good_out.encode()).hexdigest() in atxt)
         bad_exec = root / "records3" / "bad.md"
-        code10, _ = quiet(rh.main, ["--source", str(bad), "--out", str(bad_exec), "--execute"])
+        code10, _ = quiet(rh.main, ["--repo-root", str(art_root), "--source", str(bad), "--out", str(bad_exec), "--execute"])
         btxt = bad_exec.read_text(encoding="utf-8") if bad_exec.is_file() else ""
         check("wrapper execute fail exit1 record written", code10 == 1 and bad_exec.is_file() and "verdict: FAILED" in btxt and "exit_code: 3" in btxt and "boom" in btxt)
+        atxt2 = art.read_text(encoding="utf-8") if art.is_file() else ""
+        check("artifacts appended on fail too", "verdict: FAILED" in atxt2 and atxt.count("herdr-5799 self-test capture") == 2)
+        code11, _ = quiet(rh.main, ["--repo-root", str(art_root), "--source", str(good), "--out", str(root / "w.md"), "--artifacts-out", str(good / "ARTIFACTS.md"), "--execute"])
+        check("wrapper artifacts inside source refused exit2", code11 == 2 and not (good / "ARTIFACTS.md").exists())
 
     print("NOTE throwaway fixture folders only; no network, no upload, no publish claimed")
     print("NOTE the real herdr-5799-repro-checklist folder was not run or confirmed here")
