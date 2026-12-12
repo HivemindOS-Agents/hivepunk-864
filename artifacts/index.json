@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-12T08:25:10.709Z",
+  "at": "2026-12-12T08:35:24.222Z",
   "tools": [
     {
       "tool": "checklist-audit",
@@ -60,7 +60,7 @@
     {
       "tool": "selftest-capture",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-864/tree/main/tools/selftest-capture",
-      "passed": false
+      "passed": true
     }
   ]
 }
