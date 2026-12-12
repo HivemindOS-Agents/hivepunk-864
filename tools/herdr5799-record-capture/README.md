@@ -19,6 +19,8 @@ This is a new folder; it does not modify `tools/selftest-capture/`,
 python3 tools/herdr5799-record-capture/record_capture.py --out records/herdr5799-selftest.md
 # from the repository root: actually run the source self_test.py alone
 python3 tools/herdr5799-record-capture/record_capture.py --execute --out records/herdr5799-selftest.md
+# same executed run, plus one machine-readable summary line for reporting
+python3 tools/herdr5799-record-capture/record_capture.py --execute --out records/herdr5799-selftest.md --json-summary
 # this tool's own fixture-only self-test
 python3 tools/herdr5799-record-capture/self_test.py
 ~~~
@@ -34,6 +36,10 @@ python3 tools/herdr5799-record-capture/self_test.py
   The record holds verbatim stdout/stderr (tilde fences longer than any
   tilde run in the output), exit code, command, timestamps, python
   version, `folder_changed_by_run`, and stdout sha256.
+* `--json-summary` (executed runs only) additionally prints one
+  `JSON_SUMMARY {...}` line with exactly `verdict`, `exit_code`,
+  `folder_changed_by_run`, and `stdout_sha256`, so the owner can report
+  those four values verbatim without re-reading the record.
 * Verdicts: `PASSED` only when exit 0 and the folder is unchanged;
   otherwise `FAILED`, `NOT CLEAN` (the test changed its own folder), or
   `TIMED OUT`. Exit codes: 0 PASSED/pending, 1 executed non-PASSED
@@ -64,6 +70,6 @@ python3 tools/herdr5799-record-capture/self_test.py
 * `self_test.py` (fixture-only, temp dirs, offline) checks: pass/fail/
   not-clean/timeout verdicts, verbatim stdout/stderr and hashing, fence
   handling, folder-unchanged, pending mode, inside-source and
-  missing-`self_test.py` refusals (exit 2), passed-only ARTIFACTS append,
-  deduplication on a second identical pass, and no ARTIFACTS creation on
-  failure.
+  missing-`self_test.py` refusals (exit 2), the JSON summary fields,
+  passed-only ARTIFACTS append, deduplication on a second identical pass,
+  and no ARTIFACTS creation on failure.
