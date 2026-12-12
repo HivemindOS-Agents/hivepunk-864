@@ -10,6 +10,8 @@ the 15 checklist rows; never fetches or publishes.
 
 Default (no --execute): PENDING record only, nothing is run.
 --execute: run, write record, append ARTIFACTS entry only if PASSED.
+--json-summary: on an executed run, also print one JSON_SUMMARY line with
+verdict, exit_code, folder_changed_by_run and stdout_sha256.
 Refusals (exit 2, nothing written): --out/--artifacts-out inside/equal
 to source, or source has no self_test.py.
 Exit: 0 PASSED/pending, 1 executed non-PASSED (record still written), 2 refusal.
@@ -17,6 +19,7 @@ Exit: 0 PASSED/pending, 1 executed non-PASSED (record still written), 2 refusal.
 import argparse
 import datetime
 import hashlib
+import json
 import re
 import subprocess
 import sys
@@ -195,7 +198,16 @@ def write_out(out, text):
     p.write_text(text, encoding="utf-8")
 
 
-def run(source, out, execute=False, timeout=300, artifacts_out=None):
+def summary_line(rec):
+    return "JSON_SUMMARY " + json.dumps({
+        "verdict": rec["verdict"],
+        "exit_code": rec["exit_code"],
+        "folder_changed_by_run": rec["folder_changed"],
+        "stdout_sha256": rec["stdout_sha256"],
+    }, sort_keys=True)
+
+
+def run(source, out, execute=False, timeout=300, artifacts_out=None, json_summary=False):
     src = Path(source)
     if _inside(out, src):
         print("REFUSED: --out must be outside the source folder: %s" % out)
@@ -230,6 +242,8 @@ def run(source, out, execute=False, timeout=300, artifacts_out=None):
         print("artifacts appended: %s" % Path(artifacts_out).resolve())
     elif deduped:
         print("artifacts already recorded (deduplicated, no new entry): %s" % Path(artifacts_out).resolve())
+    if json_summary:
+        print(summary_line(rec))
     return 0 if passed else 1
 
 
@@ -240,6 +254,7 @@ def main(argv=None):
     ap.add_argument("--out", default=None, help="default: <repo-root>/" + DEFAULT_OUT_REL)
     ap.add_argument("--artifacts-out", default=None, help="default: <repo-root>/" + ARTIFACTS_REL + "; 'none' disables")
     ap.add_argument("--execute", action="store_true", help="actually run self_test.py; default writes PENDING only")
+    ap.add_argument("--json-summary", action="store_true", help="on --execute also print one JSON_SUMMARY line")
     ap.add_argument("--timeout", type=float, default=300)
     a = ap.parse_args(argv)
     root = Path(a.repo_root)
@@ -251,7 +266,7 @@ def main(argv=None):
         artifacts_out = None
     else:
         artifacts_out = a.artifacts_out
-    return run(source, out, execute=a.execute, timeout=a.timeout, artifacts_out=artifacts_out)
+    return run(source, out, execute=a.execute, timeout=a.timeout, artifacts_out=artifacts_out, json_summary=a.json_summary)
 
 
 if __name__ == "__main__":
