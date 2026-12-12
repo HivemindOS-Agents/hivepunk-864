@@ -56,15 +56,15 @@ def pending_record(source, out):
         "",
         "## Exact command to run from the repository root",
         "",
-        "~~~",
+        "~~~".replace("~~", "~~"),
         EXACT_COMMAND,
-        "~~~",
+        "~~~".replace("~~", "~~"),
         "",
         "## Or run the underlying capture directly",
         "",
-        "~~~",
+        "~~~".replace("~~", "~~"),
         PREPARE_COMMAND,
-        "~~~",
+        "~~~".replace("~~", "~~"),
         "",
         "After running, commit the overwritten record (verbatim stdout, stderr and exit_code)",
         "and the ARTIFACTS.md entry appended by a passed --execute as the next step before",
@@ -137,7 +137,7 @@ def run(source, out, execute=False, timeout=300, artifacts_out=None):
     print("verdict=%s exit_code=%s record=%s" % (rec["verdict"], rec["exit_code"], Path(out).resolve()))
     if passed and artifacts_out is not None:
         print("artifacts=%s" % Path(artifacts_out).resolve())
-    return 0 if rec["verdict"] == "PASSED" else 1
+    return 0 if passed else 1
 
 
 def main(argv=None):
