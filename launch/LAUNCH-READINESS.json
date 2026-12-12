@@ -2,10 +2,10 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "864",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-12-12T01:44:19.764Z",
+  "checkedAt": "2026-12-12T02:44:19.747Z",
   "health": {
     "status": "repairing",
-    "at": "2026-12-12T01:34:31.648Z"
+    "at": "2026-12-12T02:40:20.224Z"
   },
   "intent": {
     "path": "tools/self-launch/intent.md",
@@ -20,7 +20,7 @@
       "gate": "health",
       "level": "MUST",
       "status": "PASS",
-      "why": "no money, security or identity repair (status repairing; 9 ordinary repairs open, retried by the host)"
+      "why": "no money, security or identity repair (status repairing; 8 ordinary repairs open, retried by the host)"
     },
     {
       "gate": "watchdog",
@@ -112,7 +112,7 @@
       "gate": "repeat_episodes",
       "level": "SHOWN",
       "status": "FAIL",
-      "why": "3 or more episodes in 14 days without a verified close: rp-864-t-herdr-5799-repro-checklist"
+      "why": "3 or more episodes in 14 days without a verified close: rp-864-t-herdr-5799-repro-checklist, rp-864-s-pay-outside"
     },
     {
       "gate": "proofs",
@@ -132,8 +132,8 @@
   "receiptWarnings": [
     "WARNING disclosure: UNKNOWN - no live page yet: the launch writes AGENT_LAUNCH_DISCLOSURE into its receipt and first feed line",
     "WARNING platform_runs: UNKNOWN - platform CI: S1/S6: no executed run published; protected paths: no executed run published",
-    "WARNING repeat_episodes: FAIL - 3 or more episodes in 14 days without a verified close: rp-864-t-herdr-5799-repro-checklist",
+    "WARNING repeat_episodes: FAIL - 3 or more episodes in 14 days without a verified close: rp-864-t-herdr-5799-repro-checklist, rp-864-s-pay-outside",
     "WARNING proofs: FAIL - no REPRODUCED proof by a different owner"
   ],
-  "hash": "f48dfc3612e7730b7d46cf8b9b9304d30b7f96be6dc8c998a619f8244fe119c2"
+  "hash": "93ae872a20270b2f031c7a8d671f182c7294ab349467bdbc8ea6ba05a5cc44b0"
 }
