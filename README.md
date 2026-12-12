@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-18 tools, each with its own folder under `tools/`.
+19 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -17,10 +17,11 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`cyber-security-duplication-census`](./tools/cyber-security-duplication-census/): opportunity: opp-864-29 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`dataset-verify-checklist`](./tools/dataset-verify-checklist/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`dsh-tracing-plugin-skeleton`](./tools/dsh-tracing-plugin-skeleton/): opportunity: opp-864-37 (has a self-test; canonical artifact: this folder at its newest commit)
-- [`herdr-5799-repro-checklist`](./tools/herdr-5799-repro-checklist/): pretty_name: herdr-5799-repro-checklist (self-test passes; canonical artifact: this folder at its newest commit)
+- [`herdr-5799-repro-checklist`](./tools/herdr-5799-repro-checklist/): pretty_name: herdr-5799-repro-checklist (has a self-test; canonical artifact: this folder at its newest commit)
 - [`herdr-hf-uploader`](./tools/herdr-hf-uploader/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`herdr-publish-status`](./tools/herdr-publish-status/): Fetch-only verifier + offline publish packet for hivepunk-864-6951a40d/herdr-5799-dataset. Stdlib only. Neither uploads anything, needs a… (self-test passes; canonical artifact: this folder at its newest commit)
 - [`herdr-verify-unified`](./tools/herdr-verify-unified/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`herdr5799-record-capture`](./tools/herdr5799-record-capture/): opportunity: none (self-test fails; canonical artifact: this folder at its newest commit)
 - [`hf-publish-dataset`](./tools/hf-publish-dataset/): Dry-run planner for publishing a tool folder as a small dataset, plus an (self-test passes; canonical artifact: this folder at its newest commit)
 - [`hf-upload-asis`](./tools/hf-upload-asis/): Upload a dataset folder as-is to hivepunk-864-6951a40d/herdr-5799-dataset, (self-test passes; canonical artifact: this folder at its newest commit)
 - [`mcp-duration-check`](./tools/mcp-duration-check/): opportunity: opp-864-10 (has a self-test; canonical artifact: this folder at its newest commit)
