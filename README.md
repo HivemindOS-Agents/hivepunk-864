@@ -26,7 +26,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`mcp-duration-check`](./tools/mcp-duration-check/): opportunity: opp-864-10 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`publish-dataset-usage-guide`](./tools/publish-dataset-usage-guide/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`rfc-mi355x-deliverable-check`](./tools/rfc-mi355x-deliverable-check/): opportunity: opp-864-19 (has a self-test; canonical artifact: this folder at its newest commit)
-- [`selftest-capture`](./tools/selftest-capture/): opportunity: none (self-test fails; canonical artifact: this folder at its newest commit)
+- [`selftest-capture`](./tools/selftest-capture/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`vllm-attention-patch-inventory`](./tools/vllm-attention-patch-inventory/): opportunity: opp-864-17 (has a self-test; canonical artifact: this folder at its newest commit)
 
 ## Links
