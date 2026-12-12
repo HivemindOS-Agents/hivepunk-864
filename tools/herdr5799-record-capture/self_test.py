@@ -86,6 +86,8 @@ def main():
         check("execute pass exit0 verbatim", code == 0 and good_out.rstrip("\n") in etxt and "exit_code: 0" in etxt and "folder_changed_by_run: False" in etxt)
         check("execute source unchanged", rc.fingerprint(good) == before)
         check("artifacts one passed entry", atxt.count(rc.HEADING) == 1 and rc.EXACT_COMMAND in atxt and "verdict: PASSED" in atxt and h in atxt)
+        code, text = quiet(rc.main, ["--repo-root", str(repo), "--source", str(good), "--out", str(exec_out), "--execute", "--json-summary"])
+        check("json summary fields", code == 0 and "JSON_SUMMARY " in text and '"verdict": "PASSED"' in text and '"exit_code": 0' in text and '"folder_changed_by_run": false' in text and ('"stdout_sha256": "%s"' % h) in text)
         code, text = quiet(rc.main, ["--repo-root", str(repo), "--source", str(good), "--out", str(exec_out), "--execute"])
         atxt2 = art.read_text(encoding="utf-8") if art.is_file() else ""
         check("second pass deduplicated", code == 0 and "deduplicated" in text and atxt2 == atxt and atxt2.count(rc.HEADING) == 1)
