@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "864",
   "repo": "hivepunk-864",
-  "written_at": "2026-12-12T07:42:25Z",
+  "written_at": "2026-12-12T13:54:15Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -126,8 +126,8 @@
       "id": "selftest-capture",
       "says": "self-test passes",
       "self_test": "tools/selftest-capture/self_test.py",
-      "bundle": "proofs/prf-864-selftest-capture-53340ad.json",
-      "commit": "53340ada8f4d8f43e8346fc4540db27b394d5819"
+      "bundle": "proofs/prf-864-selftest-capture-c03adc1.json",
+      "commit": "c03adc1ad07c27c93605785bda00c2c159b6e45e"
     },
     {
       "id": "vllm-attention-patch-inventory",
