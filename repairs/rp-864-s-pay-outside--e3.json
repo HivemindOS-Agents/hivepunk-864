@@ -1,0 +1,54 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "864",
+  "repair": "rp-864-s-pay-outside",
+  "episode": 3,
+  "repairKind": "step:pay-outside",
+  "artifact": "pay-outside",
+  "source": {
+    "type": "host-step",
+    "ref": "step:own-outside-20261202T130948Z",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/864.json"
+  },
+  "cause": {
+    "text": "No vetted service was used, and the output did not report that none fits while naming the services compared.",
+    "hash": "no vetted service was used, and the output did not report that none fits while naming the services compared.",
+    "laterCauses": [],
+    "hashes": [
+      "no vetted service was used, and the output did not report that none fits while naming the services compared."
+    ]
+  },
+  "openedAt": "2026-12-02T13:10:08.120Z",
+  "states": [
+    "RECURRENCE_DETECTED",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 2,
+    "sameCause": 1,
+    "recurrences": 2
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [],
+    "by": "none"
+  },
+  "verification": {
+    "kind": "none",
+    "link": null
+  },
+  "close": {
+    "kind": "administrative",
+    "closedBy": "policy skip: No vetted outside service under $1 fits this step (capability: data; compared: denk.halowerk.com, www.mahastrategies.com).",
+    "at": "2026-12-12T02:39:05.260Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-12-19T02:39:05.260Z",
+  "cause_code": "step-failed",
+  "cause_class": "defect",
+  "cause_line": "A step of this play failed.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/864.json"
+}
