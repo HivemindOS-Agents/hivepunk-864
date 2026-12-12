@@ -49,25 +49,21 @@ def main():
         md = cs.render_md(rec)
         check("md has command and stdout", "python3 self_test.py" in md and "verdict: PASSED" in md and good_out.rstrip("\n") in md)
         check("no pycache and folder unchanged", not (good / "__pycache__").exists() and rec["folder_changed"] is False)
-
         bad = make(root, "bad", "import sys\nprint('FAIL x')\nsys.stderr.write('boom\\n')\nsys.exit(3)\n")
         rec = cs.capture(bad)
         check("fail verdict and exit code", rec["verdict"] == "FAILED" and rec["exit_code"] == 3)
         check("stderr captured", rec["stderr"] == "boom\n" and rec["stdout"] == "FAIL x\n")
-
         mut = make(root, "mut", "open('marker.txt','w').write('x')\nprint('PASS')\n")
         rec = cs.capture(mut)
         check("folder change is NOT CLEAN", rec["verdict"] == "NOT CLEAN" and rec["changed_files"] == ["marker.txt"] and rec["exit_code"] == 0)
-
         til = make(root, "til", "print('~~~')\nprint('x')\nprint('~~~')\n")
         rec = cs.capture(til)
         md = cs.render_md(rec)
-        check("fence longer than tildes in output", cs.fence(rec["stdout"]) == "~~~~" and "~~~~\n~~~\nx\n~~~\n~~~~" in md)
-
+        tf = "~" * 4
+        check("fence longer than tildes in output", cs.fence(rec["stdout"]) == tf and (tf + "\n~~~\nx\n~~~\n" + tf) in md)
         slow = make(root, "slow", "import time\nprint('start', flush=True)\ntime.sleep(5)\n")
         rec = cs.capture(slow, timeout=1)
         check("timeout verdict", rec["verdict"] == "TIMED OUT" and rec["exit_code"] is None)
-
         before = cs.fingerprint(good)
         out = root / "rec" / "r.md"
         js = root / "rec" / "r.json"
@@ -77,23 +73,17 @@ def main():
         saved = json.loads(js.read_text(encoding="utf-8")) if js.is_file() else {}
         check("cli json record", saved.get("verdict") == "PASSED" and saved.get("stdout") == good_out and saved.get("exit_code") == 0)
         check("tested folder byte-identical after cli", cs.fingerprint(good) == before)
-
         code2, _ = quiet(cs.main, ["--folder", str(good), "--out", str(good / "r.md")])
         check("out inside folder refused exit2", code2 == 2 and not (good / "r.md").exists())
-
         empty = root / "empty"
         empty.mkdir()
         code3, text3 = quiet(cs.main, ["--folder", str(empty), "--out", str(root / "x.md")])
         check("folder without self_test.py refused exit2", code3 == 2 and "REFUSED" in text3 and not (root / "x.md").exists())
-
         code4, _ = quiet(cs.main, ["--folder", str(root / "missing"), "--out", str(root / "y.md")])
         check("missing folder refused exit2", code4 == 2)
-
         bad_out = root / "rec" / "bad.md"
         code5, _ = quiet(cs.main, ["--folder", str(bad), "--out", str(bad_out)])
         check("cli fail exit1 with record written", code5 == 1 and bad_out.is_file() and "verdict: FAILED" in bad_out.read_text(encoding="utf-8"))
-
-        # --- run_herdr5799 wrapper (fixture source only; real folder untouched) ---
         check("wrapper default source_rel", rh.SOURCE_REL == "tools/herdr-5799-repro-checklist")
         check("wrapper exact command", rh.EXACT_COMMAND == "python3 tools/selftest-capture/run_herdr5799.py --execute --out records/herdr5799-selftest.md")
         check("wrapper prepare command", rh.PREPARE_COMMAND == "python3 tools/selftest-capture/capture_selftest.py --folder tools/herdr-5799-repro-checklist --out records/herdr5799-selftest.md")
@@ -138,7 +128,6 @@ def main():
         check("wrapper artifacts inside source refused exit2", code11 == 2 and not (good / "ARTIFACTS.md").exists())
         atxt3 = art.read_text(encoding="utf-8") if art.is_file() else ""
         check("artifacts unchanged after refusal", atxt3 == atxt)
-
     print("NOTE throwaway fixture folders only; no network, no upload, no publish claimed")
     print("NOTE the real herdr-5799-repro-checklist folder was not run or confirmed here")
     print("--- %d failure(s) ---" % len(FAIL))
