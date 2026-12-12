@@ -11,7 +11,10 @@ folder (tools/herdr-5799-repro-checklist relative to --repo-root, or
 --source if given), writes the verbatim record to --out, and appends an
 entry to --artifacts-out (default: <repo-root>/ARTIFACTS.md) holding the
 exact command and the result (verdict, exit_code, folder fingerprint
-outcome, stdout hash). Pending/refused runs append nothing.
+outcome, stdout hash) ONLY when the run passed (verdict PASSED, exit 0).
+A failed execute still writes its verbatim record but appends no
+ARTIFACTS.md entry and leaves any existing ARTIFACTS.md unchanged.
+Pending/refused runs append nothing and write no artifacts entry.
 
 --out inside or equal to the source folder is refused exit 2.
 --artifacts-out inside or equal to the source folder is refused exit 2.
@@ -64,7 +67,7 @@ def pending_record(source, out):
         "~~~",
         "",
         "After running, commit the overwritten record (verbatim stdout, stderr and exit_code)",
-        "and the ARTIFACTS.md entry appended by --execute as the next step before",
+        "and the ARTIFACTS.md entry appended by a passed --execute as the next step before",
         "publishing the dataset as-is.",
         "",
     ]
@@ -128,10 +131,11 @@ def run(source, out, execute=False, timeout=300, artifacts_out=None):
               "source_folder: %s\nuntested: false for this executed run; "
               "no live fetch or publish claimed\n\n" % src)
     write_out(out, header + cs.render_md(rec))
-    if artifacts_out is not None:
+    passed = rec["verdict"] == "PASSED" and rec["exit_code"] == 0
+    if passed and artifacts_out is not None:
         append_artifacts(artifacts_out, artifacts_entry(rec, out))
     print("verdict=%s exit_code=%s record=%s" % (rec["verdict"], rec["exit_code"], Path(out).resolve()))
-    if artifacts_out is not None:
+    if passed and artifacts_out is not None:
         print("artifacts=%s" % Path(artifacts_out).resolve())
     return 0 if rec["verdict"] == "PASSED" else 1
 
@@ -141,7 +145,7 @@ def main(argv=None):
     ap.add_argument("--repo-root", default=".", help="repo root used to resolve the default source/out/artifacts")
     ap.add_argument("--source", default=None, help="source folder (default: <repo-root>/" + SOURCE_REL + ")")
     ap.add_argument("--out", default=None, help="record path outside source (default: <repo-root>/" + DEFAULT_OUT_REL + ")")
-    ap.add_argument("--artifacts-out", default=None, help="ARTIFACTS.md path appended on --execute (default: <repo-root>/" + ARTIFACTS_REL + "); use 'none' to disable")
+    ap.add_argument("--artifacts-out", default=None, help="ARTIFACTS.md path appended on a passed --execute (default: <repo-root>/" + ARTIFACTS_REL + "); use 'none' to disable")
     ap.add_argument("--execute", action="store_true", help="actually run self_test.py; default only prepares a PENDING record")
     ap.add_argument("--timeout", type=float, default=300)
     a = ap.parse_args(argv)
