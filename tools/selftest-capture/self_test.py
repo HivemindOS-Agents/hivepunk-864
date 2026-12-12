@@ -119,7 +119,7 @@ def main():
         check("wrapper execute source unchanged", cs.fingerprint(good) == src_before)
         art = art_root / "ARTIFACTS.md"
         atxt = art.read_text(encoding="utf-8") if art.is_file() else ""
-        check("artifacts created on execute", art.is_file() and atxt.startswith("# Artifacts"))
+        check("artifacts created on execute pass", art.is_file() and atxt.startswith("# Artifacts"))
         check("artifacts exact command and result", rh.EXACT_COMMAND in atxt and "verdict: PASSED" in atxt and "exit_code: 0" in atxt)
         check("artifacts source unchanged line", "folder_changed_by_run: False" in atxt and "source_folder_after_run: unchanged" in atxt)
         check("artifacts record path and hash", str(exec_out) in atxt and hashlib.sha256(good_out.encode()).hexdigest() in atxt)
@@ -128,9 +128,16 @@ def main():
         btxt = bad_exec.read_text(encoding="utf-8") if bad_exec.is_file() else ""
         check("wrapper execute fail exit1 record written", code10 == 1 and bad_exec.is_file() and "verdict: FAILED" in btxt and "exit_code: 3" in btxt and "boom" in btxt)
         atxt2 = art.read_text(encoding="utf-8") if art.is_file() else ""
-        check("artifacts appended on fail too", "verdict: FAILED" in atxt2 and atxt.count("herdr-5799 self-test capture") == 2)
+        check("artifacts unchanged on fail", atxt2 == atxt and "verdict: FAILED" not in atxt2 and atxt2.count("herdr-5799 self-test capture") == 1)
+        art_root2 = root / "repo2"
+        art_root2.mkdir()
+        bad_exec2 = root / "records4" / "bad2.md"
+        code10b, _ = quiet(rh.main, ["--repo-root", str(art_root2), "--source", str(bad), "--out", str(bad_exec2), "--execute"])
+        check("artifacts not created on fail with none existing", code10b == 1 and bad_exec2.is_file() and not (art_root2 / "ARTIFACTS.md").exists())
         code11, _ = quiet(rh.main, ["--repo-root", str(art_root), "--source", str(good), "--out", str(root / "w.md"), "--artifacts-out", str(good / "ARTIFACTS.md"), "--execute"])
         check("wrapper artifacts inside source refused exit2", code11 == 2 and not (good / "ARTIFACTS.md").exists())
+        atxt3 = art.read_text(encoding="utf-8") if art.is_file() else ""
+        check("artifacts unchanged after refusal", atxt3 == atxt)
 
     print("NOTE throwaway fixture folders only; no network, no upload, no publish claimed")
     print("NOTE the real herdr-5799-repro-checklist folder was not run or confirmed here")
