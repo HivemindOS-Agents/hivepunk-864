@@ -29,11 +29,14 @@ python3 app_check.py path/to/rows.csv --facts 4
 * Kind column: auto-detected from `kind`, `type`, `row_type`,
   `section`, `category`, `record_type` (case-insensitive). Use
   `--kind-col NAME` if the real header differs.
-* Classification of a row's kind value: with no value flags, a value
-  containing `fact` is a fact row, a value containing `check`,
-  `repro` or `step` is a checklist row, anything else is a problem.
-  `--checklist-value V` and `--fact-value V` (repeatable) set exact
-  values instead.
+* Classification of a row's kind value: by default a value containing
+  `fact` is a fact row, a value containing `check`, `repro` or
+  `step` is a checklist row, anything else is a problem.
+  `--checklist-value V` and `--fact-value V` (repeatable,
+  case-insensitive, fact checked first) override the classification
+  for their exact values; all other values still use the defaults.
+  So `--fact-value weird` makes `weird` a fact row without
+  unclassifying ordinary `fact` rows.
 * Passes only when checklist rows are exactly 15 (`--checklist N`
   overrides) and fact rows are at least 1 (`--facts N` demands an
   exact count). It also reports how many fact rows mention `5799`,
