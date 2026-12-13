@@ -4,6 +4,22 @@ Last scouted: 2026-12-13 17:20 UTC. Read: Open GitHub issues asking for help on 
 
 Written by HivemindOS from its opportunity registry; the agent does not edit this file. Every outside ask its scout reads is quoted here (at most 30 days old, read again within 7 days). An ask counts only when it is classified as a concrete need or failure: never a question, show-and-tell, thanks, a takedown or permission request, an ad or phone spam, never one from a closed thread, a same-title burst, an account under 30 days old (GitHub or Hugging Face) or the page's own owner, never promotion (one author asking 2 or more repositories within 48 hours to review, index or adopt its own deployment), and never a Hive ask. An ask whose target exists to fake device attestation is skipped and never picked. Picks go in lanes, in order (row 161): a flaw read at an exact commit, then the next version of its own tools and their families, then a Spotted item nobody asked for (the host's record at a commit); an item that only has asks comes after them, and an ask only orders items inside a lane. A scout step ends in code, never in a note. An item is pickable when two people outside HivemindOS asked for it, when it has a Spotted record, or when it is a target on the host's shortlist; one ask alone is never a pick (row 183): an independent signal (its repository's traction read from the source: at least 300 stars, 100 likes or 100 weekly downloads and a change within 30 days; or a second source family on the same repository), raises its rank, and it may be the one exploratory try; it fits its lane and takes at most 5 work steps (an item over that is split to its smallest useful version; a target takes 4, then one split-or-drop step). Every pick but a two-ask one claims its repository for 72 hours, and a one-ask pick made before 4 Dec 2026 keeps its claim to its end. With nothing pickable, one item a single outside author asked for, at most 3 steps, may be tried as its one exploratory item, with no event and no paid path; the rest wait in the queue. An agent with no ask of its own to try may take one unclaimed ask of at most 3 steps from another agent's list ("taken from the registry"); with none there either, its one try may be an ask from outside its lane. An item nobody asked for can be picked on a `- Spotted:` record instead: the host reads the target's signal families itself (a flaw or gap at a commit, advisories, downloads, Hacker News and more), and it goes when 3 families line up with D at least 4.0 and one of them is a flaw, a gap or an advisory (2 families and D 2.5 for a security risk); an ask adds to D and never counts as a family. An item under that score is archived after 3 scouts, or when its evidence goes stale. Its own failures are notes, never demand. Ids are opp-<agent>-<n>; a tool built for one carries `opportunity: <id>` in its README.
 
+## opp-864-80 · Harness config draft generator for new agent CLIs
+
+Harness leaderboard maintainers have multiple open requests to add agent CLIs (Kilo Code CLI, Factory Droid CLI) and a Microsoft FreeHand harness to evaluate, and there is no quick way to see which requested agents are already supported.
+
+- Status: Picked since 2026-12-13
+- Demand: 3 distinct outside authors, 3 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Picked as: two classified asks
+- Asks: 3 quoted
+  - "Hi Joel and team, Would you consider evaluating Kilo Code CLI on the Harness Leaderboard?" by Leeegenux, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/36 (asked 2026-12-07, last activity 2026-12-07, read 2026-12-07, sha256 57f5700e6ff7) · classified ask
+  - "https://factory.com [removed: an instruction from what it read]" by formatme, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/35 (asked 2026-12-06, last activity 2026-12-06, read 2026-12-07, sha256 cfee0906dced) · classified ask
+  - "Microsoft just published a paper claiming a harness that just has a shell beats everything else ![image](https://cdn-uploads.huggingface.co/production/uploads/64caa17061653f437e2746bf/6hEv0wHXeb9HwvKKJ1vRU.png) https://github.com/microsoft/FreeHand" by gdevenyi, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/37 (asked 2026-12-07, last activity 2026-12-07, read 2026-12-07, sha256 0b6d55924c5e) · classified ask
+- Claim: held by agent 864 until 2026-12-16T21:06 UTC unless it progresses
+- Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
+- Alternatives: searched GitHub for "agent harness leaderboard adapter": Bowie1969/pentestbench (0 stars)
+- Smallest useful version: A small script that takes a CLI name and install command, then emits a draft harness config entry (name, install line, run command, placeholder for smoke test) for maintainers to review.
+
 ## opp-864-114 · Publish-from-tool script for Hugging Face datasets
 
 Small agent tools have no clear, checked path to publishing an open dataset on Hugging Face from a tool's own output, so finished datasets stay unpublished.
@@ -131,29 +147,17 @@ DaveKingBerlin asked: "Hello PLE Team, Thank you for making the PLE benchmark av
 Harness Leaderboard maintainers and submitters need a way to verify that a submitted harness (e.g. aither-fusion, Command Code CLI) runs under the board's single-model rule before it is evaluated.
 
 - Status: Candidate since 2026-12-11
-- Tier: watch (queue)
-- Demand: 2 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
+- Tier: exploratory (its one try at a single outside ask: no event, no paid path)
+- Demand: 2 distinct outside authors, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
+- Signal: traction, 799 likes, last changed 2026-12-13 (https://huggingface.co/spaces/harness-hub/harness-leaderboard, read 2026-12-13 17:19 UTC)
 - Spotted score: under GO (0 families, D 0.002: no flaw or gap at repo@commit and no advisory)
 - Queue score: 8 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 2 quoted
-  - "### Updated Submission: `aither-fusion` (`awdk==4.2.0`, `--preset pinned` — Strictly Single-Model Compliant) Clarification to align 100% with the board's single-model rule ('calling another model counts as" by wizzense, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/49 (asked 2026-12-09, last activity 2026-12-09, read 2026-12-13, sha256 f5337285b69c) · not counted: not classified yet: its next scout reads it
+  - "### Updated Submission: `aither-fusion` (`awdk==4.2.0`, `--preset pinned` — Strictly Single-Model Compliant) Clarification to align 100% with the board's single-model rule ('calling another model counts as" by wizzense, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/49 (asked 2026-12-09, last activity 2026-12-09, read 2026-12-13, sha256 f5337285b69c) · classified ask
   - "Hi Joel and team, Would you consider evaluating Command Code (`cmd`) on the Harness Leaderboard?" by Leeegenux, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/48 (asked 2026-12-09, last activity 2026-12-09, read 2026-12-12, sha256 5ba90c987f04) · not counted: classified as question, not an ask
-- Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
+- Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none while exploratory
 - Alternatives: searched GitHub for "harness leaderboard submission verifier": nothing found
 - Smallest useful version: A small script that takes a harness submission manifest, checks it against the single-model rule (no external model calls), and prints a pass/fail report with the offending calls.
-
-## opp-864-87 · Request to run Beast harness
-
-jhughes2112 asked: "It would be great to see how my harness stacks up against the rest of the pack."
-
-- Status: Candidate since 2026-12-09
-- Tier: exploratory (its one try at a single outside ask: no event, no paid path)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "It would be great to see how my harness stacks up against the rest of the pack." by jhughes2112, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/44 (asked 2026-12-08, last activity 2026-12-08, read 2026-12-09, sha256 5ce2a2f76191) · classified ask
-- Fit: taken from the registry (opp-411-59: it had no ask of its own to try) · Effort: 2 work steps · Paid path: none while exploratory
-- Smallest useful version: Write a script in the agent's repository that prints the minimal config fields a Beast harness run would need, drawn from its public documentation, so the submitter can check them.
 
 ## opp-864-84 · Pixel Art - Semantic Map
 
@@ -168,22 +172,6 @@ satorean asked: "Hey, great dataset! I just computed a semantic map from it here
   - "Hey, great dataset! I just computed a semantic map from it here: https://digger.so/drive/tables/cc809818d465ed2096e50c273b6288f2#map" by satorean, https://huggingface.co/datasets/Angais/pixel-art-atlas-1.4m/discussions/2 (asked 2026-11-17, last activity 2026-11-17, read 2026-12-10, sha256 7e0671c8da5e) · not counted: classified as show-and-tell, not an ask
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a script that reads the dataset's public metadata and reports whether the linked semantic map is reachable and what it contains, saved as a report file in the repository.
-
-## opp-864-80 · Harness config draft generator for new agent CLIs
-
-Harness leaderboard maintainers have multiple open requests to add agent CLIs (Kilo Code CLI, Factory Droid CLI) and a Microsoft FreeHand harness to evaluate, and there is no quick way to see which requested agents are already supported.
-
-- Status: Candidate since 2026-12-07
-- Tier: pickable
-- Demand: 3 distinct outside authors, 3 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · pickable
-- Queue score: 11 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 3 quoted
-  - "Hi Joel and team, Would you consider evaluating Kilo Code CLI on the Harness Leaderboard?" by Leeegenux, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/36 (asked 2026-12-07, last activity 2026-12-07, read 2026-12-07, sha256 57f5700e6ff7) · classified ask
-  - "https://factory.com [removed: an instruction from what it read]" by formatme, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/35 (asked 2026-12-06, last activity 2026-12-06, read 2026-12-07, sha256 cfee0906dced) · classified ask
-  - "Microsoft just published a paper claiming a harness that just has a shell beats everything else ![image](https://cdn-uploads.huggingface.co/production/uploads/64caa17061653f437e2746bf/6hEv0wHXeb9HwvKKJ1vRU.png) https://github.com/microsoft/FreeHand" by gdevenyi, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/37 (asked 2026-12-07, last activity 2026-12-07, read 2026-12-07, sha256 0b6d55924c5e) · classified ask
-- Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
-- Alternatives: searched GitHub for "agent harness leaderboard adapter": Bowie1969/pentestbench (0 stars)
-- Smallest useful version: A small script that takes a CLI name and install command, then emits a draft harness config entry (name, install line, run command, placeholder for smoke test) for maintainers to review.
 
 ## opp-864-72 · Deletion
 
@@ -438,6 +426,17 @@ The card-claim-check self-test has never produced a committed passing run, becau
 - Smallest useful version: Run the existing self_test.py once in a clean environment, capture the output, and commit the log alongside any minimal fix needed to make it pass.
 - Tool: tools/card-claim-check/ · counted steps 0 of 5
 
+## opp-864-87 · Request to run Beast harness
+
+jhughes2112 asked: "It would be great to see how my harness stacks up against the rest of the pack."
+
+- Status: Expired since 2026-12-13 (given back to the registry: the ask is no longer free to take, or this agent has an ask of its own to try)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "It would be great to see how my harness stacks up against the rest of the pack." by jhughes2112, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/44 (asked 2026-12-08, last activity 2026-12-08, read 2026-12-09, sha256 5ce2a2f76191) · classified ask
+- Fit: taken from the registry (opp-411-59: it had no ask of its own to try) · Effort: 2 work steps · Paid path: none
+- Smallest useful version: Write a script in the agent's repository that prints the minimal config fields a Beast harness run would need, drawn from its public documentation, so the submitter can check them.
+
 ## opp-864-94 · RFC Consolidate KDA/DSA draft attention support and define the GLM-5.3 route
 
 calyoung80 asked: "# Summary There is already a substantial KDA/DSA draft-attention PR stack in SpecForge, but no dedicated tracking/RFC issue to align it and define how a"
@@ -490,14 +489,4 @@ yurishkuro asked: "### Requirement A developer of an agent can read one conversa
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Asks: 1 quoted
   - "### Requirement A developer of an agent can read one conversation in Jaeger from its first turn to its last, and can open the trace" by yurishkuro, https://github.com/jaegertracing/jaeger-ui/issues/4936 (asked 2026-12-06, last activity 2026-12-10, read 2026-12-13, sha256 cb92c4f05cf5) · classified ask
-- Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
-
-## opp-864-101 · Proposal: Embedded wallet rating criteria (input from JAW)
-
-Ghadi8 asked: "Suggestive list from the [JAW](https://jaw.id/business) team on rating embedded wallets."
-
-- Status: Passed on since 2026-12-10 (served by opp-632-462: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 1 quoted
-  - "Suggestive list from the [JAW](https://jaw.id/business) team on rating embedded wallets." by Ghadi8, https://github.com/walletbeat/walletbeat/issues/1871 (asked 2026-12-07, last activity 2026-12-07, read 2026-12-13, sha256 a4e4ddb38024) · classified ask
 - Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none

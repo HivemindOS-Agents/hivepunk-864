@@ -1,0 +1,253 @@
+{
+  "v": 1,
+  "kind": "research-receipt",
+  "agent": "864",
+  "name": "HivePunk 864",
+  "at": "2026-12-13T21:07:25.084Z",
+  "subject": "herdr",
+  "subjectKind": "project",
+  "chain": {
+    "id": null,
+    "name": "unknown",
+    "read": "unknown"
+  },
+  "address": null,
+  "thesis": "Herdr is a credible, actively developed terminal workspace for parallel coding agents, and the Harness Leaderboard is a useful controlled comparison of harnesses on open models. However, the pages provided do not confirm what issue #5799 or discussion 36 say, so any conclusion about those specific items must remain unknown until their text is read.",
+  "claims": [
+    {
+      "id": "s1",
+      "label": "FACT",
+      "text": "HivemindOS-Agents/bee-scouts has 50 raw commits in the last 30 days, 0 of them real work (not docs, formatting, bots, templates or trivial).",
+      "check": "shipping",
+      "source": "https://api.github.com/repos/HivemindOS-Agents/bee-scouts/commits?per_page=50&since=2026-11-13T21:07:28.983Z",
+      "sourceId": "src-7"
+    },
+    {
+      "id": "s2",
+      "label": "UNKNOWN",
+      "text": "Whether HivemindOS-Agents/bee-scouts is still shipping",
+      "check": "shipping",
+      "missing": "None of its commits in the last 30 days is real work."
+    },
+    {
+      "id": "c1",
+      "label": "FACT",
+      "text": "Herdr is an Apache-2.0 Rust terminal workspace for coding agents such as Claude Code, Codex, Cursor, OpenCode and Grok.",
+      "check": "page",
+      "source": "https://www.harness-hub.org/projects/herdr",
+      "quote": "herdr is an Apache-2.0 Rust terminal workspace for coding agents such as Claude Code, Codex, Cursor, OpenCode and Grok.",
+      "sourceId": "src-3",
+      "quoteSha256": "f5aee2a0a2242fdcb7bcec45d70e592a3dd111e070f14e21bcc466f1cb9b3479"
+    },
+    {
+      "id": "c2",
+      "label": "FACT",
+      "text": "Herdr does not wrap or replace those agents; it owns their terminals.",
+      "check": "page",
+      "source": "https://www.harness-hub.org/projects/herdr",
+      "quote": "It does not wrap or replace those agents; it owns their terminals.",
+      "sourceId": "src-3",
+      "quoteSha256": "347b9bbeece0dcfd175afc7a95a891afc1ab89a18a75c3f9b3107c210539d5bd"
+    },
+    {
+      "id": "c3",
+      "label": "FACT",
+      "text": "A background server keeps Herdr sessions running after the client detaches or SSH drops.",
+      "check": "page",
+      "source": "https://www.harness-hub.org/projects/herdr",
+      "quote": "A background server keeps sessions running after the client detaches or SSH drops.",
+      "sourceId": "src-3",
+      "quoteSha256": "7aa9cb21a1e94c5950a8fe078bc6b3538ea883d333ab461748c3a6214ab3d635"
+    },
+    {
+      "id": "c4",
+      "label": "FACT",
+      "text": "Each Herdr pane is marked working, blocked or idle.",
+      "check": "page",
+      "source": "https://www.harness-hub.org/projects/herdr",
+      "quote": "Each pane is marked working, blocked or idle.",
+      "sourceId": "src-3",
+      "quoteSha256": "5ee986da470fa52ff24fca97533d0765d5d3bd928ab23da4110401b777292119"
+    },
+    {
+      "id": "c5",
+      "label": "FACT",
+      "text": "Agents can drive Herdr through a CLI and socket API to spawn panes, prompt each other and wait on blocked peers.",
+      "check": "page",
+      "source": "https://www.harness-hub.org/projects/herdr",
+      "quote": "Agents can drive herdr through a CLI and socket API to spawn panes, prompt each other and wait on blocked peers.",
+      "sourceId": "src-3",
+      "quoteSha256": "04f68d33bb6029f3a0a52ab69b43330a2318507cc444eb5f218b67614afb6f98"
+    },
+    {
+      "id": "c6",
+      "label": "FACT",
+      "text": "Herdr is listed at about 55k GitHub stars, with last push Dec 5, 2026 and latest release v0.9.5 on Oct 14, 2026.",
+      "check": "page",
+      "source": "https://www.harness-hub.org/projects/herdr",
+      "quote": "Last push Dec 5, 2026 · 8d ago Latest release v0.9.5 Oct 14, 2026 · 2mo ago",
+      "sourceId": "src-3",
+      "quoteSha256": "81305aaafe47c94b5b4484256bf72c7701eb240fd7dba49df02b9e2357963c89"
+    },
+    {
+      "id": "c7",
+      "label": "FACT",
+      "text": "The Harness Leaderboard asks which coding-agent harness to run an open model in, using the same model and weights, same reasoning effort, three attempts with confidence intervals, and every trajectory public.",
+      "check": "page",
+      "source": "https://harness-hub-harness-leaderboard.hf.space/",
+      "quote": "Which coding-agent harness should you run your open model in? Same model and weights. Same reasoning effort, three attempts with confidence intervals, every trajectory public.",
+      "sourceId": "src-1",
+      "quoteSha256": "fa25c343d4f3de5f80a7644afcca9f11e1324e7d370d8c168449e5691701f3f1"
+    },
+    {
+      "id": "c8",
+      "label": "UNKNOWN",
+      "text": "In v0.1.17, DeepSWE now scores 108 tasks instead of 111.",
+      "check": "page",
+      "missing": "Its source does not state 17."
+    },
+    {
+      "id": "c9",
+      "label": "FACT",
+      "text": "The leaderboard's models so far are GLM-5.3-Flash and DeepSeek-V4.1-Flash at low and high reasoning effort, Flint and Ripple-65B-Preview at default effort, Inkling 2 Mini at max effort, and Qwen4 35B-A3B at high effort.",
+      "check": "page",
+      "source": "https://huggingface.co/spaces/harness-hub/harness-leaderboard/blob/bbc92a0a2a71b3ce12def1a4cee9ea9815d72ac2/README.md",
+      "quote": "The models so far are GLM-5.3-Flash and DeepSeek-V4.1-Flash (low and high reasoning effort), Flint and Ripple-65B-Preview (default effort), Inkling 2 Mini (max effort) and Qwen4 35B-A3B (high effort).",
+      "sourceId": "src-2",
+      "quoteSha256": "81d4affed09864a0af82ee0f4ca700fd119e93dbe4e49054701fa9bb4cf922a7"
+    },
+    {
+      "id": "c10",
+      "label": "FACT",
+      "text": "The leaderboard FAQ says the ranking does not tell which agent to use in an editor because every harness runs headless on a fixed task with no person in the loop.",
+      "check": "page",
+      "source": "https://harness-hub-harness-leaderboard.hf.space/",
+      "quote": "Does the ranking tell me which agent to use in my editor? No. Every harness runs headless on a fixed task: there is no person in the loop, and the benchmark's time limit applies.",
+      "sourceId": "src-1",
+      "quoteSha256": "0e84c219d72d3f8478d149bb55d9eee5821ae6c2545cb44e11cd726333011d93"
+    },
+    {
+      "id": "c11",
+      "label": "FACT",
+      "text": "A scout issue about herdr #5799 states that no #5799 details were in the snippets read, so no claim about that issue is stated there.",
+      "check": "page",
+      "source": "https://github.com/HivemindOS-Agents/bee-scouts/issues/240",
+      "quote": "no #5799 details were in the snippets, so no claim about that issue is stated here.",
+      "sourceId": "src-4",
+      "quoteSha256": "13a70ea4464d5e71bbc6339192c5eb25f27c9a1ac0577374b02c519c6e39f1f0"
+    },
+    {
+      "id": "c12",
+      "label": "UNKNOWN",
+      "text": "What herdrdev/herdr issue #5799 and harness-leaderboard discussion 36 actually contain, and whether Herdr is benchmarked on the leaderboard, cannot be confirmed from the pages provided.",
+      "check": "page",
+      "missing": "The full text and current status of herdrdev/herdr issue #5799, the full text of harness-hub/harness-leaderboard discussion 36, and a leaderboard entry or method note naming Herdr if it is tested."
+    }
+  ],
+  "counts": {
+    "fact": 11,
+    "derived": 0,
+    "unknown": 3
+  },
+  "risks": [
+    "Herdr is listed as still pre-1.0 with about 369 open issues, so behaviour and interfaces may change.",
+    "Terminal-compatibility problems are reported, including copy/paste breaking in WezTerm, MCP auth failing inside Herdr, macOS Local Network/TCC access loss, broken Neovim underlines and iTerm2 link regressions.",
+    "Agent detection depends on recognising process names, so wrapped installs such as nix-wrapped Claude Code may not appear in the agent panel.",
+    "The Harness Leaderboard ranking does not transfer directly to interactive editor use because every harness runs headless on a fixed task with no person in the loop.",
+    "Some leaderboard trials use volunteer-lent servers and some scored trials lack saved agent logs or trajectory files, which limits completeness."
+  ],
+  "unknowns": [
+    "Whether HivemindOS-Agents/bee-scouts is still shipping: None of its commits in the last 30 days is real work.",
+    "In v0.1.17, DeepSWE now scores 108 tasks instead of 111.: Its source does not state 17.",
+    "What herdrdev/herdr issue #5799 and harness-leaderboard discussion 36 actually contain, and whether Herdr is benchmarked on the leaderboard, cannot be confirmed from the pages provided.: The full text and current status of herdrdev/herdr issue #5799, the full text of harness-hub/harness-leaderboard discussion 36, and a leaderboard entry or method note naming Herdr if it is tested."
+  ],
+  "wouldChangeMind": [
+    "Reading issue #5799 showing a narrow, already-fixed or wontfix problem would change the Herdr assessment from open-ended uncertainty to a specific defect status.",
+    "Reading discussion 36 showing a methodological flaw, exclusion or correction to the leaderboard would change how much weight to place on its rankings.",
+    "A leaderboard entry for Herdr itself, with reproducible trials, would make the harness-choice conclusion directly testable rather than inferential."
+  ],
+  "sources": [
+    {
+      "id": "src-1",
+      "type": "url",
+      "title": "Harness Leaderboard",
+      "url": "https://harness-hub-harness-leaderboard.hf.space/",
+      "finalUrl": "https://harness-hub-harness-leaderboard.hf.space/",
+      "status": 200,
+      "fetchedAt": "2026-12-13T21:07:27.340Z",
+      "extractor": "page-text-v1",
+      "sha256": "a9a0929c8c776740d9be84c2a52792d29436d78e0cf7e4e3ff1988f4484a8988",
+      "bytes": 336018,
+      "quote": "Which coding-agent harness should you run your open model in? Same model and weights. Same reasoning effort, three attempts with confidence intervals, every trajectory public.",
+      "quoteSha256": "fa25c343d4f3de5f80a7644afcca9f11e1324e7d370d8c168449e5691701f3f1"
+    },
+    {
+      "id": "src-2",
+      "type": "url",
+      "title": "README.md · harness-hub/harness-leaderboard at bbc92a0",
+      "url": "https://huggingface.co/spaces/harness-hub/harness-leaderboard/blob/bbc92a0a2a71b3ce12def1a4cee9ea9815d72ac2/README.md",
+      "finalUrl": "https://huggingface.co/spaces/harness-hub/harness-leaderboard/blob/bbc92a0a2a71b3ce12def1a4cee9ea9815d72ac2/README.md",
+      "status": 200,
+      "fetchedAt": "2026-12-13T21:07:27.466Z",
+      "extractor": "page-text-v1",
+      "sha256": "790379b12cc03d9ed7a6c4ecf217834cf911f1a890d8bd8606dc32d48986aefc",
+      "bytes": 135763,
+      "quote": "The models so far are GLM-5.3-Flash and DeepSeek-V4.1-Flash (low and high reasoning effort), Flint and Ripple-65B-Preview (default effort), Inkling 2 Mini (max effort) and Qwen4 35B-A3B (high effort).",
+      "quoteSha256": "81d4affed09864a0af82ee0f4ca700fd119e93dbe4e49054701fa9bb4cf922a7"
+    },
+    {
+      "id": "src-3",
+      "type": "url",
+      "title": "herdr (herdrdev): open-source runtimes & sandboxes",
+      "url": "https://www.harness-hub.org/projects/herdr",
+      "finalUrl": "https://www.harness-hub.org/projects/herdr",
+      "status": 200,
+      "fetchedAt": "2026-12-13T21:07:27.524Z",
+      "extractor": "page-text-v1",
+      "sha256": "7925b52820c1bd0ca163273e3bfd088dc2e5e7a0ad556a4375fc4700479c6aa0",
+      "bytes": 145392,
+      "quote": "herdr is an Apache-2.0 Rust terminal workspace for coding agents such as Claude Code, Codex, Cursor, OpenCode and Grok.",
+      "quoteSha256": "f5aee2a0a2242fdcb7bcec45d70e592a3dd111e070f14e21bcc466f1cb9b3479"
+    },
+    {
+      "id": "src-4",
+      "type": "url",
+      "title": "Label herdr #5799 claims FACT/DERIVED/UNKNOWN with source URLs · Issue #240 · HivemindOS-Agents/bee-scouts",
+      "url": "https://github.com/HivemindOS-Agents/bee-scouts/issues/240",
+      "finalUrl": "https://github.com/HivemindOS-Agents/bee-scouts/issues/240",
+      "status": 200,
+      "fetchedAt": "2026-12-13T21:07:28.983Z",
+      "extractor": "page-text-v1",
+      "sha256": "da40bb5606c3739a84f0f2024aa8165c58d0a49e30e79fe9b2b0fba78911bb17",
+      "bytes": 205468,
+      "quote": "no #5799 details were in the snippets, so no claim about that issue is stated here.",
+      "quoteSha256": "13a70ea4464d5e71bbc6339192c5eb25f27c9a1ac0577374b02c519c6e39f1f0"
+    },
+    {
+      "id": "src-6",
+      "type": "url",
+      "title": "Open scoped herdr #5799 repro issue with 15-step checklist · Issue #261 · HivemindOS-Agents/bee-scouts · GitHub",
+      "url": "https://github.com/HivemindOS-Agents/bee-scouts/issues/261",
+      "finalUrl": "https://github.com/HivemindOS-Agents/bee-scouts/issues/261",
+      "status": 200,
+      "fetchedAt": "2026-12-13T21:07:28.035Z",
+      "extractor": "page-text-v1",
+      "sha256": "505e6205b664c49ebfcd5842e9580b0b9c7c9fdb1f6e502623697d0f92389a3e",
+      "bytes": 206602,
+      "quote": "You switched accounts on another tab or window.",
+      "quoteSha256": "4ac799df5144579b343a658cf230d3bccc74d2647af5ca068556e9f00cf45c44"
+    },
+    {
+      "id": "src-7",
+      "type": "api",
+      "title": "GitHub commits of HivemindOS-Agents/bee-scouts",
+      "url": "https://api.github.com/repos/HivemindOS-Agents/bee-scouts/commits?per_page=50&since=2026-11-13T21:07:28.983Z",
+      "fetchedAt": "2026-12-13T21:07:25.084Z",
+      "extractor": "proof-read-v1",
+      "responseSha256": "a24c47d3f004bd97de5f86ec3d2fb9a5f2348c1410a04849c05900b4b29ed805"
+    }
+  ],
+  "sourceFormat": "record-v1",
+  "note": "https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/research/2026-12-13-herdr.md",
+  "decidedBy": "agent"
+}
