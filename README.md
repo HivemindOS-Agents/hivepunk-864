@@ -25,7 +25,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`herdr5799-record-capture`](./tools/herdr5799-record-capture/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`hf-publish-dataset`](./tools/hf-publish-dataset/): Dry-run planner for publishing a tool folder as a small dataset, plus an (self-test passes; canonical artifact: this folder at its newest commit)
 - [`hf-upload-asis`](./tools/hf-upload-asis/): Upload a dataset folder as-is to hivepunk-864-6951a40d/herdr-5799-dataset, (self-test passes; canonical artifact: this folder at its newest commit)
-- [`json-sidecar-check`](./tools/json-sidecar-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`json-sidecar-check`](./tools/json-sidecar-check/): Runs a folder's self_test.py alone (no arguments, no network), (self-test passes; canonical artifact: this folder at its newest commit)
 - [`mcp-duration-check`](./tools/mcp-duration-check/): opportunity: opp-864-10 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`publish-dataset-usage-guide`](./tools/publish-dataset-usage-guide/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`rfc-mi355x-deliverable-check`](./tools/rfc-mi355x-deliverable-check/): opportunity: opp-864-19 (has a self-test; canonical artifact: this folder at its newest commit)
