@@ -4,10 +4,12 @@
 Usage:
   python3 sidecar_capture.py --folder DIR --out OUT.txt [--json-out PATH|none]
   python3 sidecar_capture.py --folder DIR --verify-record OUT.txt
+  python3 sidecar_capture.py --validate-record OUT.txt
 Default JSON sidecar: OUT + '.json'.
-Exit: 0 PASSED (capture) / VERIFIED (verify), 1 other verdict or mismatch, 2 refusal.
+Exit: 0 PASSED (capture) / VERIFIED or VALID (verify/validate), 1 other
+verdict, mismatch or invalid record, 2 refusal.
 Refusals: --out/JSON inside/equal to folder, folder has no self_test.py,
---verify-record combined with --out, or neither --out nor --verify-record given.
+--verify-record/--validate-record combined with --out/--json-out or each other.
 Never edits the tested folder; never fetches or publishes.
 """
 import argparse
@@ -149,6 +151,83 @@ def parse_record(text):
     return out
 
 
+def extract_block(text, header):
+    '''Return content lines of the fenced block after header, or None.'''
+    lines = text.splitlines()
+    for i, line in enumerate(lines):
+        if line.strip() == header:
+            j = i + 1
+            while j < len(lines) and lines[j].strip() == '':
+                j += 1
+            if j >= len(lines) or not re.fullmatch('~{3,}', lines[j].strip()):
+                return None
+            f = lines[j].strip()
+            body = []
+            for k in range(j + 1, len(lines)):
+                if lines[k].strip() == f:
+                    return body
+                body.append(lines[k])
+            return None
+    return None
+
+
+def validate_record(record_path):
+    '''Check a recorded txt (+ JSON sidecar if present) without re-running.
+    Returns (exit_code, lines): 0 valid, 1 invalid/tampered, 2 unusable.'''
+    rec_path = Path(record_path)
+    if not rec_path.is_file():
+        return 2, ['REFUSED: no such record: %s' % rec_path]
+    text = rec_path.read_text(encoding='utf-8', errors='replace')
+    recorded = parse_record(text)
+    missing = [k for k in ('verdict', 'exit_code', 'stdout_sha256') if k not in recorded]
+    if missing:
+        return 2, ['USAGE: record %s missing field(s): %s' % (rec_path, ', '.join(missing))]
+    sidecar = Path(default_json_path(str(rec_path)))
+    sidecar_obj = None
+    if sidecar.is_file():
+        try:
+            sidecar_obj = json.loads(sidecar.read_text(encoding='utf-8'))
+        except ValueError as exc:
+            return 2, ['USAGE: unparseable JSON sidecar %s: %s' % (sidecar, exc)]
+    lines = ['record=%s' % rec_path.resolve()]
+    problems = []
+    body = extract_block(text, '## stdout (verbatim)')
+    if body is None:
+        lines.append('stdout_block MISSING')
+        problems.append('stdout_block')
+    else:
+        block = '\n'.join(body)
+        candidates = [block, block + '\n'] if block else ['']
+        hashes = [hashlib.sha256(c.encode('utf-8')).hexdigest() for c in candidates]
+        hit = recorded['stdout_sha256'] in hashes
+        variant = 'as-is' if hashes[0] == recorded['stdout_sha256'] else 'plus-trailing-newline'
+        lines.append('stdout_sha256 recorded=%s recomputed=%s %s (%s)' % (recorded['stdout_sha256'], hashes[0], 'MATCH' if hit else 'MISMATCH', variant if hit else 'neither variant'))
+        if not hit:
+            problems.append('stdout_sha256')
+    if extract_block(text, '## stderr (verbatim)') is None:
+        lines.append('stderr_block MISSING')
+        problems.append('stderr_block')
+    else:
+        lines.append('stderr_block present')
+    if recorded['verdict'] not in ('PASSED', 'FAILED', 'NOT CLEAN', 'TIMED OUT'):
+        lines.append('verdict recorded=%s UNKNOWN' % recorded['verdict'])
+        problems.append('verdict')
+    try:
+        int(recorded['exit_code'])
+    except ValueError:
+        lines.append('exit_code recorded=%s NOT-AN-INT' % recorded['exit_code'])
+        problems.append('exit_code')
+    if sidecar_obj is not None:
+        for k in ('verdict', 'exit_code', 'stdout_sha256'):
+            got = sidecar_obj.get(k)
+            match = str(got) == recorded[k]
+            lines.append('json.%s recorded=%r txt=%s %s' % (k, got, recorded[k], 'MATCH' if match else 'MISMATCH'))
+            if not match:
+                problems.append('json.' + k)
+    lines.append('VERDICT: %s' % ('INVALID ' + ','.join(problems) if problems else 'VALID'))
+    return (1 if problems else 0), lines
+
+
 def verify_record(folder, record_path, timeout=300):
     '''Re-run capture and compare with a recorded txt (+json sidecar if present).
     Returns (exit_code, lines): 0 verified, 1 mismatch, 2 unusable record.'''
@@ -201,7 +280,7 @@ def write_text(path, text):
 def run(folder, out, json_out=None, timeout=300):
     folder = Path(folder)
     if not out:
-        print('REFUSED: --out is required unless --verify-record is given')
+        print('REFUSED: --out is required unless --verify-record or --validate-record is given')
         return 2
     if _inside(out, folder):
         print('REFUSED: --out must be outside the tested folder: %s' % out)
@@ -227,21 +306,37 @@ def run(folder, out, json_out=None, timeout=300):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description='Run self_test.py alone; write verbatim txt and JSON sidecar outside the folder, or verify an existing record by re-running.')
-    ap.add_argument('--folder', required=True)
-    ap.add_argument('--out', default=None, help='txt record path, outside --folder (required unless --verify-record)')
+    ap = argparse.ArgumentParser(description='Run self_test.py alone; write verbatim txt and JSON sidecar outside the folder, verify an existing record by re-running, or validate one without re-running.')
+    ap.add_argument('--folder', default=None)
+    ap.add_argument('--out', default=None, help='txt record path, outside --folder (required unless --verify-record/--validate-record)')
     ap.add_argument('--verify-record', default=None, help='existing txt record to verify by re-running; writes nothing')
+    ap.add_argument('--validate-record', default=None, help='existing txt record to validate internally without re-running; writes nothing')
     ap.add_argument('--json-out', default=None, help="JSON sidecar path (default: --out + .json); 'none' writes no file")
     ap.add_argument('--timeout', type=float, default=300)
     a = ap.parse_args(argv)
+    modes = sum(1 for m in (a.verify_record, a.validate_record, a.out) if m)
+    if a.validate_record:
+        if a.verify_record or a.out or a.json_out or a.folder:
+            print('REFUSED: --validate-record cannot be combined with --verify-record/--out/--json-out/--folder')
+            return 2
+        code, lines = validate_record(a.validate_record)
+        for line in lines:
+            print(line)
+        return code
     if a.verify_record:
         if a.out or a.json_out:
             print('REFUSED: --verify-record cannot be combined with --out/--json-out')
+            return 2
+        if not a.folder:
+            print('USAGE: --folder is required with --verify-record')
             return 2
         code, lines = verify_record(a.folder, a.verify_record, timeout=a.timeout)
         for line in lines:
             print(line)
         return code
+    if not a.folder:
+        print('USAGE: --folder is required with --out (or use --validate-record)')
+        return 2
     return run(a.folder, a.out, json_out=a.json_out, timeout=a.timeout)
 
 
