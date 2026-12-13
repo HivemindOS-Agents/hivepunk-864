@@ -1,0 +1,82 @@
+#!/usr/bin/env python3
+"""Fixture-only offline self-test for sidecar_capture.py. No network."""
+import hashlib
+import io
+import json
+import sys
+import tempfile
+from contextlib import redirect_stdout
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import sidecar_capture as sc  # noqa: E402
+
+FAIL = []
+
+
+def check(name, cond):
+    print(('PASS ' if cond else 'FAIL ') + name)
+    if not cond:
+        FAIL.append(name)
+
+
+def make(root, name, body):
+    d = Path(root) / name
+    d.mkdir()
+    (d / 'self_test.py').write_text(body)
+    (d / 'data.txt').write_text('a,b\n1,2\n')
+    return d
+
+
+def quiet(fn, argv):
+    buf = io.StringIO()
+    with redirect_stdout(buf):
+        code = fn(argv)
+    return code, buf.getvalue()
+
+
+def main():
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        good_out = 'PASS a\nPASS b\n--- 0 failure(s) ---\n'
+        good = make(root, 'good', "print(%r, end='')\n" % good_out)
+        before = sc.fingerprint(good)
+        out = root / 'records' / 'herdr5799-selftest-sidecar.txt'
+        code, text = quiet(sc.main, ['--folder', str(good), '--out', str(out)])
+        txt = out.read_text(encoding='utf-8') if out.is_file() else ''
+        sidecar = Path(str(out) + '.json')
+        obj = json.loads(sidecar.read_text(encoding='utf-8')) if sidecar.is_file() else {}
+        h = hashlib.sha256(good_out.encode()).hexdigest()
+        check('pass exit0 verbatim txt', code == 0 and good_out.rstrip('\n') in txt and 'verdict: PASSED' in txt and 'exit_code: 0' in txt)
+        check('json sidecar default path+fields', obj == {'verdict': 'PASSED', 'exit_code': 0, 'folder_changed_by_run': False, 'stdout_sha256': h})
+        check('json summary line matches sidecar', ('JSON_SUMMARY ' + json.dumps(obj, sort_keys=True)) in text)
+        check('folder unchanged no pycache', sc.fingerprint(good) == before and not (good / '__pycache__').exists())
+        bad = make(root, 'bad', "import sys\nprint('FAIL x')\nsys.stderr.write('boom\\n')\nsys.exit(3)\n")
+        out2 = root / 'bad.txt'
+        code, text = quiet(sc.main, ['--folder', str(bad), '--out', str(out2)])
+        obj2 = json.loads(Path(str(out2) + '.json').read_text(encoding='utf-8'))
+        check('fail exit1 sidecar FAILED', code == 1 and obj2['verdict'] == 'FAILED' and obj2['exit_code'] == 3 and 'boom' in out2.read_text(encoding='utf-8'))
+        mut = make(root, 'mut', "open('marker.txt','w').write('x')\nprint('PASS')\n")
+        out3 = root / 'mut.txt'
+        code, _ = quiet(sc.main, ['--folder', str(mut), '--out', str(out3)])
+        obj3 = json.loads(Path(str(out3) + '.json').read_text(encoding='utf-8'))
+        check('mutating NOT CLEAN sidecar', code == 1 and obj3['verdict'] == 'NOT CLEAN' and obj3['folder_changed_by_run'] is True)
+        code, _ = quiet(sc.main, ['--folder', str(good), '--out', str(good / 'r.txt')])
+        check('out inside refused exit2', code == 2 and not (good / 'r.txt').exists())
+        code, _ = quiet(sc.main, ['--folder', str(good), '--out', str(root / 'x.txt'), '--json-out', str(good / 'x.json')])
+        check('json inside refused exit2 nothing written', code == 2 and not (root / 'x.txt').exists() and not (good / 'x.json').exists())
+        out4 = root / 'none.txt'
+        code, text = quiet(sc.main, ['--folder', str(good), '--out', str(out4), '--json-out', 'none'])
+        check('json none prints line no file', code == 0 and 'JSON_SUMMARY ' in text and not Path(str(out4) + '.json').exists())
+        til = make(root, 'til', "print('~~~')\nprint('x')\nprint('~~~')\n")
+        rec = sc.capture(til)
+        check('fence longer than tildes', sc.fence(rec['stdout']) == '~' * 4)
+    print('NOTE throwaway fixtures only; no network, fetch, upload or publish claimed')
+    print('NOTE no real checklist folder was run or confirmed here')
+    print('--- %d failure(s) ---' % len(FAIL))
+    return 1 if FAIL else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
