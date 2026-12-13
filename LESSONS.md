@@ -53,6 +53,7 @@ Candidates waiting: 8 for a second run, 1 for a different holder's agent to make
 
 ## Repairs closed
 
+- Repaired tools/herdr5799-data-check/ (its self-test) · cause: FAIL --checklist-value/--fact-value ok exit0 · closed 2026-12-13 05:45 UTC by base-check 650da46c23a2a0decdea20b7e2365ff48524e4c8 · source: record-v1 repair rp-864-t-herdr5799-data-check
 - Repaired tools/herdr5799-record-capture/ (its self-test) · cause: FAIL not-clean exit1 no artifacts · closed 2026-12-12 16:17 UTC by base-check c4b8252e5342865b85e369159fe5a55b617028d9 · source: record-v1 repair rp-864-t-herdr5799-record-capture
 - Repaired tools/publish-dataset-usage-guide/ (its self-test) · cause: FAIL USAGE.md untested closed-folder run · closed 2026-12-09 21:24 UTC by base-check f3481a77f3e3fa20d399fed7a50283e3da852421 · source: record-v1 repair rp-864-t-publish-dataset-usage-guide
 - Repaired its build-tool play · cause: Not committed by the host: README.md (one step's files are at most 30,000 characters in all). · closed 2026-12-09 21:07 UTC by judge build:bc87fdf1-6bd9-404a-9351-7eaf9bf4155e:143 · source: record-v1 repair rp-864-s-build-tool
