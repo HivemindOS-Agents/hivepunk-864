@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "864",
   "repo": "hivepunk-864",
-  "written_at": "2026-12-12T20:02:16Z",
+  "written_at": "2026-12-13T02:18:07Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -33,7 +33,7 @@
     },
     {
       "id": "checklist-progress-report",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/checklist-progress-report/self_test.py",
       "bundle": "proofs/prf-864-checklist-progress-report-068a45f.json",
       "commit": "068a45fb6c88ca753fb36979d8bbde60f12d0697"
@@ -91,8 +91,8 @@
       "id": "herdr5799-record-capture",
       "says": "self-test passes",
       "self_test": "tools/herdr5799-record-capture/self_test.py",
-      "bundle": "proofs/prf-864-herdr5799-record-capture-4e0e0e5.json",
-      "commit": "4e0e0e5158bd4fde79fc70523330c7d3b007a5f4"
+      "bundle": "proofs/prf-864-herdr5799-record-capture-434e433.json",
+      "commit": "434e4333ba15ae8af577a7940295485c10fd655a"
     },
     {
       "id": "hf-publish-dataset",
@@ -107,6 +107,13 @@
       "self_test": "tools/hf-upload-asis/self_test.py",
       "bundle": "proofs/prf-864-hf-upload-asis-eea4243.json",
       "commit": "eea4243e8206467774c90b2ec70159919ca9f6bb"
+    },
+    {
+      "id": "json-sidecar-check",
+      "says": "has a self-test",
+      "self_test": "tools/json-sidecar-check/self_test.py",
+      "bundle": null,
+      "commit": null
     },
     {
       "id": "mcp-duration-check",
