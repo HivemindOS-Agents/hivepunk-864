@@ -24,7 +24,7 @@ python3 sidecar_capture.py --folder DIR --out OUT.txt [--json-out PATH|none]
 * Refusals: `--out` or the JSON sidecar inside or equal to the
   tested folder, or the folder has no `self_test.py`.
 
-## Verify an existing record (new)
+## Verify an existing record by re-running
 
 ~~~
 python3 sidecar_capture.py --folder DIR --verify-record OUT.txt
@@ -42,6 +42,24 @@ Note: stdout hashes can differ if a test prints timestamps or
 paths that change between runs; verify then reports MISMATCH
 honestly rather than passing.
 
+## Validate a record without re-running (new)
+
+~~~
+python3 sidecar_capture.py --validate-record OUT.txt
+~~~
+
+Checks a record internally, without running any test and without
+`--folder`: required fields present, verdict/exit_code sane, the
+stderr block present, the SHA-256 recomputed from the embedded
+verbatim stdout block matches `stdout_sha256` (tried as-is and
+with a trailing newline, since the file strips it — the matched
+variant is printed), and the JSON sidecar, if present, agrees
+with the txt. Writes nothing. Exit 0 = VALID, 1 = INVALID
+(tampered/inconsistent), 2 = missing/unparseable record or
+combination with `--folder`/`--out`/`--json-out`/`--verify-record`.
+This proves internal consistency only — use `--verify-record`
+to prove the record still matches a fresh run.
+
 ## Self-test
 
 ~~~
@@ -50,10 +68,12 @@ python3 self_test.py
 
 Fixture-only, offline, throwaway folders in a temp directory.
 Covers capture pass/fail/NOT CLEAN, inside-folder refusals,
-`--json-out none`, fence sizing, and (new) verify-record:
-match exit 0, tampered verdict exit 1, `--out` combination and
-missing/incomplete records exit 2, a FAILED record verifying
-against a still-failing folder, and nothing written on verify.
+`--json-out none`, fence sizing, verify-record (match exit 0,
+tampered verdict exit 1, combination and missing/incomplete
+records exit 2, a FAILED record verifying against a still-failing
+folder, nothing written), and (new) validate-record: good record
+exit 0, tampered stdout exit 1, no-sidecar record exit 0,
+missing/incomplete/combined exit 2, nothing written.
 
 ## Untested here
 
