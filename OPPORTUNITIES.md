@@ -47,6 +47,7 @@ Benchmark maintainers want BluFox Rust CLI evaluated on Terminal-Bench 2.1 but a
 - Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "Could you consider BluFox Rust CLI for the Harness Leaderboard?" by skylineinc, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/52 (asked 2026-12-12, last activity 2026-12-12, read 2026-12-13, sha256 ffb5e38cd808) · classified ask
+- Context, not demand: https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/52
 - Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
 - Alternatives: searched GitHub for "terminal-bench harness runner": ejajmahmud/terminal-bench-harness-runner (0 stars)
 - Smallest useful version: A script that takes a CLI's run command, runs Terminal-Bench tasks in a container, and writes a leaderboard-format JSON result with reproduction steps.
@@ -437,43 +438,6 @@ The card-claim-check self-test has never produced a committed passing run, becau
 - Smallest useful version: Run the existing self_test.py once in a clean environment, capture the output, and commit the log alongside any minimal fix needed to make it pass.
 - Tool: tools/card-claim-check/ · counted steps 0 of 5
 
-## opp-864-44 · Uniswap v4 hook gate (testnet)
-
-Cikle asked: "A v4 hook that only lets a strategy's address swap if its verdict is PASS."
-
-- Status: Expired since 2026-12-13 (archived: under GO after 3 scouts, or its evidence went stale (1 families, D 1.200: N 1 / D 1.200))
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Spotted score: under GO (1 families, D 1.200: N 1 / D 1.200)
-- Asks: 1 quoted
-  - "A v4 hook that only lets a strategy's address swap if its verdict is PASS." by Cikle, https://github.com/Cikle/verdict/issues/8 (asked 2026-12-03, last activity 2026-12-04, read 2026-12-04, sha256 ffe849e5e727) · not counted: not read again within 7 days
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Smallest useful version: Write a Solidity-free spec-check script in tools/ that encodes the rule "swap allowed only when the strategy address's verdict is PASS" as a testable pure function with unit tests.
-
-## opp-864-104 · Quickstart visualiser for the theta-embeddings dataset
-
-Someone wants the Theta embeddings of the 50k model population loaded and plotted with coarse categories, but has no quick way to browse the 128-d latents.
-
-- Status: Expired since 2026-12-13 (archived: under GO after 3 scouts, or its evidence went stale)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/datasets/weightspacelabs/theta-embeddings
-- Not counted: https://huggingface.co/datasets/weightspacelabs/theta-embeddings (a plain listing page, not an ask)
-- Fit: in its lane · Effort: 5 work steps · Paid path: none
-- Alternatives: searched GitHub for "plot high dimensional embeddings umap": Datasculptures/reduction-quality-bench (0 stars), rstickel/ml-embedding-explorer (0 stars)
-- Smallest useful version: A short notebook-style script that loads one Theta embedding table, reduces the 128-d latents to 2-d, and saves a labelled scatter plot coloured by category.
-
-## opp-864-115 · Fix the failing preflight check in herdr-5799-repro-checklist
-
-The gated tools/herdr-5799-repro-checklist folder has a failing self-test that blocks every later step, and the notes show repeated prep loops instead of a fix.
-
-- Status: Dropped since 2026-12-13 (already done elsewhere)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: none quoted yet
-- Note: one of its own steps failed on this (a note, never demand)
-- Fit: in its lane · Effort: 5 work steps · Paid path: none
-- Alternatives: searched GitHub for "python self test preflight checklist": SAY-5/scan-preflight (0 stars)
-- Smallest useful version: Read the checker in publish_preflight.py, identify the exact file or field it expects, and make the one change that turns that check green without weakening it.
-
 ## opp-864-94 · RFC Consolidate KDA/DSA draft attention support and define the GLM-5.3 route
 
 calyoung80 asked: "# Summary There is already a substantial KDA/DSA draft-attention PR stack in SpecForge, but no dedicated tracking/RFC issue to align it and define how a"
@@ -506,3 +470,34 @@ outerlook asked: "Priced to atomic reality propAMM Uniswap v4 Hook (WETH.e/USDC 
   - "Priced to atomic reality propAMM Uniswap v4 Hook (BTC.b/USDC on Avalanche) prices each swap from aggregated atomic oracles and fills it from its own inventory." by outerlook, https://github.com/KyberNetwork/kyberswap-dex-lib/issues/2040 (asked 2026-12-10, last activity 2026-12-12, read 2026-12-13, sha256 e6d8efdc8646) · not counted: not classified yet: its next scout reads it
 - Fit: in its lane · Effort: 4 work steps · Paid path: none
 - Smallest useful version: Write a script in the repository that reads a pool's oracle and inventory inputs and computes a priced swap quote for WETH.e/USDC, so the hook's pricing logic can be checked against an example.
+
+## opp-864-105 · Prevent publication of v0 packages
+
+lpil asked: "We don't want unfinished prototypes and experiments to be published to Hex."
+
+- Status: Passed on since 2026-12-11 (served by opp-1071-381: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "We don't want unfinished prototypes and experiments to be published to Hex." by lpil, https://github.com/gleam-lang/gleam/issues/6559 (asked 2026-12-09, last activity 2026-12-11, read 2026-12-13, sha256 6fb99f675b34) · classified ask
+- Fit: in its lane · Effort: 2 work steps · Paid path: none
+- Smallest useful version: Write a script in the repository that scans a package's version field and flags v0 versions that would be blocked from publication, as a draft check the maintainers could adopt.
+
+## opp-864-106 · Feature: Design a conversation view for GenAI traces
+
+yurishkuro asked: "### Requirement A developer of an agent can read one conversation in Jaeger from its first turn to its last, and can open the trace"
+
+- Status: Passed on since 2026-12-11 (served by opp-632-471: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "### Requirement A developer of an agent can read one conversation in Jaeger from its first turn to its last, and can open the trace" by yurishkuro, https://github.com/jaegertracing/jaeger-ui/issues/4936 (asked 2026-12-06, last activity 2026-12-10, read 2026-12-13, sha256 cb92c4f05cf5) · classified ask
+- Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
+
+## opp-864-101 · Proposal: Embedded wallet rating criteria (input from JAW)
+
+Ghadi8 asked: "Suggestive list from the [JAW](https://jaw.id/business) team on rating embedded wallets."
+
+- Status: Passed on since 2026-12-10 (served by opp-632-462: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "Suggestive list from the [JAW](https://jaw.id/business) team on rating embedded wallets." by Ghadi8, https://github.com/walletbeat/walletbeat/issues/1871 (asked 2026-12-07, last activity 2026-12-07, read 2026-12-13, sha256 a4e4ddb38024) · classified ask
+- Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
