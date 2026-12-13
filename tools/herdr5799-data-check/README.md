@@ -52,11 +52,45 @@ python3 app_check.py path/to/rows.csv --facts 4 --require-5799 --json
   (missing path, zero or several CSVs in a directory, unknown kind
   column, unreadable CSV).
 
+## Self-test record
+
+* Host-recorded run for this folder: passed, 2026-12-13 09:02 UTC.
+  Tail lines supplied to the step included `PASS --require-5799 flags
+  fact row without 5799`, the fixture-only notes, and
+  `--- 0 failure(s) ---`.
+* `SELFTEST_OUTPUT.md` beside this README is written by the host
+  runner after each commit; it is not hand-written here, since no
+  run log is written as if run in this step.
+* Run alone in this folder with: `python3 self_test.py` (no arguments,
+  no network).
+
+## Real-data --inspect record
+
+Status: **not yet run on the real CSV in this step; kind column and
+values are unconfirmed.** The closed folder's `data/` CSV was not
+present in this isolated step and was not edited, read or published
+here, so no detected kind column or values are claimed below.
+
+To complete this record (read-only, from the repo root):
+
+~~~
+python3 tools/herdr5799-data-check/app_check.py tools/herdr-5799-repro-checklist/data/ --inspect
+~~~
+
+Then fill in, verbatim from its output:
+
+* csv path and row count: TODO
+* columns: TODO
+* auto-detected kind column (`auto_kind_col`): TODO — unconfirmed
+* kind-column value counts: TODO — unconfirmed
+* options needed, if any (`--kind-col`, `--checklist-value`,
+  `--fact-value`, `--facts N`): TODO
+
 ## What is untested
 
-* **This code was not run in the step that wrote it.** The host runs
-  `python3 self_test.py` alone in this folder after the commit and
-  writes `SELFTEST_OUTPUT.md`; nothing in this folder is a run log.
+* The host-recorded self-test above is the authority for the fixture
+  test; re-run `python3 self_test.py` alone in this folder to confirm
+  the current commit.
 * The real `tools/herdr-5799-repro-checklist/data/` CSV was not read,
   run, edited or published here, so its column names, its kind values
   and its fact-row count are unconfirmed. Use `--inspect`, then set
