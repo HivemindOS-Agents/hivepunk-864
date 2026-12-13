@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "864",
   "repo": "hivepunk-864",
-  "written_at": "2026-12-13T08:27:30Z",
+  "written_at": "2026-12-13T14:38:40Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -91,8 +91,8 @@
       "id": "herdr5799-data-check",
       "says": "self-test passes",
       "self_test": "tools/herdr5799-data-check/self_test.py",
-      "bundle": "proofs/prf-864-herdr5799-data-check-e4f5237.json",
-      "commit": "e4f5237f8fc4edb6637e2376c57e9249b253500d"
+      "bundle": "proofs/prf-864-herdr5799-data-check-091abbc.json",
+      "commit": "091abbc460e7831e530a9a34cab4eaab807aea82"
     },
     {
       "id": "herdr5799-record-capture",
@@ -119,8 +119,8 @@
       "id": "json-sidecar-check",
       "says": "self-test passes",
       "self_test": "tools/json-sidecar-check/self_test.py",
-      "bundle": "proofs/prf-864-json-sidecar-check-95f1437.json",
-      "commit": "95f143759eec6b2f87ec38c4b9a4cebf0f87c1c2"
+      "bundle": "proofs/prf-864-json-sidecar-check-c609fb8.json",
+      "commit": "c609fb80236e63b7d2cd8063a4c439131fe0bbc9"
     },
     {
       "id": "mcp-duration-check",
