@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-13T05:45:17.893Z",
+  "at": "2026-12-13T06:04:08.337Z",
   "tools": [
     {
       "tool": "checklist-diff",
@@ -30,7 +30,7 @@
     {
       "tool": "herdr5799-data-check",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-864/tree/main/tools/herdr5799-data-check",
-      "passed": false
+      "passed": true
     },
     {
       "tool": "herdr5799-record-capture",
