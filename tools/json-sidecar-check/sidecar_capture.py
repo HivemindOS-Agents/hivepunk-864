@@ -1,0 +1,181 @@
+#!/usr/bin/env python3
+"""Run a folder's self_test.py alone and write txt + JSON sidecar. Stdlib only.
+
+Usage:
+  python3 sidecar_capture.py --folder DIR --out OUT.txt [--json-out PATH|none]
+Default JSON sidecar: OUT + '.json'.
+Exit: 0 PASSED (exit 0, folder unchanged), 1 other verdict, 2 refusal.
+Refusals: --out/JSON inside/equal to folder, or folder has no self_test.py.
+Never edits the tested folder; never fetches or publishes.
+"""
+import argparse
+import datetime
+import hashlib
+import json
+import os
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+
+def _inside(path, folder):
+    p = Path(path).resolve()
+    r = Path(folder).resolve()
+    return p == r or r in p.parents
+
+
+def fingerprint(folder):
+    out = {}
+    folder = Path(folder)
+    for p in sorted(folder.rglob('*')):
+        if p.is_file() and '__pycache__' not in p.parts:
+            try:
+                st = p.stat()
+                stamp = '%s:%s:%s' % (st.st_size, st.st_mtime_ns, st.st_ctime_ns)
+            except OSError:
+                stamp = 'stat-failed'
+            out[p.relative_to(folder).as_posix()] = '%s:%s' % (hashlib.sha256(p.read_bytes()).hexdigest(), stamp)
+    return out
+
+
+def _decode(b):
+    if b is None:
+        return '', False
+    if isinstance(b, str):
+        return b, False
+    try:
+        return b.decode('utf-8'), False
+    except UnicodeDecodeError:
+        return b.decode('utf-8', errors='replace'), True
+
+
+def _now():
+    return datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d %H:%M:%S UTC')
+
+
+def fence(text):
+    runs = re.findall('~+', text)
+    n = max([len(m) for m in runs] + [2]) + 1
+    return '~' * n
+
+
+def capture(folder, timeout=300):
+    folder = Path(folder)
+    if not (folder / 'self_test.py').is_file():
+        raise ValueError('no self_test.py in %s' % folder)
+    before = fingerprint(folder)
+    started = _now()
+    env = dict(os.environ)
+    env['PYTHONDONTWRITEBYTECODE'] = '1'
+    timed_out = False
+    try:
+        r = subprocess.run([sys.executable, 'self_test.py'], cwd=str(folder), capture_output=True, timeout=timeout, env=env)
+        out_b, err_b, code = r.stdout, r.stderr, r.returncode
+    except subprocess.TimeoutExpired as exc:
+        timed_out = True
+        out_b, err_b, code = exc.stdout, exc.stderr, None
+    finished = _now()
+    after = fingerprint(folder)
+    stdout, lossy_o = _decode(out_b)
+    stderr, lossy_e = _decode(err_b)
+    changed = before != after
+    if timed_out:
+        verdict = 'TIMED OUT'
+    elif changed:
+        verdict = 'NOT CLEAN'
+    elif code == 0:
+        verdict = 'PASSED'
+    else:
+        verdict = 'FAILED'
+    return {
+        'folder': str(folder),
+        'command': 'cd %s && python3 self_test.py' % folder,
+        'started': started, 'finished': finished,
+        'python': sys.version.split()[0],
+        'exit_code': code, 'timed_out': timed_out,
+        'folder_changed': changed,
+        'changed_files': sorted(k for k in set(before) | set(after) if before.get(k) != after.get(k)),
+        'stdout': stdout, 'stderr': stderr,
+        'stdout_sha256': hashlib.sha256(stdout.encode('utf-8')).hexdigest(),
+        'lossy_decode': lossy_o or lossy_e,
+        'verdict': verdict,
+    }
+
+
+def summary_obj(rec):
+    return {
+        'verdict': rec['verdict'],
+        'exit_code': rec['exit_code'],
+        'folder_changed_by_run': rec['folder_changed'],
+        'stdout_sha256': rec['stdout_sha256'],
+    }
+
+
+def render_txt(rec):
+    f = fence(rec['stdout'] + rec['stderr'])
+    lines = ['# Self-test record', '',
+             'verdict: %s' % rec['verdict'],
+             'command: %s' % rec['command'],
+             'exit_code: %s' % rec['exit_code'],
+             'started: %s' % rec['started'],
+             'finished: %s' % rec['finished'],
+             'python: %s' % rec['python'],
+             'folder_changed_by_run: %s' % rec['folder_changed'],
+             'stdout_sha256: %s' % rec['stdout_sha256']]
+    if rec['changed_files']:
+        lines.append('changed_files: %s' % ', '.join(rec['changed_files']))
+    if rec['lossy_decode']:
+        lines.append('note: output was not valid UTF-8; some bytes shown as replacement characters')
+    lines += ['', '## stdout (verbatim)', '', f, rec['stdout'].rstrip('\n'), f, '',
+              '## stderr (verbatim)', '', f, rec['stderr'].rstrip('\n'), f, '']
+    return '\n'.join(lines)
+
+
+def default_json_path(out):
+    return str(out) + '.json'
+
+
+def write_text(path, text):
+    p = Path(path)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(text, encoding='utf-8')
+
+
+def run(folder, out, json_out=None, timeout=300):
+    folder = Path(folder)
+    if _inside(out, folder):
+        print('REFUSED: --out must be outside the tested folder: %s' % out)
+        return 2
+    write_json = json_out != 'none'
+    json_path = None
+    if write_json:
+        json_path = json_out if json_out else default_json_path(out)
+        if _inside(json_path, folder):
+            print('REFUSED: JSON sidecar must be outside the tested folder: %s' % json_path)
+            return 2
+    if not (folder / 'self_test.py').is_file():
+        print('REFUSED: %s has no self_test.py' % folder)
+        return 2
+    rec = capture(folder, timeout)
+    write_text(out, render_txt(rec))
+    print('verdict=%s exit_code=%s record=%s' % (rec['verdict'], rec['exit_code'], Path(out).resolve()))
+    if write_json:
+        write_text(json_path, json.dumps(summary_obj(rec), indent=2, sort_keys=True) + '\n')
+        print('json_sidecar=%s' % Path(json_path).resolve())
+    print('JSON_SUMMARY ' + json.dumps(summary_obj(rec), sort_keys=True))
+    return 0 if rec['verdict'] == 'PASSED' and rec['exit_code'] == 0 and not rec['folder_changed'] else 1
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description='Run self_test.py alone; write verbatim txt and JSON sidecar outside the folder.')
+    ap.add_argument('--folder', required=True)
+    ap.add_argument('--out', required=True, help='txt record path, outside --folder')
+    ap.add_argument('--json-out', default=None, help="JSON sidecar path (default: --out + .json); 'none' writes no file")
+    ap.add_argument('--timeout', type=float, default=300)
+    a = ap.parse_args(argv)
+    return run(a.folder, a.out, json_out=a.json_out, timeout=a.timeout)
+
+
+if __name__ == '__main__':
+    sys.exit(main())
