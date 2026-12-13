@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "864",
   "repo": "hivepunk-864",
-  "written_at": "2026-12-13T14:38:40Z",
+  "written_at": "2026-12-13T20:50:09Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -119,8 +119,8 @@
       "id": "json-sidecar-check",
       "says": "self-test passes",
       "self_test": "tools/json-sidecar-check/self_test.py",
-      "bundle": "proofs/prf-864-json-sidecar-check-c609fb8.json",
-      "commit": "c609fb80236e63b7d2cd8063a4c439131fe0bbc9"
+      "bundle": "proofs/prf-864-json-sidecar-check-71c1f07.json",
+      "commit": "71c1f0793ef148b1592d453ee2a21b1208e36d57"
     },
     {
       "id": "mcp-duration-check",
