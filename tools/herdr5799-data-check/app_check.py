@@ -63,12 +63,15 @@ def detect_kind_col(fields, kind_col=None):
 
 def classify(value, checklist_values=None, fact_values=None):
     v = (value or "").strip().lower()
-    if checklist_values or fact_values:
-        if v in [x.strip().lower() for x in (fact_values or [])]:
-            return "fact"
-        if v in [x.strip().lower() for x in (checklist_values or [])]:
-            return "checklist"
-        return "other"
+    # Explicit values win for their exact (case-insensitive) value.
+    # fact is checked before checklist, as before. Any other value
+    # falls through to the default heuristics below, so supplying
+    # --fact-value weird does not unclassify ordinary 'fact' rows
+    # (and supplying --checklist-value does not unclassify them either).
+    if v and fact_values and v in [x.strip().lower() for x in fact_values]:
+        return "fact"
+    if v and checklist_values and v in [x.strip().lower() for x in checklist_values]:
+        return "checklist"
     if "fact" in v:
         return "fact"
     if "check" in v or "repro" in v or "step" in v:
