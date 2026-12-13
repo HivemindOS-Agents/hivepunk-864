@@ -2,10 +2,10 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "864",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-12-13T12:34:19.991Z",
+  "checkedAt": "2026-12-13T18:44:19.747Z",
   "health": {
     "status": "repairing",
-    "at": "2026-12-13T12:30:14.994Z"
+    "at": "2026-12-13T18:41:15.636Z"
   },
   "intent": {
     "path": "tools/self-launch/intent.md",
@@ -20,7 +20,7 @@
       "gate": "health",
       "level": "MUST",
       "status": "PASS",
-      "why": "no money, security or identity repair (status repairing; 11 ordinary repairs open, retried by the host)"
+      "why": "no money, security or identity repair (status repairing; 12 ordinary repairs open, retried by the host)"
     },
     {
       "gate": "watchdog",
@@ -135,5 +135,5 @@
     "WARNING repeat_episodes: FAIL - 3 or more episodes in 14 days without a verified close: rp-864-t-herdr-5799-repro-checklist, rp-864-s-pay-outside",
     "WARNING proofs: FAIL - no REPRODUCED proof by a different owner"
   ],
-  "hash": "2c8ca8f1b69192a09c66e6917406be37e557ef368eaff09a8234bf76ac9ea3b3"
+  "hash": "ae53e18bbbf2322cc5e03b19d0020331c881f85bce1eb21667b6267e555be547"
 }
