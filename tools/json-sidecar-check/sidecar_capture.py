@@ -3,9 +3,11 @@
 
 Usage:
   python3 sidecar_capture.py --folder DIR --out OUT.txt [--json-out PATH|none]
+  python3 sidecar_capture.py --folder DIR --verify-record OUT.txt
 Default JSON sidecar: OUT + '.json'.
-Exit: 0 PASSED (exit 0, folder unchanged), 1 other verdict, 2 refusal.
-Refusals: --out/JSON inside/equal to folder, or folder has no self_test.py.
+Exit: 0 PASSED (capture) / VERIFIED (verify), 1 other verdict or mismatch, 2 refusal.
+Refusals: --out/JSON inside/equal to folder, folder has no self_test.py,
+--verify-record combined with --out, or neither --out nor --verify-record given.
 Never edits the tested folder; never fetches or publishes.
 """
 import argparse
@@ -136,6 +138,60 @@ def default_json_path(out):
     return str(out) + '.json'
 
 
+def parse_record(text):
+    '''Extract verdict/exit_code/stdout_sha256 lines written by render_txt.'''
+    out = {}
+    for line in text.splitlines():
+        for key in ('verdict', 'exit_code', 'stdout_sha256'):
+            prefix = key + ': '
+            if line.startswith(prefix):
+                out[key] = line[len(prefix):].strip()
+    return out
+
+
+def verify_record(folder, record_path, timeout=300):
+    '''Re-run capture and compare with a recorded txt (+json sidecar if present).
+    Returns (exit_code, lines): 0 verified, 1 mismatch, 2 unusable record.'''
+    rec_path = Path(record_path)
+    if not rec_path.is_file():
+        return 2, ['REFUSED: no such record: %s' % rec_path]
+    recorded = parse_record(rec_path.read_text(encoding='utf-8', errors='replace'))
+    missing = [k for k in ('verdict', 'exit_code', 'stdout_sha256') if k not in recorded]
+    if missing:
+        return 2, ['USAGE: record %s missing field(s): %s' % (rec_path, ', '.join(missing))]
+    sidecar = Path(default_json_path(str(rec_path)))
+    sidecar_obj = None
+    if sidecar.is_file():
+        try:
+            sidecar_obj = json.loads(sidecar.read_text(encoding='utf-8'))
+        except ValueError as exc:
+            return 2, ['USAGE: unparseable JSON sidecar %s: %s' % (sidecar, exc)]
+    if not (Path(folder) / 'self_test.py').is_file():
+        return 2, ['REFUSED: %s has no self_test.py' % folder]
+    rec = capture(folder, timeout)
+    fresh = {'verdict': rec['verdict'], 'exit_code': str(rec['exit_code']),
+             'stdout_sha256': rec['stdout_sha256']}
+    lines = ['record=%s' % rec_path.resolve(), 'folder=%s' % folder]
+    problems = []
+    for k in ('verdict', 'exit_code', 'stdout_sha256'):
+        match = recorded.get(k) == fresh[k]
+        lines.append('%s recorded=%s fresh=%s %s' % (k, recorded.get(k), fresh[k], 'MATCH' if match else 'MISMATCH'))
+        if not match:
+            problems.append(k)
+    if sidecar_obj is not None:
+        for k in ('verdict', 'exit_code', 'folder_changed_by_run', 'stdout_sha256'):
+            want = summary_obj(rec)[k]
+            got = sidecar_obj.get(k)
+            match = got == want
+            lines.append('json.%s recorded=%r fresh=%r %s' % (k, got, want, 'MATCH' if match else 'MISMATCH'))
+            if not match:
+                problems.append('json.' + k)
+    if rec['folder_changed']:
+        lines.append('note: this verification run changed the tested folder')
+    lines.append('VERDICT: %s' % ('MISMATCH ' + ','.join(problems) if problems else 'VERIFIED'))
+    return (1 if problems else 0), lines
+
+
 def write_text(path, text):
     p = Path(path)
     p.parent.mkdir(parents=True, exist_ok=True)
@@ -144,6 +200,9 @@ def write_text(path, text):
 
 def run(folder, out, json_out=None, timeout=300):
     folder = Path(folder)
+    if not out:
+        print('REFUSED: --out is required unless --verify-record is given')
+        return 2
     if _inside(out, folder):
         print('REFUSED: --out must be outside the tested folder: %s' % out)
         return 2
@@ -168,12 +227,21 @@ def run(folder, out, json_out=None, timeout=300):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description='Run self_test.py alone; write verbatim txt and JSON sidecar outside the folder.')
+    ap = argparse.ArgumentParser(description='Run self_test.py alone; write verbatim txt and JSON sidecar outside the folder, or verify an existing record by re-running.')
     ap.add_argument('--folder', required=True)
-    ap.add_argument('--out', required=True, help='txt record path, outside --folder')
+    ap.add_argument('--out', default=None, help='txt record path, outside --folder (required unless --verify-record)')
+    ap.add_argument('--verify-record', default=None, help='existing txt record to verify by re-running; writes nothing')
     ap.add_argument('--json-out', default=None, help="JSON sidecar path (default: --out + .json); 'none' writes no file")
     ap.add_argument('--timeout', type=float, default=300)
     a = ap.parse_args(argv)
+    if a.verify_record:
+        if a.out or a.json_out:
+            print('REFUSED: --verify-record cannot be combined with --out/--json-out')
+            return 2
+        code, lines = verify_record(a.folder, a.verify_record, timeout=a.timeout)
+        for line in lines:
+            print(line)
+        return code
     return run(a.folder, a.out, json_out=a.json_out, timeout=a.timeout)
 
 
