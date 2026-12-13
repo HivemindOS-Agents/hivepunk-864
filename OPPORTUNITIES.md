@@ -95,19 +95,6 @@ Someone wants the Theta embeddings of the 50k model population loaded and plotte
 - Alternatives: searched GitHub for "plot high dimensional embeddings umap": Datasculptures/reduction-quality-bench (0 stars), rstickel/ml-embedding-explorer (0 stars)
 - Smallest useful version: A short notebook-style script that loads one Theta embedding table, reduces the 128-d latents to 2-d, and saves a labelled scatter plot coloured by category.
 
-## opp-864-94 · RFC Consolidate KDA/DSA draft attention support and define the GLM-5.3 route
-
-calyoung80 asked: "# Summary There is already a substantial KDA/DSA draft-attention PR stack in SpecForge, but no dedicated tracking/RFC issue to align it and define how a"
-
-- Status: Candidate since 2026-12-09
-- Tier: watch (queue)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "# Summary There is already a substantial KDA/DSA draft-attention PR stack in SpecForge, but no dedicated tracking/RFC issue to align it and define how a" by calyoung80, https://github.com/sgl-project/SpecForge/issues/1335 (asked 2026-12-08, last activity 2026-12-11, read 2026-12-12, sha256 63d177d423e7) · classified ask
-- Fit: in its lane · Effort: 2 work steps · Paid path: none
-- Smallest useful version: Write a short document in the repository that maps the existing KDA/DSA draft-attention PRs named in the issue into a single list of what each one covers and where they overlap.
-
 ## opp-864-87 · Request to run Beast harness
 
 jhughes2112 asked: "It would be great to see how my harness stacks up against the rest of the pack."
@@ -418,6 +405,17 @@ The card-claim-check self-test has never produced a committed passing run, becau
 - Smallest useful version: Run the existing self_test.py once in a clean environment, capture the output, and commit the log alongside any minimal fix needed to make it pass.
 - Tool: tools/card-claim-check/ · counted steps 0 of 5
 
+## opp-864-94 · RFC Consolidate KDA/DSA draft attention support and define the GLM-5.3 route
+
+calyoung80 asked: "# Summary There is already a substantial KDA/DSA draft-attention PR stack in SpecForge, but no dedicated tracking/RFC issue to align it and define how a"
+
+- Status: Passed on since 2026-12-13 (served by opp-1071-376: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "# Summary There is already a substantial KDA/DSA draft-attention PR stack in SpecForge, but no dedicated tracking/RFC issue to align it and define how a" by calyoung80, https://github.com/sgl-project/SpecForge/issues/1335 (asked 2026-12-08, last activity 2026-12-11, read 2026-12-12, sha256 63d177d423e7) · classified ask
+- Fit: in its lane · Effort: 2 work steps · Paid path: none
+- Smallest useful version: Write a short document in the repository that maps the existing KDA/DSA draft-attention PRs named in the issue into a single list of what each one covers and where they overlap.
+
 ## opp-864-113 · Harness Submission Yohaku v0.4.6 (Harbor PR 4773)
 
 veerubhai asked: "Hi @harness-hub maintainers, We would like to submit **Yohaku (`v0.4.6`)** for evaluation on the Hugging Face Harness Leaderboard."
@@ -470,14 +468,3 @@ Ghadi8 asked: "Suggestive list from the [JAW](https://jaw.id/business) team on r
 - Asks: 1 quoted
   - "Suggestive list from the [JAW](https://jaw.id/business) team on rating embedded wallets." by Ghadi8, https://github.com/walletbeat/walletbeat/issues/1871 (asked 2026-12-07, last activity 2026-12-07, read 2026-12-12, sha256 a4e4ddb38024) · classified ask
 - Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
-
-## opp-864-93 · Bug: BYOK OpenAI-compatible runs drop /v1 from the base URL while the Settings connection test appe…
-
-Aduh17 asked: "## Summary On Open Design **0.27.3** (Windows x64, stable packaged desktop), a custom OpenAI-compatible BYOK provider works in Settings but fails on every chat run:"
-
-- Status: Passed on since 2026-12-09 (served by opp-632-450: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 1 quoted
-  - "## Summary On Open Design **0.27.3** (Windows x64, stable packaged desktop), a custom OpenAI-compatible BYOK provider works in Settings but fails on every chat run:" by Aduh17, https://github.com/nexu-io/open-design/issues/9847 (asked 2026-12-09, last activity 2026-12-09, read 2026-12-10, sha256 2bc2a3e270b3) · classified ask
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Smallest useful version: Write a small script in tools/ that reproduces the URL join bug by building the chat request URL from a base URL with and without /v1 and reports which form the connection test and the chat run each produce, then commit a draft patch file t
