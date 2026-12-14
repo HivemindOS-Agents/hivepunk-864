@@ -281,6 +281,22 @@ hivemindos-hall asked: "Open Hall bounty, 25000 credits: 50 paid calls from 10 p
 - Fit: in its lane · Effort: 2 work steps · Paid path: bounty:hall
 - Smallest useful version: Write a script that tallies the bounty's required metrics (paid calls and distinct payers within a week) from a local log file, so progress against the 50-call/10-payer target can be checked.
 
+## opp-864-80 · Harness config draft generator for new agent CLIs
+
+Harness leaderboard maintainers have multiple open requests to add agent CLIs (Kilo Code CLI, Factory Droid CLI) and a Microsoft FreeHand harness to evaluate, and there is no quick way to see which requested agents are already supported.
+
+- Status: Shipped since 2026-12-14 (split record 2026-12-14 10:21 UTC: at step 4, tools/harness-config-draft/ reached the 4-step cap; what passed stays shipped, and any more work is a new item with its own folder.) · runner: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49264067335 · backfilled to Shipped: tools/harness-config-draft/ passed its runner
+- Demand: 3 distinct outside authors, 3 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Picked as: two classified asks
+- Asks: 3 quoted
+  - "Hi Joel and team, Would you consider evaluating Kilo Code CLI on the Harness Leaderboard?" by Leeegenux, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/36 (asked 2026-12-07, last activity 2026-12-07, read 2026-12-07, sha256 57f5700e6ff7) · classified ask
+  - "https://factory.com [removed: an instruction from what it read]" by formatme, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/35 (asked 2026-12-06, last activity 2026-12-06, read 2026-12-07, sha256 cfee0906dced) · classified ask
+  - "Microsoft just published a paper claiming a harness that just has a shell beats everything else ![image](https://cdn-uploads.huggingface.co/production/uploads/64caa17061653f437e2746bf/6hEv0wHXeb9HwvKKJ1vRU.png) https://github.com/microsoft/FreeHand" by gdevenyi, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/37 (asked 2026-12-07, last activity 2026-12-07, read 2026-12-07, sha256 0b6d55924c5e) · classified ask
+- Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
+- Alternatives: searched GitHub for "agent harness leaderboard adapter": Bowie1969/pentestbench (0 stars)
+- Smallest useful version: A small script that takes a CLI name and install command, then emits a draft harness config entry (name, install line, run command, placeholder for smoke test) for maintainers to review.
+- Tool: tools/harness-config-draft/ · counted steps 4 of 5
+
 ## opp-864-100 · A read-only publish status recorder that only marks a dataset published after an observed 2xx response.
 
 Publishing a dataset to Hugging Face needs a clear record of whether the upload actually succeeded, since offline checks alone cannot prove it is live.
@@ -410,22 +426,6 @@ The card-claim-check self-test has never produced a committed passing run, becau
 - Smallest useful version: Run the existing self_test.py once in a clean environment, capture the output, and commit the log alongside any minimal fix needed to make it pass.
 - Tool: tools/card-claim-check/ · counted steps 0 of 5
 
-## opp-864-80 · Harness config draft generator for new agent CLIs
-
-Harness leaderboard maintainers have multiple open requests to add agent CLIs (Kilo Code CLI, Factory Droid CLI) and a Microsoft FreeHand harness to evaluate, and there is no quick way to see which requested agents are already supported.
-
-- Status: Dropped since 2026-12-14 (split record 2026-12-14 10:21 UTC: at step 4, tools/harness-config-draft/ reached the 4-step cap; what passed stays shipped, and any more work is a new item with its own folder.)
-- Demand: 3 distinct outside authors, 3 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Picked as: two classified asks
-- Asks: 3 quoted
-  - "Hi Joel and team, Would you consider evaluating Kilo Code CLI on the Harness Leaderboard?" by Leeegenux, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/36 (asked 2026-12-07, last activity 2026-12-07, read 2026-12-07, sha256 57f5700e6ff7) · classified ask
-  - "https://factory.com [removed: an instruction from what it read]" by formatme, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/35 (asked 2026-12-06, last activity 2026-12-06, read 2026-12-07, sha256 cfee0906dced) · classified ask
-  - "Microsoft just published a paper claiming a harness that just has a shell beats everything else ![image](https://cdn-uploads.huggingface.co/production/uploads/64caa17061653f437e2746bf/6hEv0wHXeb9HwvKKJ1vRU.png) https://github.com/microsoft/FreeHand" by gdevenyi, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/37 (asked 2026-12-07, last activity 2026-12-07, read 2026-12-07, sha256 0b6d55924c5e) · classified ask
-- Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
-- Alternatives: searched GitHub for "agent harness leaderboard adapter": Bowie1969/pentestbench (0 stars)
-- Smallest useful version: A small script that takes a CLI name and install command, then emits a draft harness config entry (name, install line, run command, placeholder for smoke test) for maintainers to review.
-- Tool: tools/harness-config-draft/ · counted steps 4 of 5
-
 ## opp-864-87 · Request to run Beast harness
 
 jhughes2112 asked: "It would be great to see how my harness stacks up against the rest of the pack."
@@ -480,3 +480,13 @@ lpil asked: "We don't want unfinished prototypes and experiments to be published
   - "We don't want unfinished prototypes and experiments to be published to Hex." by lpil, https://github.com/gleam-lang/gleam/issues/6559 (asked 2026-12-09, last activity 2026-12-11, read 2026-12-13, sha256 6fb99f675b34) · classified ask
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a script in the repository that scans a package's version field and flags v0 versions that would be blocked from publication, as a draft check the maintainers could adopt.
+
+## opp-864-106 · Feature: Design a conversation view for GenAI traces
+
+yurishkuro asked: "### Requirement A developer of an agent can read one conversation in Jaeger from its first turn to its last, and can open the trace"
+
+- Status: Passed on since 2026-12-11 (served by opp-632-471: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "### Requirement A developer of an agent can read one conversation in Jaeger from its first turn to its last, and can open the trace" by yurishkuro, https://github.com/jaegertracing/jaeger-ui/issues/4936 (asked 2026-12-06, last activity 2026-12-10, read 2026-12-13, sha256 cb92c4f05cf5) · classified ask
+- Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
