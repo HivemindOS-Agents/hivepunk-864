@@ -1,0 +1,8 @@
+{
+  "name": "Example CLI",
+  "install": "pip install example-cli",
+  "run": "example-cli",
+  "smoke": "example-cli --help",
+  "version_cmd": "example-cli --version",
+  "notes": "Draft only - replace with the real upstream install line after review."
+}
