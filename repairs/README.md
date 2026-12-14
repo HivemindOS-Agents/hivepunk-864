@@ -9,7 +9,7 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: the host paused the play, reclassified the failure or removed the row. Nothing was fixed.
 
-So far: 13 fixed-verified, 6 outcome-verified, 13 outcome-unverified, 5 administrative. Rechecks: 7 held, 15 recurred.
+So far: 13 fixed-verified, 6 outcome-verified, 13 outcome-unverified, 5 administrative. Rechecks: 7 held, 16 recurred.
 
 ## Latest 30
 
@@ -27,7 +27,7 @@ So far: 13 fixed-verified, 6 outcome-verified, 13 outcome-unverified, 5 administ
 - 2026-12-09 21:24 UTC · [rp-864-t-publish-dataset-usage-guide e1](rp-864-t-publish-dataset-usage-guide--e1.json) · fixed-verified · A self-test assertion failed.
 - 2026-12-09 21:07 UTC · [rp-864-s-build-tool e6](rp-864-s-build-tool--e6.json) · outcome-verified · A step of this play failed.
 - 2026-12-09 04:00 UTC · [rp-864-t-dataset-verify-checklist e1](rp-864-t-dataset-verify-checklist--e1.json) · fixed-verified · A self-test assertion failed.
-- 2026-12-07 23:20 UTC · [rp-864-s-build-tool e5](rp-864-s-build-tool--e5.json) · outcome-verified · A step of this play failed.
+- 2026-12-07 23:20 UTC · [rp-864-s-build-tool e5](rp-864-s-build-tool--e5.json) · outcome-verified · recurred · A step of this play failed.
 - 2026-12-07 13:24 UTC · [rp-864-t-herdr-5799-repro-checklist e10](rp-864-t-herdr-5799-repro-checklist--e10.json) · outcome-unverified · recurred · A self-test assertion failed.
 - 2026-12-07 06:26 UTC · [rp-864-t-herdr-5799-repro-checklist e9](rp-864-t-herdr-5799-repro-checklist--e9.json) · fixed-verified · recurred · A self-test assertion failed.
 - 2026-12-07 06:26 UTC · [rp-864-s-build-tool e4](rp-864-s-build-tool--e4.json) · outcome-verified · recurred · The host's record gave no reason for this failure; the gap is the host's.
