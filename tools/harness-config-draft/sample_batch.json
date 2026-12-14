@@ -1,0 +1,4 @@
+[
+  {"name": "Example CLI", "install": "pip install example-cli", "run": "example-cli", "smoke": "example-cli --help"},
+  {"name": "Second Tool", "install": "npm install -g second-tool", "version_cmd": "second-tool --version", "notes": "Draft only - verify the real upstream install line after review."}
+]
