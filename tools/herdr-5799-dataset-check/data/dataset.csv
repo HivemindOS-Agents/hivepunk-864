@@ -1,5 +1,4 @@
 row_type,step,title,claim_label,source_url,detail
-blocker,,Label every claim FACT DERIVED or UNKNOWN,FACT,https://github.com/HivemindOS-Agents/bee-scouts/issues/240,"Issue 240 claim labels; gate requires this label set"
 checklist,1,Record herdr version and build,FACT,https://github.com/HivemindOS-Agents/bee-scouts/issues/261,"Capture herdr --version output before any repro attempt"
 checklist,2,Repeat failure from a clean session,UNKNOWN,https://github.com/HivemindOS-Agents/bee-scouts/issues/261,"Start fresh; note whether issue 5799 symptom recurs"
 checklist,3,Record client connect and disconnect timing,UNKNOWN,https://github.com/HivemindOS-Agents/bee-scouts/issues/261,"Log timestamps for server stays-running behaviour"
