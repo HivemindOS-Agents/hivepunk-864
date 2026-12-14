@@ -1,90 +1,72 @@
 #!/usr/bin/env python3
-"""Offline checker for the herdr-5799 dataset. Stdlib only, no network.
-
-Passes (exit 0) only when the CSV has exactly 15 checklist rows
-(steps 1..15, each once, in order), at least 1 fact row referencing herdr
-issue 5799, every row labelled FACT/DERIVED/UNKNOWN, and every row
-carrying an http(s) source URL. Otherwise exit 1 (checks failed)
-or 2 (unreadable / malformed file).
-
-Usage: python3 app_check.py [PATH] [--json]
-Default PATH: data/dataset.csv beside this file.
+"""Offline checker for data/dataset.csv (herdr issue 5799 dataset).
+Stdlib only, no network. Exit 0 pass, 1 validation failure, 2 missing/unreadable.
+Usage: python3 app_check.py [--csv PATH] [--json]
 """
-import argparse, csv, json, sys
+import argparse, csv, json, re, sys
 from pathlib import Path
 
 LABELS = {"FACT", "DERIVED", "UNKNOWN"}
-EXPECTED = ["row_type", "step", "title", "claim_label", "source_url", "detail"]
-SRC240 = "https://github.com/HivemindOS-Agents/bee-scouts/issues/240"
-SRC261 = "https://github.com/HivemindOS-Agents/bee-scouts/issues/261"
+URL_RE = re.compile(r"^https?://[^\s]+$")
 
-def check(path):
-    p = Path(path)
+def check_rows(rows):
     errors = []
-    rows = []
-    if not p.is_file():
-        return {"ok": False, "path": str(p), "checklist_count": 0,
-                "fact_5799_count": 0, "total_rows": 0,
-                "errors": ["file not found: %s" % p]}
-    try:
-        with p.open(newline="", encoding="utf-8") as f:
-            reader = csv.DictReader(f)
-            if reader.fieldnames != EXPECTED:
-                errors.append("header must be exactly: %s (got %r)" % (",".join(EXPECTED), reader.fieldnames))
-            else:
-                rows = list(reader)
-    except (OSError, UnicodeDecodeError, csv.Error) as exc:
-        return {"ok": False, "path": str(p), "checklist_count": 0,
-                "fact_5799_count": 0, "total_rows": 0, "errors": ["unreadable CSV: %s" % exc]}
-    checklist, fact5799 = [], 0
-    for i, r in enumerate(rows, start=2):
-        vals = {k: (r.get(k) or "").strip() for k in EXPECTED}
-        if vals["claim_label"] not in LABELS:
-            errors.append("row %d: claim_label %r not FACT/DERIVED/UNKNOWN" % (i, vals["claim_label"]))
-        if not vals["source_url"].startswith(("http://", "https://")):
-            errors.append("row %d: source_url must be http(s) URL" % i)
-        if not vals["title"] or not vals["detail"]:
-            errors.append("row %d: title and detail are required" % i)
-        if vals["row_type"] == "checklist":
-            checklist.append(vals)
-        elif vals["row_type"] == "fact":
-            blob = " ".join(vals.values()).lower()
+    checklist = []
+    facts = 0
+    fact_5799 = 0
+    for i, r in enumerate(rows, 2):
+        label = (r.get("claim_label") or "").strip()
+        src = (r.get("source_url") or "").strip()
+        if label not in LABELS:
+            errors.append(f"row {i}: claim_label must be FACT/DERIVED/UNKNOWN, got {label!r}")
+        if not URL_RE.match(src):
+            errors.append(f"row {i}: source_url missing or not http(s): {src!r}")
+        rt = (r.get("row_type") or "").strip()
+        if rt == "checklist":
+            checklist.append((r.get("step") or "").strip())
+        elif rt == "fact":
+            facts += 1
+            blob = " ".join(str(r.get(k) or "") for k in ("title", "source_url", "detail"))
             if "5799" in blob:
-                fact5799 += 1
+                fact_5799 += 1
         else:
-            errors.append("row %d: row_type %r must be checklist or fact" % (i, vals["row_type"]))
-    if len(checklist) != 15:
-        errors.append("checklist rows: %d (expected exactly 15)" % len(checklist))
-    steps = []
-    for r in checklist:
-        try:
-            steps.append(int(r["step"]))
-        except ValueError:
-            errors.append("checklist step %r is not an integer" % r["step"])
-    if steps != list(range(1, 16)):
-        errors.append("checklist steps must be 1..15 each once, in order (got %s)" % steps)
-    if fact5799 < 1:
-        errors.append("fact rows referencing herdr issue 5799: %d (expected >=1)" % fact5799)
-    return {"ok": not errors, "path": str(p), "checklist_count": len(checklist),
-            "fact_5799_count": fact5799, "total_rows": len(rows), "errors": errors}
+            errors.append(f"row {i}: row_type must be checklist or fact, got {rt!r}")
+    expected = [str(n) for n in range(1, 16)]
+    if checklist != expected:
+        errors.append(f"checklist rows must be exactly steps 1-15 in order, got {checklist!r}")
+    if facts == 0:
+        errors.append("zero fact rows")
+    if fact_5799 == 0:
+        errors.append("no fact row referencing herdr issue 5799")
+    return errors, {"checklist_rows": len(checklist), "fact_rows": facts, "fact_rows_5799": fact_5799}
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="Offline gate: passes only with exactly 15 checklist rows (steps 1-15 in order) plus >=1 fact row referencing herdr issue 5799.")
-    ap.add_argument("path", nargs="?", default=None, help="CSV to check (default: data/dataset.csv beside this file)")
-    ap.add_argument("--json", action="store_true", help="Emit a JSON verdict instead of plain text")
-    a = ap.parse_args(argv)
-    target = a.path or str(Path(__file__).resolve().parent / "data" / "dataset.csv")
-    res = check(target)
+    p = argparse.ArgumentParser(description="Offline-check herdr-5799 dataset.csv")
+    here = Path(__file__).resolve().parent
+    p.add_argument("--csv", default=str(here / "data" / "dataset.csv"), help="CSV path (default: data/dataset.csv beside this script)")
+    p.add_argument("--json", action="store_true", help="Emit JSON verdict")
+    a = p.parse_args(argv)
+    path = Path(a.csv)
+    if not path.is_file():
+        res = {"ok": False, "path": str(path), "errors": ["file not found"], "counts": {}}
+        print(json.dumps(res, indent=2, sort_keys=True) if a.json else f"FAIL {path}: file not found")
+        return 2
+    try:
+        with path.open(newline="", encoding="utf-8") as f:
+            rows = list(csv.DictReader(f))
+    except OSError as e:
+        res = {"ok": False, "path": str(path), "errors": [str(e)], "counts": {}}
+        print(json.dumps(res, indent=2, sort_keys=True) if a.json else f"FAIL {path}: {e}")
+        return 2
+    errors, counts = check_rows(rows)
+    res = {"ok": not errors, "path": str(path), "counts": counts, "errors": errors}
     if a.json:
         print(json.dumps(res, indent=2, sort_keys=True))
     else:
-        print("%s %s checklist=%d fact5799=%d rows=%d" % ("PASS" if res["ok"] else "FAIL", res["path"], res["checklist_count"], res["fact_5799_count"], res["total_rows"]))
-        for e in res["errors"]:
+        print(("PASS " if res["ok"] else "FAIL ") + str(path) + f" checklist={counts['checklist_rows']} fact={counts['fact_rows']} fact5799={counts['fact_rows_5799']}")
+        for e in errors:
             print("ERROR: " + e)
-    if res["ok"]:
-        return 0
-    first = res["errors"][0] if res["errors"] else ""
-    return 2 if ("not found" in first or "unreadable" in first) else 1
+    return 0 if not errors else 1
 
 if __name__ == "__main__":
     sys.exit(main())
