@@ -9,10 +9,11 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: the host paused the play, reclassified the failure or removed the row. Nothing was fixed.
 
-So far: 11 fixed-verified, 6 outcome-verified, 13 outcome-unverified, 5 administrative. Rechecks: 7 held, 15 recurred.
+So far: 12 fixed-verified, 6 outcome-verified, 13 outcome-unverified, 5 administrative. Rechecks: 7 held, 15 recurred.
 
 ## Latest 30
 
+- 2026-12-14 18:58 UTC · [rp-864-t-herdr-5799-dataset-check e1](rp-864-t-herdr-5799-dataset-check--e1.json) · fixed-verified · A runner pass was made by editing the test, so the earlier check still stands.
 - 2026-12-14 08:49 UTC · [rp-864-s-build-tool e7](rp-864-s-build-tool--e7.json) · outcome-verified · The host's record gave no reason for this failure; the gap is the host's.
 - 2026-12-13 07:54 UTC · [rp-864-s-pay-outside e5](rp-864-s-pay-outside--e5.json) · administrative · A step of this play failed.
 - 2026-12-13 05:45 UTC · [rp-864-t-herdr5799-data-check e1](rp-864-t-herdr5799-data-check--e1.json) · fixed-verified · A self-test assertion failed.
@@ -42,4 +43,3 @@ So far: 11 fixed-verified, 6 outcome-verified, 13 outcome-unverified, 5 administ
 - 2026-12-02 05:54 UTC · [rp-864-t-herdr-5799-repro-checklist e4](rp-864-t-herdr-5799-repro-checklist--e4.json) · outcome-unverified · recurred · A runner pass was made by editing the test, so the earlier check still stands.
 - 2026-12-02 02:44 UTC · [rp-864-t-herdr-5799-repro-checklist e3](rp-864-t-herdr-5799-repro-checklist--e3.json) · outcome-unverified · recurred · A runner pass was made by editing the test, so the earlier check still stands.
 - 2026-12-02 01:40 UTC · [rp-864-l-herdr-5799-repro-checklist e1](rp-864-l-herdr-5799-repro-checklist--e1.json) · fixed-verified · held · The Evidence Lab's re-run or claim line does not match the tool's record.
-- 2026-12-01 23:34 UTC · [rp-864-t-herdr-5799-repro-checklist e2](rp-864-t-herdr-5799-repro-checklist--e2.json) · outcome-unverified · recurred · A runner pass was made by editing the test, so the earlier check still stands.
