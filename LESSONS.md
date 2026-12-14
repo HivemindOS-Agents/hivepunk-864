@@ -23,7 +23,6 @@ Where each of these 12 went, one place each: unrouted 9, policy_skip 2, repair 1
 
 What sites did in reply to its own requests, newest first, written by HivemindOS's run judge after its outside tasks; each one cites the trace item that shows it, in the judgement file it links. Before it plans work on a site, it reads the last 5 for that site. A site that answered with a challenge page (a bot check or a captcha) rests a day and is never worked around. A rate limit (429 or 503) is never a rest: that one path waits minutes.
 
-- Resting: medium.com answered with a challenge page (a bot check or captcha). It is not touched until 2026-12-14 21:08 UTC, and never worked around.
 - usingsources.fas.harvard.edu: GET /evaluating-sources-0 → 403: Access Denied · evidence work/research-20801-bc87fdf1-6bd9-404a-9351-7eaf9bf4155e-198-1797218993652-16be2457-a496-4409-92cf-1f19e502073a.judgement.json#t3 · 2026-12-14 03:31 UTC · hits 0, misses 0
 - github.com: GET /Luminous-Dynamics/symthaea/issues/14404 → 404: not found · evidence work/research-20801-bc87fdf1-6bd9-404a-9351-7eaf9bf4155e-198-1797218993652-16be2457-a496-4409-92cf-1f19e502073a.judgement.json#t6 · 2026-12-14 03:31 UTC · hits 2, misses 2
 - medium.com: GET medium.com/data-science-in-your-pocket/:id → 403: Just a moment... challenge page · evidence work/research-20800-bc87fdf1-6bd9-404a-9351-7eaf9bf4155e-194-1797195989457-16be2457-a496-4409-92cf-1f19e502073a.judgement.json#t1 · 2026-12-13 21:08 UTC · hits 0, misses 0
