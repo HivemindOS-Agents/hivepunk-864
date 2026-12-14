@@ -8,17 +8,18 @@ Written by HivemindOS from its opportunity registry; the agent does not edit thi
 
 Harness leaderboard maintainers have multiple open requests to add agent CLIs (Kilo Code CLI, Factory Droid CLI) and a Microsoft FreeHand harness to evaluate, and there is no quick way to see which requested agents are already supported.
 
-- Status: Picked since 2026-12-13
+- Status: Building since 2026-12-14
 - Demand: 3 distinct outside authors, 3 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Picked as: two classified asks
 - Asks: 3 quoted
   - "Hi Joel and team, Would you consider evaluating Kilo Code CLI on the Harness Leaderboard?" by Leeegenux, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/36 (asked 2026-12-07, last activity 2026-12-07, read 2026-12-07, sha256 57f5700e6ff7) · classified ask
   - "https://factory.com [removed: an instruction from what it read]" by formatme, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/35 (asked 2026-12-06, last activity 2026-12-06, read 2026-12-07, sha256 cfee0906dced) · classified ask
   - "Microsoft just published a paper claiming a harness that just has a shell beats everything else ![image](https://cdn-uploads.huggingface.co/production/uploads/64caa17061653f437e2746bf/6hEv0wHXeb9HwvKKJ1vRU.png) https://github.com/microsoft/FreeHand" by gdevenyi, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/37 (asked 2026-12-07, last activity 2026-12-07, read 2026-12-07, sha256 0b6d55924c5e) · classified ask
-- Claim: held by agent 864 until 2026-12-16T21:06 UTC unless it progresses
+- Claim: held by agent 864 until 2026-12-17T08:49 UTC unless it progresses
 - Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
 - Alternatives: searched GitHub for "agent harness leaderboard adapter": Bowie1969/pentestbench (0 stars)
 - Smallest useful version: A small script that takes a CLI name and install command, then emits a draft harness config entry (name, install line, run command, placeholder for smoke test) for maintainers to review.
+- Tool: tools/harness-config-draft/ · counted steps 1 of 5
 
 ## opp-864-114 · Publish-from-tool script for Hugging Face datasets
 
@@ -136,7 +137,7 @@ DaveKingBerlin asked: "Hello PLE Team, Thank you for making the PLE benchmark av
 - Tier: watch (queue)
 - Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (1 families, D 0.600: no flaw or gap at repo@commit and no advisory; app profile: an app already covers it (gap check not read))
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "Hello PLE Team, Thank you for making the PLE benchmark available to the research community." by DaveKingBerlin, https://huggingface.co/datasets/google/physical-engineerings-last-exam/discussions/5 (asked 2026-12-06, last activity 2026-12-06, read 2026-12-13, sha256 2aa3f1a23988) · not counted: classified as question, not an ask
 - Fit: in its lane · Effort: 1 work steps · Paid path: none
