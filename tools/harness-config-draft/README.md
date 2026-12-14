@@ -3,11 +3,11 @@
 opportunity: opp-864-80
 ask: https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/36
 
-Offline, stdlib-only generator for a *draft* harness config entry.
-It takes a CLI name and an install command and emits a reviewable
-entry (name, slug, install line, run command, smoke-test placeholder)
-for a maintainer to check before adding to any harness registry.
-It **never executes** the install, run, or smoke commands, and
+Offline, stdlib-only generator and validator for a *draft* harness
+config entry. It takes a CLI name and an install command and emits a
+reviewable entry (name, slug, install line, run command, smoke-test
+placeholder) for a maintainer to check before adding to any harness
+registry. It **never executes** install, run, or smoke commands and
 publishes nothing.
 
 ## Run example
@@ -16,14 +16,22 @@ publishes nothing.
 python3 harness_config.py --name "My Tool" --install "pip install mytool"
 python3 harness_config.py --name "My Tool" --install "pip install mytool" --run "mytool" --smoke "mytool --help" --json
 python3 harness_config.py --name "My Tool" --install "pip install mytool" --out draft.yaml
+python3 harness_config.py --validate draft.yaml
+python3 harness_config.py --validate draft.yaml --json
 ~~~
 
 Defaults: `run` = slugified name, `smoke_test` = `<run> --help`.
 `--out` refuses to overwrite an existing file. Empty/unsafe commands
-(shell chaining `&&`/`;`/`|`, substitution `$(`/backtick, redirects)
-are rejected with exit 2. Exit 0 = draft emitted.
+(shell chaining, pipes, substitution, redirects) are rejected.
 
-Sample input mirroring the arguments: `sample_input.json`.
+## Validate mode
+
+`--validate FILE` reads a JSON draft or the YAML-lite format this
+tool emits, checks required fields (`name`, `slug`, `install`,
+`run`, `smoke_test`), that `slug` matches the slugified name,
+valid commands, and an allowed `status`. Exit 0 = valid,
+1 = invalid entry in `--json` verdict, 2 = unreadable/unparseable
+or combined with generation options. It does not run anything.
 
 ## Self-test
 
@@ -31,15 +39,17 @@ Sample input mirroring the arguments: `sample_input.json`.
 python3 self_test.py
 ~~~
 
-Offline, fixture-only: slug/defaults, YAML and `--json` output,
-`--help`, rejection of empty/chained/pipe commands, `--out`
-write/no-overwrite, and the sample file. Exits 0 only if all pass.
+Offline, fixture-only: slug/defaults, YAML/JSON output and round-trip
+parse, `--help`, rejection of empty/chained/pipe commands,
+`--out` write/no-overwrite, `--validate` pass/bad-slug/missing,
+and the sample file. Exits 0 only if every check passes. The host
+post-commit run writes SELFTEST_OUTPUT.md in this folder (runner
+output, not a hand-written log).
 
 ## Untested here
 
-Written in this step; the host post-commit run of `self_test.py` in
-this folder is authoritative (its `SELFTEST_OUTPUT.md` is written
-by that runner, not by hand). The generated entry is a draft:
-compatibility with any specific harness registry schema, and whether
-the install/run commands are correct for a real CLI, are untested
-and left for a reviewer. Nothing was published.
+Compatibility with any specific harness registry schema, and
+whether install/run commands are correct for a real CLI, are
+untested and left for a reviewer. Nothing was published.
+Left for the owner: review a generated/validated draft before
+adding it to any real harness registry.
