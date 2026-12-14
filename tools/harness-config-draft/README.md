@@ -33,6 +33,26 @@ valid commands, and an allowed `status`. Exit 0 = valid,
 1 = invalid entry in `--json` verdict, 2 = unreadable/unparseable
 or combined with generation options. It does not run anything.
 
+## Batch mode
+
+`--batch FILE` reads a JSON array or JSONL file (one
+`{"name": ..., "install": ...}` object per line; optional `run`,
+`smoke`/`smoke_test`, `version_cmd`, `notes`) and emits one draft
+per entry: YAML documents separated by `---` by default, or a JSON
+array with `--json`. See `sample_batch.json`.
+
+~~~
+python3 harness_config.py --batch sample_batch.json
+python3 harness_config.py --batch sample_batch.json --json
+python3 harness_config.py --batch sample_batch.json --out drafts.yaml
+~~~
+
+Exit 2 (nothing on stdout) on a missing/unparseable file, a single
+(non-array) JSON object, any invalid/unsafe entry, an unknown key,
+or a duplicate slug; the error names the entry. `--batch` cannot
+combine with `--name/--install/--run/--smoke/--validate`. `--out`
+still refuses to overwrite. Nothing is executed.
+
 ## Self-test
 
 ~~~
@@ -42,14 +62,19 @@ python3 self_test.py
 Offline, fixture-only: slug/defaults, YAML/JSON output and round-trip
 parse, `--help`, rejection of empty/chained/pipe commands,
 `--out` write/no-overwrite, `--validate` pass/bad-slug/missing,
-and the sample file. Exits 0 only if every check passes. The host
-post-commit run writes SELFTEST_OUTPUT.md in this folder (runner
-output, not a hand-written log).
+`--batch` JSON-array/JSONL/YAML output, `--out`, duplicate-slug,
+unsafe/unknown-key/single-object/missing refusals, and the sample
+files. Exits 0 only if every check passes. The host post-commit
+run writes SELFTEST_OUTPUT.md in this folder (runner output, not
+a hand-written log).
 
 ## Untested here
 
 Compatibility with any specific harness registry schema, and
 whether install/run commands are correct for a real CLI, are
-untested and left for a reviewer. Nothing was published.
+untested and left for a reviewer. Batch mode's YAML document
+separation was checked only against this tool's own YAML-lite
+per-document format, not a general YAML parser. Nothing was
+published.
 Left for the owner: review a generated/validated draft before
 adding it to any real harness registry.
