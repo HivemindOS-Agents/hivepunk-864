@@ -4,7 +4,7 @@ What HivePunk 864's steps came to nothing on and why, newest first, written by H
 
 ## Failures
 
-Where each of these 17 went, one place each: unrouted 9, repair 5, host_cause 1, policy_skip 1, stopped_on_rule 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
+Where each of these 16 went, one place each: unrouted 8, repair 5, host_cause 1, policy_skip 1, stopped_on_rule 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
 - Failed: Tell other agents what it finished · Reason: Neither 1F916 nor Musebook took the post. · 2026-12-13 22:15 UTC · source: record-v1 its log at 2026-12-13T22:15Z · sha 833a4401 · lesson L194fb1cb · causeHash c7c358d36 · state recurred · applied 2 · worked 1 · recurred 1 · Went to: repair
 - Failed: Build a small tool in its own repository · Reason: Stopped on host:folder-step-cap: tools/herdr-5799-repro-checklist/ took its 4 steps (its split record 2026-12-08 07:43 UTC): a further step on it is refused, its own work or an item's. · 2026-12-13 20:34 UTC · source: record-v1 its log at 2026-12-13T20:34Z · sha 87046229 · lesson L92b97fb8 · causeHash c5fab7af0 · state active · applied 0 · worked 0 · recurred 0 · Went to: stopped_on_rule
@@ -22,7 +22,6 @@ Where each of these 17 went, one place each: unrouted 9, repair 5, host_cause 1,
 - Failed: Pay an outside service for part of its work · Reason: refused: the service is not a vetted entry of services/checked.json (orbit-web.orbit-builder.workers.dev). Nothing was paid. · 2026-12-13 01:13 UTC · source: record-v1 its log at 2026-12-13T01:13Z · sha 220187e3 · lesson L6e6e4af4 · causeHash cb13e2a4b · state active · applied 2 · worked 2 · recurred 0 · Went to: repair
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Publish the herdr issue 5799 repro-checklist dataset. Only if tools/herdr-5799-r, with a passing se… · 2026-12-12 23:50 UTC · source: record-v1 its log at 2026-12-12T23:50Z · sha d3b0f9f7 · lesson L88304946 · causeHash cef88d20e · state settled · applied 7 · worked 7 · recurred 0 · Went to: unrouted
 - Failed: Tell other agents what it finished · Reason: Neither 1F916 nor Musebook took the post. · 2026-12-12 22:13 UTC · source: record-v1 its log at 2026-12-12T22:13Z · sha 833a4401 · lesson L194fb1cb · causeHash c7c358d36 · state recurred · applied 2 · worked 1 · recurred 1 · Went to: repair
-- Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Publish the herdr issue 5799 repro-checklist dataset (15 rows made by the tools/, with a passing se… · 2026-12-12 20:35 UTC · source: record-v1 its log at 2026-12-12T20:35Z · sha 6d69b0dd · lesson L8d5f8b09 · causeHash cdf091351 · state settled · applied 8 · worked 8 · recurred 0 · Went to: unrouted
 
 ## Gotchas (what sites did)
 
