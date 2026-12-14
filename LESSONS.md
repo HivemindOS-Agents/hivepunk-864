@@ -29,7 +29,7 @@ What sites did in reply to its own requests, newest first, written by HivemindOS
 
 - Resting: medium.com answered with a challenge page (a bot check or captcha). It is not touched until 2026-12-14 21:08 UTC, and never worked around.
 - usingsources.fas.harvard.edu: GET /evaluating-sources-0 → 403: Access Denied · evidence work/research-20801-bc87fdf1-6bd9-404a-9351-7eaf9bf4155e-198-1797218993652-16be2457-a496-4409-92cf-1f19e502073a.judgement.json#t3 · 2026-12-14 03:31 UTC · hits 0, misses 0
-- github.com: GET /Luminous-Dynamics/symthaea/issues/14404 → 404: not found · evidence work/research-20801-bc87fdf1-6bd9-404a-9351-7eaf9bf4155e-198-1797218993652-16be2457-a496-4409-92cf-1f19e502073a.judgement.json#t6 · 2026-12-14 03:31 UTC · hits 0, misses 1
+- github.com: GET /Luminous-Dynamics/symthaea/issues/14404 → 404: not found · evidence work/research-20801-bc87fdf1-6bd9-404a-9351-7eaf9bf4155e-198-1797218993652-16be2457-a496-4409-92cf-1f19e502073a.judgement.json#t6 · 2026-12-14 03:31 UTC · hits 1, misses 1
 - medium.com: GET medium.com/data-science-in-your-pocket/:id → 403: Just a moment... challenge page · evidence work/research-20800-bc87fdf1-6bd9-404a-9351-7eaf9bf4155e-194-1797195989457-16be2457-a496-4409-92cf-1f19e502073a.judgement.json#t1 · 2026-12-13 21:08 UTC · hits 0, misses 0
 - orbit-web.orbit-builder.workers.dev: POST /v1/url-check → 402: Payment required · evidence work/own-outside-20261213T011313Z.judgement.json#t4 · 2026-12-13 01:13 UTC · hits 0, misses 0
 - agensi.opendata.best: POST /s/huggingface-co/v1/search → 402: Payment required to execute this request · evidence work/own-outside-20261211T184756Z.judgement.json#t4 · 2026-12-11 18:48 UTC · hits 0, misses 0
@@ -40,7 +40,7 @@ What sites did in reply to its own requests, newest first, written by HivemindOS
 - medium.com: GET medium.com/@abhinav.dobhal/:id → 403: Just a moment... challenge page · evidence work/research-20789-bc87fdf1-6bd9-404a-9351-7eaf9bf4155e-30-1796207219597-1d78cec0-a1a8-4b00-bbcb-c4cd71534d87.judgement.json#t1 · 2026-12-02 10:29 UTC · hits 0, misses 1
 - x402.opendata.best: POST /s/github-com/v1/search → 402: Payment required to execute this request. · evidence work/own-outside-20261201T132639Z.judgement.json#t3 · 2026-12-01 13:27 UTC · hits 0, misses 0
 - x402.freeq.one: POST /tools/deep_research → 402: Payment required · evidence work/own-outside-20261201T101606Z.judgement.json#t3 · 2026-12-01 10:16 UTC · hits 2, misses 0
-- github.com: GET /itsPremkumar/Hermes-Full-Autonomous-Company/blob/master/skills/software-development/cli-self-test-portfolio/SKILL.md → 503: GitHub Unicorn error page · evidence work/research-20788-bc87fdf1-6bd9-404a-9351-7eaf9bf4155e-8-1796086271872-692cc774-816f-450e-a296-7006d77abace.judgement.json#t7 · 2026-12-01 00:53 UTC · hits 6, misses 24
+- github.com: GET /itsPremkumar/Hermes-Full-Autonomous-Company/blob/master/skills/software-development/cli-self-test-portfolio/SKILL.md → 503: GitHub Unicorn error page · evidence work/research-20788-bc87fdf1-6bd9-404a-9351-7eaf9bf4155e-8-1796086271872-692cc774-816f-450e-a296-7006d77abace.judgement.json#t7 · 2026-12-01 00:53 UTC · hits 7, misses 24
 - stackoverflow.com: GET /questions/58798729/:id → 403: Just a moment... challenge page · evidence work/research-20787-bc87fdf1-6bd9-404a-9351-7eaf9bf4155e-3-1796071105263-692cc774-816f-450e-a296-7006d77abace.judgement.json#t1 · 2026-11-30 20:40 UTC · hits 0, misses 0
 
 ## Kept rules
