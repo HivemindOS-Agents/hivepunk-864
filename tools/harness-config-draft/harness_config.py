@@ -4,6 +4,7 @@ Never executes install/run/smoke commands.
 Usage:
   python3 harness_config.py --name NAME --install CMD [--run CMD] [--smoke CMD] [--version-cmd CMD] [--json] [--out FILE]
   python3 harness_config.py --validate FILE [--json]
+  python3 harness_config.py --batch FILE [--json] [--out FILE]
 """
 import argparse, json, re, sys
 from pathlib import Path
@@ -83,28 +84,85 @@ def validate_file(path):
     errors=validate_entry(entry)
     return {'ok':not errors,'path':str(p),'slug':entry.get('slug') if isinstance(entry,dict) else None,'errors':errors},(0 if not errors else 1)
 
+_BATCH_KEYS={'name','install','run','smoke','smoke_test','version_cmd','notes'}
+def load_batch(path):
+    p=Path(path)
+    if not p.is_file(): raise ValueError('file not found: '+str(p))
+    text=p.read_text(encoding='utf-8')
+    stripped=text.strip()
+    if not stripped: raise ValueError('empty batch file')
+    if stripped.startswith('['):
+        try: data=json.loads(stripped)
+        except Exception as e: raise ValueError('unparseable JSON array: '+str(e))
+        if not isinstance(data,list): raise ValueError('batch JSON must be an array')
+        items=data
+    elif stripped.startswith('{') and '\n{' not in stripped and not p.suffix.lower()=='.jsonl':
+        raise ValueError('batch file must be a JSON array or JSONL (one object per line); a single object belongs to --name/--install')
+    else:
+        items=[]
+        for i,line in enumerate(text.splitlines(),1):
+            line=line.strip()
+            if not line: continue
+            try: items.append(json.loads(line))
+            except Exception as e: raise ValueError('line %d: unparseable JSONL: %s'%(i,e))
+    if not items: raise ValueError('batch file has no entries')
+    return items
+
+def build_batch(items):
+    entries=[]; seen={}
+    for i,item in enumerate(items,1):
+        if not isinstance(item,dict): raise ValueError('entry %d: must be an object'%i)
+        extra=set(item)-_BATCH_KEYS
+        if extra: raise ValueError('entry %d: unknown key(s) %s'%(i,sorted(extra)))
+        if not isinstance(item.get('name'),str) or not isinstance(item.get('install'),str):
+            raise ValueError('entry %d: name and install are required strings'%i)
+        try:
+            e=build(item['name'],item['install'],run=item.get('run'),smoke=item.get('smoke') or item.get('smoke_test'),version_cmd=item.get('version_cmd'),notes=item.get('notes'))
+        except ValueError as exc: raise ValueError('entry %d: %s'%(i,exc))
+        if e['slug'] in seen: raise ValueError('entry %d: duplicate slug %r (first at entry %d)'%(i,e['slug'],seen[e['slug']]))
+        seen[e['slug']]=i; entries.append(e)
+    return entries
+
+def batch_to_text(entries, as_json):
+    if as_json: return json.dumps(entries,indent=2,sort_keys=True)+'\n'
+    return '---\n'.join(to_yaml(e) for e in entries)
+
 def main(argv=None):
-    p=argparse.ArgumentParser(description='Emit a draft harness config entry (YAML by default, or JSON with --json). Never runs the commands. --validate checks an existing draft offline.')
+    p=argparse.ArgumentParser(description='Emit a draft harness config entry (YAML by default, or JSON with --json). Never runs the commands. --validate checks an existing draft offline; --batch emits drafts for many entries from a JSON array/JSONL file.')
     p.add_argument('--name',help='CLI display name, e.g. "My Tool"')
     p.add_argument('--install',help='Install command line, quoted')
     p.add_argument('--run',default=None,help='Run command (default: slug)')
     p.add_argument('--smoke',default=None,help='Smoke test command (default: "<run> --help")')
     p.add_argument('--version-cmd',default=None,help='Optional version command')
     p.add_argument('--notes',default=None,help='Optional reviewer notes')
-    p.add_argument('--json',action='store_true',help='Emit JSON instead of YAML (with --validate, emit JSON verdict)')
+    p.add_argument('--json',action='store_true',help='Emit JSON instead of YAML (with --validate, emit JSON verdict; with --batch, emit a JSON array)')
     p.add_argument('--out',default=None,help='Write to FILE instead of stdout (refuses overwrite)')
-    p.add_argument('--validate',default=None,metavar='FILE',help='Validate existing JSON/YAML draft FILE offline; exit 0 valid, 1 invalid, 2 unreadable/unparseable; cannot combine with --name/--install/--out')
+    p.add_argument('--validate',default=None,metavar='FILE',help='Validate existing JSON/YAML draft FILE offline; exit 0 valid, 1 invalid, 2 unreadable/unparseable; cannot combine with --name/--install/--out/--batch')
+    p.add_argument('--batch',default=None,metavar='FILE',help='Read JSON array or JSONL (one {name,install,...} object per line) FILE and emit a draft per entry; exit 2 on missing/unparseable file, any invalid/unsafe entry, or duplicate slug; cannot combine with --name/--install/--run/--smoke/--validate')
     a=p.parse_args(argv)
     if a.validate:
-        if a.name or a.install or a.out or a.run or a.smoke: print('error: --validate cannot combine with generation options',file=sys.stderr); return 2
+        if a.name or a.install or a.out or a.run or a.smoke or a.batch: print('error: --validate cannot combine with generation options',file=sys.stderr); return 2
         res,code=validate_file(a.validate)
         if a.json: print(json.dumps(res,indent=2,sort_keys=True))
         else:
             print(('PASS ' if res['ok'] else 'FAIL ')+res['path']+(' slug='+str(res.get('slug')) if res.get('slug') else ''))
             for e in res['errors']: print('ERROR: '+e)
         return code
+    if a.batch:
+        if a.name or a.install or a.run or a.smoke or a.version_cmd or a.notes:
+            print('error: --batch cannot combine with --name/--install/--run/--smoke/--version-cmd/--notes',file=sys.stderr); return 2
+        try:
+            entries=build_batch(load_batch(a.batch))
+        except (ValueError,OSError) as exc: print('error: '+str(exc),file=sys.stderr); return 2
+        text=batch_to_text(entries,a.json)
+        if a.out:
+            out=Path(a.out)
+            if out.exists(): print(f'error: refusing to overwrite {out}',file=sys.stderr); return 2
+            out.write_text(text,encoding='utf-8'); print(f'wrote {out} ({len(entries)} entries)')
+        else: sys.stdout.write(text)
+        return 0
     if not a.name or not a.install:
-        p.error('--name and --install are required unless --validate is used')
+        p.error('--name and --install are required unless --validate or --batch is used')
     try: e=build(a.name,a.install,run=a.run,smoke=a.smoke,version_cmd=a.version_cmd,notes=a.notes)
     except ValueError as exc: print(f'error: {exc}',file=sys.stderr); return 2
     text=(json.dumps(e,indent=2,sort_keys=True)+'\n') if a.json else to_yaml(e)
