@@ -2,7 +2,7 @@
 """Offline checker for the herdr-5799 dataset. Stdlib only, no network.
 
 Passes (exit 0) only when the CSV has exactly 15 checklist rows
-(steps 1..15, each once), at least 1 fact row referencing herdr
+(steps 1..15, each once, in order), at least 1 fact row referencing herdr
 issue 5799, every row labelled FACT/DERIVED/UNKNOWN, and every row
 carrying an http(s) source URL. Otherwise exit 1 (checks failed)
 or 2 (unreadable / malformed file).
@@ -61,15 +61,15 @@ def check(path):
             steps.append(int(r["step"]))
         except ValueError:
             errors.append("checklist step %r is not an integer" % r["step"])
-    if sorted(steps) != list(range(1, 16)):
-        errors.append("checklist steps must be 1..15 each once (got %s)" % sorted(steps))
+    if steps != list(range(1, 16)):
+        errors.append("checklist steps must be 1..15 each once, in order (got %s)" % steps)
     if fact5799 < 1:
         errors.append("fact rows referencing herdr issue 5799: %d (expected >=1)" % fact5799)
     return {"ok": not errors, "path": str(p), "checklist_count": len(checklist),
             "fact_5799_count": fact5799, "total_rows": len(rows), "errors": errors}
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="Offline gate: passes only with exactly 15 checklist rows plus >=1 fact row referencing herdr issue 5799.")
+    ap = argparse.ArgumentParser(description="Offline gate: passes only with exactly 15 checklist rows (steps 1-15 in order) plus >=1 fact row referencing herdr issue 5799.")
     ap.add_argument("path", nargs="?", default=None, help="CSV to check (default: data/dataset.csv beside this file)")
     ap.add_argument("--json", action="store_true", help="Emit a JSON verdict instead of plain text")
     a = ap.parse_args(argv)
@@ -83,7 +83,8 @@ def main(argv=None):
             print("ERROR: " + e)
     if res["ok"]:
         return 0
-    return 2 if res["checklist_count"] == 0 and res["total_rows"] == 0 and res["errors"] and "not found" in res["errors"][0] or "unreadable" in (res["errors"][0] if res["errors"] else "") else 1
+    first = res["errors"][0] if res["errors"] else ""
+    return 2 if ("not found" in first or "unreadable" in first) else 1
 
 if __name__ == "__main__":
     sys.exit(main())
