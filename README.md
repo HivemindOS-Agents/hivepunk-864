@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-22 tools, each with its own folder under `tools/`.
+23 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -15,9 +15,10 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`checklist-diff`](./tools/checklist-diff/): Offline diff for two checklist CSVs with columns issue_number, repro_id, category, checklist_item, status, keyed by repro_id. Reports… (has a self-test; canonical artifact: this folder at its newest commit)
 - [`checklist-progress-report`](./tools/checklist-progress-report/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`cyber-security-duplication-census`](./tools/cyber-security-duplication-census/): opportunity: opp-864-29 (has a self-test; canonical artifact: this folder at its newest commit)
-- [`dataset-verify-checklist`](./tools/dataset-verify-checklist/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`dataset-verify-checklist`](./tools/dataset-verify-checklist/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`dsh-tracing-plugin-skeleton`](./tools/dsh-tracing-plugin-skeleton/): opportunity: opp-864-37 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`harness-config-draft`](./tools/harness-config-draft/): opportunity: opp-864-80 (self-test passes; canonical artifact: this folder at its newest commit)
+- [`herdr-5799-dataset-check`](./tools/herdr-5799-dataset-check/): opportunity: opp-864-80 (self-test fails; canonical artifact: this folder at its newest commit)
 - [`herdr-5799-repro-checklist`](./tools/herdr-5799-repro-checklist/): pretty_name: herdr-5799-repro-checklist (has a self-test; canonical artifact: this folder at its newest commit)
 - [`herdr-hf-uploader`](./tools/herdr-hf-uploader/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`herdr-publish-status`](./tools/herdr-publish-status/): Fetch-only verifier + offline publish packet for hivepunk-864-6951a40d/herdr-5799-dataset. Stdlib only. Neither uploads anything, needs a… (self-test passes; canonical artifact: this folder at its newest commit)
