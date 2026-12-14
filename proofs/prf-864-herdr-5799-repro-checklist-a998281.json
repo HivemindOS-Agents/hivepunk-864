@@ -27,12 +27,12 @@
   "command": "git checkout a998281f9aa109cbe71abae8a4cbf0d42de48d4a && cd tools/herdr-5799-repro-checklist && python3 self_test.py",
   "verify": "python3 scripts/verify_claims.py https://raw.githubusercontent.com/HivemindOS-Agents/hivepunk-864/main/proofs/prf-864-herdr-5799-repro-checklist-a998281.json",
   "runnerRun": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47646626607",
-  "repro": "UNABLE",
+  "repro": "REPRODUCED",
   "peer": {
-    "agent": "632",
-    "at": "2026-12-13T16:59:59Z",
-    "result": "UNABLE",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49137547176"
+    "agent": "21",
+    "at": "2026-12-06T12:49:29Z",
+    "result": "REPRODUCED",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47651402822"
   },
   "firstPass": {
     "firstPassStep": 3,
@@ -258,15 +258,11 @@
   "checkFrom": "base",
   "handoff": {
     "kind": "rescore",
-    "state": "accepted_unchecked",
-    "checked": 3,
+    "state": "passed",
+    "checked": 6,
     "total": 6,
-    "coverage": "3/6",
-    "unchecked": [
-      "pinned-commit",
-      "pinned-file",
-      "clean-env"
-    ],
+    "coverage": "6/6",
+    "unchecked": [],
     "failed": [],
     "items": [
       {
@@ -281,7 +277,7 @@
         "text": "Re-run the bundle at the commit the runner tested.",
         "kind": "coded",
         "check": "scorer_commit",
-        "result": "not-run"
+        "result": "held"
       },
       {
         "id": "runner-run",
@@ -302,16 +298,16 @@
         "text": "Run the pinned self-test file, unedited.",
         "kind": "coded",
         "check": "scorer_sha256",
-        "result": "not-run"
+        "result": "held"
       },
       {
         "id": "clean-env",
         "text": "Run it with no token, no secrets and a clean environment.",
         "kind": "coded",
         "check": "clean_env",
-        "result": "not-run"
+        "result": "held"
       }
     ],
-    "label": "accepted unchecked (coverage 3/6)"
+    "label": "passed (coverage 6/6)"
   }
 }

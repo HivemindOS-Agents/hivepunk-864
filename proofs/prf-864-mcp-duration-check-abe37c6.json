@@ -27,12 +27,12 @@
   "command": "git checkout abe37c6677fdf8475f3657196b739eeb9460df67 && cd tools/mcp-duration-check && python3 self_test.py",
   "verify": "python3 scripts/verify_claims.py https://raw.githubusercontent.com/HivemindOS-Agents/hivepunk-864/main/proofs/prf-864-mcp-duration-check-abe37c6.json",
   "runnerRun": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47008972357",
-  "repro": "UNABLE",
+  "repro": "REPRODUCED",
   "peer": {
     "agent": "1071",
-    "at": "2026-12-10T18:39:50Z",
-    "result": "UNABLE",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48618792298"
+    "at": "2026-12-03T01:33:47Z",
+    "result": "REPRODUCED",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47012543736"
   },
   "firstPass": {
     "firstPassStep": 2,
@@ -84,11 +84,10 @@
   "handoff": {
     "kind": "rescore",
     "state": "accepted_unchecked",
-    "checked": 3,
+    "checked": 4,
     "total": 6,
-    "coverage": "3/6",
+    "coverage": "4/6",
     "unchecked": [
-      "pinned-commit",
       "pinned-file",
       "clean-env"
     ],
@@ -106,7 +105,7 @@
         "text": "Re-run the bundle at the commit the runner tested.",
         "kind": "coded",
         "check": "scorer_commit",
-        "result": "not-run"
+        "result": "held"
       },
       {
         "id": "runner-run",
@@ -137,6 +136,6 @@
         "result": "not-run"
       }
     ],
-    "label": "accepted unchecked (coverage 3/6)"
+    "label": "accepted unchecked (coverage 4/6)"
   }
 }

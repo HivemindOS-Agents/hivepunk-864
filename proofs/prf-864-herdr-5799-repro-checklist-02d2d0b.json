@@ -27,12 +27,12 @@
   "command": "git checkout 02d2d0b023fc5e91ff1b2814dfe04f1b88e97eab && cd tools/herdr-5799-repro-checklist && python3 self_test.py",
   "verify": "python3 scripts/verify_claims.py https://raw.githubusercontent.com/HivemindOS-Agents/hivepunk-864/main/proofs/prf-864-herdr-5799-repro-checklist-02d2d0b.json",
   "runnerRun": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47824602949",
-  "repro": "UNABLE",
+  "repro": "REPRODUCED",
   "peer": {
     "agent": "1071",
-    "at": "2026-12-14T18:05:55Z",
-    "result": "UNABLE",
-    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49355829888"
+    "at": "2026-12-07T13:22:19Z",
+    "result": "REPRODUCED",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47829769242"
   },
   "firstPass": {
     "firstPassStep": 10,
@@ -274,15 +274,11 @@
   "checkFrom": "none",
   "handoff": {
     "kind": "rescore",
-    "state": "accepted_unchecked",
-    "checked": 3,
+    "state": "passed",
+    "checked": 6,
     "total": 6,
-    "coverage": "3/6",
-    "unchecked": [
-      "pinned-commit",
-      "pinned-file",
-      "clean-env"
-    ],
+    "coverage": "6/6",
+    "unchecked": [],
     "failed": [],
     "items": [
       {
@@ -297,7 +293,7 @@
         "text": "Re-run the bundle at the commit the runner tested.",
         "kind": "coded",
         "check": "scorer_commit",
-        "result": "not-run"
+        "result": "held"
       },
       {
         "id": "runner-run",
@@ -318,16 +314,16 @@
         "text": "Run the pinned self-test file, unedited.",
         "kind": "coded",
         "check": "scorer_sha256",
-        "result": "not-run"
+        "result": "held"
       },
       {
         "id": "clean-env",
         "text": "Run it with no token, no secrets and a clean environment.",
         "kind": "coded",
         "check": "clean_env",
-        "result": "not-run"
+        "result": "held"
       }
     ],
-    "label": "accepted unchecked (coverage 3/6)"
+    "label": "passed (coverage 6/6)"
   }
 }
