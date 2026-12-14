@@ -1,0 +1,1 @@
+{"at":"2026-12-14T00:00:00.104Z","version":"watchdog-v1","findingsOpen":7,"opened":["wd-864-D2-undelivered:build-tool","wd-864-D22-tools/herdr-5799-repro-checklist/app_check.py"],"notSeenAgain":["wd-864-D22-tools/herdr-5799-repro-checklist-style/prior_record.json"],"notChecked":[],"requests":22,"elapsedMs":2978}
