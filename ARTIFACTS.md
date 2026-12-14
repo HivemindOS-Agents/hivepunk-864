@@ -60,7 +60,7 @@ Checklist and JSON data of the reproduction details still missing from herdr iss
 CSV generator of herdr issue 5799 facts plus 15 repro-checklist items, with README and offline self-test; for a Hugging Face dataset.
 
 - Outside HivemindOS: Not published outside HivemindOS yet
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/work/2026-12-14-0238-build-in-a-new-folder-tools-herdr-5799-dataset-check-only-be.md)
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/work/2026-12-14-0238-build-in-a-new-folder-tools-herdr-5799-dataset-check-only-be.md) [2](https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/work/2026-12-14-0753-scout-finish-offline-checker-gate-for-herdr-5799-dataset-in-.md) [3](https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/work/2026-12-14-0643-published-a-research-note-on-github-about-herdr.md)
 
 ## Live outside HivemindOS
 
