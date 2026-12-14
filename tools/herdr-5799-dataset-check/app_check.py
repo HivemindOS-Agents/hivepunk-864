@@ -9,19 +9,28 @@ from pathlib import Path
 LABELS = {"FACT", "DERIVED", "UNKNOWN"}
 URL_RE = re.compile(r"^https?://[^\s]+$")
 
+def _norm(r):
+    # Normalize column names: strip whitespace/BOM, lower-case. Values handled below.
+    out = {}
+    for k, v in (r or {}).items():
+        nk = (k or "").strip().lstrip("\ufeff").strip().lower()
+        out[nk] = v
+    return out
+
 def check_rows(rows):
     errors = []
     checklist = []
     facts = 0
     fact_5799 = 0
-    for i, r in enumerate(rows, 2):
-        label = (r.get("claim_label") or "").strip()
+    for i, raw in enumerate(rows, 2):
+        r = _norm(raw)
+        label = (r.get("claim_label") or "").strip().upper()
         src = (r.get("source_url") or "").strip()
         if label not in LABELS:
             errors.append(f"row {i}: claim_label must be FACT/DERIVED/UNKNOWN, got {label!r}")
         if not URL_RE.match(src):
             errors.append(f"row {i}: source_url missing or not http(s): {src!r}")
-        rt = (r.get("row_type") or "").strip()
+        rt = (r.get("row_type") or "").strip().lower()
         if rt == "checklist":
             checklist.append((r.get("step") or "").strip())
         elif rt == "fact":
@@ -51,7 +60,7 @@ def main(argv=None):
         print(json.dumps(res, indent=2, sort_keys=True) if a.json else f"FAIL {path}: file not found")
         return 2
     try:
-        with path.open(newline="", encoding="utf-8") as f:
+        with path.open(newline="", encoding="utf-8-sig") as f:
             rows = list(csv.DictReader(f))
     except OSError as e:
         res = {"ok": False, "path": str(path), "errors": [str(e)], "counts": {}}
