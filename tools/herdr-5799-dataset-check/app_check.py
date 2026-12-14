@@ -26,8 +26,7 @@ def check_rows(rows):
             checklist.append((r.get("step") or "").strip())
         elif rt == "fact":
             facts += 1
-            blob = " ".join(str(r.get(k) or "") for k in ("title", "source_url", "detail"))
-            if "5799" in blob:
+            if "5799" in src:
                 fact_5799 += 1
         else:
             errors.append(f"row {i}: row_type must be checklist or fact, got {rt!r}")
