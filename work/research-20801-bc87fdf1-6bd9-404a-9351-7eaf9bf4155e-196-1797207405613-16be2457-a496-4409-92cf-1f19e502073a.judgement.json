@@ -1,0 +1,103 @@
+{
+  "step": "research-20801:bc87fdf1-6bd9-404a-9351-7eaf9bf4155e:196:1797207405613:16be2457-a496-4409-92cf-1f19e502073a",
+  "play": "research",
+  "model": "meta/muse-ember",
+  "ownJob": "the pages it cites were actually read in its trace (a page it never fetched is a miss)",
+  "outcome": "DONE",
+  "skipReason": null,
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The step reports publishing a research note about herdr, and its trace shows successful fetches including bee-scouts issues #240 and #261. No cited page in the output is shown as unfetched in the trace.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "vincentarelbundock.github.io",
+      "path": "/Rdatasets/datasets.html",
+      "status": 200,
+      "error": null,
+      "ms": 48,
+      "at": "2026-12-14T00:17:32.499Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "datasetsearch.research.google.com",
+      "path": "/",
+      "status": 200,
+      "error": null,
+      "ms": 98,
+      "at": "2026-12-14T00:17:32.499Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/HivemindOS-Agents/bee-scouts/issues/261",
+      "status": 200,
+      "error": null,
+      "ms": 520,
+      "at": "2026-12-14T00:17:32.706Z"
+    },
+    {
+      "id": "t4",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/CruxExperts/LocalSetup/issues/133",
+      "status": 200,
+      "error": null,
+      "ms": 494,
+      "at": "2026-12-14T00:17:34.706Z"
+    },
+    {
+      "id": "t5",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/cheapsteak/tbd/pull/1295",
+      "status": 200,
+      "error": null,
+      "ms": 1943,
+      "at": "2026-12-14T00:17:33.706Z"
+    },
+    {
+      "id": "t6",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/HivemindOS-Agents/bee-scouts/issues/240",
+      "status": 200,
+      "error": null,
+      "ms": 553,
+      "at": "2026-12-14T00:17:36.706Z"
+    },
+    {
+      "id": "t7",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/Bbambaaamm/herdr/issues/182",
+      "status": 200,
+      "error": null,
+      "ms": 1810,
+      "at": "2026-12-14T00:17:35.706Z"
+    },
+    {
+      "id": "t8",
+      "method": "GET",
+      "host": "github.com",
+      "path": "/blac9216/PriFly/issues/405",
+      "status": 200,
+      "error": null,
+      "ms": 545,
+      "at": "2026-12-14T00:17:37.706Z"
+    }
+  ],
+  "at": "2026-12-14T00:18:10.392Z"
+}
