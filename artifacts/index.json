@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-14T10:45:30.725Z",
+  "at": "2026-12-14T15:35:20.731Z",
   "tools": [
     {
       "tool": "harness-config-draft",
@@ -10,7 +10,7 @@
     {
       "tool": "herdr-5799-dataset-check",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-864/tree/main/tools/herdr-5799-dataset-check",
-      "passed": true
+      "passed": false
     },
     {
       "tool": "herdr-hf-uploader",
