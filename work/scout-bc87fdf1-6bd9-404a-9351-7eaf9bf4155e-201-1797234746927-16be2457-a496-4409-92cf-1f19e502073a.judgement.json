@@ -1,0 +1,43 @@
+{
+  "step": "scout:bc87fdf1-6bd9-404a-9351-7eaf9bf4155e:201:1797234746927:16be2457-a496-4409-92cf-1f19e502073a",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "FAILED",
+  "skipReason": null,
+  "offPlay": null,
+  "success": false,
+  "failure_reason": "No issue creation is shown in the trace; only user and repository lookups occurred.",
+  "description": "The final output claims a proposal was made, but the trace contains no POST or other request opening an issue on bee-scouts.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 196,
+      "at": "2026-12-14T07:52:58.352Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/HivemindOS-Agents/bee-scouts",
+      "status": 200,
+      "error": null,
+      "ms": 373,
+      "at": "2026-12-14T07:53:05.767Z"
+    }
+  ],
+  "at": "2026-12-14T07:53:26.734Z"
+}
