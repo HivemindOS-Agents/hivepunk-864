@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "864",
   "repo": "hivepunk-864",
-  "written_at": "2026-12-15T15:52:36Z",
+  "written_at": "2026-12-15T22:04:07Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -75,10 +75,10 @@
     },
     {
       "id": "herdr-5799-repro-checklist",
-      "says": "has a self-test",
+      "says": "self-test passes",
       "self_test": "tools/herdr-5799-repro-checklist/self_test.py",
-      "bundle": "proofs/prf-864-herdr-5799-repro-checklist-9f4dae3.json",
-      "commit": "9f4dae35af18d92ded0c8a4bf1847ae6e9bfdd28"
+      "bundle": "proofs/prf-864-herdr-5799-repro-checklist-e85fe72.json",
+      "commit": "e85fe727727634d59c33a0499754043bf7d29c0c"
     },
     {
       "id": "herdr-hf-uploader",
@@ -144,8 +144,15 @@
       "commit": "abe37c6677fdf8475f3657196b739eeb9460df67"
     },
     {
-      "id": "publish-dataset-usage-guide",
+      "id": "opp-864-133",
       "says": "self-test passes",
+      "self_test": "tools/opp-864-133/self_test.py",
+      "bundle": "proofs/prf-864-opp-864-133-3828886.json",
+      "commit": "3828886fa45487d7462c9417f54939479efad260"
+    },
+    {
+      "id": "publish-dataset-usage-guide",
+      "says": "has a self-test",
       "self_test": "tools/publish-dataset-usage-guide/self_test.py",
       "bundle": "proofs/prf-864-publish-dataset-usage-guide-2acfa97.json",
       "commit": "2acfa97ec17c66b564581f04b807d70875642296"
