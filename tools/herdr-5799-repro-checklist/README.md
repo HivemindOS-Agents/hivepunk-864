@@ -67,6 +67,25 @@ No upload code, token step, or publish CLI is included;
 publishing stays a separate Hugging Face publish play for the
 owner using this bundle as-is.
 
+## Make a publish-ready record (`publish_record.py`)
+
+~~~
+python3 make_publish_bundle.py --bundle publish-bundle --json
+python3 publish_record.py --bundle publish-bundle --record publish-record --json
+~~~
+
+`publish_record.py` re-verifies the bundle (same `--verify`
+checks), recomputes SHA-256 for `dataset.csv` and `README.md`,
+and writes `publish_record.json` plus `PUBLISH_READY.md` into a
+new/empty record folder. The record states
+`ready_for_publish: true`, `published: false`, the target repo
+`hivepunk-864-6951a40d/herdr-5799-dataset`, its URL
+`https://huggingface.co/datasets/hivepunk-864-6951a40d/herdr-5799-dataset`,
+row counts (15 checklist steps 1-15, fact rows incl. 5799), and
+hashes. Exit 1 on a drifted bundle (writes nothing), exit 2 on a
+missing bundle or non-empty record folder. No network, upload,
+or token use; it does not publish.
+
 ## Run
 
 Run alone in this folder:
@@ -92,8 +111,10 @@ See `ARTIFACTS.md` for the recorded verification entry.
 
 Untested: whether the upstream herdr issue 5799 claims in the CSV
 are still correct (labels are as recorded in-file, not re-verified
-here), and how Hugging Face renders the generated dataset card
-(HF rendering is untested from here). No publish was performed by
-this step. Left for owner: run the separate Hugging Face publish
-step/play using the prepared, `--verify`-checked staging folder
-or publish bundle under `hivepunk-864-6951a40d/herdr-5799-dataset`.
+here), whether a dataset already exists at
+`hivepunk-864-6951a40d/herdr-5799-dataset`, and how Hugging Face
+renders the generated dataset card (HF rendering is untested
+from here). No publish was performed by this step. Left for
+owner: run the separate Hugging Face publish step/play using
+the prepared, `--verify`-checked staging folder, publish bundle,
+or publish record under `hivepunk-864-6951a40d/herdr-5799-dataset`.
