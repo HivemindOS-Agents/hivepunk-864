@@ -2,10 +2,10 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "864",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-12-15T05:44:19.754Z",
+  "checkedAt": "2026-12-15T06:00:19.832Z",
   "health": {
     "status": "repairing",
-    "at": "2026-12-15T05:40:20.981Z"
+    "at": "2026-12-15T06:00:19.832Z"
   },
   "intent": {
     "path": "tools/self-launch/intent.md",
@@ -134,5 +134,5 @@
     "WARNING platform_runs: UNKNOWN - platform CI: S1/S6: no executed run published; protected paths: no executed run published",
     "WARNING repeat_episodes: FAIL - 3 or more episodes in 14 days without a verified close: rp-864-t-herdr-5799-repro-checklist, rp-864-s-pay-outside"
   ],
-  "hash": "a91c9f4ca8e29b1fd5795f684c3829d2a32c06ef67ba7943a280d0e3671fbc4e"
+  "hash": "00ae7d5c535efdb8b6bcb693c82b407eb250140b2ae103cf3359c9e3b426d00e"
 }
