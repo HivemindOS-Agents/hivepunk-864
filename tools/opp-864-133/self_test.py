@@ -79,6 +79,10 @@ def main():
         "testTransferOwnershipZeroReverts",
         "testBatchMatchesSingles",
         "testEmptyBatch",
+        "testIdentityRemovedIsDenied",
+        "testVerifiedToggledOffIsDenied",
+        "testDenylistIdempotentToggle",
+        "testBatchWithZeroDuplicatesAndDenylisted",
         "contract MockIdentityRegistry",
         "contract AttemptCaller",
         "contract AttemptDeployer",
@@ -95,6 +99,11 @@ def main():
     check("deploy helper wired in setUp", "deployer = new AttemptDeployer();" in test)
     check("no placeholder asserts remain", "placeholder" not in test and "|| true" not in test)
     check("zero transfer leaves owner unchanged", "owner unchanged after zero transfer attempt" in test)
+    check("identity removal keeps verified flag but denies", "setIdentity(ALICE, address(0))" in test and "identity removed must deny even if verified flag remains set" in test)
+    check("verified toggle-off denies", "setVerified(ALICE, false)" in test and "verified toggled off must deny even with identity bound" in test)
+    check("denylist idempotence asserted", "repeat denylist set must stay denied" in test and "repeat denylist clear must stay allowed" in test)
+    check("mixed batch zero/duplicate/denylist asserted", "mixed batch must match single checks for zero, duplicate and denylisted" in test and "duplicate accounts must give identical batch results" in test)
+    check("mixed batch uses zero and duplicate inputs", "accounts[0] = address(0);" in test and "accounts[1] = ALICE;" in test and "accounts[2] = ALICE;" in test and "accounts[3] = BOB;" in test)
     check("test braces balanced", balanced(test))
     check("test import path matches README layout", "IAllowlistCheckerIdentityRegistry.sol" in test)
 
@@ -113,7 +122,10 @@ def main():
     check("mirror exactly 1 of 16 allowed", allowed_count == 1)
     check("mirror: verified+identity allowed", decide("alice", False, "id", True) is True)
     check("mirror: denylist wins", decide("alice", True, "id", True) is False)
+    check("mirror: identity removed denied", decide("alice", False, "0x0", True) is False)
+    check("mirror: verified toggled off denied", decide("alice", False, "id", False) is False)
     check("mirror: empty batch length 0", len([]) == 0)
+    check("mirror: mixed batch pattern", [decide("0x0", False, "id", True), decide("alice", False, "id", True), decide("alice", False, "id", True), decide("bob", True, "id", True)] == [False, True, True, False])
 
     check("readme cites ask", "fabrknt/accredit/issues/1" in readme)
     check("readme marks untested", "Untested" in readme and "forge test" in readme)
@@ -122,6 +134,8 @@ def main():
     check("readme documents AttemptDeployer try/catch", "AttemptDeployer" in readme and "try/catch" in readme)
     check("readme no stale expectRevert caveat", "expectRevert" not in readme)
     check("readme lists new tests", "testEmptyBatch" not in readme and "empty batch" in readme and "deployer is initial owner" in readme)
+    check("readme lists identity-removal and mixed-batch tests", "identity removed denying" in readme and "mixed batch with" in readme and "duplicate allowed account" in readme)
+    check("readme documents immediate registry effect", "removing an identity" in readme and "toggling the verified flag off" in readme)
 
     print("NOTE fixtures only; no solc/forge run, no network call")
     print(f"--- {len(FAIL)} failure(s) ---")
