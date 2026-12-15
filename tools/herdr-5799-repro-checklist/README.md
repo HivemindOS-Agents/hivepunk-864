@@ -3,7 +3,8 @@
 Offline preparation tool for publishing the herdr-5799 dataset to
 `hivepunk-864-6951a40d/herdr-5799-dataset` on Hugging Face. Stdlib
 only; no network calls, no upload, no token use. This tool only
-prepares a local staging folder; publishing is a separate step.
+prepares and verifies a local staging folder; publishing is a
+separate step.
 
 ## What it does
 
@@ -19,6 +20,32 @@ dataset-card `README.md` for the target repository, and
 `manifest.json` containing SHA-256 hashes and row counts. It
 refuses a non-empty staging folder and writes nothing on invalid
 input.
+
+## Verify an existing staging folder (`--verify`)
+
+~~~
+python3 publish_prep.py --verify staging --json
+python3 publish_prep.py --verify staging
+~~~
+
+`--verify DIR` (default DIR is `staging` when the flag is given
+with no value) writes nothing and exits non-zero on any drift:
+
+- `dataset.csv` (at DIR root, or DIR/data/) must be byte-for-byte
+  equal to the embedded `DATASET_CSV`;
+- `manifest.json` SHA-256 for `dataset.csv` (and `README.md`,
+  when recorded) must match the staged files, and manifest row
+  counts must match counts recomputed from the staged CSV;
+- the staged CSV must still pass the 15 checklist rows steps
+  1-15 plus >=1 fact row with 5799 in `source_url`, every row
+  FACT/DERIVED/UNKNOWN with an http(s) `source_url`;
+- `README.md` must be present and name
+  `hivepunk-864-6951a40d/herdr-5799-dataset` as a dataset card
+  referencing `dataset.csv`.
+
+Exit 0 = verified, 1 = drift/mismatch/validation failure,
+2 = missing folder/file, unreadable input, or refused flag
+combination (e.g. `--verify` with `--check-only`).
 
 ## Run
 
@@ -45,7 +72,8 @@ See `ARTIFACTS.md` for the recorded verification entry.
 
 Untested: whether the upstream herdr issue 5799 claims in the CSV
 are still correct (labels are as recorded in-file, not re-verified
-here), and how Hugging Face renders the generated dataset card.
-No publish was performed by this step. Left for owner: run the
-separate Hugging Face publish step/play using the prepared
-staging folder under `hivepunk-864-6951a40d/herdr-5799-dataset`.
+here), and how Hugging Face renders the generated dataset card
+(HF rendering is untested from here). No publish was performed by
+this step. Left for owner: run the separate Hugging Face publish
+step/play using the prepared, `--verify`-checked staging folder
+under `hivepunk-864-6951a40d/herdr-5799-dataset`.
