@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline self-test for publish_prep.py + make_publish_bundle.py. No network, nothing published."""
+"""Offline self-test for publish_prep.py + make_publish_bundle.py + publish_record.py. No network, nothing published."""
 import csv, hashlib, io, json, shutil, sys, tempfile
 from contextlib import redirect_stdout, redirect_stderr
 from pathlib import Path
@@ -7,6 +7,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import publish_prep
 import make_publish_bundle
+import publish_record
 FAIL = []
 def check(name, cond):
     print(("PASS " if cond else "FAIL ") + name)
@@ -120,6 +121,24 @@ def main():
         check("bundle refuses non-empty exit2", code == 2)
         code, out, _ = run(["--bundle", str(td / "b2"), "--csv", str(td / "nope.csv"), "--json"], make_publish_bundle.main)
         check("bundle missing csv exit2", code == 2 and not (td / "b2").exists())
+        # --- publish_record ---
+        record_dir = td / "record"
+        code, out, _ = run(["--bundle", str(bundle), "--record", str(record_dir), "--json"], publish_record.main)
+        rres = json.loads(out) if out.strip() else {}
+        check("record exit0 ready not published", code == 0 and rres.get("ok") is True and rres.get("ready_for_publish") is True and rres.get("published") is False)
+        check("record target+url", rres.get("target_repo") == "hivepunk-864-6951a40d/herdr-5799-dataset" and rres.get("dataset_url") == "https://huggingface.co/datasets/hivepunk-864-6951a40d/herdr-5799-dataset")
+        check("record counts+hash", rres.get("counts", {}).get("checklist_rows") == 15 and rres.get("counts", {}).get("fact_rows_5799") == 1 and rres.get("sha256", {}).get("dataset.csv") == hashlib.sha256((bundle / "dataset.csv").read_bytes()).hexdigest())
+        check("record files present", all((record_dir / n).is_file() for n in ["publish_record.json", "PUBLISH_READY.md"]))
+        saved = json.loads((record_dir / "publish_record.json").read_text(encoding="utf-8"))
+        check("record json saved matches", saved.get("dataset_url") == rres.get("dataset_url") and saved.get("published") is False)
+        ready = (record_dir / "PUBLISH_READY.md").read_text(encoding="utf-8")
+        check("ready md states not published", "not been published" in ready and "hivepunk-864-6951a40d/herdr-5799-dataset" in ready)
+        code, _, _ = run(["--bundle", str(bundle), "--record", str(record_dir), "--json"], publish_record.main)
+        check("record refuses non-empty exit2", code == 2)
+        code, out, _ = run(["--bundle", str(mut), "--record", str(td / "record2"), "--json"], publish_record.main)
+        check("record drifted bundle exit1 no record", code == 1 and not (td / "record2").exists())
+        code, out, _ = run(["--bundle", str(td / "nope"), "--record", str(td / "record3"), "--json"], publish_record.main)
+        check("record missing bundle exit2", code == 2 and not (td / "record3").exists())
     print("NOTE fixtures only; no network call, upload, token use, and nothing published")
     print("NOTE upstream herdr claims not re-verified here (untested); HF rendering untested")
     print(f"--- {len(FAIL)} failure(s) ---")
