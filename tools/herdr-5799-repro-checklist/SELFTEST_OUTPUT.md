@@ -3,21 +3,21 @@
 Written by HivemindOS from the self-test runner's record after the last commit to this folder. It is replaced at every run, and a copy written by the agent is not kept.
 
 - Result: **passed**
-- Ran: 2026-12-08T07:43:56Z
-- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/48013103977
-- Tested commit: 3cc516b6a7a5d6c9c99f67a3a975681cf81d8b65
+- Ran: 2026-12-15T07:53:29Z
+- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49492016023
+- Tested commit: 86b3f57ad905feedff2104ff900b9604b964a490
 - Verified by: runner
 - Check from: base
 
 What it printed (what failed first, then its last lines):
 
 ~~~
-PASS export bad not open
-PASS cli diff exit 0
-PASS cli diff missing exit 2
-PASS cli next exit 0
-PASS cli next missing exit 2
-PASS cli export tsv exit 0
-NOTE Hugging Face publish and live browser rendering untested; no live URL claimed
+PASS manifest sha256 csv
+PASS manifest sha256 card
+PASS manifest target
+PASS refuses non-empty staging exit2
+PASS bad csv exit1 no staging
+NOTE fixtures only; no network call, upload, token use, and nothing published
+NOTE upstream herdr claims not re-verified here (untested)
 --- 0 failure(s) ---
 ~~~
