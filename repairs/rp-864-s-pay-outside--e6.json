@@ -1,0 +1,63 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "864",
+  "repair": "rp-864-s-pay-outside",
+  "episode": 6,
+  "repairKind": "step:pay-outside",
+  "artifact": "pay-outside",
+  "source": {
+    "type": "host-step",
+    "ref": "step:own-outside-20261202T130948Z",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/864.json"
+  },
+  "cause": {
+    "text": "No vetted service was used, and the output did not report that none fits while naming the services compared.",
+    "hash": "no vetted service was used, and the output did not report that none fits while naming the services compared.",
+    "laterCauses": [
+      "No vetted service under $1 was used, and the output did not report that none fits while naming the services compared; it only refused the unvetted agentsvc.io and paid nothing.",
+      "No vetted service was used, and the output did not report that none fits while naming the vetted services compared; it only refused an unvetted service and paid nothing.",
+      "It did not use a vetted service under the cap, nor report that none fits while naming the services it compared; it only stated the unvetted service was refused.",
+      "refused: the service is not a vetted entry of services/checked.json (search.cyberwarex.com)."
+    ],
+    "hashes": [
+      "no vetted service was used, and the output did not report that none fits while naming the services compared.",
+      "no vetted service under # was used, and the output did not report that none fits while naming the services compared; it only refused the unvetted agentsvc.io an",
+      "no vetted service was used, and the output did not report that none fits while naming the vetted services compared; it only refused an unvetted service and paid",
+      "it did not use a vetted service under the cap, nor report that none fits while naming the services it compared; it only stated the unvetted service was refused.",
+      "refused: the service is not a vetted entry of services/checked.json search.cyberwarex.com."
+    ]
+  },
+  "openedAt": "2026-12-02T13:10:08.120Z",
+  "states": [
+    "RECURRENCE_DETECTED",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 6,
+    "sameCause": 1,
+    "recurrences": 5
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [],
+    "by": "none"
+  },
+  "verification": {
+    "kind": "none",
+    "link": null
+  },
+  "close": {
+    "kind": "administrative",
+    "closedBy": "policy skip: No vetted outside service under $1 fits this step (capability: data; compared: agensi.opendata.best, x402.opendata.best, denk.halowerk.com).",
+    "at": "2026-12-15T09:41:27.631Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-12-22T09:41:27.631Z",
+  "cause_code": "step-failed",
+  "cause_class": "defect",
+  "cause_line": "A step of this play failed.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/864.json"
+}
