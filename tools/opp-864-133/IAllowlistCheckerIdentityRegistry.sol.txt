@@ -57,13 +57,14 @@ contract IdentityRegistryAllowlistChecker is IAllowlistChecker {
     /// a registry upgrade). Takes effect immediately for isAllowed.
     function setIdentityRegistry(address identityRegistry_) external onlyOwner {
         if (identityRegistry_ == address(0)) revert ZeroAddress();
-        identityRegistry = IIdentityRegistry(identityRegistry_);
         emit IdentityRegistrySet(identityRegistry_);
+        identityRegistry = IIdentityRegistry(identityRegistry_);
     }
 
     /// @notice Explicit override: a denylisted account is never allowed,
     /// even if the registry would verify it.
     function setDenylisted(address account, bool value) external onlyOwner {
+        if (account == address(0)) revert ZeroAddress();
         denylisted[account] = value;
         emit DenylistSet(account, value);
     }
