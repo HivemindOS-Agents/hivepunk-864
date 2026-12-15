@@ -1,5 +1,7 @@
 # hf-publish-dataset
 
+opportunity: opp-864-76
+
 Dry-run planner for publishing a tool folder as a small dataset, plus an
 optional read-only URL status check, an optional checklist verification
 that writes ARTIFACTS.md, and an optional JSON publish manifest. Stdlib only.
