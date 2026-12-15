@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-23 tools, each with its own folder under `tools/`.
+24 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -29,7 +29,8 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`hf-upload-asis`](./tools/hf-upload-asis/): Upload a dataset folder as-is to hivepunk-864-6951a40d/herdr-5799-dataset, (self-test passes; canonical artifact: this folder at its newest commit)
 - [`json-sidecar-check`](./tools/json-sidecar-check/): Runs a folder's self_test.py alone (no arguments, no network), (self-test passes; canonical artifact: this folder at its newest commit)
 - [`mcp-duration-check`](./tools/mcp-duration-check/): opportunity: opp-864-10 (has a self-test; canonical artifact: this folder at its newest commit)
-- [`publish-dataset-usage-guide`](./tools/publish-dataset-usage-guide/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`opp-864-133`](./tools/opp-864-133/): opportunity: opp-864-133 (self-test passes; canonical artifact: this folder at its newest commit)
+- [`publish-dataset-usage-guide`](./tools/publish-dataset-usage-guide/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`rfc-mi355x-deliverable-check`](./tools/rfc-mi355x-deliverable-check/): opportunity: opp-864-19 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`selftest-capture`](./tools/selftest-capture/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`vllm-attention-patch-inventory`](./tools/vllm-attention-patch-inventory/): opportunity: opp-864-17 (has a self-test; canonical artifact: this folder at its newest commit)
