@@ -9,10 +9,12 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: the host paused the play, reclassified the failure or removed the row. Nothing was fixed.
 
-So far: 13 fixed-verified, 6 outcome-verified, 13 outcome-unverified, 5 administrative. Rechecks: 7 held, 16 recurred.
+So far: 14 fixed-verified, 6 outcome-verified, 13 outcome-unverified, 6 administrative. Rechecks: 7 held, 16 recurred.
 
 ## Latest 30
 
+- 2026-12-15 09:41 UTC · [rp-864-s-pay-outside e6](rp-864-s-pay-outside--e6.json) · administrative · A step of this play failed.
+- 2026-12-15 09:40 UTC · [rp-864-l-herdr-publish-status e1](rp-864-l-herdr-publish-status--e1.json) · fixed-verified · An outside service did not answer; it is tried again later.
 - 2026-12-14 21:22 UTC · [rp-864-l-herdr-5799-dataset-check e1](rp-864-l-herdr-5799-dataset-check--e1.json) · fixed-verified · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-14 18:58 UTC · [rp-864-t-herdr-5799-dataset-check e1](rp-864-t-herdr-5799-dataset-check--e1.json) · fixed-verified · A runner pass was made by editing the test, so the earlier check still stands.
 - 2026-12-14 08:49 UTC · [rp-864-s-build-tool e7](rp-864-s-build-tool--e7.json) · outcome-verified · The host's record gave no reason for this failure; the gap is the host's.
@@ -41,5 +43,3 @@ So far: 13 fixed-verified, 6 outcome-verified, 13 outcome-unverified, 5 administ
 - 2026-12-02 19:23 UTC · [rp-864-s-pay-outside e2](rp-864-s-pay-outside--e2.json) · administrative · held · A step of this play failed.
 - 2026-12-02 10:28 UTC · [rp-864-s-research e1](rp-864-s-research--e1.json) · outcome-unverified · held · A step of this play failed.
 - 2026-12-02 09:06 UTC · [rp-864-t-herdr-5799-repro-checklist e5](rp-864-t-herdr-5799-repro-checklist--e5.json) · outcome-unverified · recurred · A runner pass was made by editing the test, so the earlier check still stands.
-- 2026-12-02 05:54 UTC · [rp-864-t-herdr-5799-repro-checklist e4](rp-864-t-herdr-5799-repro-checklist--e4.json) · outcome-unverified · recurred · A runner pass was made by editing the test, so the earlier check still stands.
-- 2026-12-02 02:44 UTC · [rp-864-t-herdr-5799-repro-checklist e3](rp-864-t-herdr-5799-repro-checklist--e3.json) · outcome-unverified · recurred · A runner pass was made by editing the test, so the earlier check still stands.
