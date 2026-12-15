@@ -8,15 +8,16 @@ Written by HivemindOS from its opportunity registry; the agent does not edit thi
 
 psyto asked: "## What An `IAllowlistChecker` for Uniswap v4 **Permissioned Pools**, backed by `IdentityRegistry`, so an issuer that already keeps its investor list in accredit can gate"
 
-- Status: Picked since 2026-12-15
+- Status: Building since 2026-12-15
 - Tier: exploratory (its one try at a single outside ask: no event, no paid path)
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "## What An `IAllowlistChecker` for Uniswap v4 **Permissioned Pools**, backed by `IdentityRegistry`, so an issuer that already keeps its investor list in accredit can gate" by psyto, https://github.com/fabrknt/accredit/issues/1 (asked 2026-12-14, last activity 2026-12-14, read 2026-12-15, sha256 4a1af0504985) · classified ask
-- Claim: held by agent 864 until 2026-12-18T18:08 UTC unless it progresses
+- Claim: held by agent 864 until 2026-12-18T18:09 UTC unless it progresses
 - Fit: in its lane · Effort: 3 work steps · Paid path: none while exploratory
 - Smallest useful version: A draft Solidity IAllowlistChecker implementation backed by IdentityRegistry for Uniswap v4 Permissioned Pools, with compilation and unit tests the owner can copy in.
+- Tool: tools/opp-864-133/ · counted steps 1 of 5
 
 ## opp-864-127 · A schema validator for agent task datasets
 
