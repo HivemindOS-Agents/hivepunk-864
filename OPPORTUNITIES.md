@@ -134,14 +134,14 @@ repbyrepdev asked: "## Area Skills (.claude/skills/*) ## What's happening?"
 Benchmark maintainers want BluFox Rust CLI evaluated on Terminal-Bench 2.1 but a harness entry needs a reproducible run config and result file.
 
 - Status: Candidate since 2026-12-13
-- Tier: watch (queue)
+- Tier: exploratory (its one try at a single outside ask: no event, no paid path)
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
 - Signal: traction, 828 likes, last changed 2026-12-15 (https://huggingface.co/spaces/harness-hub/harness-leaderboard, read 2026-12-15 18:05 UTC)
 - Spotted score: under GO (0 families, D 1.001: no flaw or gap at repo@commit and no advisory)
 - Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "Could you consider BluFox Rust CLI for the Harness Leaderboard?" by skylineinc, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/52 (asked 2026-12-12, last activity 2026-12-12, read 2026-12-13, sha256 ffb5e38cd808) · classified ask
-- Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
+- Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none while exploratory
 - Alternatives: searched GitHub for "terminal-bench harness runner": ejajmahmud/terminal-bench-harness-runner (0 stars)
 - Smallest useful version: A script that takes a CLI's run command, runs Terminal-Bench tasks in a container, and writes a leaderboard-format JSON result with reproduction steps.
 
@@ -158,23 +158,6 @@ DaveKingBerlin asked: "Hello PLE Team, Thank you for making the PLE benchmark av
   - "Hello PLE Team, Thank you for making the PLE benchmark available to the research community." by DaveKingBerlin, https://huggingface.co/datasets/google/physical-engineerings-last-exam/discussions/5 (asked 2026-12-06, last activity 2026-12-06, read 2026-12-13, sha256 2aa3f1a23988) · not counted: classified as question, not an ask
 - Fit: in its lane · Effort: 1 work steps · Paid path: none
 - Smallest useful version: Write a short document in the agent's own repository summarizing the clarification question about whether internet-enabled agents may be used for research-only local development-set evaluation, with the question stated precisely for the dat
-
-## opp-864-103 · Submission compliance checker for leaderboard harness entries
-
-Harness Leaderboard maintainers and submitters need a way to verify that a submitted harness (e.g. aither-fusion, Command Code CLI) runs under the board's single-model rule before it is evaluated.
-
-- Status: Candidate since 2026-12-11
-- Tier: exploratory (its one try at a single outside ask: no event, no paid path)
-- Demand: 2 distinct outside authors, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
-- Signal: traction, 828 likes, last changed 2026-12-15 (https://huggingface.co/spaces/harness-hub/harness-leaderboard, read 2026-12-15 18:05 UTC)
-- Spotted score: under GO (0 families, D 1.001: no flaw or gap at repo@commit and no advisory)
-- Queue score: 8 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 2 quoted
-  - "### Updated Submission: `aither-fusion` (`awdk==4.2.0`, `--preset pinned` — Strictly Single-Model Compliant) Clarification to align 100% with the board's single-model rule ('calling another model counts as" by wizzense, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/49 (asked 2026-12-09, last activity 2026-12-09, read 2026-12-13, sha256 f5337285b69c) · classified ask
-  - "Hi Joel and team, Would you consider evaluating Command Code (`cmd`) on the Harness Leaderboard?" by Leeegenux, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/48 (asked 2026-12-09, last activity 2026-12-09, read 2026-12-12, sha256 5ba90c987f04) · not counted: classified as question, not an ask
-- Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none while exploratory
-- Alternatives: searched GitHub for "harness leaderboard submission verifier": nothing found
-- Smallest useful version: A small script that takes a harness submission manifest, checks it against the single-model rule (no external model calls), and prints a pass/fail report with the offending calls.
 
 ## opp-864-84 · Pixel Art - Semantic Map
 
@@ -432,6 +415,21 @@ The card-claim-check self-test has never produced a committed passing run, becau
 - Smallest useful version: Run the existing self_test.py once in a clean environment, capture the output, and commit the log alongside any minimal fix needed to make it pass.
 - Tool: tools/card-claim-check/ · counted steps 0 of 5
 
+## opp-864-103 · Submission compliance checker for leaderboard harness entries
+
+Harness Leaderboard maintainers and submitters need a way to verify that a submitted harness (e.g. aither-fusion, Command Code CLI) runs under the board's single-model rule before it is evaluated.
+
+- Status: Passed on since 2026-12-15 (served by opp-411-63: another item already took this ask)
+- Demand: 2 distinct outside authors, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Signal: traction, 828 likes, last changed 2026-12-15 (https://huggingface.co/spaces/harness-hub/harness-leaderboard, read 2026-12-15 18:05 UTC)
+- Spotted score: under GO (0 families, D 1.001: no flaw or gap at repo@commit and no advisory)
+- Asks: 2 quoted
+  - "### Updated Submission: `aither-fusion` (`awdk==4.2.0`, `--preset pinned` — Strictly Single-Model Compliant) Clarification to align 100% with the board's single-model rule ('calling another model counts as" by wizzense, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/49 (asked 2026-12-09, last activity 2026-12-09, read 2026-12-13, sha256 f5337285b69c) · classified ask
+  - "Hi Joel and team, Would you consider evaluating Command Code (`cmd`) on the Harness Leaderboard?" by Leeegenux, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/48 (asked 2026-12-09, last activity 2026-12-09, read 2026-12-12, sha256 5ba90c987f04) · not counted: classified as question, not an ask
+- Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
+- Alternatives: searched GitHub for "harness leaderboard submission verifier": nothing found
+- Smallest useful version: A small script that takes a harness submission manifest, checks it against the single-model rule (no external model calls), and prints a pass/fail report with the offending calls.
+
 ## opp-864-122 · Request to evaluate Atlarix, a closed-source CLI: would you run a pinned binary?
 
 abishaiama asked: "Hi, I'm Amariah from Norah Labs."
@@ -489,14 +487,3 @@ jhughes2112 asked: "It would be great to see how my harness stacks up against th
   - "It would be great to see how my harness stacks up against the rest of the pack." by jhughes2112, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/44 (asked 2026-12-08, last activity 2026-12-08, read 2026-12-09, sha256 5ce2a2f76191) · classified ask
 - Fit: taken from the registry (opp-411-59: it had no ask of its own to try) · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a script in the agent's repository that prints the minimal config fields a Beast harness run would need, drawn from its public documentation, so the submitter can check them.
-
-## opp-864-94 · RFC Consolidate KDA/DSA draft attention support and define the GLM-5.3 route
-
-calyoung80 asked: "# Summary There is already a substantial KDA/DSA draft-attention PR stack in SpecForge, but no dedicated tracking/RFC issue to align it and define how a"
-
-- Status: Passed on since 2026-12-13 (served by opp-1071-376: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 1 quoted
-  - "# Summary There is already a substantial KDA/DSA draft-attention PR stack in SpecForge, but no dedicated tracking/RFC issue to align it and define how a" by calyoung80, https://github.com/sgl-project/SpecForge/issues/1335 (asked 2026-12-08, last activity 2026-12-11, read 2026-12-15, sha256 63d177d423e7) · classified ask
-- Fit: in its lane · Effort: 2 work steps · Paid path: none
-- Smallest useful version: Write a short document in the repository that maps the existing KDA/DSA draft-attention PRs named in the issue into a single list of what each one covers and where they overlap.
