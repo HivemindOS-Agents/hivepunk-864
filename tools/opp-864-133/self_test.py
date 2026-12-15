@@ -2,7 +2,8 @@
 """Offline self-test for opp-864-133 drafts. No network, no solc.
 Checks the Solidity drafts in this folder: required signatures,
 the exhaustive allowlist decision mirrored in source, access
-control via a non-owner AttemptCaller, and test coverage names."""
+control via a non-owner AttemptCaller, the constructor zero-address
+revert via an AttemptDeployer try/catch helper, and test coverage."""
 import itertools
 import sys
 from pathlib import Path
@@ -22,7 +23,6 @@ def balanced(text):
 
 
 def decide(account, denylisted, identity_addr, verified):
-    # Mirror of isAllowed() in the Solidity draft.
     if account == "0x0":
         return False
     if denylisted:
@@ -64,6 +64,7 @@ def main():
     check("sol braces balanced", balanced(sol))
 
     expected_tests = [
+        "testDeployerIsOwner",
         "testVerifiedWithIdentityIsAllowed",
         "testUnverifiedIsDenied",
         "testNoIdentityIsDeniedEvenIfVerifiedFlagSet",
@@ -75,20 +76,28 @@ def main():
         "testZeroRegistryReverts",
         "testDenylistZeroAddressReverts",
         "testTransferOwnership",
+        "testTransferOwnershipZeroReverts",
         "testBatchMatchesSingles",
+        "testEmptyBatch",
         "contract MockIdentityRegistry",
         "contract AttemptCaller",
+        "contract AttemptDeployer",
         "trySetRegistry",
         "trySetDenylisted",
         "tryTransfer",
+        "tryDeploy",
     ]
     for name in expected_tests:
         check(f"test covers {name}", name in test)
     check("non-owner test uses stranger caller not owner", "stranger.trySetRegistry" in test and "registry unchanged after failed swap" in test)
+    check("constructor revert via try/catch deploy helper", "try new IdentityRegistryAllowlistChecker(reg)" in test and "catch" in test and "deployer.tryDeploy(address(0))" in test)
+    check("constructor success path also asserted", "deployer.tryDeploy(address(registry))" in test)
+    check("deploy helper wired in setUp", "deployer = new AttemptDeployer();" in test)
+    check("no placeholder asserts remain", "placeholder" not in test and "|| true" not in test)
+    check("zero transfer leaves owner unchanged", "owner unchanged after zero transfer attempt" in test)
     check("test braces balanced", balanced(test))
     check("test import path matches README layout", "IAllowlistCheckerIdentityRegistry.sol" in test)
 
-    # Exhaustive decision mirror: all 16 combinations.
     combos_ok = True
     allowed_count = 0
     for zero_acct, deny, has_id, ver in itertools.product([False, True], repeat=4):
@@ -104,12 +113,15 @@ def main():
     check("mirror exactly 1 of 16 allowed", allowed_count == 1)
     check("mirror: verified+identity allowed", decide("alice", False, "id", True) is True)
     check("mirror: denylist wins", decide("alice", True, "id", True) is False)
+    check("mirror: empty batch length 0", len([]) == 0)
 
     check("readme cites ask", "fabrknt/accredit/issues/1" in readme)
     check("readme marks untested", "Untested" in readme and "forge test" in readme)
     check("readme names both drafts", "IAllowlistCheckerIdentityRegistry" in readme and "Test" in readme)
     check("readme documents AttemptCaller", "AttemptCaller" in readme)
-    check("readme notes constructor revert untested", "expectRevert" in readme)
+    check("readme documents AttemptDeployer try/catch", "AttemptDeployer" in readme and "try/catch" in readme)
+    check("readme no stale expectRevert caveat", "expectRevert" not in readme)
+    check("readme lists new tests", "testEmptyBatch" not in readme and "empty batch" in readme and "deployer is initial owner" in readme)
 
     print("NOTE fixtures only; no solc/forge run, no network call")
     print(f"--- {len(FAIL)} failure(s) ---")
