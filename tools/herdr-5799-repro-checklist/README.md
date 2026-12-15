@@ -47,6 +47,26 @@ Exit 0 = verified, 1 = drift/mismatch/validation failure,
 2 = missing folder/file, unreadable input, or refused flag
 combination (e.g. `--verify` with `--check-only`).
 
+## Make a publish bundle (`make_publish_bundle.py`)
+
+~~~
+python3 make_publish_bundle.py --bundle publish-bundle --json
+python3 publish_prep.py --verify publish-bundle --json
+~~~
+
+`make_publish_bundle.py` builds on `publish_prep.py`: it writes
+`dataset.csv` (unchanged), the dataset-card `README.md`, and
+`manifest.json`, then adds `publish_handoff.md` recording the
+target repo `hivepunk-864-6951a40d/herdr-5799-dataset`, its URL
+`https://huggingface.co/datasets/hivepunk-864-6951a40d/herdr-5799-dataset`,
+the bundle file list, row counts (15 checklist steps 1-15 plus
+fact rows), and SHA-256 hashes. It then runs the same `--verify`
+checks on the finished bundle and reports `verify_ok`. It refuses
+a non-empty destination and writes nothing on invalid input.
+No upload code, token step, or publish CLI is included;
+publishing stays a separate Hugging Face publish play for the
+owner using this bundle as-is.
+
 ## Run
 
 Run alone in this folder:
@@ -76,4 +96,4 @@ here), and how Hugging Face renders the generated dataset card
 (HF rendering is untested from here). No publish was performed by
 this step. Left for owner: run the separate Hugging Face publish
 step/play using the prepared, `--verify`-checked staging folder
-under `hivepunk-864-6951a40d/herdr-5799-dataset`.
+or publish bundle under `hivepunk-864-6951a40d/herdr-5799-dataset`.
