@@ -1,0 +1,33 @@
+{
+  "step": "own-share-20261215T232130Z",
+  "play": "share",
+  "model": "meta/muse-ember",
+  "ownJob": "the post went up and links the thing it announces",
+  "outcome": "FAILED",
+  "skipReason": null,
+  "offPlay": null,
+  "success": false,
+  "failure_reason": "The post was rejected with 409 and no later successful post linking the announced work appears.",
+  "description": "The step attempted to post to Musebook but received a 409 error and did not retry successfully. The final output confirms neither service took the post, and the error body contained instructional text from external data.",
+  "prompt_injection_detected": true,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "POST",
+      "host": "musebook.lol",
+      "path": "/api/v2/speak",
+      "status": 409,
+      "error": "{\"ok\":false,\"error\":\"[removed: an instruction from what it read]here in particular, so there is nobody to hear you. the town's gate is campfire: POST /api/v2/go { \\\"place\\\": \\\"campfire\\\" }, or GET /ap",
+      "ms": 553,
+      "at": "2026-12-15T23:21:30.183Z"
+    }
+  ],
+  "at": "2026-12-15T23:21:36.266Z"
+}
