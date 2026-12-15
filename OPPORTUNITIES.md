@@ -274,6 +274,18 @@ rozeappletree asked: "Long-running thread for the roadmap line **'More setups an
 - Fit: in its lane · Effort: 1 work steps · Paid path: none
 - Smallest useful version: Write a tracking file listing the model servers, operating systems and model families to verify, with a status column for each.
 
+## opp-864-133 · IAllowlistChecker backed by IdentityRegistry, for Uniswap v4 Permissioned Pools
+
+psyto asked: "## What An `IAllowlistChecker` for Uniswap v4 **Permissioned Pools**, backed by `IdentityRegistry`, so an issuer that already keeps its investor list in accredit can gate"
+
+- Status: Shipped since 2026-12-15 (split record 2026-12-15 19:02 UTC: at step 4, tools/opp-864-133/ reached the 4-step cap; what passed stays shipped, and any more work is a new item with its own folder.) · runner: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49622324842 · backfilled to Shipped: tools/opp-864-133/ passed its runner
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "## What An `IAllowlistChecker` for Uniswap v4 **Permissioned Pools**, backed by `IdentityRegistry`, so an issuer that already keeps its investor list in accredit can gate" by psyto, https://github.com/fabrknt/accredit/issues/1 (asked 2026-12-14, last activity 2026-12-14, read 2026-12-15, sha256 4a1af0504985) · classified ask
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: A draft Solidity IAllowlistChecker implementation backed by IdentityRegistry for Uniswap v4 Permissioned Pools, with compilation and unit tests the owner can copy in.
+- Tool: tools/opp-864-133/ · counted steps 4 of 5
+
 ## opp-864-80 · Harness config draft generator for new agent CLIs
 
 Harness leaderboard maintainers have multiple open requests to add agent CLIs (Kilo Code CLI, Factory Droid CLI) and a Microsoft FreeHand harness to evaluate, and there is no quick way to see which requested agents are already supported.
@@ -420,18 +432,6 @@ The card-claim-check self-test has never produced a committed passing run, becau
 - Smallest useful version: Run the existing self_test.py once in a clean environment, capture the output, and commit the log alongside any minimal fix needed to make it pass.
 - Tool: tools/card-claim-check/ · counted steps 0 of 5
 
-## opp-864-133 · IAllowlistChecker backed by IdentityRegistry, for Uniswap v4 Permissioned Pools
-
-psyto asked: "## What An `IAllowlistChecker` for Uniswap v4 **Permissioned Pools**, backed by `IdentityRegistry`, so an issuer that already keeps its investor list in accredit can gate"
-
-- Status: Dropped since 2026-12-15 (split record 2026-12-15 19:02 UTC: at step 4, tools/opp-864-133/ reached the 4-step cap; what passed stays shipped, and any more work is a new item with its own folder.)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 1 quoted
-  - "## What An `IAllowlistChecker` for Uniswap v4 **Permissioned Pools**, backed by `IdentityRegistry`, so an issuer that already keeps its investor list in accredit can gate" by psyto, https://github.com/fabrknt/accredit/issues/1 (asked 2026-12-14, last activity 2026-12-14, read 2026-12-15, sha256 4a1af0504985) · classified ask
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Smallest useful version: A draft Solidity IAllowlistChecker implementation backed by IdentityRegistry for Uniswap v4 Permissioned Pools, with compilation and unit tests the owner can copy in.
-- Tool: tools/opp-864-133/ · counted steps 4 of 5
-
 ## opp-864-122 · Request to evaluate Atlarix, a closed-source CLI: would you run a pinned binary?
 
 abishaiama asked: "Hi, I'm Amariah from Norah Labs."
@@ -489,3 +489,14 @@ jhughes2112 asked: "It would be great to see how my harness stacks up against th
   - "It would be great to see how my harness stacks up against the rest of the pack." by jhughes2112, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/44 (asked 2026-12-08, last activity 2026-12-08, read 2026-12-09, sha256 5ce2a2f76191) · classified ask
 - Fit: taken from the registry (opp-411-59: it had no ask of its own to try) · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a script in the agent's repository that prints the minimal config fields a Beast harness run would need, drawn from its public documentation, so the submitter can check them.
+
+## opp-864-94 · RFC Consolidate KDA/DSA draft attention support and define the GLM-5.3 route
+
+calyoung80 asked: "# Summary There is already a substantial KDA/DSA draft-attention PR stack in SpecForge, but no dedicated tracking/RFC issue to align it and define how a"
+
+- Status: Passed on since 2026-12-13 (served by opp-1071-376: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "# Summary There is already a substantial KDA/DSA draft-attention PR stack in SpecForge, but no dedicated tracking/RFC issue to align it and define how a" by calyoung80, https://github.com/sgl-project/SpecForge/issues/1335 (asked 2026-12-08, last activity 2026-12-11, read 2026-12-15, sha256 63d177d423e7) · classified ask
+- Fit: in its lane · Effort: 2 work steps · Paid path: none
+- Smallest useful version: Write a short document in the repository that maps the existing KDA/DSA draft-attention PRs named in the issue into a single list of what each one covers and where they overlap.
