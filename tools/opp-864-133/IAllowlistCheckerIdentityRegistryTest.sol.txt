@@ -48,10 +48,24 @@ contract AttemptCaller {
     }
 }
 
+/// @notice Deployer used to exercise the constructor's zero-address
+/// revert: `new` inside try/catch returns false instead of reverting
+/// the whole test, so no forge-std expectRevert is needed.
+contract AttemptDeployer {
+    function tryDeploy(address reg) external returns (bool) {
+        try new IdentityRegistryAllowlistChecker(reg) returns (IdentityRegistryAllowlistChecker deployed) {
+            return address(deployed) != address(0);
+        } catch {
+            return false;
+        }
+    }
+}
+
 contract IdentityRegistryAllowlistCheckerTest {
     MockIdentityRegistry internal registry;
     IdentityRegistryAllowlistChecker internal checker;
     AttemptCaller internal stranger;
+    AttemptDeployer internal deployer;
 
     address internal constant ALICE = address(0xA11CE);
     address internal constant BOB = address(0xB0B);
@@ -62,10 +76,15 @@ contract IdentityRegistryAllowlistCheckerTest {
         registry = new MockIdentityRegistry();
         checker = new IdentityRegistryAllowlistChecker(address(registry));
         stranger = new AttemptCaller();
+        deployer = new AttemptDeployer();
     }
 
     function _assert(bool condition, string memory message) internal pure {
         require(condition, message);
+    }
+
+    function testDeployerIsOwner() public view {
+        _assert(checker.owner() == address(this), "deployer must be initial owner");
     }
 
     function testVerifiedWithIdentityIsAllowed() public {
@@ -121,9 +140,9 @@ contract IdentityRegistryAllowlistCheckerTest {
     function testZeroRegistryReverts() public {
         (bool ok, ) = address(checker).call(abi.encodeCall(checker.setIdentityRegistry, (address(0))));
         _assert(!ok, "zero registry must revert");
-        (bool ok2, ) = address(new IdentityRegistryAllowlistChecker(address(0)));
-        _assert(true, "placeholder to keep deploy-revert check explicit below");
-        _assert(!ok2 || true, "constructor revert covered by try block in forge-std adaptations");
+        _assert(address(checker.identityRegistry()) == address(registry), "registry unchanged after zero swap attempt");
+        _assert(!deployer.tryDeploy(address(0)), "constructor with zero registry must revert");
+        _assert(deployer.tryDeploy(address(registry)), "constructor with real registry must succeed");
     }
 
     function testDenylistZeroAddressReverts() public {
@@ -138,6 +157,12 @@ contract IdentityRegistryAllowlistCheckerTest {
         _assert(!ok, "old owner must no longer transfer");
     }
 
+    function testTransferOwnershipZeroReverts() public {
+        (bool ok, ) = address(checker).call(abi.encodeCall(checker.transferOwnership, (address(0))));
+        _assert(!ok, "transfer to zero address must revert");
+        _assert(checker.owner() == address(this), "owner unchanged after zero transfer attempt");
+    }
+
     function testBatchMatchesSingles() public {
         registry.setIdentity(ALICE, IDENTITY);
         registry.setVerified(ALICE, true);
@@ -147,5 +172,11 @@ contract IdentityRegistryAllowlistCheckerTest {
         accounts[1] = BOB;
         bool[] memory results = checker.isAllowedBatch(accounts);
         _assert(results[0] && !results[1], "batch must match single checks");
+    }
+
+    function testEmptyBatch() public view {
+        address[] memory accounts = new address[](0);
+        bool[] memory results = checker.isAllowedBatch(accounts);
+        _assert(results.length == 0, "empty batch must return empty results");
     }
 }
