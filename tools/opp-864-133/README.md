@@ -14,9 +14,11 @@ ERC-3643-style IdentityRegistry.
   Copy to `src/IAllowlistCheckerIdentityRegistry.sol` (adjust the
   test import path if your layout differs).
 - `IAllowlistCheckerIdentityRegistryTest.sol.txt` — unit tests with
-  an in-memory mock IdentityRegistry. Copy to
-  `test/IAllowlistCheckerIdentityRegistryTest.t.sol`.
-- `self_test.py` — offline structural checks for the drafts.
+  an in-memory mock IdentityRegistry and an AttemptCaller helper
+  that exercises onlyOwner guards from a genuine non-owner.
+  Copy to `test/IAllowlistCheckerIdentityRegistryTest.t.sol`.
+- `self_test.py` — offline structural checks for the drafts,
+  including an exhaustive 16-combination decision-table mirror.
 
 Files are `.txt` only because this repository commits text/code
 file kinds; the contents are plain Solidity.
@@ -35,7 +37,16 @@ The owner (deployer, transferable) can swap the registry with
 `setDenylisted`, so a registry upgrade or a compromised identity
 can be reacted to without redeploying pools that point at this
 checker. `isAllowedBatch` is a convenience helper, not part of
-the interface.
+the interface. Zero-address registry/account inputs to the
+owner setters revert with `ZeroAddress()`; `isAllowed(0)` is
+false rather than reverting, so pool hooks can treat it as denied.
+
+Tests cover: verified+identity allowed, unverified denied,
+missing identity denied, zero address denied, denylist override
+and clearing, registry swap, non-owner attempts to swap registry /
+set denylist / transfer ownership (via AttemptCaller), zero
+registry and zero denylist account reversion, ownership transfer,
+and batch matching singles.
 
 ## Use
 
@@ -61,8 +72,10 @@ python3 self_test.py
 
 Offline only: it reads the Solidity drafts, checks required
 signatures/conditions/test names and brace balance, and verifies
-the four-rule decision table is mirrored in the source. It does
-not compile Solidity and makes no network calls.
+the full decision table (all combinations of zero/non-zero
+account, denylisted, identity presence, verified flag) is mirrored
+in the source. It does not compile Solidity and makes no network
+calls.
 
 ## Untested
 
@@ -70,6 +83,8 @@ Untested from here: actual solc compilation and `forge test`
 execution (no Solidity toolchain was run for this step), and
 agreement with the exact upstream Uniswap v4 Permissioned Pools
 `IAllowlistChecker` interface and ERC-3643 IdentityRegistry
-signatures at the owner's pinned versions. Left for owner: paste
-the drafts into their project, align interface imports, and run
-`forge test`.
+signatures at the owner's pinned versions. Note the zero-address
+constructor revert is only structurally noted in the draft tests;
+assert it with forge-std `expectRevert` if your project has it.
+Left for owner: paste the drafts into their project, align
+interface imports, and run `forge test`.
