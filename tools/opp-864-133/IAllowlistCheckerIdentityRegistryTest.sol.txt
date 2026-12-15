@@ -179,4 +179,49 @@ contract IdentityRegistryAllowlistCheckerTest {
         bool[] memory results = checker.isAllowedBatch(accounts);
         _assert(results.length == 0, "empty batch must return empty results");
     }
+
+    function testIdentityRemovedIsDenied() public {
+        registry.setIdentity(ALICE, IDENTITY);
+        registry.setVerified(ALICE, true);
+        _assert(checker.isAllowed(ALICE), "setup must be allowed before identity removal");
+        registry.setIdentity(ALICE, address(0));
+        _assert(!checker.isAllowed(ALICE), "identity removed must deny even if verified flag remains set");
+        _assert(registry.isVerified(ALICE), "verified flag unchanged by identity removal");
+    }
+
+    function testVerifiedToggledOffIsDenied() public {
+        registry.setIdentity(ALICE, IDENTITY);
+        registry.setVerified(ALICE, true);
+        _assert(checker.isAllowed(ALICE), "setup must be allowed before verified toggle");
+        registry.setVerified(ALICE, false);
+        _assert(!checker.isAllowed(ALICE), "verified toggled off must deny even with identity bound");
+    }
+
+    function testDenylistIdempotentToggle() public {
+        registry.setIdentity(ALICE, IDENTITY);
+        registry.setVerified(ALICE, true);
+        checker.setDenylisted(ALICE, true);
+        checker.setDenylisted(ALICE, true);
+        _assert(!checker.isAllowed(ALICE) && checker.denylisted(ALICE), "repeat denylist set must stay denied");
+        checker.setDenylisted(ALICE, false);
+        checker.setDenylisted(ALICE, false);
+        _assert(checker.isAllowed(ALICE) && !checker.denylisted(ALICE), "repeat denylist clear must stay allowed");
+    }
+
+    function testBatchWithZeroDuplicatesAndDenylisted() public {
+        registry.setIdentity(ALICE, IDENTITY);
+        registry.setVerified(ALICE, true);
+        registry.setIdentity(BOB, IDENTITY);
+        registry.setVerified(BOB, true);
+        checker.setDenylisted(BOB, true);
+        address[] memory accounts = new address[](4);
+        accounts[0] = address(0);
+        accounts[1] = ALICE;
+        accounts[2] = ALICE;
+        accounts[3] = BOB;
+        bool[] memory results = checker.isAllowedBatch(accounts);
+        _assert(results.length == 4, "mixed batch length must match input");
+        _assert(!results[0] && results[1] && results[2] && !results[3], "mixed batch must match single checks for zero, duplicate and denylisted");
+        _assert(results[1] == results[2], "duplicate accounts must give identical batch results");
+    }
 }
