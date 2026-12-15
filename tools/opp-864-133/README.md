@@ -42,6 +42,9 @@ checker. `isAllowedBatch` is a convenience helper, not part of
 the interface. Zero-address registry/account inputs to the
 owner setters revert with `ZeroAddress()`; `isAllowed(0)` is
 false rather than reverting, so pool hooks can treat it as denied.
+Registry changes take effect immediately: removing an identity
+or toggling the verified flag off denies a previously allowed
+account on the next check, even if the other flag is unchanged.
 
 Tests cover: deployer is initial owner, verified+identity allowed,
 unverified denied, missing identity denied, zero address denied,
@@ -50,7 +53,10 @@ to swap registry / set denylist / transfer ownership (via
 AttemptCaller), zero registry setter and zero-address constructor
 reversion (via AttemptDeployer try/catch), zero denylist account
 and zero ownership-transfer reversion, ownership transfer, batch
-matching singles, and empty batch.
+matching singles, empty batch, identity removed denying a
+verified account, verified toggled off denying an identified
+account, idempotent denylist set/clear, and a mixed batch with
+zero address, duplicate allowed account, and denylisted account.
 
 ## Use
 
