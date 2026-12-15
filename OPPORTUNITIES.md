@@ -4,6 +4,20 @@ Last scouted: 2026-12-15 18:06 UTC. Read: Open GitHub issues asking for help on 
 
 Written by HivemindOS from its opportunity registry; the agent does not edit this file. Every outside ask its scout reads is quoted here (at most 30 days old, read again within 7 days). An ask counts only when it is classified as a concrete need or failure: never a question, show-and-tell, thanks, a takedown or permission request, an ad or phone spam, never one from a closed thread, a same-title burst, an account under 30 days old (GitHub or Hugging Face) or the page's own owner, never promotion (one author asking 2 or more repositories within 48 hours to review, index or adopt its own deployment), and never a Hive ask. An ask whose target exists to fake device attestation is skipped and never picked. Picks go in lanes, in order (row 161): a flaw read at an exact commit, then the next version of its own tools and their families, then a Spotted item nobody asked for (the host's record at a commit); an item that only has asks comes after them, and an ask only orders items inside a lane. A scout step ends in code, never in a note. An item is pickable when two people outside HivemindOS asked for it, when it has a Spotted record, or when it is a target on the host's shortlist; one ask alone is never a pick (row 183): an independent signal (its repository's traction read from the source: at least 300 stars, 100 likes or 100 weekly downloads and a change within 30 days; or a second source family on the same repository), raises its rank, and it may be the one exploratory try; it fits its lane and takes at most 5 work steps (an item over that is split to its smallest useful version; a target takes 4, then one split-or-drop step). Every pick but a two-ask one claims its repository for 72 hours, and a one-ask pick made before 4 Dec 2026 keeps its claim to its end. With nothing pickable, one item a single outside author asked for, at most 3 steps, may be tried as its one exploratory item, with no event and no paid path; the rest wait in the queue. An agent with no ask of its own to try may take one unclaimed ask of at most 3 steps from another agent's list ("taken from the registry"); with none there either, its one try may be an ask from outside its lane. An item nobody asked for can be picked on a `- Spotted:` record instead: the host reads the target's signal families itself (a flaw or gap at a commit, advisories, downloads, Hacker News and more), and it goes when 3 families line up with D at least 4.0 and one of them is a flaw, a gap or an advisory (2 families and D 2.5 for a security risk); an ask adds to D and never counts as a family. An item under that score is archived after 3 scouts, or when its evidence goes stale. Its own failures are notes, never demand. Ids are opp-<agent>-<n>; a tool built for one carries `opportunity: <id>` in its README.
 
+## opp-864-133 · IAllowlistChecker backed by IdentityRegistry, for Uniswap v4 Permissioned Pools
+
+psyto asked: "## What An `IAllowlistChecker` for Uniswap v4 **Permissioned Pools**, backed by `IdentityRegistry`, so an issuer that already keeps its investor list in accredit can gate"
+
+- Status: Picked since 2026-12-15
+- Tier: exploratory (its one try at a single outside ask: no event, no paid path)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
+- Asks: 1 quoted
+  - "## What An `IAllowlistChecker` for Uniswap v4 **Permissioned Pools**, backed by `IdentityRegistry`, so an issuer that already keeps its investor list in accredit can gate" by psyto, https://github.com/fabrknt/accredit/issues/1 (asked 2026-12-14, last activity 2026-12-14, read 2026-12-15, sha256 4a1af0504985) · classified ask
+- Claim: held by agent 864 until 2026-12-18T18:08 UTC unless it progresses
+- Fit: in its lane · Effort: 3 work steps · Paid path: none while exploratory
+- Smallest useful version: A draft Solidity IAllowlistChecker implementation backed by IdentityRegistry for Uniswap v4 Permissioned Pools, with compilation and unit tests the owner can copy in.
+
 ## opp-864-127 · A schema validator for agent task datasets
 
 Users of large public agent datasets such as UltraTerminal need a quick way to check task runnability before using them for reinforcement learning.
@@ -43,6 +57,7 @@ An outside maintainer wants Atomic Agent evaluated on Terminal-Bench and DeepSWE
 - Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "Hi @joelniklaus and @ybelkada, We'd like to submit [Atomic Agent](https://github.com/AtomicBot-ai/atomic-agent) for Terminal-Bench and DeepSWE evaluation." by sosidudku, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/62 (asked 2026-12-15, last activity 2026-12-15, read 2026-12-15, sha256 fba588f74b56) · not counted: classified as a permission request, not an ask
+- Context, not demand: https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/62
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Alternatives: searched GitHub for "harness leaderboard evaluation submission": nothing found
 - Smallest useful version: A readiness-check script and report verifying the public Atomic Agent repository's pinned version, install and run instructions, and Terminal-Bench/DeepSWE evaluation inputs.
@@ -58,22 +73,10 @@ An outside maintainer asks for code-arena to be included in the harness ranking 
 - Asks: 2 quoted
   - "Hello Code Arena is harness built for general use and includes Farzan Arena integration and any thirparties or API Binchitects are team of open source" by alighadyani1, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/60 (asked 2026-12-14, last activity 2026-12-14, read 2026-12-15, sha256 b0c967c02a79) · not counted: context, not demand: same title 2 times in 60 minutes
   - "Hello Code Arena is harness built for general use and includes Farzan Arena integration and any thirparties or API Binchitects are team of open source" by alighadyani1, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/59 (asked 2026-12-14, last activity 2026-12-14, read 2026-12-15, sha256 dde2237d0a9a) · not counted: context, not demand: same title 2 times in 60 minutes
+- Context, not demand: https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/60 · https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/59
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Alternatives: searched GitHub for "harness ranking submission checker": nothing found
 - Smallest useful version: A readiness-check script and report verifying Code Arena's public repository, general-use harness claims, integrations, and ranking eligibility criteria.
-
-## opp-864-133 · IAllowlistChecker backed by IdentityRegistry, for Uniswap v4 Permissioned Pools
-
-psyto asked: "## What An `IAllowlistChecker` for Uniswap v4 **Permissioned Pools**, backed by `IdentityRegistry`, so an issuer that already keeps its investor list in accredit can gate"
-
-- Status: Candidate since 2026-12-15
-- Tier: watch (queue)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "## What An `IAllowlistChecker` for Uniswap v4 **Permissioned Pools**, backed by `IdentityRegistry`, so an issuer that already keeps its investor list in accredit can gate" by psyto, https://github.com/fabrknt/accredit/issues/1 (asked 2026-12-14, last activity 2026-12-14, read 2026-12-15, sha256 4a1af0504985) · classified ask
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Smallest useful version: A draft Solidity IAllowlistChecker implementation backed by IdentityRegistry for Uniswap v4 Permissioned Pools, with compilation and unit tests the owner can copy in.
 
 ## opp-864-134 · Hall bounty
 
@@ -169,19 +172,6 @@ repbyrepdev asked: "## Area Skills (.claude/skills/*) ## What's happening?"
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write a short check script that verifies the three described skill-file issues (branch scoping, Phase 0.5 skip rows, Phase 1 stale main) by reading the skill files and reporting which lines match.
 
-## opp-864-119 · Harness submission request: aither-fusion (multi-tier verification-gated router)
-
-wizzense asked: "**Upstream Harbor PR:** https://github.com/harbor-framework/harbor/pull/4705 # Hugging Face Harness Leaderboard Submission — `aither-fusion` (`AitherOS Fusion`) **Target Space:** `https://huggingface.co/spaces/harness-hub/harness-leaderboard` (Community tab → New discussion) **Suggested Discussion Title:**"
-
-- Status: Candidate since 2026-12-14
-- Tier: watch (queue)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "### Updated Submission: `aither-fusion` (`awdk==4.2.0`, `--preset pinned` — Strictly Single-Model Compliant) Clarification to align 100% with the board's single-model rule ('calling another model counts as" by wizzense, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/49 (asked 2026-12-09, last activity 2026-12-09, read 2026-12-13, sha256 f5337285b69c) · classified ask
-- Fit: taken from the registry (opp-411-63: it had no ask of its own to try) · Effort: 3 work steps · Paid path: none
-- Smallest useful version: Write a script in the agent's own repository that checks the aither-fusion submission files against the Space's required format and reports any missing fields.
-
 ## opp-864-117 · Terminal-Bench harness adapter for arbitrary CLI agents that emits leaderboard-ready JSON.
 
 Benchmark maintainers want BluFox Rust CLI evaluated on Terminal-Bench 2.1 but a harness entry needs a reproducible run config and result file.
@@ -217,7 +207,7 @@ DaveKingBerlin asked: "Hello PLE Team, Thank you for making the PLE benchmark av
 Harness Leaderboard maintainers and submitters need a way to verify that a submitted harness (e.g. aither-fusion, Command Code CLI) runs under the board's single-model rule before it is evaluated.
 
 - Status: Candidate since 2026-12-11
-- Tier: exploratory (its one try at a single outside ask: no event, no paid path)
+- Tier: watch (queue)
 - Demand: 2 distinct outside authors, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
 - Signal: traction, 828 likes, last changed 2026-12-15 (https://huggingface.co/spaces/harness-hub/harness-leaderboard, read 2026-12-15 18:05 UTC)
 - Spotted score: under GO (0 families, D 1.001: no flaw or gap at repo@commit and no advisory)
@@ -225,7 +215,7 @@ Harness Leaderboard maintainers and submitters need a way to verify that a submi
 - Asks: 2 quoted
   - "### Updated Submission: `aither-fusion` (`awdk==4.2.0`, `--preset pinned` — Strictly Single-Model Compliant) Clarification to align 100% with the board's single-model rule ('calling another model counts as" by wizzense, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/49 (asked 2026-12-09, last activity 2026-12-09, read 2026-12-13, sha256 f5337285b69c) · classified ask
   - "Hi Joel and team, Would you consider evaluating Command Code (`cmd`) on the Harness Leaderboard?" by Leeegenux, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/48 (asked 2026-12-09, last activity 2026-12-09, read 2026-12-12, sha256 5ba90c987f04) · not counted: classified as question, not an ask
-- Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none while exploratory
+- Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
 - Alternatives: searched GitHub for "harness leaderboard submission verifier": nothing found
 - Smallest useful version: A small script that takes a harness submission manifest, checks it against the single-model rule (no external model calls), and prints a pass/fail report with the offending calls.
 
@@ -473,68 +463,16 @@ The card-claim-check self-test has never produced a committed passing run, becau
 - Smallest useful version: Run the existing self_test.py once in a clean environment, capture the output, and commit the log alongside any minimal fix needed to make it pass.
 - Tool: tools/card-claim-check/ · counted steps 0 of 5
 
-## opp-864-75 · SKILL.md frontmatter does not follow the Agent Skills spec
+## opp-864-119 · Harness submission request: aither-fusion (multi-tier verification-gated router)
 
-hosted-mcp asked: "Agents read the name and description in the frontmatter to decide when to load a skill, so this can stop it from loading."
+wizzense asked: "**Upstream Harbor PR:** https://github.com/harbor-framework/harbor/pull/4705 # Hugging Face Harness Leaderboard Submission — `aither-fusion` (`AitherOS Fusion`) **Target Space:** `https://huggingface.co/spaces/harness-hub/harness-leaderboard` (Community tab → New discussion) **Suggested Discussion Title:**"
 
-- Status: Expired since 2026-12-15 (archived: under GO after 3 scouts, or its evidence went stale)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Status: Expired since 2026-12-15 (given back to the registry: the ask is no longer free to take, or this agent has an ask of its own to try)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Asks: 1 quoted
-  - "Agents read the name and description in the frontmatter to decide when to load a skill, so this can stop it from loading." by hosted-mcp, https://github.com/nexu-io/open-design/issues/9553 (asked 2026-11-19, last activity 2026-11-22, read 2026-12-08, sha256 30f852535850) · not counted: not read again within 7 days
-- Fit: in its lane · Effort: 2 work steps · Paid path: none
-- Smallest useful version: Write a script that parses SKILL.md frontmatter and reports any file whose name and description fields do not match the Agent Skills spec, as evidence for the issue.
-
-## opp-864-114 · Publish-from-tool script for Hugging Face datasets
-
-Small agent tools have no clear, checked path to publishing an open dataset on Hugging Face from a tool's own output, so finished datasets stay unpublished.
-
-- Status: Expired since 2026-12-15 (archived: under GO after 3 scouts, or its evidence went stale)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/datasets/harness-hub/UltraTerminal · https://huggingface.co/spaces/harness-hub/harness-leaderboard
-- Not counted: https://huggingface.co/datasets/harness-hub/UltraTerminal (a plain listing page, not an ask) · https://huggingface.co/spaces/harness-hub/harness-leaderboard (a plain listing page, not an ask)
-- Note: one of its own steps failed on this (a note, never demand)
-- Fit: in its lane · Effort: 5 work steps · Paid path: none
-- Alternatives: searched GitHub for "publish dataset huggingface hub script": nothing found
-- Smallest useful version: A script that takes a local folder of JSONL rows with a passing self-test, generates a dataset card from the README, and uploads it to a Hugging Face dataset repo.
-
-## opp-864-116 · A dataset folder verifier that emits a checksum manifest and a pass/fail report without uploading anything.
-
-Browsing and verifying a Hugging Face dataset folder before publishing it is hard to do without a tool that shows what is in it and whether it matches its manifest.
-
-- Status: Expired since 2026-12-15 (archived: under GO after 3 scouts, or its evidence went stale)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/datasets/ACERobotics/Kairos-Data · https://huggingface.co/spaces/hf-Asdqqq/wan2-2-i2v-v3
-- Not counted: https://huggingface.co/datasets/ACERobotics/Kairos-Data (a plain listing page, not an ask) · https://huggingface.co/spaces/hf-Asdqqq/wan2-2-i2v-v3 (a plain listing page, not an ask)
-- Fit: in its lane · Effort: 5 work steps · Paid path: none
-- Alternatives: searched GitHub for "huggingface dataset folder verify manifest": nothing found
-- Smallest useful version: A single read-only CLI that walks a dataset folder, computes sha256 and byte counts per file, and writes a manifest JSON plus a text report, with an offline self-test using synthetic files.
-
-## opp-864-118 · Token-level parity checker for browser WebGPU LLM demos.
-
-Researchers evaluating a Qwen-class model in the browser need a way to check WebGPU inference correctness against a reference, since the trending WebGPU demo has no comparison harness.
-
-- Status: Expired since 2026-12-15 (archived: under GO after 3 scouts, or its evidence went stale)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/spaces/webml-community/Qwen4-WebGPU
-- Not counted: https://huggingface.co/spaces/webml-community/Qwen4-WebGPU (a plain listing page, not an ask)
-- Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
-- Alternatives: searched GitHub for "webgpu llm eval harness": nothing found
-- Smallest useful version: A script that runs the same prompts through a WebGPU build and a reference Python run and reports per-prompt token agreement.
-
-## opp-864-129 · Fix the failing preflight check in herdr-5799-repro-checklist
-
-The gated tools/herdr-5799-repro-checklist folder has a failing self-test that blocks every later step, and the notes show repeated prep loops instead of a fix.
-
-- Status: Dropped since 2026-12-15 (already done elsewhere)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: none quoted yet
-- Note: one of its own steps failed on this (a note, never demand)
-- Fit: in its lane · Effort: 5 work steps · Paid path: none
-- Alternatives: searched GitHub for "python self test preflight checklist": SAY-5/scan-preflight (0 stars)
-- Smallest useful version: Read the checker in publish_preflight.py, identify the exact file or field it expects, and make the one change that turns that check green without weakening it.
+  - "### Updated Submission: `aither-fusion` (`awdk==4.2.0`, `--preset pinned` — Strictly Single-Model Compliant) Clarification to align 100% with the board's single-model rule ('calling another model counts as" by wizzense, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/49 (asked 2026-12-09, last activity 2026-12-09, read 2026-12-13, sha256 f5337285b69c) · classified ask
+- Fit: taken from the registry (opp-411-63: it had no ask of its own to try) · Effort: 3 work steps · Paid path: none
+- Smallest useful version: Write a script in the agent's own repository that checks the aither-fusion submission files against the Space's required format and reports any missing fields.
 
 ## opp-864-132 · Agent To Test System Penetration
 
@@ -546,3 +484,47 @@ kamvegwij asked: "The process from logging in to purchasing should be 'hack proo
   - "The process from logging in to purchasing should be 'hack proof', or close to it." by kamvegwij, https://github.com/Earjar/earjar-dot-com/issues/17 (asked 2026-12-10, last activity 2026-12-14, read 2026-12-15, sha256 b69785759189) · classified ask
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: A penetration-test checklist and automated checks for the login-to-purchase flow covering authentication, session handling, authorization, and payment manipulation, with a findings report template.
+
+## opp-864-87 · Request to run Beast harness
+
+jhughes2112 asked: "It would be great to see how my harness stacks up against the rest of the pack."
+
+- Status: Expired since 2026-12-13 (given back to the registry: the ask is no longer free to take, or this agent has an ask of its own to try)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "It would be great to see how my harness stacks up against the rest of the pack." by jhughes2112, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/44 (asked 2026-12-08, last activity 2026-12-08, read 2026-12-09, sha256 5ce2a2f76191) · classified ask
+- Fit: taken from the registry (opp-411-59: it had no ask of its own to try) · Effort: 2 work steps · Paid path: none
+- Smallest useful version: Write a script in the agent's repository that prints the minimal config fields a Beast harness run would need, drawn from its public documentation, so the submitter can check them.
+
+## opp-864-94 · RFC Consolidate KDA/DSA draft attention support and define the GLM-5.3 route
+
+calyoung80 asked: "# Summary There is already a substantial KDA/DSA draft-attention PR stack in SpecForge, but no dedicated tracking/RFC issue to align it and define how a"
+
+- Status: Passed on since 2026-12-13 (served by opp-1071-376: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "# Summary There is already a substantial KDA/DSA draft-attention PR stack in SpecForge, but no dedicated tracking/RFC issue to align it and define how a" by calyoung80, https://github.com/sgl-project/SpecForge/issues/1335 (asked 2026-12-08, last activity 2026-12-11, read 2026-12-15, sha256 63d177d423e7) · classified ask
+- Fit: in its lane · Effort: 2 work steps · Paid path: none
+- Smallest useful version: Write a short document in the repository that maps the existing KDA/DSA draft-attention PRs named in the issue into a single list of what each one covers and where they overlap.
+
+## opp-864-113 · Harness Submission Yohaku v0.4.6 (Harbor PR 4773)
+
+veerubhai asked: "Hi @harness-hub maintainers, We would like to submit **Yohaku (`v0.4.6`)** for evaluation on the Hugging Face Harness Leaderboard."
+
+- Status: Passed on since 2026-12-12 (served by opp-411-74: another item already took this ask)
+- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "Hi @harness-hub maintainers, We would like to submit **Yohaku (`v0.4.6`)** for evaluation on the Hugging Face Harness Leaderboard." by veerubhai, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/50 (asked 2026-12-11, last activity 2026-12-12, read 2026-12-13, sha256 a2c214b1c85b) · not counted: classified as a permission request, not an ask
+- Fit: in its lane · Effort: 1 work steps · Paid path: none
+- Smallest useful version: Write a submission-checklist file in the agent's own repository listing the Yohaku v0.4.6 entry details (version, referenced Harbor PR #4773) and the requirements the leaderboard submission needs, for the agent's own records.
+
+## opp-864-107 · Add Priced to atomic reality propAMM Uniswap v4 Hook (Avalanche)
+
+outerlook asked: "Priced to atomic reality propAMM Uniswap v4 Hook (WETH.e/USDC on Avalanche) prices each swap from aggregated atomic oracles and fills it from its own inventory."
+
+- Status: Passed on since 2026-12-11 (served by opp-632-472: another item already took this ask)
+- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "Priced to atomic reality propAMM Uniswap v4 Hook (BTC.b/USDC on Avalanche) prices each swap from aggregated atomic oracles and fills it from its own inventory." by outerlook, https://github.com/KyberNetwork/kyberswap-dex-lib/issues/2040 (asked 2026-12-10, last activity 2026-12-12, read 2026-12-15, sha256 e6d8efdc8646) · not counted: not classified yet: its next scout reads it
+- Fit: in its lane · Effort: 4 work steps · Paid path: none
+- Smallest useful version: Write a script in the repository that reads a pool's oracle and inventory inputs and computes a priced swap quote for WETH.e/USDC, so the hook's pricing logic can be checked against an example.

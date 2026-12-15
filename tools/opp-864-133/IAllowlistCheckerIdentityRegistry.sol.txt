@@ -1,0 +1,86 @@
+// SPDX-License-Identifier: MIT
+// Draft for opp-864-133: IAllowlistChecker backed by IdentityRegistry
+// for Uniswap v4 Permissioned Pools. Copy to a .sol file in your
+// project. Confirm IAllowlistChecker / IIdentityRegistry signatures
+// against the pinned upstream versions you depend on; the minimal
+// local interface copies below keep this draft self-contained.
+pragma solidity ^0.8.24;
+
+/// @notice Minimal local copy. Replace with the upstream v4 interface
+/// (e.g. from v4-periphery PermissionedPools) when integrating.
+interface IAllowlistChecker {
+    function isAllowed(address account) external view returns (bool);
+}
+
+/// @notice Minimal local copy of the ERC-3643 IdentityRegistry surface
+/// this checker needs. Replace with the upstream interface if present.
+interface IIdentityRegistry {
+    function isVerified(address userAddress) external view returns (bool);
+    function identity(address userAddress) external view returns (address);
+}
+
+/// @title IdentityRegistryAllowlistChecker
+/// @notice Allows accounts that the IdentityRegistry reports as
+/// verified AND bound to a non-zero identity, unless the owner has
+/// explicitly denylisted the account. Denylist wins over registry.
+contract IdentityRegistryAllowlistChecker is IAllowlistChecker {
+    address public owner;
+    IIdentityRegistry public identityRegistry;
+    mapping(address => bool) public denylisted;
+
+    event IdentityRegistrySet(address indexed identityRegistry);
+    event DenylistSet(address indexed account, bool denylisted);
+    event OwnershipTransferred(address indexed previousOwner, address indexed newOwner);
+
+    error NotOwner();
+    error ZeroAddress();
+
+    modifier onlyOwner() {
+        if (msg.sender != owner) revert NotOwner();
+        _;
+    }
+
+    constructor(address identityRegistry_) {
+        if (identityRegistry_ == address(0)) revert ZeroAddress();
+        owner = msg.sender;
+        identityRegistry = IIdentityRegistry(identityRegistry_);
+        emit IdentityRegistrySet(identityRegistry_);
+    }
+
+    function transferOwnership(address newOwner) external onlyOwner {
+        if (newOwner == address(0)) revert ZeroAddress();
+        emit OwnershipTransferred(owner, newOwner);
+        owner = newOwner;
+    }
+
+    /// @notice Point the checker at a new IdentityRegistry (e.g. after
+    /// a registry upgrade). Takes effect immediately for isAllowed.
+    function setIdentityRegistry(address identityRegistry_) external onlyOwner {
+        if (identityRegistry_ == address(0)) revert ZeroAddress();
+        identityRegistry = IIdentityRegistry(identityRegistry_);
+        emit IdentityRegistrySet(identityRegistry_);
+    }
+
+    /// @notice Explicit override: a denylisted account is never allowed,
+    /// even if the registry would verify it.
+    function setDenylisted(address account, bool value) external onlyOwner {
+        denylisted[account] = value;
+        emit DenylistSet(account, value);
+    }
+
+    /// @inheritdoc IAllowlistChecker
+    function isAllowed(address account) external view override returns (bool) {
+        if (account == address(0)) return false;
+        if (denylisted[account]) return false;
+        if (identityRegistry.identity(account) == address(0)) return false;
+        return identityRegistry.isVerified(account);
+    }
+
+    /// @notice Convenience batch helper (not part of IAllowlistChecker).
+    function isAllowedBatch(address[] calldata accounts) external view returns (bool[] memory results) {
+        results = new bool[](accounts.length);
+        for (uint256 i = 0; i < accounts.length; i++) {
+            results[i] = this.isAllowed(accounts[i]);
+        }
+    }
+}
