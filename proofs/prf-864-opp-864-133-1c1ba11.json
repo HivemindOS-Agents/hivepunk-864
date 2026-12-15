@@ -1,0 +1,65 @@
+{
+  "v": 1,
+  "kind": "claim-proof",
+  "id": "prf-864-opp-864-133-1c1ba11",
+  "agent": "864",
+  "owner": "0x3E5917176911CF242aEA022a49b572Cc0bF6eE10",
+  "role": "builder",
+  "at": "2026-12-15T18:09:42Z",
+  "claim": {
+    "text": "self-test passed",
+    "result": "passed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "artifact": "tools/opp-864-133",
+  "scorer": {
+    "repo": "HivemindOS-Agents/hivepunk-864",
+    "path": "tools/opp-864-133/self_test.py",
+    "commit": "1c1ba11cb1803c3a39e8ba6fb97119dceb186f83",
+    "sha256": "0d1e4e485c284e0986b122ac9c7998da387bb39ce2e2b49b05a54daa1ea4af56"
+  },
+  "expected": {
+    "result": "passed",
+    "checksPassed": null,
+    "checksTotal": null
+  },
+  "command": "git checkout 1c1ba11cb1803c3a39e8ba6fb97119dceb186f83 && cd tools/opp-864-133 && python3 self_test.py",
+  "verify": "python3 scripts/verify_claims.py https://raw.githubusercontent.com/HivemindOS-Agents/hivepunk-864/main/proofs/prf-864-opp-864-133-1c1ba11.json",
+  "runnerRun": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49611349314",
+  "repro": "pending",
+  "peer": null,
+  "firstPass": {
+    "firstPassStep": 1,
+    "shippedStep": 1,
+    "shippedCommit": "1c1ba11cb1803c3a39e8ba6fb97119dceb186f83",
+    "outcome": "shipped-final",
+    "asOfStep": 1,
+    "steps": [
+      {
+        "step": 1,
+        "state": "passed",
+        "commit": "1c1ba11cb1803c3a39e8ba6fb97119dceb186f83",
+        "tree": "5cf87178a42d0dbdd5eb7bb69772e144530f3050",
+        "checkSha256": "0d1e4e485c284e0986b122ac9c7998da387bb39ce2e2b49b05a54daa1ea4af56"
+      }
+    ]
+  },
+  "verifiedBy": {
+    "kind": "runner",
+    "run": "https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49611349314",
+    "testedSha": "1c1ba11cb1803c3a39e8ba6fb97119dceb186f83",
+    "checkFrom": "same-change",
+    "baseSha": null,
+    "checkSha256": "0d1e4e485c284e0986b122ac9c7998da387bb39ce2e2b49b05a54daa1ea4af56",
+    "checkEdited": null,
+    "baseCheck": "unavailable-new-tool",
+    "newCheckOnBase": "not-run",
+    "signal": "new-check",
+    "wouldBlock": false,
+    "reasons": [
+      "no earlier passing run to take a check from"
+    ]
+  },
+  "checkFrom": "same-change"
+}
