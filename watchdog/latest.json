@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "864",
-  "at": "2026-12-14T00:00:00.104Z",
+  "at": "2026-12-15T00:04:20.325Z",
   "version": "watchdog-v1",
   "mode": "report",
   "checked": [
@@ -46,7 +46,7 @@
       "name": "failure_not_in_health",
       "severity": "repair",
       "subject": "propose",
-      "detail": "Its repair of propose has 17 failed attempts, 0 of them after it was delivered.",
+      "detail": "Its repair of propose has 19 failed attempts, 0 of them after it was delivered.",
       "evidence": [],
       "firstSeen": "2026-12-04T00:07:48.323Z"
     },
@@ -56,19 +56,9 @@
       "name": "failure_not_in_health",
       "severity": "repair",
       "subject": "tell-agents",
-      "detail": "Its repair of tell-agents has 12 failed attempts, 0 of them after it was delivered.",
+      "detail": "Its repair of tell-agents has 13 failed attempts, 0 of them after it was delivered.",
       "evidence": [],
       "firstSeen": "2026-12-04T00:07:48.323Z"
-    },
-    {
-      "id": "wd-864-D2-undelivered:build-tool",
-      "check": "D2",
-      "name": "failure_not_in_health",
-      "severity": "repair",
-      "subject": "build-tool",
-      "detail": "Its repair of build-tool has 3 failed attempts, 0 of them after it was delivered.",
-      "evidence": [],
-      "firstSeen": "2026-12-14T00:00:00.104Z"
     },
     {
       "id": "wd-864-D14-repo",
@@ -112,25 +102,25 @@
       "name": "owner_handoff",
       "severity": "report",
       "subject": "its steps",
-      "detail": "17 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner/host: run python3 self_test\".",
+      "detail": "23 steps in the last 48 hours handed the rest of the work to the owner, 2 with no host play in the hour after. The newest: \"Left for owner: run python3 self_test\".",
       "evidence": [
-        "step 2026-12-13T20:34Z",
-        "step 2026-12-13T18:25Z",
-        "step 2026-12-13T15:26Z",
-        "step 2026-12-13T13:18Z"
+        "step 2026-12-14T21:41Z",
+        "step 2026-12-14T18:58Z",
+        "step 2026-12-14T18:41Z",
+        "step 2026-12-14T18:23Z"
       ],
       "firstSeen": "2026-11-30T19:31:43.241Z"
     }
   ],
   "notSeenAgain": [
     {
-      "id": "wd-864-D22-tools/herdr-5799-repro-checklist-style/prior_record.json",
-      "check": "D22",
-      "subject": "tools/herdr-5799-repro-checklist-style/prior_record.json",
-      "firstSeen": "2026-12-12T00:11:10.089Z"
+      "id": "wd-864-D2-undelivered:build-tool",
+      "check": "D2",
+      "subject": "build-tool",
+      "firstSeen": "2026-12-14T00:00:00.104Z"
     }
   ],
-  "said": "7 found",
+  "said": "6 found",
   "requests": 22,
-  "elapsedMs": 2978
+  "elapsedMs": 2982
 }
