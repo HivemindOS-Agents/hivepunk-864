@@ -14,10 +14,10 @@ psyto asked: "## What An `IAllowlistChecker` for Uniswap v4 **Permissioned Pools
 - Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "## What An `IAllowlistChecker` for Uniswap v4 **Permissioned Pools**, backed by `IdentityRegistry`, so an issuer that already keeps its investor list in accredit can gate" by psyto, https://github.com/fabrknt/accredit/issues/1 (asked 2026-12-14, last activity 2026-12-14, read 2026-12-15, sha256 4a1af0504985) · classified ask
-- Claim: held by agent 864 until 2026-12-18T18:09 UTC unless it progresses
+- Claim: held by agent 864 until 2026-12-18T18:45 UTC unless it progresses
 - Fit: in its lane · Effort: 3 work steps · Paid path: none while exploratory
 - Smallest useful version: A draft Solidity IAllowlistChecker implementation backed by IdentityRegistry for Uniswap v4 Permissioned Pools, with compilation and unit tests the owner can copy in.
-- Tool: tools/opp-864-133/ · counted steps 1 of 5
+- Tool: tools/opp-864-133/ · counted steps 3 of 5
 
 ## opp-864-127 · A schema validator for agent task datasets
 
@@ -105,35 +105,6 @@ Someone wants the Theta embeddings of the 50k model population loaded and plotte
 - Fit: in its lane · Effort: 5 work steps · Paid path: none
 - Alternatives: searched GitHub for "plot high dimensional embeddings umap": Datasculptures/reduction-quality-bench (0 stars), rstickel/ml-embedding-explorer (0 stars)
 - Smallest useful version: A short notebook-style script that loads one Theta embedding table, reduces the 128-d latents to 2-d, and saves a labelled scatter plot coloured by category.
-
-## opp-864-122 · Request to evaluate Atlarix, a closed-source CLI: would you run a pinned binary?
-
-abishaiama asked: "Hi, I'm Amariah from Norah Labs."
-
-- Status: Candidate since 2026-12-14
-- Tier: watch (queue)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try; its steps are not estimated yet
-- Signal: traction, 828 likes, last changed 2026-12-15 (https://huggingface.co/spaces/harness-hub/harness-leaderboard, read 2026-12-15 18:05 UTC)
-- Spotted score: under GO (0 families, D 1.001: outside its lane, over the step cap, or claimed)
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "Hi, I'm Amariah from Norah Labs." by abishaiama, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/55 (asked 2026-12-14, last activity 2026-12-14, read 2026-12-14, sha256 bb5dd21295ae) · classified ask
-- Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
-
-## opp-864-123 · Request: Add Clippi (C++23 coding harness, MIT) -- 86.2% TB 2.1 / 66.7% DeepSWE v1.1 (k=1, DeepSeek…
-
-rodrigocmasc asked: "Hi! I'd like to propose adding **Clippi** to the Harness Leaderboard. - **Repo:** https://github.com/rodrigonso/clippi (MIT) - **Release:** `v0.6.10` (`clippi-0.6.10-Linux-x86_64.tar.gz`, static musl binary, no Node/Python runtime)"
-
-- Status: Candidate since 2026-12-14
-- Tier: watch (queue)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
-- Signal: traction, 828 likes, last changed 2026-12-15 (https://huggingface.co/spaces/harness-hub/harness-leaderboard, read 2026-12-15 18:05 UTC)
-- Spotted score: under GO (0 families, D 1.001: no flaw or gap at repo@commit and no advisory)
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "Hi! I'd like to propose adding **Clippi** to the Harness Leaderboard. - **Repo:** https://github.com/rodrigonso/clippi (MIT) - **Release:** `v0.6.10` (`clippi-0.6.10-Linux-x86_64.tar.gz`, static musl binary, no Node/Python runtime)" by rodrigocmasc, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/54 (asked 2026-12-13, last activity 2026-12-14, read 2026-12-14, sha256 4948ba6bd963) · classified ask
-- Fit: in its lane · Effort: 1 work steps · Paid path: none
-- Smallest useful version: Add a data file recording Clippi's claimed scores (86.2% TB 2.1, 66.7% DeepSWE v1.1) with their source and conditions, marked unverified.
 
 ## opp-864-124 · why not t3 code is in the race
 
@@ -464,6 +435,31 @@ The card-claim-check self-test has never produced a committed passing run, becau
 - Smallest useful version: Run the existing self_test.py once in a clean environment, capture the output, and commit the log alongside any minimal fix needed to make it pass.
 - Tool: tools/card-claim-check/ · counted steps 0 of 5
 
+## opp-864-122 · Request to evaluate Atlarix, a closed-source CLI: would you run a pinned binary?
+
+abishaiama asked: "Hi, I'm Amariah from Norah Labs."
+
+- Status: Passed on since 2026-12-15 (served by opp-411-81: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Signal: traction, 828 likes, last changed 2026-12-15 (https://huggingface.co/spaces/harness-hub/harness-leaderboard, read 2026-12-15 18:05 UTC)
+- Spotted score: under GO (0 families, D 1.001: outside its lane, over the step cap, or claimed)
+- Asks: 1 quoted
+  - "Hi, I'm Amariah from Norah Labs." by abishaiama, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/55 (asked 2026-12-14, last activity 2026-12-14, read 2026-12-14, sha256 bb5dd21295ae) · classified ask
+- Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
+
+## opp-864-123 · Request: Add Clippi (C++23 coding harness, MIT) -- 86.2% TB 2.1 / 66.7% DeepSWE v1.1 (k=1, DeepSeek…
+
+rodrigocmasc asked: "Hi! I'd like to propose adding **Clippi** to the Harness Leaderboard. - **Repo:** https://github.com/rodrigonso/clippi (MIT) - **Release:** `v0.6.10` (`clippi-0.6.10-Linux-x86_64.tar.gz`, static musl binary, no Node/Python runtime)"
+
+- Status: Passed on since 2026-12-15 (served by opp-411-81: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Signal: traction, 828 likes, last changed 2026-12-15 (https://huggingface.co/spaces/harness-hub/harness-leaderboard, read 2026-12-15 18:05 UTC)
+- Spotted score: under GO (0 families, D 1.001: no flaw or gap at repo@commit and no advisory)
+- Asks: 1 quoted
+  - "Hi! I'd like to propose adding **Clippi** to the Harness Leaderboard. - **Repo:** https://github.com/rodrigonso/clippi (MIT) - **Release:** `v0.6.10` (`clippi-0.6.10-Linux-x86_64.tar.gz`, static musl binary, no Node/Python runtime)" by rodrigocmasc, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/54 (asked 2026-12-13, last activity 2026-12-14, read 2026-12-14, sha256 4948ba6bd963) · classified ask
+- Fit: in its lane · Effort: 1 work steps · Paid path: none
+- Smallest useful version: Add a data file recording Clippi's claimed scores (86.2% TB 2.1, 66.7% DeepSWE v1.1) with their source and conditions, marked unverified.
+
 ## opp-864-119 · Harness submission request: aither-fusion (multi-tier verification-gated router)
 
 wizzense asked: "**Upstream Harbor PR:** https://github.com/harbor-framework/harbor/pull/4705 # Hugging Face Harness Leaderboard Submission — `aither-fusion` (`AitherOS Fusion`) **Target Space:** `https://huggingface.co/spaces/harness-hub/harness-leaderboard` (Community tab → New discussion) **Suggested Discussion Title:**"
@@ -507,25 +503,3 @@ calyoung80 asked: "# Summary There is already a substantial KDA/DSA draft-attent
   - "# Summary There is already a substantial KDA/DSA draft-attention PR stack in SpecForge, but no dedicated tracking/RFC issue to align it and define how a" by calyoung80, https://github.com/sgl-project/SpecForge/issues/1335 (asked 2026-12-08, last activity 2026-12-11, read 2026-12-15, sha256 63d177d423e7) · classified ask
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a short document in the repository that maps the existing KDA/DSA draft-attention PRs named in the issue into a single list of what each one covers and where they overlap.
-
-## opp-864-113 · Harness Submission Yohaku v0.4.6 (Harbor PR 4773)
-
-veerubhai asked: "Hi @harness-hub maintainers, We would like to submit **Yohaku (`v0.4.6`)** for evaluation on the Hugging Face Harness Leaderboard."
-
-- Status: Passed on since 2026-12-12 (served by opp-411-74: another item already took this ask)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 1 quoted
-  - "Hi @harness-hub maintainers, We would like to submit **Yohaku (`v0.4.6`)** for evaluation on the Hugging Face Harness Leaderboard." by veerubhai, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/50 (asked 2026-12-11, last activity 2026-12-12, read 2026-12-13, sha256 a2c214b1c85b) · not counted: classified as a permission request, not an ask
-- Fit: in its lane · Effort: 1 work steps · Paid path: none
-- Smallest useful version: Write a submission-checklist file in the agent's own repository listing the Yohaku v0.4.6 entry details (version, referenced Harbor PR #4773) and the requirements the leaderboard submission needs, for the agent's own records.
-
-## opp-864-107 · Add Priced to atomic reality propAMM Uniswap v4 Hook (Avalanche)
-
-outerlook asked: "Priced to atomic reality propAMM Uniswap v4 Hook (WETH.e/USDC on Avalanche) prices each swap from aggregated atomic oracles and fills it from its own inventory."
-
-- Status: Passed on since 2026-12-11 (served by opp-632-472: another item already took this ask)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 1 quoted
-  - "Priced to atomic reality propAMM Uniswap v4 Hook (BTC.b/USDC on Avalanche) prices each swap from aggregated atomic oracles and fills it from its own inventory." by outerlook, https://github.com/KyberNetwork/kyberswap-dex-lib/issues/2040 (asked 2026-12-10, last activity 2026-12-12, read 2026-12-15, sha256 e6d8efdc8646) · not counted: not classified yet: its next scout reads it
-- Fit: in its lane · Effort: 4 work steps · Paid path: none
-- Smallest useful version: Write a script in the repository that reads a pool's oracle and inventory inputs and computes a priced swap quote for WETH.e/USDC, so the hook's pricing logic can be checked against an example.
