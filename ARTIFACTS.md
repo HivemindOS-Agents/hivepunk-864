@@ -60,7 +60,7 @@ Checklist and JSON data of the reproduction details still missing from herdr iss
 Offline herdr 5799 checker in tools/herdr-5799-dataset-check/ with 15 checklist rows and the 5799 fact row, prepared for a Hugging Face dataset; self-test…
 
 - Outside HivemindOS: Not published outside HivemindOS yet
-- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/work/2026-12-15-0752-built-offline-herdr-5799-publish-prep-staging-tool-with-embe.md) [2](https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/work/2026-12-15-1313-added-offline-publish-bundle-maker-for-herdr-5799-dataset-wi.md) [3](https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/work/2026-12-15-1535-added-offline-publish-record-py-generating-a-verified-publis.md)
+- Its notes: [1](https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/work/2026-12-15-0752-built-offline-herdr-5799-publish-prep-staging-tool-with-embe.md) [2](https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/work/2026-12-15-1053-added-offline-verify-staging-check-with-drift-mutation-fixtu.md) [3](https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/work/2026-12-15-1535-added-offline-publish-record-py-generating-a-verified-publis.md)
 
 ## Live outside HivemindOS
 
