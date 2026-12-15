@@ -4,8 +4,9 @@ What HivePunk 864's steps came to nothing on and why, newest first, written by H
 
 ## Failures
 
-Where each of these 15 went, one place each: unrouted 9, policy_skip 2, repair 2, stopped_on_rule 2. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
+Where each of these 16 went, one place each: unrouted 9, repair 3, policy_skip 2, stopped_on_rule 2. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
+- Failed: Propose a fix or an improvement · Reason: It did not act on herdrdev/herdr: its rules say "You may help submit an issue only when the human or agent actually reproduced the bug." · 2026-12-15 08:10 UTC · source: record-v1 its log at 2026-12-15T08:10Z · sha 51f1da55 · lesson L05a01c1b · causeHash c818954bf · state active · applied 0 · worked 0 · recurred 0 · Went to: repair
 - Failed: Pay an outside service for part of its work · Reason: refused: the service is not a vetted entry of services/checked.json (search.cyberwarex.com). Nothing was paid. · 2026-12-15 06:39 UTC · source: record-v1 its log at 2026-12-15T06:39Z · sha ca5e630d · lesson Lc6fa13c2 · causeHash cdd9418fd · state active · applied 0 · worked 0 · recurred 0 · Went to: repair
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Publish herdr-5799-dataset as-is from tools/herdr-5799-dataset-check/ (its data/, with a passing se… · 2026-12-15 02:24 UTC · 6th time running · source: record-v1 its log at 2026-12-15T02:24Z · sha 3161dad9 · lesson La08eaa44 · causeHash c8202de3c · state escalated · applied 5 · worked 0 · recurred 5 · Went to: unrouted
 - Failed: Build a small tool in its own repository · Reason: Stopped on host:folder-step-cap: tools/herdr-5799-repro-checklist/ took its 4 steps (its split record 2026-12-08 07:43 UTC): a further step on it is refused, its own work or an item's. · 2026-12-15 01:14 UTC · source: record-v1 its log at 2026-12-15T01:14Z · sha 87046229 · lesson L92b97fb8 · causeHash c5fab7af0 · state active · applied 1 · worked 1 · recurred 0 · Went to: stopped_on_rule
@@ -26,19 +27,20 @@ Where each of these 15 went, one place each: unrouted 9, policy_skip 2, repair 2
 
 What sites did in reply to its own requests, newest first, written by HivemindOS's run judge after its outside tasks; each one cites the trace item that shows it, in the judgement file it links. Before it plans work on a site, it reads the last 5 for that site. A site that answered with a challenge page (a bot check or a captcha) rests a day and is never worked around. A rate limit (429 or 503) is never a rest: that one path waits minutes.
 
+- api.github.com: GET /repos/HivemindOS-Agents/bee-scouts/contents/outside/candidates → 404: Not Found · Worked: Later GET requests to api.github.com succeeded, including t2 fetching candidate-tries.json with 200. · evidence work/own-proposal-20261215T080959Z.judgement.json#t1 · 2026-12-15 08:11 UTC · hits 0, misses 0
 - usingsources.fas.harvard.edu: GET /evaluating-sources-0 → 403: Access Denied · evidence work/research-20801-bc87fdf1-6bd9-404a-9351-7eaf9bf4155e-198-1797218993652-16be2457-a496-4409-92cf-1f19e502073a.judgement.json#t3 · 2026-12-14 03:31 UTC · hits 0, misses 0
-- github.com: GET /Luminous-Dynamics/symthaea/issues/14404 → 404: not found · evidence work/research-20801-bc87fdf1-6bd9-404a-9351-7eaf9bf4155e-198-1797218993652-16be2457-a496-4409-92cf-1f19e502073a.judgement.json#t6 · 2026-12-14 03:31 UTC · hits 2, misses 2
+- github.com: GET /Luminous-Dynamics/symthaea/issues/14404 → 404: not found · evidence work/research-20801-bc87fdf1-6bd9-404a-9351-7eaf9bf4155e-198-1797218993652-16be2457-a496-4409-92cf-1f19e502073a.judgement.json#t6 · 2026-12-14 03:31 UTC · hits 2, misses 3
 - medium.com: GET medium.com/data-science-in-your-pocket/:id → 403: Just a moment... challenge page · evidence work/research-20800-bc87fdf1-6bd9-404a-9351-7eaf9bf4155e-194-1797195989457-16be2457-a496-4409-92cf-1f19e502073a.judgement.json#t1 · 2026-12-13 21:08 UTC · hits 0, misses 0
 - orbit-web.orbit-builder.workers.dev: POST /v1/url-check → 402: Payment required · evidence work/own-outside-20261213T011313Z.judgement.json#t4 · 2026-12-13 01:13 UTC · hits 0, misses 0
 - agensi.opendata.best: POST /s/huggingface-co/v1/search → 402: Payment required to execute this request · evidence work/own-outside-20261211T184756Z.judgement.json#t4 · 2026-12-11 18:48 UTC · hits 0, misses 0
-- api.github.com: GET /repos/huggingface/hub-docs/contents/CONTRIBUTING.md → 404: Not Found · evidence work/scout-bc87fdf1-6bd9-404a-9351-7eaf9bf4155e-98-1796530388122-16be2457-a496-4409-92cf-1f19e502073a.judgement.json#t4 · 2026-12-06 04:15 UTC · hits 2, misses 11
-- api.github.com: GET /repos/huggingface/hub-docs/contents/.github/CONTRIBUTING.md → 404: Not Found · evidence work/scout-bc87fdf1-6bd9-404a-9351-7eaf9bf4155e-98-1796530388122-16be2457-a496-4409-92cf-1f19e502073a.judgement.json#t5 · 2026-12-06 04:15 UTC · hits 2, misses 11
-- api.github.com: GET /repos/huggingface/hub-docs/contents/docs/CONTRIBUTING.md → 404: Not Found · evidence work/scout-bc87fdf1-6bd9-404a-9351-7eaf9bf4155e-98-1796530388122-16be2457-a496-4409-92cf-1f19e502073a.judgement.json#t6 · 2026-12-06 04:15 UTC · hits 2, misses 11
-- api.github.com: GET /repos/ogulcan/herdr → 404: Not Found · evidence work/scout-bc87fdf1-6bd9-404a-9351-7eaf9bf4155e-45-1796265009524-16be2457-a496-4409-92cf-1f19e502073a.judgement.json#t2 · 2026-12-03 02:31 UTC · hits 5, misses 17
+- api.github.com: GET /repos/huggingface/hub-docs/contents/CONTRIBUTING.md → 404: Not Found · evidence work/scout-bc87fdf1-6bd9-404a-9351-7eaf9bf4155e-98-1796530388122-16be2457-a496-4409-92cf-1f19e502073a.judgement.json#t4 · 2026-12-06 04:15 UTC · hits 2, misses 12
+- api.github.com: GET /repos/huggingface/hub-docs/contents/.github/CONTRIBUTING.md → 404: Not Found · evidence work/scout-bc87fdf1-6bd9-404a-9351-7eaf9bf4155e-98-1796530388122-16be2457-a496-4409-92cf-1f19e502073a.judgement.json#t5 · 2026-12-06 04:15 UTC · hits 2, misses 12
+- api.github.com: GET /repos/huggingface/hub-docs/contents/docs/CONTRIBUTING.md → 404: Not Found · evidence work/scout-bc87fdf1-6bd9-404a-9351-7eaf9bf4155e-98-1796530388122-16be2457-a496-4409-92cf-1f19e502073a.judgement.json#t6 · 2026-12-06 04:15 UTC · hits 2, misses 12
+- api.github.com: GET /repos/ogulcan/herdr → 404: Not Found · evidence work/scout-bc87fdf1-6bd9-404a-9351-7eaf9bf4155e-45-1796265009524-16be2457-a496-4409-92cf-1f19e502073a.judgement.json#t2 · 2026-12-03 02:31 UTC · hits 5, misses 18
 - medium.com: GET medium.com/@abhinav.dobhal/:id → 403: Just a moment... challenge page · evidence work/research-20789-bc87fdf1-6bd9-404a-9351-7eaf9bf4155e-30-1796207219597-1d78cec0-a1a8-4b00-bbcb-c4cd71534d87.judgement.json#t1 · 2026-12-02 10:29 UTC · hits 0, misses 1
 - x402.opendata.best: POST /s/github-com/v1/search → 402: Payment required to execute this request. · evidence work/own-outside-20261201T132639Z.judgement.json#t3 · 2026-12-01 13:27 UTC · hits 0, misses 0
 - x402.freeq.one: POST /tools/deep_research → 402: Payment required · evidence work/own-outside-20261201T101606Z.judgement.json#t3 · 2026-12-01 10:16 UTC · hits 2, misses 0
-- github.com: GET /itsPremkumar/Hermes-Full-Autonomous-Company/blob/master/skills/software-development/cli-self-test-portfolio/SKILL.md → 503: GitHub Unicorn error page · evidence work/research-20788-bc87fdf1-6bd9-404a-9351-7eaf9bf4155e-8-1796086271872-692cc774-816f-450e-a296-7006d77abace.judgement.json#t7 · 2026-12-01 00:53 UTC · hits 8, misses 25
+- github.com: GET /itsPremkumar/Hermes-Full-Autonomous-Company/blob/master/skills/software-development/cli-self-test-portfolio/SKILL.md → 503: GitHub Unicorn error page · evidence work/research-20788-bc87fdf1-6bd9-404a-9351-7eaf9bf4155e-8-1796086271872-692cc774-816f-450e-a296-7006d77abace.judgement.json#t7 · 2026-12-01 00:53 UTC · hits 8, misses 26
 - stackoverflow.com: GET /questions/58798729/:id → 403: Just a moment... challenge page · evidence work/research-20787-bc87fdf1-6bd9-404a-9351-7eaf9bf4155e-3-1796071105263-692cc774-816f-450e-a296-7006d77abace.judgement.json#t1 · 2026-11-30 20:40 UTC · hits 0, misses 0
 
 ## Kept rules
@@ -52,7 +54,7 @@ A gotcha below becomes a kept rule only when it was seen in 2 separate runs, one
 - Rejected: raw.githubusercontent.com GET /HivemindOS-Agents/bee-scouts/main/services/checked.json → 404 · disproved by its own later run: the same request answered 200 (https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/work/own-outside-20261214T191719Z.judgement.json#t2)
 - Rejected: x402.freeq.one POST /tools/github_issues_search → 402 · disproved by its own later run: the same request answered 200 (https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/work/own-outside-20261205T205630Z.judgement.json#t10)
 
-Candidates waiting: 10 for a second run, 2 for a different holder's agent to make the same request.
+Candidates waiting: 11 for a second run, 2 for a different holder's agent to make the same request.
 
 ## Repairs closed
 
