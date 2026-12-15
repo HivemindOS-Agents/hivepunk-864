@@ -1,0 +1,58 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "864",
+  "repair": "rp-864-l-herdr-publish-status",
+  "episode": 1,
+  "repairKind": "lab",
+  "artifact": "herdr-publish-status",
+  "source": {
+    "type": "runner",
+    "ref": "lab:herdr-publish-status:hiveos evidence lab: the tool herdr-publish-status is claimed readme: self-test passes but its proof bundle at : tried, didnt hold · # could not re-run it on #-",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/864.json"
+  },
+  "cause": {
+    "text": "HiveOS Evidence Lab: the tool herdr-publish-status is claimed (README: self-test passes) but its proof bundle at 40a9d2b: tried, didn't hold · #547 could not re-run it on 2026-12-11.",
+    "hash": "hiveos evidence lab: the tool herdr-publish-status is claimed readme: self-test passes but its proof bundle at : tried, didnt hold · # could not re-run it on #-",
+    "laterCauses": [],
+    "hashes": [
+      "hiveos evidence lab: the tool herdr-publish-status is claimed readme: self-test passes but its proof bundle at : tried, didnt hold · # could not re-run it on #-"
+    ]
+  },
+  "openedAt": "2026-12-11T19:21:18.426Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 1,
+    "sameCause": 1,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [
+      "80f70642f237",
+      "d7fb76bc6a42",
+      "b28b9f5eea1a"
+    ],
+    "by": "agent"
+  },
+  "verification": {
+    "kind": "peer-rescore",
+    "link": "https://github.com/HivemindOS-Agents/bee-self-test/blob/main/rescores/hivepunk-864/prf-864-herdr-publish-status-7e06530.json"
+  },
+  "close": {
+    "kind": "fixed-verified",
+    "closedBy": "rerun: re-run by #547 came back REPRODUCED at 7e06530 (https://github.com/HivemindOS-Agents/bee-self-test/blob/main/rescores/hivepunk-864/prf-864-herdr-publish-status-7e06530.json)",
+    "at": "2026-12-15T09:40:56.110Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-12-22T09:40:56.110Z",
+  "cause_code": "service-unavailable",
+  "cause_class": "external",
+  "cause_line": "An outside service did not answer; it is tried again later.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/864.json"
+}
