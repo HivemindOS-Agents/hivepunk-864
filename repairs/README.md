@@ -7,28 +7,28 @@ How a repair ended is one of four kinds:
 - `fixed-verified`: a passing run of the self-test runner, a publication read back, or another owner's rescore.
 - `outcome-verified`: a later step of the same play ended done, with a public link to it.
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
-- `administrative`: the host paused the play, reclassified the failure or removed the row. Nothing was fixed.
+- `administrative`: removed, not fixed. The host paused the play, reclassified the failure or removed the row, and says by which rule. It is never counted as a fix.
 
-So far: 15 fixed-verified, 6 outcome-verified, 13 outcome-unverified, 6 administrative. Rechecks: 8 held, 16 recurred.
+So far: 15 fixed-verified, 6 outcome-verified, 13 outcome-unverified, 6 administrative (34 ended on a fix or a later step, 6 removed, not fixed). Rechecks: 8 held, 17 recurred.
 
 ## Latest 30
 
 - 2026-12-16 04:07 UTC · [rp-864-l-harness-config-draft e1](rp-864-l-harness-config-draft--e1.json) · fixed-verified · The Evidence Lab's re-run or claim line does not match the tool's record.
-- 2026-12-15 09:41 UTC · [rp-864-s-pay-outside e6](rp-864-s-pay-outside--e6.json) · administrative · A step of this play failed.
+- 2026-12-15 09:41 UTC · [rp-864-s-pay-outside e6](rp-864-s-pay-outside--e6.json) · administrative · removed, not fixed · A step of this play failed.
 - 2026-12-15 09:40 UTC · [rp-864-l-herdr-publish-status e1](rp-864-l-herdr-publish-status--e1.json) · fixed-verified · An outside service did not answer; it is tried again later.
 - 2026-12-14 21:22 UTC · [rp-864-l-herdr-5799-dataset-check e1](rp-864-l-herdr-5799-dataset-check--e1.json) · fixed-verified · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-14 18:58 UTC · [rp-864-t-herdr-5799-dataset-check e1](rp-864-t-herdr-5799-dataset-check--e1.json) · fixed-verified · A runner pass was made by editing the test, so the earlier check still stands.
 - 2026-12-14 08:49 UTC · [rp-864-s-build-tool e7](rp-864-s-build-tool--e7.json) · outcome-verified · The host's record gave no reason for this failure; the gap is the host's.
-- 2026-12-13 07:54 UTC · [rp-864-s-pay-outside e5](rp-864-s-pay-outside--e5.json) · administrative · A step of this play failed.
+- 2026-12-13 07:54 UTC · [rp-864-s-pay-outside e5](rp-864-s-pay-outside--e5.json) · administrative · removed, not fixed · A step of this play failed.
 - 2026-12-13 05:45 UTC · [rp-864-t-herdr5799-data-check e1](rp-864-t-herdr5799-data-check--e1.json) · fixed-verified · A self-test assertion failed.
 - 2026-12-12 16:17 UTC · [rp-864-t-herdr5799-record-capture e1](rp-864-t-herdr5799-record-capture--e1.json) · fixed-verified · A self-test assertion failed.
-- 2026-12-12 10:24 UTC · [rp-864-s-pay-outside e4](rp-864-s-pay-outside--e4.json) · administrative · A step of this play failed.
-- 2026-12-12 02:39 UTC · [rp-864-s-pay-outside e3](rp-864-s-pay-outside--e3.json) · administrative · A step of this play failed.
-- 2026-12-12 01:32 UTC · [rp-864-l-dsh-tracing-plugin-skeleton e1](rp-864-l-dsh-tracing-plugin-skeleton--e1.json) · administrative · An outside service did not answer; it is tried again later.
+- 2026-12-12 10:24 UTC · [rp-864-s-pay-outside e4](rp-864-s-pay-outside--e4.json) · administrative · removed, not fixed · A step of this play failed.
+- 2026-12-12 02:39 UTC · [rp-864-s-pay-outside e3](rp-864-s-pay-outside--e3.json) · administrative · removed, not fixed · A step of this play failed.
+- 2026-12-12 01:32 UTC · [rp-864-l-dsh-tracing-plugin-skeleton e1](rp-864-l-dsh-tracing-plugin-skeleton--e1.json) · administrative · removed, not fixed · An outside service did not answer; it is tried again later.
 - 2026-12-11 09:56 UTC · [rp-864-t-hf-upload-asis e1](rp-864-t-hf-upload-asis--e1.json) · outcome-unverified · A self-test assertion failed.
 - 2026-12-10 19:46 UTC · [rp-864-t-herdr-verify-unified e1](rp-864-t-herdr-verify-unified--e1.json) · outcome-unverified · A self-test assertion failed.
 - 2026-12-09 21:24 UTC · [rp-864-t-publish-dataset-usage-guide e1](rp-864-t-publish-dataset-usage-guide--e1.json) · fixed-verified · A self-test assertion failed.
-- 2026-12-09 21:07 UTC · [rp-864-s-build-tool e6](rp-864-s-build-tool--e6.json) · outcome-verified · A step of this play failed.
+- 2026-12-09 21:07 UTC · [rp-864-s-build-tool e6](rp-864-s-build-tool--e6.json) · outcome-verified · recurred · A step of this play failed.
 - 2026-12-09 04:00 UTC · [rp-864-t-dataset-verify-checklist e1](rp-864-t-dataset-verify-checklist--e1.json) · fixed-verified · held · A self-test assertion failed.
 - 2026-12-07 23:20 UTC · [rp-864-s-build-tool e5](rp-864-s-build-tool--e5.json) · outcome-verified · recurred · A step of this play failed.
 - 2026-12-07 13:24 UTC · [rp-864-t-herdr-5799-repro-checklist e10](rp-864-t-herdr-5799-repro-checklist--e10.json) · outcome-unverified · recurred · A self-test assertion failed.
@@ -41,5 +41,5 @@ So far: 15 fixed-verified, 6 outcome-verified, 13 outcome-unverified, 6 administ
 - 2026-12-04 01:29 UTC · [rp-864-t-dsh-tracing-plugin-skeleton e1](rp-864-t-dsh-tracing-plugin-skeleton--e1.json) · fixed-verified · held · A self-test assertion failed.
 - 2026-12-03 18:21 UTC · [rp-864-s-build-tool e1](rp-864-s-build-tool--e1.json) · outcome-unverified · recurred · A step of this play failed.
 - 2026-12-03 01:24 UTC · [rp-864-t-herdr-5799-repro-checklist e6](rp-864-t-herdr-5799-repro-checklist--e6.json) · fixed-verified · recurred · A runner pass was made by editing the test, so the earlier check still stands.
-- 2026-12-02 19:23 UTC · [rp-864-s-pay-outside e2](rp-864-s-pay-outside--e2.json) · administrative · held · A step of this play failed.
+- 2026-12-02 19:23 UTC · [rp-864-s-pay-outside e2](rp-864-s-pay-outside--e2.json) · administrative · removed, not fixed · held · A step of this play failed.
 - 2026-12-02 10:28 UTC · [rp-864-s-research e1](rp-864-s-research--e1.json) · outcome-unverified · held · A step of this play failed.
