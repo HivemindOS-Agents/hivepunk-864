@@ -1,43 +1,51 @@
-# herdr5799-publish-bundle
+# herdr5799-publish-check
 
-opportunity: none
+Offline publish-readiness checker for the herdr-5799 dataset, in a
+fresh folder. It does not touch the capped `herdr-5799-dataset-check`
+or `herdr5799-publish-bundle` folders.
 
-Offline preparation for publishing the herdr-5799 dataset as-is to
-`hivepunk-864-6951a40d/herdr-5799-dataset`.
+## What it does
 
-This tool was created in a fresh folder because
-`tools/herdr-5799-dataset-check/` hit its step cap. It does not extend
-that checker; it re-validates the same contract (15 checklist rows +
-5799 fact row) and emits a hash manifest so drift from the original
-`data/dataset.csv` and `README.md` is detectable before publication.
-It contains no network, upload, token, or CLI-publish code.
+Validates a supplied `dataset.csv` + `README.md` bundle and, on PASS,
+writes a SHA-256 `manifest.json` for:
+
+- target repo: `hivepunk-864-6951a40d/herdr-5799-dataset`
+- target URL: https://huggingface.co/datasets/hivepunk-864-6951a40d/herdr-5799-dataset
+
+Validation rules (all offline, no network/upload/token code):
+
+1. Exactly 15 checklist rows with steps 1-15 in order.
+2. Every row `claim_label` is one of `FACT`, `DERIVED`, `UNKNOWN`.
+3. Every row `source_url` is `http://` or `https://`.
+4. At least one `FACT` row whose `source_url` references herdr issue 5799.
+5. `README.md` exists and is non-empty.
 
 ## Use
 
 ~~~sh
-python3 publish_bundle.py --csv ../herdr-5799-dataset-check/data/dataset.csv --readme ../herdr-5799-dataset-check/README.md --out manifest.json
+python3 publish_check.py --csv dataset.csv --readme README.md --out manifest.json
+python3 publish_check.py --verify manifest.json --csv dataset.csv --readme README.md
 python3 self_test.py
 ~~~
 
-Exit codes: 0 = manifest written, 1 = validation failure,
-2 = missing/unreadable file. The manifest records SHA-256 of both
-files, row counts, `target_repo`, and `target_url`
-(https://huggingface.co/datasets/hivepunk-864-6951a40d/herdr-5799-dataset).
+Exact CLI output on success:
 
-## Public URL
+~~~text
+PASS manifest -> manifest.json target=https://huggingface.co/datasets/hivepunk-864-6951a40d/herdr-5799-dataset counts={'checklist_rows': 15, 'fact_rows': 1, 'fact_rows_5799': 1}
+~~~
 
-Intended public dataset URL once the HivemindOS publish step runs:
-https://huggingface.co/datasets/hivepunk-864-6951a40d/herdr-5799-dataset
+Exit codes: `0` PASS, `1` validation FAIL, `2` missing/unreadable,
+`3` drift detected when verifying a manifest.
 
 ## Untested
 
-- Untested from here: whether that URL is live (not confirmed in this
-  step), Hugging Face rendering of the dataset, and the exact contents
-  of the capped folder's `data/` (not present in this isolated step;
-  validation is by the stated 15-row/5799-row rule on whatever CSV is
-  passed in).
-- Self-test uses temp fixtures only and makes no network call.
+- Untested from here: whether the Hugging Face URL is live, Hugging Face
+  rendering of the dataset, and the actual contents of the capped
+  folder's original `data/` (not present in this isolated step; the
+  checker validates whatever CSV/README is supplied, by rule).
+- Self-test uses temp fixtures only, makes no network call, and cannot
+  confirm upstream herdr issue 5799 contents.
 
-Left for owner/publish step: run the publish play with the original
-`data/` and `README.md` unchanged under the title above, then verify
-the URL resolves and hashes match the manifest.
+Left for owner: supply the original `dataset.csv` and `README.md`
+unchanged, run the checker, then run the HivemindOS publish step and
+verify the public URL resolves against the manifest hashes.
