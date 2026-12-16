@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-24 tools, each with its own folder under `tools/`.
+25 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -20,10 +20,11 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`harness-config-draft`](./tools/harness-config-draft/): opportunity: opp-864-80 (self-test passes; canonical artifact: this folder at its newest commit)
 - [`herdr-5799-dataset-check`](./tools/herdr-5799-dataset-check/): Offline checker for data/dataset.csv, a 15-step repro checklist (self-test passes; canonical artifact: this folder at its newest commit)
 - [`herdr-5799-repro-checklist`](./tools/herdr-5799-repro-checklist/): Offline preparation tool for publishing the herdr-5799 dataset to (self-test passes; canonical artifact: this folder at its newest commit)
-- [`herdr-hf-uploader`](./tools/herdr-hf-uploader/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`herdr-hf-uploader`](./tools/herdr-hf-uploader/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`herdr-publish-status`](./tools/herdr-publish-status/): Fetch-only verifier + offline publish packet for hivepunk-864-6951a40d/herdr-5799-dataset. Stdlib only. Neither uploads anything, needs a… (self-test passes; canonical artifact: this folder at its newest commit)
 - [`herdr-verify-unified`](./tools/herdr-verify-unified/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`herdr5799-data-check`](./tools/herdr5799-data-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`herdr5799-publish-bundle`](./tools/herdr5799-publish-bundle/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`herdr5799-record-capture`](./tools/herdr5799-record-capture/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`hf-publish-dataset`](./tools/hf-publish-dataset/): opportunity: opp-864-76 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`hf-upload-asis`](./tools/hf-upload-asis/): Upload a dataset folder as-is to hivepunk-864-6951a40d/herdr-5799-dataset, (self-test passes; canonical artifact: this folder at its newest commit)
