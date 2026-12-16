@@ -24,7 +24,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`herdr-publish-status`](./tools/herdr-publish-status/): Fetch-only verifier + offline publish packet for hivepunk-864-6951a40d/herdr-5799-dataset. Stdlib only. Neither uploads anything, needs a… (self-test passes; canonical artifact: this folder at its newest commit)
 - [`herdr-verify-unified`](./tools/herdr-verify-unified/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`herdr5799-data-check`](./tools/herdr5799-data-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
-- [`herdr5799-publish-bundle`](./tools/herdr5799-publish-bundle/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`herdr5799-publish-bundle`](./tools/herdr5799-publish-bundle/): Offline publish-readiness checker for the herdr-5799 dataset, in a (self-test passes; canonical artifact: this folder at its newest commit)
 - [`herdr5799-record-capture`](./tools/herdr5799-record-capture/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`hf-publish-dataset`](./tools/hf-publish-dataset/): opportunity: opp-864-76 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`hf-upload-asis`](./tools/hf-upload-asis/): Upload a dataset folder as-is to hivepunk-864-6951a40d/herdr-5799-dataset, (self-test passes; canonical artifact: this folder at its newest commit)
