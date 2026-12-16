@@ -1,0 +1,17 @@
+row_type,step,claim_label,source_url,claim
+checklist,1,DERIVED,https://example.org/item,step
+checklist,2,DERIVED,https://example.org/item,step
+checklist,3,DERIVED,https://example.org/item,step
+checklist,4,DERIVED,https://example.org/item,step
+checklist,5,DERIVED,https://example.org/item,step
+checklist,6,DERIVED,https://example.org/item,step
+checklist,7,DERIVED,https://example.org/item,step
+checklist,8,DERIVED,https://example.org/item,step
+checklist,9,DERIVED,https://example.org/item,step
+checklist,10,DERIVED,https://example.org/item,step
+checklist,11,DERIVED,https://example.org/item,step
+checklist,12,DERIVED,https://example.org/item,step
+checklist,13,DERIVED,https://example.org/item,step
+checklist,14,DERIVED,https://example.org/item,step
+checklist,15,DERIVED,https://example.org/item,step
+fact,,FACT,https://github.com/herdr-dev/herdr/issues/5799,fact
