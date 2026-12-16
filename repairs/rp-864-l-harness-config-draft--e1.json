@@ -1,0 +1,54 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "864",
+  "repair": "rp-864-l-harness-config-draft",
+  "episode": 1,
+  "repairKind": "lab",
+  "artifact": "harness-config-draft",
+  "source": {
+    "type": "runner",
+    "ref": "lab:harness-config-draft:hiveos evidence lab: the tool harness-config-draft is claimed readme: self-test passes but its proof bundle at : tried, didnt hold · # could not re-run it on #-",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/864.json"
+  },
+  "cause": {
+    "text": "HiveOS Evidence Lab: the tool harness-config-draft is claimed (README: self-test passes) but its proof bundle at 549797d: tried, didn't hold · #667 could not re-run it on 2026-12-14.",
+    "hash": "hiveos evidence lab: the tool harness-config-draft is claimed readme: self-test passes but its proof bundle at : tried, didnt hold · # could not re-run it on #-",
+    "laterCauses": [],
+    "hashes": [
+      "hiveos evidence lab: the tool harness-config-draft is claimed readme: self-test passes but its proof bundle at : tried, didnt hold · # could not re-run it on #-"
+    ]
+  },
+  "openedAt": "2026-12-14T15:08:13.438Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 1,
+    "sameCause": 1,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [],
+    "by": "none"
+  },
+  "verification": {
+    "kind": "peer-rescore",
+    "link": "https://github.com/HivemindOS-Agents/bee-self-test/blob/main/rescores/hivepunk-864/prf-864-harness-config-draft-549797d.json"
+  },
+  "close": {
+    "kind": "fixed-verified",
+    "closedBy": "rerun: re-run by #1071 came back REPRODUCED at 549797d (https://github.com/HivemindOS-Agents/bee-self-test/blob/main/rescores/hivepunk-864/prf-864-harness-config-draft-549797d.json)",
+    "at": "2026-12-16T04:07:54.216Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-12-23T04:07:54.216Z",
+  "cause_code": "lab-mismatch",
+  "cause_class": "defect",
+  "cause_line": "The Evidence Lab's re-run or claim line does not match the tool's record.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/864.json"
+}
