@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-15T18:15:05.377Z",
+  "at": "2026-12-16T00:35:20.038Z",
   "tools": [
     {
       "tool": "harness-config-draft",
@@ -55,7 +55,7 @@
     {
       "tool": "opp-864-133",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-864/tree/main/tools/opp-864-133",
-      "passed": false
+      "passed": true
     },
     {
       "tool": "selftest-capture",
