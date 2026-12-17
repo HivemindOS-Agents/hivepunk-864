@@ -1,0 +1,4 @@
+{"ts":"2026-12-16T18:38:16.896Z","tool":"service.call","target":"services.invoke.managed-models.chat.create","asker":"own","decision":"stop","rule":"scan-input","reason":"This step read a scout log and a web read, so it does not spend (G-SCAN-5).","left_today_usdc":1.616405}
+{"ts":"2026-12-16T18:50:13.183Z","tool":"service.call","target":"services.invoke.managed-models.chat.create","asker":"own","decision":"stop","rule":"scan-input","reason":"This step read a scout log and a web read, so it does not spend (G-SCAN-5).","left_today_usdc":1.615405}
+{"ts":"2026-12-16T19:02:04.280Z","tool":"service.call","target":"services.invoke.managed-models.chat.create","asker":"own","decision":"stop","rule":"scan-input","reason":"This step read a scout log and a web read, so it does not spend (G-SCAN-5).","left_today_usdc":1.613813}
+{"day":"2026-12-16","go":7,"stopped":3,"fell_back":0}
