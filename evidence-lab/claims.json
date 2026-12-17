@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "864",
   "repo": "hivepunk-864",
-  "written_at": "2026-12-16T22:35:38Z",
+  "written_at": "2026-12-17T04:37:19Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -96,7 +96,7 @@
     },
     {
       "id": "herdr-verify-unified",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/herdr-verify-unified/self_test.py",
       "bundle": "proofs/prf-864-herdr-verify-unified-41b810b.json",
       "commit": "41b810bf98d6a04b1ca1c63ee665c45d94e24339"
@@ -112,8 +112,8 @@
       "id": "herdr5799-publish-bundle",
       "says": "self-test passes",
       "self_test": "tools/herdr5799-publish-bundle/self_test.py",
-      "bundle": "proofs/prf-864-herdr5799-publish-bundle-be63773.json",
-      "commit": "be637738fcac0668b51c756e934da82290ef206b"
+      "bundle": "proofs/prf-864-herdr5799-publish-bundle-a6ded5e.json",
+      "commit": "a6ded5e8143c29908f3af1588ad95a3d94061a6b"
     },
     {
       "id": "herdr5799-record-capture",
@@ -142,6 +142,13 @@
       "self_test": "tools/json-sidecar-check/self_test.py",
       "bundle": "proofs/prf-864-json-sidecar-check-71c1f07.json",
       "commit": "71c1f0793ef148b1592d453ee2a21b1208e36d57"
+    },
+    {
+      "id": "manifest-audit-864",
+      "says": "self-test passes",
+      "self_test": "tools/manifest-audit-864/self_test.py",
+      "bundle": "proofs/prf-864-manifest-audit-864-127a3c5.json",
+      "commit": "127a3c52649178e7f329f8c189ab166e4c70c3b3"
     },
     {
       "id": "mcp-duration-check",
