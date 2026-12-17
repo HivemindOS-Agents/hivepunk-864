@@ -1,0 +1,21 @@
+{
+  "counts": {
+    "checklist_rows": 15,
+    "fact_rows": 1,
+    "fact_rows_5799": 1
+  },
+  "files": [
+    {
+      "name": "dataset.csv",
+      "role": "data",
+      "sha256": "SAMPLE_ONLY_DO_NOT_USE_FOR_PUBLISH"
+    },
+    {
+      "name": "README.md",
+      "role": "readme",
+      "sha256": "SAMPLE_ONLY_DO_NOT_USE_FOR_PUBLISH"
+    }
+  ],
+  "target_repo": "hivepunk-864-6951a40d/herdr-5799-dataset",
+  "target_url": "https://huggingface.co/datasets/hivepunk-864-6951a40d/herdr-5799-dataset"
+}
