@@ -1,0 +1,111 @@
+#!/usr/bin/env python3
+"""Offline manifest audit for herdr-5799-dataset publish verification.
+No network, no upload, no token code.
+Checks manifest.json target, SHA-256 of dataset.csv/README.md, and
+counts (15 checklist steps 1-15, >=1 FACT row referencing 5799).
+Usage:
+  python3 manifest_audit.py --manifest manifest.json --csv dataset.csv --readme README.md [--tsv audit.tsv]
+Exit: 0 PASS, 1 validation/count/target mismatch, 2 missing/unreadable, 3 SHA-256 drift.
+"""
+import argparse, csv, hashlib, json, sys
+from pathlib import Path
+
+TARGET_REPO = "hivepunk-864-6951a40d/herdr-5799-dataset"
+TARGET_URL = "https://huggingface.co/datasets/hivepunk-864-6951a40d/herdr-5799-dataset"
+
+def sha256(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+def count_rows(csv_path):
+    checklist, facts, fact5799 = [], 0, 0
+    with Path(csv_path).open(newline="", encoding="utf-8-sig") as f:
+        r = csv.DictReader(f)
+        norm = {(k or "").strip().lstrip("\ufeff").lower(): k for k in (r.fieldnames or [])}
+        def get(row, name):
+            return (row.get(norm.get(name, name)) or "").strip()
+        for row in r:
+            rt = get(row, "row_type").lower()
+            label = get(row, "claim_label").upper()
+            src = get(row, "source_url")
+            if rt == "checklist":
+                checklist.append(get(row, "step"))
+            elif rt == "fact":
+                facts += 1
+                if label == "FACT" and "5799" in src:
+                    fact5799 += 1
+    return {"checklist_rows": len(checklist), "fact_rows": facts, "fact_rows_5799": fact5799}, checklist
+
+def audit(manifest, csv_path, readme_path):
+    errors, drift, rows_out = [], [], []
+    if manifest.get("target_repo") != TARGET_REPO:
+        errors.append(f"target_repo mismatch: {manifest.get('target_repo')!r}")
+    if manifest.get("target_url") != TARGET_URL:
+        errors.append(f"target_url mismatch: {manifest.get('target_url')!r}")
+    by_role = {f.get("role"): f for f in manifest.get("files", []) if isinstance(f, dict)}
+    for role, path in (("data", Path(csv_path)), ("readme", Path(readme_path))):
+        entry = by_role.get(role)
+        if entry is None:
+            errors.append(f"manifest missing {role} file")
+            rows_out.append((role, str(path), "missing-manifest-entry"))
+        elif not path.is_file():
+            errors.append(f"{role} file missing: {path}")
+            rows_out.append((role, str(path), "missing"))
+        else:
+            actual = sha256(path)
+            ok = actual == entry.get("sha256")
+            rows_out.append((role, str(path), actual))
+            if not ok:
+                drift.append(f"{role} sha256 drift: manifest={entry.get('sha256')} actual={actual}")
+    counts = None
+    if Path(csv_path).is_file():
+        try:
+            counts, steps = count_rows(csv_path)
+            if steps != [str(n) for n in range(1, 16)]:
+                errors.append(f"checklist steps not 1-15 in order: {steps!r}")
+            if counts["fact_rows_5799"] == 0:
+                errors.append("no FACT row referencing 5799")
+            exp = manifest.get("counts")
+            if isinstance(exp, dict):
+                for k, v in counts.items():
+                    if exp.get(k) != v:
+                        errors.append(f"count mismatch {k}: manifest={exp.get(k)} actual={v}")
+        except Exception as e:
+            errors.append(f"csv unreadable: {e}")
+    return errors, drift, rows_out, counts
+
+def main(argv=None):
+    p = argparse.ArgumentParser(description="Offline manifest audit (no network)")
+    p.add_argument("--manifest", default="manifest.json")
+    p.add_argument("--csv", default="dataset.csv")
+    p.add_argument("--readme", default="README.md")
+    p.add_argument("--tsv", default=None, help="optional TSV audit output path")
+    a = p.parse_args(argv)
+    mp = Path(a.manifest)
+    if not mp.is_file():
+        print(f"FAIL missing: missing manifest: {mp}")
+        return 2
+    try:
+        manifest = json.loads(mp.read_text(encoding="utf-8"))
+    except Exception as e:
+        print(f"FAIL missing: unreadable manifest: {e}")
+        return 2
+    # Missing data/readme files are exit 2 before validation/drift.
+    for label, path in (("csv", a.csv), ("readme", a.readme)):
+        if not Path(path).is_file():
+            print(f"FAIL missing: missing {label}: {path}")
+            return 2
+    errors, drift, rows_out, counts = audit(manifest, a.csv, a.readme)
+    if a.tsv:
+        lines = ["role\tpath\tsha256"] + [f"{r}\t{p}\t{s}" for r, p, s in rows_out]
+        Path(a.tsv).write_text("\n".join(lines) + "\n", encoding="utf-8")
+    if drift:
+        print(f"FAIL drift: {'; '.join(drift)}")
+        return 3
+    if errors:
+        print(f"FAIL validation: {'; '.join(errors)}")
+        return 1
+    print(f"PASS audit -> {mp} target={TARGET_URL} counts={counts}")
+    return 0
+
+if __name__ == "__main__":
+    sys.exit(main())
