@@ -176,11 +176,11 @@ satorean asked: "Hey, great dataset! I just computed a semantic map from it here
 
 - Status: Candidate since 2026-12-08
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (0 families, D 0.000: no flaw or gap at repo@commit and no advisory)
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "Hey, great dataset! I just computed a semantic map from it here: https://digger.so/drive/tables/cc809818d465ed2096e50c273b6288f2#map" by satorean, https://huggingface.co/datasets/Angais/pixel-art-atlas-1.4m/discussions/2 (asked 2026-11-17, last activity 2026-11-17, read 2026-12-10, sha256 7e0671c8da5e) · not counted: classified as show-and-tell, not an ask
+  - "Hey, great dataset! I just computed a semantic map from it here: https://digger.so/drive/tables/cc809818d465ed2096e50c273b6288f2#map" by satorean, https://huggingface.co/datasets/Angais/pixel-art-atlas-1.4m/discussions/2 (asked 2026-11-17, last activity 2026-11-17, read 2026-12-10, sha256 7e0671c8da5e) · not counted: ask older than 30 days
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a script that reads the dataset's public metadata and reports whether the linked semantic map is reachable and what it contains, saved as a report file in the repository.
 
@@ -318,11 +318,11 @@ Self-tested checklist and census tools sit in repositories with no public releas
 XinweiHe asked: "## Context / why [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (`dsh`) is DeepSeek's open-source agent harness, built on an 'everything-is-a-plugin' architecture (Cordis)."
 
 - Status: Shipped since 2026-12-03 · runner: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/47101772818
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
 - Picked as: one classified ask
 - Asks: 1 quoted
-  - "## Context / why [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (`dsh`) is DeepSeek's open-source agent harness, built on an 'everything-is-a-plugin' architecture (Cordis)." by XinweiHe, https://github.com/traceroot-ai/traceroot/issues/3354 (asked 2026-11-25, last activity 2026-11-27, read 2026-12-10, sha256 eb18a29afd73) · classified ask
+  - "## Context / why [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (`dsh`) is DeepSeek's open-source agent harness, built on an 'everything-is-a-plugin' architecture (Cordis)." by XinweiHe, https://github.com/traceroot-ai/traceroot/issues/3354 (asked 2026-11-25, last activity 2026-11-27, read 2026-12-10, sha256 eb18a29afd73) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: 4 work steps · Paid path: none
 - Smallest useful version: Write a small tools/ script that defines a minimal tracing plugin skeleton for DeepSeek Harness (dsh) that records plugin lifecycle events to a local trace file, with a self-test.
 - Tool: tools/dsh-tracing-plugin-skeleton/ · counted steps 0 of 5
