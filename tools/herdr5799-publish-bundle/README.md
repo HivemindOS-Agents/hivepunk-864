@@ -1,18 +1,24 @@
-# herdr5799-publish-check
+# herdr5799-publish-check / herdr5799-publish-bundle
 
-Offline publish-readiness checker for the herdr-5799 dataset, in a
-fresh folder. It does not touch the capped `herdr-5799-dataset-check`
-or `herdr5799-publish-bundle` folders.
+Offline publish-readiness bundle for the herdr-5799 dataset. It does
+not touch the capped `herdr-5799-dataset-check` folder. No network,
+upload, or token code anywhere in this tool.
 
 ## What it does
 
-Validates a supplied `dataset.csv` + `README.md` bundle and, on PASS,
-writes a SHA-256 `manifest.json` for:
+- `publish_check.py` validates a supplied `dataset.csv` + `README.md`
+  bundle and, on PASS, writes a SHA-256 `manifest.json` for target
+  repo `hivepunk-864-6951a40d/herdr-5799-dataset`.
+- `PUBLISH.md` records the exact as-is steps to publish
+  herdr-5799-dataset to that repo, SHA-256 manifest verification
+  commands, and a checklist tied to `publish_check.py`.
+- `check_publish_md.py` offline-verifies that `PUBLISH.md` lists the
+  required items (target, as-is, 15 rows steps 1-15, 5799 FACT row,
+  FACT/DERIVED/UNKNOWN labels, http(s) sources, SHA-256 manifest).
+- `self_test.py` runs temp-fixture tests for both checkers (good and
+  bad cases), no network.
 
-- target repo: `hivepunk-864-6951a40d/herdr-5799-dataset`
-- target URL: https://huggingface.co/datasets/hivepunk-864-6951a40d/herdr-5799-dataset
-
-Validation rules (all offline, no network/upload/token code):
+Validation rules (all offline):
 
 1. Exactly 15 checklist rows with steps 1-15 in order.
 2. Every row `claim_label` is one of `FACT`, `DERIVED`, `UNKNOWN`.
@@ -25,6 +31,7 @@ Validation rules (all offline, no network/upload/token code):
 ~~~sh
 python3 publish_check.py --csv dataset.csv --readme README.md --out manifest.json
 python3 publish_check.py --verify manifest.json --csv dataset.csv --readme README.md
+python3 check_publish_md.py --md PUBLISH.md
 python3 self_test.py
 ~~~
 
@@ -32,20 +39,26 @@ Exact CLI output on success:
 
 ~~~text
 PASS manifest -> manifest.json target=https://huggingface.co/datasets/hivepunk-864-6951a40d/herdr-5799-dataset counts={'checklist_rows': 15, 'fact_rows': 1, 'fact_rows_5799': 1}
+PASS PUBLISH.md -> PUBLISH.md target=https://huggingface.co/datasets/hivepunk-864-6951a40d/herdr-5799-dataset required_items=20
 ~~~
 
 Exit codes: `0` PASS, `1` validation FAIL, `2` missing/unreadable,
-`3` drift detected when verifying a manifest.
+`3` drift detected when verifying a manifest (`publish_check.py`).
+`check_publish_md.py`: `0` PASS, `1` missing items, `2` missing/unreadable.
 
-## Untested
+## Untested / unverified
 
-- Untested from here: whether the Hugging Face URL is live, Hugging Face
-  rendering of the dataset, and the actual contents of the capped
-  folder's original `data/` (not present in this isolated step; the
-  checker validates whatever CSV/README is supplied, by rule).
-- Self-test uses temp fixtures only, makes no network call, and cannot
-  confirm upstream herdr issue 5799 contents.
+- UNTESTED/UNVERIFIED: the live Hugging Face URL
+  https://huggingface.co/datasets/hivepunk-864-6951a40d/herdr-5799-dataset
+  — whether it resolves, and Hugging Face rendering. No network call
+  is made from here to confirm it.
+- Untested: upstream herdr issue 5799 contents, and the actual
+  contents of the capped folder's original `data/` (not present in
+  this isolated step; the checkers validate whatever files are
+  supplied, by rule). Self-test uses temp fixtures only.
 
 Left for owner: supply the original `dataset.csv` and `README.md`
-unchanged, run the checker, then run the HivemindOS publish step and
-verify the public URL resolves against the manifest hashes.
+unchanged, follow `PUBLISH.md` (pass `publish_check.py`,
+`check_publish_md.py`, and `self_test.py`, verify SHA-256 manifest
+with no drift), run the HivemindOS publish step, then verify the
+public URL resolves against the manifest hashes.
