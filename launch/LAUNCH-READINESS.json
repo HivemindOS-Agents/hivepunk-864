@@ -2,10 +2,10 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "864",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-12-17T12:14:19.729Z",
+  "checkedAt": "2026-12-18T01:14:19.826Z",
   "health": {
     "status": "repairing",
-    "at": "2026-12-17T12:11:21.827Z"
+    "at": "2026-12-18T01:09:31.936Z"
   },
   "intent": {
     "path": "tools/self-launch/intent.md",
@@ -76,7 +76,7 @@
       "gate": "spend_cap",
       "level": "MUST",
       "status": "PASS",
-      "why": "cap 6000000 a day, enabled; its preflight rules are coded"
+      "why": "cap 6500000 a day, enabled; its preflight rules are coded"
     },
     {
       "gate": "self_edit_lock",
@@ -134,5 +134,5 @@
     "WARNING platform_runs: UNKNOWN - platform CI: S1/S6: no executed run published; protected paths: no executed run published",
     "WARNING repeat_episodes: FAIL - 3 or more episodes in 14 days without a verified close: rp-864-t-herdr-5799-repro-checklist, rp-864-s-pay-outside"
   ],
-  "hash": "6f652a50c9e60b7d745f37db9aabcb270e45e730b08423ef6e90c79924f1f17c"
+  "hash": "e86eab9422c8aaa29a4bf670d442760737b94148783626d6a02abcd73657508e"
 }
