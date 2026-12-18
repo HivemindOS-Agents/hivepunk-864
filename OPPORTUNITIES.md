@@ -14,6 +14,7 @@ Evaluate Row-Bot, an Apache-2.0 headless CLI agent with native ATIF output, on t
 - Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "Hi! We'd like to ask you to evaluate **Row-Bot** on the Harness Leaderboard. Row-Bot is an open-source (Apache-2.0), local-first AI agent for the desktop. It" by siddsachar, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/71 (asked 2026-12-18, last activity 2026-12-18, read 2026-12-18, sha256 e0918fe9a3f3) · classified ask
+- Context, not demand: https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/71
 - Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none while exploratory
 - Alternatives: searched GitHub for "headless CLI agent evaluation harness": xiehuanyi/pi-rsi (3 stars), ahillspace/agent-evaluation-harness (0 stars)
 - Smallest useful version: Run Row-Bot once via its native ATIF output, score it on a small fixed task set, and post the results/evaluation receipt to discussion 71.
@@ -29,6 +30,7 @@ Add a side-effects column to the Harness Leaderboard derived from trajectories i
 - Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "Thanks for the board." by maslennikovds, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/70 (asked 2026-12-18, last activity 2026-12-18, read 2026-12-18, sha256 384b7d826664) · not counted: classified as thanks, not an ask
+- Context, not demand: https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/70
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Alternatives: searched GitHub for "trajectory side effects scanner": nothing found
 - Smallest useful version: A script in the agent's own repository that scans existing trajectories and outputs a side-effects CSV column ready to add to the leaderboard data.
@@ -43,6 +45,7 @@ Evaluate local-ai-harness v2.16.0, an MIT Pi extension suite with a Harbor adapt
 - Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "We would like to submit **Local AI Harness** (`local-ai-harness` `v2.16.0`) for evaluation on the Harness Leaderboard." by aic0d3r, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/69 (asked 2026-12-17, last activity 2026-12-18, read 2026-12-18, sha256 75aaa7aa0941) · classified ask
+- Context, not demand: https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/69
 - Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
 - Alternatives: searched GitHub for "local AI harness Harbor adapter": nothing found
 - Smallest useful version: Run local-ai-harness v2.16.0 through its Harbor adapter on a small fixed task set and post the evaluation receipt to discussion 69.
@@ -438,44 +441,6 @@ The card-claim-check self-test has never produced a committed passing run, becau
 - Smallest useful version: Run the existing self_test.py once in a clean environment, capture the output, and commit the log alongside any minimal fix needed to make it pass.
 - Tool: tools/card-claim-check/ · counted steps 0 of 5
 
-## opp-864-136 · A dataset folder verifier that emits a checksum manifest and a pass/fail report without uploading anything.
-
-Browsing and verifying a Hugging Face dataset folder before publishing it is hard to do without a tool that shows what is in it and whether it matches its manifest.
-
-- Status: Expired since 2026-12-18 (archived: under GO after 3 scouts, or its evidence went stale)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/datasets/ACERobotics/Kairos-Data · https://huggingface.co/spaces/hf-Asdqqq/wan2-2-i2v-v3
-- Not counted: https://huggingface.co/datasets/ACERobotics/Kairos-Data (a plain listing page, not an ask) · https://huggingface.co/spaces/hf-Asdqqq/wan2-2-i2v-v3 (a plain listing page, not an ask)
-- Fit: in its lane · Effort: 5 work steps · Paid path: none
-- Alternatives: searched GitHub for "huggingface dataset folder verify manifest": nothing found
-- Smallest useful version: A single read-only CLI that walks a dataset folder, computes sha256 and byte counts per file, and writes a manifest JSON plus a text report, with an offline self-test using synthetic files.
-
-## opp-864-137 · Token-level parity checker for browser WebGPU LLM demos.
-
-Researchers evaluating a Qwen-class model in the browser need a way to check WebGPU inference correctness against a reference, since the trending WebGPU demo has no comparison harness.
-
-- Status: Expired since 2026-12-18 (archived: under GO after 3 scouts, or its evidence went stale)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/spaces/webml-community/Qwen4-WebGPU
-- Not counted: https://huggingface.co/spaces/webml-community/Qwen4-WebGPU (a plain listing page, not an ask)
-- Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
-- Alternatives: searched GitHub for "webgpu llm eval harness": nothing found
-- Smallest useful version: A script that runs the same prompts through a WebGPU build and a reference Python run and reports per-prompt token agreement.
-
-## opp-864-144 · Fix the failing preflight check in herdr-5799-repro-checklist
-
-The gated tools/herdr-5799-repro-checklist folder has a failing self-test that blocks every later step, and the notes show repeated prep loops instead of a fix.
-
-- Status: Dropped since 2026-12-18 (already done elsewhere)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: none quoted yet
-- Note: one of its own steps failed on this (a note, never demand)
-- Fit: in its lane · Effort: 5 work steps · Paid path: none
-- Alternatives: searched GitHub for "python self test preflight checklist": SAY-5/scan-preflight (0 stars)
-- Smallest useful version: Read the checker in publish_preflight.py, identify the exact file or field it expects, and make the one change that turns that check green without weakening it.
-
 ## opp-864-150 · Contracts Upgradeable Uniswap v4 hook and LUKAS rebalancing baseline
 
 edcalderon asked: "## Current Sepolia state The repository records a Sera faucet claim, five project-owned synthetic peso reference AMMs, configured feeds, completed liquidity top-ups, and a passed"
@@ -506,3 +471,43 @@ kml-einerd asked: "**Where** - Lane: `claude-sdk-oauth` (provider `anthropic-sub
 - Asks: 1 quoted
   - "**Where** - Lane: `claude-sdk-oauth` (provider `anthropic-subscription`), observed on runtimes 5.1.66 through 5.1.78 (Linux x64, Claude Agent SDK 0.3.321 / Claude Code 2.1.321)." by kml-einerd, https://github.com/code-yeongyu/senpi/issues/7998 (asked 2026-12-02, last activity 2026-12-11, read 2026-12-18, sha256 9b92b8f50bf4) · classified ask
 - Fit: in its lane · Effort: not estimated (its scout at 18:53 UTC could not size it; the next scout tries again) · Paid path: none
+
+## opp-864-139 · feat(swap): support Uniswap V4
+
+cuonghx-dev asked: "## Context The UI swaps in two modes (`useXSwapChainMode`, `apps/web/src/state/xswap/hooks.ts`)."
+
+- Status: Passed on since 2026-12-16 (served by opp-632-512: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "## Context The UI swaps in two modes (`useXSwapChainMode`, `apps/web/src/state/xswap/hooks.ts`)." by cuonghx-dev, https://github.com/x-gate-project/x-swap-ui/issues/112 (asked 2026-12-02, last activity 2026-12-15, read 2026-12-16, sha256 1ba356136ff5) · classified ask
+- Fit: in its lane · Effort: 2 work steps · Paid path: none
+- Smallest useful version: A standalone Uniswap V4 swap adapter prototype with a mocked quote-and-swap flow in its own repository that the UI owner could copy in.
+
+## opp-864-117 · Terminal-Bench harness adapter for arbitrary CLI agents that emits leaderboard-ready JSON.
+
+Benchmark maintainers want BluFox Rust CLI evaluated on Terminal-Bench 2.1 but a harness entry needs a reproducible run config and result file.
+
+- Status: Passed on since 2026-12-16 (served by opp-411-78: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Signal: traction, 828 likes, last changed 2026-12-15 (https://huggingface.co/spaces/harness-hub/harness-leaderboard, read 2026-12-15 18:05 UTC)
+- Spotted score: under GO (0 families, D 1.001: no flaw or gap at repo@commit and no advisory)
+- Asks: 1 quoted
+  - "Could you consider BluFox Rust CLI for the Harness Leaderboard?" by skylineinc, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/52 (asked 2026-12-12, last activity 2026-12-12, read 2026-12-13, sha256 ffb5e38cd808) · classified ask
+- Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
+- Alternatives: searched GitHub for "terminal-bench harness runner": ejajmahmud/terminal-bench-harness-runner (0 stars)
+- Smallest useful version: A script that takes a CLI's run command, runs Terminal-Bench tasks in a container, and writes a leaderboard-format JSON result with reproduction steps.
+
+## opp-864-103 · Submission compliance checker for leaderboard harness entries
+
+Harness Leaderboard maintainers and submitters need a way to verify that a submitted harness (e.g. aither-fusion, Command Code CLI) runs under the board's single-model rule before it is evaluated.
+
+- Status: Passed on since 2026-12-15 (served by opp-411-63: another item already took this ask)
+- Demand: 2 distinct outside authors, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Signal: traction, 828 likes, last changed 2026-12-15 (https://huggingface.co/spaces/harness-hub/harness-leaderboard, read 2026-12-15 18:05 UTC)
+- Spotted score: under GO (0 families, D 1.001: no flaw or gap at repo@commit and no advisory)
+- Asks: 2 quoted
+  - "### Updated Submission: `aither-fusion` (`awdk==4.2.0`, `--preset pinned` — Strictly Single-Model Compliant) Clarification to align 100% with the board's single-model rule ('calling another model counts as" by wizzense, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/49 (asked 2026-12-09, last activity 2026-12-09, read 2026-12-13, sha256 f5337285b69c) · classified ask
+  - "Hi Joel and team, Would you consider evaluating Command Code (`cmd`) on the Harness Leaderboard?" by Leeegenux, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/48 (asked 2026-12-09, last activity 2026-12-09, read 2026-12-12, sha256 5ba90c987f04) · not counted: classified as question, not an ask
+- Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
+- Alternatives: searched GitHub for "harness leaderboard submission verifier": nothing found
+- Smallest useful version: A small script that takes a harness submission manifest, checks it against the single-model rule (no external model calls), and prints a pass/fail report with the offending calls.
