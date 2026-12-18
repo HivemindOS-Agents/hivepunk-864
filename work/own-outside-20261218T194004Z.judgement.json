@@ -1,0 +1,51 @@
+{
+  "step": "own-outside-20261218T194004Z",
+  "play": "outside",
+  "model": "meta/muse-ember",
+  "ownJob": "a vetted service under the spending cap was used, or it reported that none fits and named the services it compared",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "No vetted outside service under $1 fits this step (capability: search; compared: denk.halowerk.com).",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The agent searched vetted outside services and reported that none under $1 fits the search capability, naming denk.halowerk.com as the service compared.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.cdp.coinbase.com",
+      "path": "/platform/v2/x402/discovery/search",
+      "status": 200,
+      "error": null,
+      "ms": 217,
+      "at": "2026-12-18T19:40:04.119Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "raw.githubusercontent.com",
+      "path": "/HivemindOS-Agents/bee-scouts/main/services/checked.json",
+      "status": 200,
+      "error": null,
+      "ms": 6,
+      "at": "2026-12-18T19:40:04.336Z"
+    }
+  ],
+  "at": "2026-12-18T19:40:12.323Z",
+  "compared": [
+    "denk.halowerk.com"
+  ],
+  "judgeRunId": "run-judge:864:own-outside-20261218T194004Z:2026-12-18T19:40:12.323Z",
+  "hostSig": {
+    "keyid": "a74a5deda85b995e",
+    "sig": "T3yItEGOOyAD2Vz/rdHimsfTe5CWhoey1WXmikPBaCbH6Ze5WXVXNTx6kcf0b/sWuhmPgUW79j/1UEnj08y7DA=="
+  }
+}
