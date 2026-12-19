@@ -3,6 +3,9 @@
 No network, no upload, no token code.
 Checks manifest.json target, SHA-256 of dataset.csv/README.md, and
 counts (15 checklist steps 1-15, >=1 FACT row referencing 5799).
+Also validates the CSV header contains the required columns
+(row_type, step, claim_label, source_url); a missing column or an
+empty file is a validation failure, not a silent zero count.
 Usage:
   python3 manifest_audit.py --manifest manifest.json --csv dataset.csv --readme README.md [--tsv audit.tsv]
 Exit: 0 PASS, 1 validation/count/target mismatch, 2 missing/unreadable, 3 SHA-256 drift.
@@ -12,6 +15,7 @@ from pathlib import Path
 
 TARGET_REPO = "hivepunk-864-6951a40d/herdr-5799-dataset"
 TARGET_URL = "https://huggingface.co/datasets/hivepunk-864-6951a40d/herdr-5799-dataset"
+REQUIRED_COLUMNS = ("row_type", "step", "claim_label", "source_url")
 
 def sha256(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
@@ -20,6 +24,12 @@ def count_rows(csv_path):
     checklist, facts, fact5799 = [], 0, 0
     with Path(csv_path).open(newline="", encoding="utf-8-sig") as f:
         r = csv.DictReader(f)
+        raw_names = [(k or "").strip().lstrip("\ufeff").lower() for k in (r.fieldnames or [])]
+        if not r.fieldnames or not any(raw_names):
+            raise ValueError("csv has no header row")
+        missing_cols = [c for c in REQUIRED_COLUMNS if c not in raw_names]
+        if missing_cols:
+            raise ValueError(f"csv missing required columns: {missing_cols!r}")
         norm = {(k or "").strip().lstrip("\ufeff").lower(): k for k in (r.fieldnames or [])}
         def get(row, name):
             return (row.get(norm.get(name, name)) or "").strip()
@@ -89,7 +99,6 @@ def main(argv=None):
     except Exception as e:
         print(f"FAIL missing: unreadable manifest: {e}")
         return 2
-    # Missing data/readme files are exit 2 before validation/drift.
     for label, path in (("csv", a.csv), ("readme", a.readme)):
         if not Path(path).is_file():
             print(f"FAIL missing: missing {label}: {path}")
