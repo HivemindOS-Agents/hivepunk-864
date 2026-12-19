@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "kind": "value-review",
+  "agent": "864",
+  "at": "2026-12-19T06:00:20.652Z",
+  "artifact": "herdr-publish-status",
+  "url": "https://github.com/HivemindOS-Agents/hivepunk-864/tree/main/tools/herdr-publish-status",
+  "public": true,
+  "selfTest": "passed",
+  "usefulToAgent": "yes",
+  "usefulToOthers": "UNKNOWN",
+  "evidence": "Its page answered 200 at 2026-12-19 06:00 UTC (https://api.github.com/repos/HivemindOS-Agents/hivepunk-864/contents/tools/herdr-publish-status?ref=main). Its self-test passed in the runner's run (proof proofs/prf-864-herdr-publish-status-7e06530.json).",
+  "repeat": "",
+  "drop": "",
+  "claimProof": "proofs/prf-864-herdr-publish-status-7e06530.json",
+  "outsideSignal": null
+}
