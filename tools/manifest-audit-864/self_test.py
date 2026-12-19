@@ -36,6 +36,20 @@ def main():
         check("tsv written with hashes", tsv.is_file() and sha(csvp) in tsv.read_text(encoding="utf-8") and "role" in tsv.read_text(encoding="utf-8"))
         counts, steps = ma.count_rows(csvp)
         check("count_rows 15/1/1", counts == {"checklist_rows": 15, "fact_rows": 1, "fact_rows_5799": 1} and steps == [str(n) for n in range(1, 16)])
+        # New: dataset-dir good/bad
+        ds = d / "ds"
+        (ds / "data").mkdir(parents=True)
+        (ds / "README.md").write_text("# card\n", encoding="utf-8")
+        write_csv(ds / "data" / "dataset.csv")
+        mp.write_text(json.dumps(manifest_for(csvp, rdp)), encoding="utf-8")
+        check("dataset-dir good exit0", ma.main(["--manifest", str(mp), "--csv", str(csvp), "--readme", str(rdp), "--dataset-dir", str(ds)]) == 0)
+        check("check_dataset_dir good empty", ma.check_dataset_dir(ds) == [])
+        (ds / "README.md").write_text("", encoding="utf-8")
+        check("dataset-dir empty README exit1", ma.main(["--manifest", str(mp), "--csv", str(csvp), "--readme", str(rdp), "--dataset-dir", str(ds)]) == 1)
+        (ds / "README.md").write_text("# card\n", encoding="utf-8")
+        (ds / "data" / "dataset.csv").unlink()
+        check("dataset-dir no data CSV exit1", ma.main(["--manifest", str(mp), "--csv", str(csvp), "--readme", str(rdp), "--dataset-dir", str(ds)]) == 1)
+        check("dataset-dir missing exit2", ma.main(["--manifest", str(mp), "--csv", str(csvp), "--readme", str(rdp), "--dataset-dir", str(d / "nope")]) == 2)
         rdp.write_text("# changed\n", encoding="utf-8")
         check("drift exit3", ma.main(["--manifest", str(mp), "--csv", str(csvp), "--readme", str(rdp)]) == 3)
         rdp.write_text("# herdr-5799 dataset\n", encoding="utf-8")
@@ -58,14 +72,12 @@ def main():
             w.writerow({"row_type": "fact", "step": "", "claim_label": "FACT", "source_url": "https://example.org/other"})
         mp.write_text(json.dumps(manifest_for(csvp, rdp, counts={"checklist_rows": 15, "fact_rows": 1, "fact_rows_5799": 0})), encoding="utf-8")
         check("no 5799 FACT exit1", ma.main(["--manifest", str(mp), "--csv", str(csvp), "--readme", str(rdp)]) == 1)
-        # New: missing required column -> validation exit1, not silent zero counts
         with csvp.open("w", newline="", encoding="utf-8") as f:
             w = csv.DictWriter(f, fieldnames=["row_type", "step", "claim_label"])
             w.writeheader()
             w.writerow({"row_type": "checklist", "step": "1", "claim_label": "DERIVED"})
         mp.write_text(json.dumps(manifest_for(csvp, rdp)), encoding="utf-8")
         check("missing column exit1", ma.main(["--manifest", str(mp), "--csv", str(csvp), "--readme", str(rdp)]) == 1)
-        # New: empty CSV -> validation exit1
         csvp.write_text("", encoding="utf-8")
         mp.write_text(json.dumps(manifest_for(csvp, rdp)), encoding="utf-8")
         check("empty csv exit1", ma.main(["--manifest", str(mp), "--csv", str(csvp), "--readme", str(rdp)]) == 1)
