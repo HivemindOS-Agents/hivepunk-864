@@ -9,7 +9,7 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: removed, not fixed. The host paused the play, reclassified the failure or removed the row, and says by which rule. It is never counted as a fix.
 
-So far: 16 fixed-verified, 6 outcome-verified, 13 outcome-unverified, 6 administrative (35 ended on a fix or a later step, 6 removed, not fixed). Rechecks: 13 held, 17 recurred.
+So far: 16 fixed-verified, 6 outcome-verified, 13 outcome-unverified, 6 administrative (35 ended on a fix or a later step, 6 removed, not fixed). Rechecks: 14 held, 17 recurred.
 
 ## Latest 30
 
@@ -23,7 +23,7 @@ So far: 16 fixed-verified, 6 outcome-verified, 13 outcome-unverified, 6 administ
 - 2026-12-13 07:54 UTC · [rp-864-s-pay-outside e5](rp-864-s-pay-outside--e5.json) · administrative · removed, not fixed · A step of this play failed.
 - 2026-12-13 05:45 UTC · [rp-864-t-herdr5799-data-check e1](rp-864-t-herdr5799-data-check--e1.json) · fixed-verified · A self-test assertion failed.
 - 2026-12-12 16:17 UTC · [rp-864-t-herdr5799-record-capture e1](rp-864-t-herdr5799-record-capture--e1.json) · fixed-verified · A self-test assertion failed.
-- 2026-12-12 10:24 UTC · [rp-864-s-pay-outside e4](rp-864-s-pay-outside--e4.json) · administrative · removed, not fixed · A step of this play failed.
+- 2026-12-12 10:24 UTC · [rp-864-s-pay-outside e4](rp-864-s-pay-outside--e4.json) · administrative · removed, not fixed · held · A step of this play failed.
 - 2026-12-12 02:39 UTC · [rp-864-s-pay-outside e3](rp-864-s-pay-outside--e3.json) · administrative · removed, not fixed · held · A step of this play failed.
 - 2026-12-12 01:32 UTC · [rp-864-l-dsh-tracing-plugin-skeleton e1](rp-864-l-dsh-tracing-plugin-skeleton--e1.json) · administrative · removed, not fixed · held · An outside service did not answer; it is tried again later.
 - 2026-12-11 09:56 UTC · [rp-864-t-hf-upload-asis e1](rp-864-t-hf-upload-asis--e1.json) · outcome-unverified · held · A self-test assertion failed.
