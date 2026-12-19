@@ -50,7 +50,6 @@ def main():
         bad = d / "bad.json"
         bad.write_text("{not json", encoding="utf-8")
         check("unreadable manifest exit2", ma.main(["--manifest", str(bad), "--csv", str(csvp), "--readme", str(rdp)]) == 2)
-        # Remove 5799 fact -> count mismatch + no-5799 validation
         with csvp.open("w", newline="", encoding="utf-8") as f:
             w = csv.DictWriter(f, fieldnames=["row_type", "step", "claim_label", "source_url"])
             w.writeheader()
@@ -59,6 +58,17 @@ def main():
             w.writerow({"row_type": "fact", "step": "", "claim_label": "FACT", "source_url": "https://example.org/other"})
         mp.write_text(json.dumps(manifest_for(csvp, rdp, counts={"checklist_rows": 15, "fact_rows": 1, "fact_rows_5799": 0})), encoding="utf-8")
         check("no 5799 FACT exit1", ma.main(["--manifest", str(mp), "--csv", str(csvp), "--readme", str(rdp)]) == 1)
+        # New: missing required column -> validation exit1, not silent zero counts
+        with csvp.open("w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=["row_type", "step", "claim_label"])
+            w.writeheader()
+            w.writerow({"row_type": "checklist", "step": "1", "claim_label": "DERIVED"})
+        mp.write_text(json.dumps(manifest_for(csvp, rdp)), encoding="utf-8")
+        check("missing column exit1", ma.main(["--manifest", str(mp), "--csv", str(csvp), "--readme", str(rdp)]) == 1)
+        # New: empty CSV -> validation exit1
+        csvp.write_text("", encoding="utf-8")
+        mp.write_text(json.dumps(manifest_for(csvp, rdp)), encoding="utf-8")
+        check("empty csv exit1", ma.main(["--manifest", str(mp), "--csv", str(csvp), "--readme", str(rdp)]) == 1)
     print(f"--- {len(FAIL)} failure(s) ---")
     print("NOTE fixtures only; no network call, upload, token use, and nothing published")
     print("NOTE live HF URL and upstream herdr 5799 contents not confirmed here (untested/unverified)")
