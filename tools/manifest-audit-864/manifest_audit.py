@@ -6,9 +6,12 @@ counts (15 checklist steps 1-15, >=1 FACT row referencing 5799).
 Also validates the CSV header contains the required columns
 (row_type, step, claim_label, source_url); a missing column or an
 empty file is a validation failure, not a silent zero count.
+New: --dataset-dir verifies a dataset folder has a non-empty
+README.md and a data/ folder with at least one non-empty CSV whose
+rows parse with the required columns.
 Usage:
-  python3 manifest_audit.py --manifest manifest.json --csv dataset.csv --readme README.md [--tsv audit.tsv]
-Exit: 0 PASS, 1 validation/count/target mismatch, 2 missing/unreadable, 3 SHA-256 drift.
+  python3 manifest_audit.py --manifest manifest.json --csv dataset.csv --readme README.md [--tsv audit.tsv] [--dataset-dir DATASET_DIR]
+Exit: 0 PASS, 1 validation/count/target/dataset-dir mismatch, 2 missing/unreadable, 3 SHA-256 drift.
 """
 import argparse, csv, hashlib, json, sys
 from pathlib import Path
@@ -44,6 +47,34 @@ def count_rows(csv_path):
                 if label == "FACT" and "5799" in src:
                     fact5799 += 1
     return {"checklist_rows": len(checklist), "fact_rows": facts, "fact_rows_5799": fact5799}, checklist
+
+def check_dataset_dir(dataset_dir):
+    """Return list of errors for a dataset folder (empty = ok). Caller handles missing dir as exit 2."""
+    errors = []
+    base = Path(dataset_dir)
+    readme = base / "README.md"
+    if not readme.is_file():
+        errors.append(f"dataset README.md missing: {readme}")
+    elif not readme.read_text(encoding="utf-8", errors="strict").strip():
+        errors.append(f"dataset README.md empty: {readme}")
+    data = base / "data"
+    if not data.is_dir():
+        errors.append(f"dataset data/ missing: {data}")
+        return errors
+    csvs = sorted(data.glob("*.csv"))
+    if not csvs:
+        errors.append(f"dataset data/ has no CSV: {data}")
+        return errors
+    for csv_path in csvs:
+        try:
+            text = csv_path.read_text(encoding="utf-8-sig")
+            if not text.strip():
+                errors.append(f"dataset data CSV empty: {csv_path}")
+                continue
+            count_rows(csv_path)
+        except Exception as e:
+            errors.append(f"dataset data CSV unreadable: {csv_path}: {e}")
+    return errors
 
 def audit(manifest, csv_path, readme_path):
     errors, drift, rows_out = [], [], []
@@ -89,6 +120,7 @@ def main(argv=None):
     p.add_argument("--csv", default="dataset.csv")
     p.add_argument("--readme", default="README.md")
     p.add_argument("--tsv", default=None, help="optional TSV audit output path")
+    p.add_argument("--dataset-dir", default=None, help="optional dataset folder with README.md and data/*.csv")
     a = p.parse_args(argv)
     mp = Path(a.manifest)
     if not mp.is_file():
@@ -103,6 +135,14 @@ def main(argv=None):
         if not Path(path).is_file():
             print(f"FAIL missing: missing {label}: {path}")
             return 2
+    if a.dataset_dir is not None:
+        if not Path(a.dataset_dir).is_dir():
+            print(f"FAIL missing: missing dataset-dir: {a.dataset_dir}")
+            return 2
+        ds_errors = check_dataset_dir(a.dataset_dir)
+        if ds_errors:
+            print(f"FAIL validation: {'; '.join(ds_errors)}")
+            return 1
     errors, drift, rows_out, counts = audit(manifest, a.csv, a.readme)
     if a.tsv:
         lines = ["role\tpath\tsha256"] + [f"{r}\t{p}\t{s}" for r, p, s in rows_out]
@@ -113,7 +153,8 @@ def main(argv=None):
     if errors:
         print(f"FAIL validation: {'; '.join(errors)}")
         return 1
-    print(f"PASS audit -> {mp} target={TARGET_URL} counts={counts}")
+    extra = f" dataset_dir={a.dataset_dir}" if a.dataset_dir else ""
+    print(f"PASS audit -> {mp} target={TARGET_URL} counts={counts}{extra}")
     return 0
 
 if __name__ == "__main__":
