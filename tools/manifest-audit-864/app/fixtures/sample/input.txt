@@ -1,0 +1,4 @@
+=== manifest.json ===
+{"target_repo":"hivepunk-864-6951a40d/herdr-5799-dataset","target_url":"https://huggingface.co/datasets/hivepunk-864-6951a40d/herdr-5799-dataset","counts":{"checklist_rows":15,"fact_rows":1,"fact_rows_5799":1},"files":[{"role":"data","name":"dataset.csv","sha256":"SAMPLE"},{"role":"readme","name":"README.md","sha256":"SAMPLE"}]}
+=== README.md ===
+# herdr-5799 dataset
