@@ -2,9 +2,10 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "864",
-  "at": "2026-12-18T00:06:33.655Z",
+  "at": "2026-12-19T00:00:39.615Z",
   "version": "watchdog-v1",
-  "mode": "report",
+  "mode": "dispatch",
+  "linksUnchecked": [],
   "checked": [
     "D0",
     "D4",
@@ -24,7 +25,10 @@
     "D28",
     "D29",
     "D19",
-    "D5"
+    "D5",
+    "D30",
+    "D31",
+    "D32"
   ],
   "notChecked": [],
   "notBuilt": [
@@ -46,7 +50,7 @@
       "name": "failure_not_in_health",
       "severity": "repair",
       "subject": "propose",
-      "detail": "Its repair of propose has 21 failed attempts, 0 of them after it was delivered.",
+      "detail": "Its repair of propose has 22 failed attempts, 0 of them after it was delivered.",
       "evidence": [],
       "firstSeen": "2026-12-04T00:07:48.323Z"
     },
@@ -56,7 +60,7 @@
       "name": "failure_not_in_health",
       "severity": "repair",
       "subject": "tell-agents",
-      "detail": "Its repair of tell-agents has 17 failed attempts, 0 of them after it was delivered.",
+      "detail": "Its repair of tell-agents has 18 failed attempts, 0 of them after it was delivered.",
       "evidence": [],
       "firstSeen": "2026-12-04T00:07:48.323Z"
     },
@@ -90,18 +94,26 @@
       "name": "owner_handoff",
       "severity": "report",
       "subject": "its steps",
-      "detail": "8 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner: supply original as-is files + manifest, run audit, then run the HivemindOS publish step and re-audit…",
+      "detail": "2 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner: supply original as-is files + manifest, run audit, then run the HivemindOS publish step and re-audit…",
       "evidence": [
         "step 2026-12-17T03:38Z",
-        "step 2026-12-17T01:15Z",
-        "step 2026-12-16T16:27Z",
-        "step 2026-12-16T14:05Z"
+        "step 2026-12-17T01:15Z"
       ],
       "firstSeen": "2026-11-30T19:31:43.241Z"
+    },
+    {
+      "id": "wd-864-D32-tools/",
+      "check": "D32",
+      "name": "zero_output_ceiling",
+      "severity": "repair",
+      "subject": "tools/",
+      "detail": "1 build step stopped by the zero-output ceiling, newest 2026-12-18T18:11:04.865Z: stopped: no output: 23 model calls and $0.084 on this build step with no file written (the ceiling is 15 calls or $0.25); it moves on to its next step",
+      "evidence": [],
+      "firstSeen": "2026-12-19T00:00:39.615Z"
     }
   ],
   "notSeenAgain": [],
-  "said": "5 found",
-  "requests": 22,
-  "elapsedMs": 5338
+  "said": "6 found",
+  "requests": 23,
+  "elapsedMs": 3217
 }
