@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "kind": "repair-recheck",
+  "agent": "864",
+  "repair": "rp-864-s-pay-outside",
+  "episode": 4,
+  "receiptCloseAt": "2026-12-12T10:24:59.808Z",
+  "window": [
+    "2026-12-12T10:24:59.808Z",
+    "2026-12-19T10:24:59.808Z"
+  ],
+  "sameCause": 0,
+  "otherCauses": 3,
+  "verdict": "held",
+  "firstRecurrence": "2026-12-13T01:13:19.436Z",
+  "reopened": true
+}
