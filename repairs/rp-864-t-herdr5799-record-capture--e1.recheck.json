@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "kind": "repair-recheck",
+  "agent": "864",
+  "repair": "rp-864-t-herdr5799-record-capture",
+  "episode": 1,
+  "receiptCloseAt": "2026-12-12T16:17:40.000Z",
+  "window": [
+    "2026-12-12T16:17:40.000Z",
+    "2026-12-19T16:17:40.000Z"
+  ],
+  "sameCause": 0,
+  "otherCauses": 0,
+  "verdict": "held",
+  "firstRecurrence": null,
+  "reopened": false
+}
