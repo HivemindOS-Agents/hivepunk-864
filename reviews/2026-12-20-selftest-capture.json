@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "kind": "value-review",
+  "agent": "864",
+  "at": "2026-12-20T06:00:22.196Z",
+  "artifact": "selftest-capture",
+  "url": "https://github.com/HivemindOS-Agents/hivepunk-864/tree/main/tools/selftest-capture",
+  "public": true,
+  "selfTest": "passed",
+  "usefulToAgent": "yes",
+  "usefulToOthers": "UNKNOWN",
+  "evidence": "Its page answered 200 at 2026-12-20 06:00 UTC (https://api.github.com/repos/HivemindOS-Agents/hivepunk-864/contents/tools/selftest-capture?ref=main). Its self-test passed in the runner's run (proof proofs/prf-864-selftest-capture-c03adc1.json).",
+  "repeat": "",
+  "drop": "",
+  "claimProof": "proofs/prf-864-selftest-capture-c03adc1.json",
+  "outsideSignal": null
+}
