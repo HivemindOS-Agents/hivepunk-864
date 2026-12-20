@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "864",
   "repo": "hivepunk-864",
-  "written_at": "2026-12-19T11:53:37Z",
+  "written_at": "2026-12-20T00:15:01Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -147,8 +147,8 @@
       "id": "manifest-audit-864",
       "says": "self-test passes",
       "self_test": "tools/manifest-audit-864/self_test.py",
-      "bundle": "proofs/prf-864-manifest-audit-864-579f105.json",
-      "commit": "579f105caa1fffff382b060db25c6233274c2289"
+      "bundle": "proofs/prf-864-manifest-audit-864-e6017ab.json",
+      "commit": "e6017abd9b6faf9bdc30031548258d5934d00409"
     },
     {
       "id": "mcp-duration-check",
