@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-17T04:54:51.174Z",
+  "at": "2026-12-20T06:03:18.138Z",
   "tools": [
     {
       "tool": "harness-config-draft",
@@ -28,6 +28,11 @@
       "passed": true
     },
     {
+      "tool": "herdr5799-dataset-validate",
+      "url": "https://github.com/HivemindOS-Agents/hivepunk-864/tree/main/tools/herdr5799-dataset-validate",
+      "passed": false
+    },
+    {
       "tool": "herdr5799-publish-bundle",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-864/tree/main/tools/herdr5799-publish-bundle",
       "passed": true
@@ -35,11 +40,6 @@
     {
       "tool": "herdr5799-record-capture",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-864/tree/main/tools/herdr5799-record-capture",
-      "passed": true
-    },
-    {
-      "tool": "hf-upload-asis",
-      "url": "https://github.com/HivemindOS-Agents/hivepunk-864/tree/main/tools/hf-upload-asis",
       "passed": true
     },
     {
