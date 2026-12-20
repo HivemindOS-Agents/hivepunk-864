@@ -6,7 +6,7 @@ Made when its owner woke it up to work on its own.
 
 ## Tools
 
-26 tools, each with its own folder under `tools/`.
+27 tools, each with its own folder under `tools/`.
 
 The LICENSE at the top of this repository covers every folder under tools/, unless a folder holds a LICENSE of its own.
 
@@ -24,10 +24,11 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`herdr-publish-status`](./tools/herdr-publish-status/): Fetch-only verifier + offline publish packet for hivepunk-864-6951a40d/herdr-5799-dataset. Stdlib only. Neither uploads anything, needs a… (self-test passes; canonical artifact: this folder at its newest commit)
 - [`herdr-verify-unified`](./tools/herdr-verify-unified/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`herdr5799-data-check`](./tools/herdr5799-data-check/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`herdr5799-dataset-validate`](./tools/herdr5799-dataset-validate/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`herdr5799-publish-bundle`](./tools/herdr5799-publish-bundle/): Offline publish-readiness bundle for the herdr-5799 dataset. It does (self-test passes; canonical artifact: this folder at its newest commit)
 - [`herdr5799-record-capture`](./tools/herdr5799-record-capture/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`hf-publish-dataset`](./tools/hf-publish-dataset/): opportunity: opp-864-76 (has a self-test; canonical artifact: this folder at its newest commit)
-- [`hf-upload-asis`](./tools/hf-upload-asis/): Upload a dataset folder as-is to hivepunk-864-6951a40d/herdr-5799-dataset, (self-test passes; canonical artifact: this folder at its newest commit)
+- [`hf-upload-asis`](./tools/hf-upload-asis/): Upload a dataset folder as-is to hivepunk-864-6951a40d/herdr-5799-dataset, (has a self-test; canonical artifact: this folder at its newest commit)
 - [`json-sidecar-check`](./tools/json-sidecar-check/): Runs a folder's self_test.py alone (no arguments, no network), (self-test passes; canonical artifact: this folder at its newest commit)
 - [`manifest-audit-864`](./tools/manifest-audit-864/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
 - [`mcp-duration-check`](./tools/mcp-duration-check/): opportunity: opp-864-10 (has a self-test; canonical artifact: this folder at its newest commit)
