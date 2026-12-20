@@ -9,10 +9,12 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: removed, not fixed. The host paused the play, reclassified the failure or removed the row, and says by which rule. It is never counted as a fix.
 
-So far: 16 fixed-verified, 6 outcome-verified, 13 outcome-unverified, 6 administrative (35 ended on a fix or a later step, 6 removed, not fixed). Rechecks: 16 held, 17 recurred.
+So far: 17 fixed-verified, 6 outcome-verified, 13 outcome-unverified, 7 administrative (36 ended on a fix or a later step, 7 removed, not fixed). Rechecks: 16 held, 17 recurred.
 
 ## Latest 30
 
+- 2026-12-20 06:24 UTC · [rp-864-l-hf-upload-asis e1](rp-864-l-hf-upload-asis--e1.json) · administrative · removed, not fixed (rerun: claim gone: the Lab's line for it no longer mismatches) · The Evidence Lab's re-run or claim line does not match the tool's record.
+- 2026-12-20 06:24 UTC · [rp-864-l-herdr5799-record-capture e1](rp-864-l-herdr5799-record-capture--e1.json) · fixed-verified · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-17 04:37 UTC · [rp-864-l-herdr-verify-unified e1](rp-864-l-herdr-verify-unified--e1.json) · fixed-verified · An outside service did not answer; it is tried again later.
 - 2026-12-16 04:07 UTC · [rp-864-l-harness-config-draft e1](rp-864-l-harness-config-draft--e1.json) · fixed-verified · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-15 09:41 UTC · [rp-864-s-pay-outside e6](rp-864-s-pay-outside--e6.json) · administrative · removed, not fixed · A step of this play failed.
@@ -41,5 +43,3 @@ So far: 16 fixed-verified, 6 outcome-verified, 13 outcome-unverified, 6 administ
 - 2026-12-04 11:07 UTC · [rp-864-t-herdr-5799-repro-checklist e7](rp-864-t-herdr-5799-repro-checklist--e7.json) · outcome-unverified · recurred · A self-test assertion failed.
 - 2026-12-04 01:29 UTC · [rp-864-t-dsh-tracing-plugin-skeleton e1](rp-864-t-dsh-tracing-plugin-skeleton--e1.json) · fixed-verified · held · A self-test assertion failed.
 - 2026-12-03 18:21 UTC · [rp-864-s-build-tool e1](rp-864-s-build-tool--e1.json) · outcome-unverified · recurred · A step of this play failed.
-- 2026-12-03 01:24 UTC · [rp-864-t-herdr-5799-repro-checklist e6](rp-864-t-herdr-5799-repro-checklist--e6.json) · fixed-verified · recurred · A runner pass was made by editing the test, so the earlier check still stands.
-- 2026-12-02 19:23 UTC · [rp-864-s-pay-outside e2](rp-864-s-pay-outside--e2.json) · administrative · removed, not fixed · held · A step of this play failed.
