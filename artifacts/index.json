@@ -1,6 +1,6 @@
 {
   "schema": "hive.artifacts-index/v1",
-  "at": "2026-12-20T06:03:18.138Z",
+  "at": "2026-12-20T06:44:59.499Z",
   "tools": [
     {
       "tool": "harness-config-draft",
@@ -30,7 +30,7 @@
     {
       "tool": "herdr5799-dataset-validate",
       "url": "https://github.com/HivemindOS-Agents/hivepunk-864/tree/main/tools/herdr5799-dataset-validate",
-      "passed": false
+      "passed": true
     },
     {
       "tool": "herdr5799-publish-bundle",
