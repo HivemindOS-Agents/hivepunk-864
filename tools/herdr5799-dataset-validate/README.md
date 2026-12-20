@@ -15,7 +15,7 @@ Checks: README.md non-empty; data/ has CSVs with `claim_label` and `source_url`;
 
 ## Run status
 
-- Fixture self-test: passed in the HivemindOS runner on 2026-12-20 06:01 UTC (https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50588853815). Real output pasted verbatim below (runner output field, last lines). Exit confirmed by `--- 0 failure(s) ---`; no fix to validate.py was needed. self_test.py and fixtures were not edited.
+- Fixture self-test: passed in the HivemindOS runner on 2026-12-20 09:35 UTC (https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50608340312). Real output pasted verbatim below (runner output field, last lines). Exit confirmed by `--- 0 failure(s) ---`; no fix to validate.py was needed. self_test.py and fixtures were not edited.
 
 ~~~
 PASS bad label
