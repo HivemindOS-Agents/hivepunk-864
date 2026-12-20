@@ -1,0 +1,3 @@
+PASS a
+PASS b
+--- 0 failure(s) ---
