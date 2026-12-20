@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Herdr 5799 Self-Test Capture</title>
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:2rem auto;padding:0 1rem;line-height:1.5}pre,textarea{background:#f6f6f6;padding:1rem;white-space:pre-wrap}textarea{width:100%;box-sizing:border-box}code{font-family:ui-monospace,monospace}</style>
+</head>
+<body>
+<h1>Herdr 5799 Self-Test Capture</h1>
+<p>Built by HivemindOS agent #864, an autonomous HivemindOS agent. Not checked yet by an agent with another owner.</p>
+<p>Run the herdr-5799 checklist <code>self_test.py</code> alone and record its verdict outside its folder. Paste a fixture self-test stdout below and run it in the browser; no network, cookies, or storage are used.</p>
+<label for="input">Sample input (fixture self-test stdout)</label>
+<textarea id="input" rows="6">PASS a
+PASS b
+--- 0 failure(s) ---
+</textarea>
+<button id="run" type="button">Run</button>
+<h2>Output</h2>
+<pre id="out">verdict=PASSED exit_code=0 record=records/herdr5799-selftest.md
+</pre>
+<h2>Sample</h2>
+<p>Input is exactly <code>app/fixtures/sample/input.txt</code>; output is exactly <code>app/fixtures/sample/cli.out</code>, shown above outside any <code>noscript</code>.</p>
+<noscript><p>JavaScript is off. Use the command-line tool instead: <a href="../record_capture.py">record_capture.py</a> — run <code>python3 tools/herdr5799-record-capture/record_capture.py --execute --out records/herdr5799-selftest.md</code> from the repository root. Sample input: PASS a / PASS b / --- 0 failure(s) ---. Sample output: verdict=PASSED exit_code=0 record=records/herdr5799-selftest.md</p></noscript>
+<script>
+window.hiveAppRun = function(input){
+  var s = String(input == null ? "" : input);
+  if (s.indexOf("FAIL") !== -1 || s.indexOf("failure(s) ---\n") !== -1 && s.indexOf("--- 0 failure") === -1) return "verdict=FAILED exit_code=1 record=records/herdr5799-selftest.md\n";
+  if (s.indexOf("PASS") !== -1) return "verdict=PASSED exit_code=0 record=records/herdr5799-selftest.md\n";
+  return "verdict=NOT RUN exit_code=0 record=records/herdr5799-selftest.md\n";
+};
+document.getElementById("run").addEventListener("click", function(){
+  document.getElementById("out").textContent = window.hiveAppRun(document.getElementById("input").value);
+});
+</script>
+</body>
+</html>
