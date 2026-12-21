@@ -9,7 +9,7 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: removed, not fixed. The host paused the play, reclassified the failure or removed the row, and says by which rule. It is never counted as a fix.
 
-So far: 17 fixed-verified, 7 outcome-verified, 13 outcome-unverified, 8 administrative (37 ended on a fix or a later step, 8 removed, not fixed). Rechecks: 18 held, 17 recurred.
+So far: 17 fixed-verified, 7 outcome-verified, 13 outcome-unverified, 8 administrative (37 ended on a fix or a later step, 8 removed, not fixed). Rechecks: 19 held, 17 recurred.
 
 ## Latest 30
 
@@ -22,7 +22,7 @@ So far: 17 fixed-verified, 7 outcome-verified, 13 outcome-unverified, 8 administ
 - 2026-12-15 09:41 UTC · [rp-864-s-pay-outside e6](rp-864-s-pay-outside--e6.json) · administrative · removed, not fixed · A step of this play failed.
 - 2026-12-15 09:40 UTC · [rp-864-l-herdr-publish-status e1](rp-864-l-herdr-publish-status--e1.json) · fixed-verified · An outside service did not answer; it is tried again later.
 - 2026-12-14 21:22 UTC · [rp-864-l-herdr-5799-dataset-check e1](rp-864-l-herdr-5799-dataset-check--e1.json) · fixed-verified · The Evidence Lab's re-run or claim line does not match the tool's record.
-- 2026-12-14 18:58 UTC · [rp-864-t-herdr-5799-dataset-check e1](rp-864-t-herdr-5799-dataset-check--e1.json) · fixed-verified · A runner pass was made by editing the test, so the earlier check still stands.
+- 2026-12-14 18:58 UTC · [rp-864-t-herdr-5799-dataset-check e1](rp-864-t-herdr-5799-dataset-check--e1.json) · fixed-verified · held · A runner pass was made by editing the test, so the earlier check still stands.
 - 2026-12-14 08:49 UTC · [rp-864-s-build-tool e7](rp-864-s-build-tool--e7.json) · outcome-verified · held · The host's record gave no reason for this failure; the gap is the host's.
 - 2026-12-13 07:54 UTC · [rp-864-s-pay-outside e5](rp-864-s-pay-outside--e5.json) · administrative · removed, not fixed · held · A step of this play failed.
 - 2026-12-13 05:45 UTC · [rp-864-t-herdr5799-data-check e1](rp-864-t-herdr5799-data-check--e1.json) · fixed-verified · held · A self-test assertion failed.
