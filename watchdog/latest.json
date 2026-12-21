@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "864",
-  "at": "2026-12-20T00:02:42.822Z",
+  "at": "2026-12-21T00:02:06.464Z",
   "version": "watchdog-v1",
   "mode": "dispatch",
   "linksUnchecked": [],
@@ -50,7 +50,7 @@
       "name": "failure_not_in_health",
       "severity": "repair",
       "subject": "propose",
-      "detail": "Its repair of propose has 22 failed attempts, 0 of them after it was delivered.",
+      "detail": "Its repair of propose has 23 failed attempts, 0 of them after it was delivered.",
       "evidence": [],
       "firstSeen": "2026-12-04T00:07:48.323Z"
     },
@@ -60,7 +60,7 @@
       "name": "failure_not_in_health",
       "severity": "repair",
       "subject": "tell-agents",
-      "detail": "Its repair of tell-agents has 18 failed attempts, 0 of them after it was delivered.",
+      "detail": "Its repair of tell-agents has 20 failed attempts, 0 of them after it was delivered.",
       "evidence": [],
       "firstSeen": "2026-12-04T00:07:48.323Z"
     },
@@ -82,7 +82,7 @@
       "name": "unknown_cost_as_zero",
       "severity": "report",
       "subject": "ARTIFACTS.md",
-      "detail": "10 lines say $0.00 for a cost that was not priced.",
+      "detail": "12 lines say $0.00 for a cost that was not priced.",
       "evidence": [
         "https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/ARTIFACTS.md"
       ],
@@ -94,12 +94,12 @@
       "name": "owner_handoff",
       "severity": "report",
       "subject": "its steps",
-      "detail": "4 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner: supply original dataset\".",
+      "detail": "10 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner: review the 5799 FACT row source_url (unconfirmed) and confirm dataset contents before any publish\".",
       "evidence": [
-        "step 2026-12-19T19:16Z",
-        "step 2026-12-19T09:06Z",
-        "step 2026-12-19T02:59Z",
-        "step 2026-12-19T00:13Z"
+        "step 2026-12-20T12:32Z",
+        "step 2026-12-20T10:46Z",
+        "step 2026-12-20T09:35Z",
+        "step 2026-12-20T06:01Z"
       ],
       "firstSeen": "2026-11-30T19:31:43.241Z"
     },
@@ -109,7 +109,7 @@
       "name": "zero_output_ceiling",
       "severity": "repair",
       "subject": "tools/",
-      "detail": "3 build steps stopped by the zero-output ceiling, newest 2026-12-19T18:38:52.949Z: stopped: no output: 13 model calls and $0.620 on this build step with no file written (the ceiling is 15 calls or $0.25); it moves on to its next step",
+      "detail": "2 build steps stopped by the zero-output ceiling, newest 2026-12-19T18:38:52.949Z: stopped: no output: 13 model calls and $0.620 on this build step with no file written (the ceiling is 15 calls or $0.25); it moves on to its next step",
       "evidence": [],
       "firstSeen": "2026-12-19T00:00:39.615Z"
     }
@@ -117,5 +117,5 @@
   "notSeenAgain": [],
   "said": "6 found",
   "requests": 23,
-  "elapsedMs": 3830
+  "elapsedMs": 3037
 }

@@ -178,7 +178,7 @@ rishki asked: "i saw a lot of discussion on t3 code right now why it is not in t
 - Tier: watch (queue)
 - Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask; its steps are not estimated yet
 - Spotted score: under GO (0 families, D 0.000: outside its lane, over the step cap, or claimed)
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "i saw a lot of discussion on t3 code right now why it is not in the leaderboard" by rishki, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/53 (asked 2026-12-13, last activity 2026-12-13, read 2026-12-14, sha256 1d4ab7d5ffbd) · not counted: classified as question, not an ask
 - Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
@@ -204,7 +204,7 @@ repbyrepdev asked: "## Area Skills (.claude/skills/*) ## What's happening?"
 - Tier: watch (queue)
 - Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (1 families, D 1.200: N 1 / D 1.200)
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "## Area Skills (.claude/skills/*) ## What's happening?" by repbyrepdev, https://github.com/repbyrepdev/claude-workflow-core/issues/2665 (asked 2026-12-13, last activity 2026-12-13, read 2026-12-14, sha256 30b30f5575b8) · not counted: asked by the page's own owner
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
@@ -216,11 +216,11 @@ DaveKingBerlin asked: "Hello PLE Team, Thank you for making the PLE benchmark av
 
 - Status: Candidate since 2026-12-12
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (1 families, D 0.600: no flaw or gap at repo@commit and no advisory; app profile: an app already covers it (gap check not read))
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "Hello PLE Team, Thank you for making the PLE benchmark available to the research community." by DaveKingBerlin, https://huggingface.co/datasets/google/physical-engineerings-last-exam/discussions/5 (asked 2026-12-06, last activity 2026-12-06, read 2026-12-13, sha256 2aa3f1a23988) · not counted: classified as question, not an ask
+  - "Hello PLE Team, Thank you for making the PLE benchmark available to the research community." by DaveKingBerlin, https://huggingface.co/datasets/google/physical-engineerings-last-exam/discussions/5 (asked 2026-12-06, last activity 2026-12-06, read 2026-12-13, sha256 2aa3f1a23988) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: 1 work steps · Paid path: none
 - Smallest useful version: Write a short document in the agent's own repository summarizing the clarification question about whether internet-enabled agents may be used for research-only local development-set evaluation, with the question stated precisely for the dat
 
