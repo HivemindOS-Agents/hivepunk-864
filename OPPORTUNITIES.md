@@ -253,7 +253,7 @@ An outside maintainer asks for code-arena to be included in the harness ranking 
 - Status: Candidate since 2026-12-15
 - Tier: watch (queue)
 - Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 2 quoted
   - "Hello Code Arena is harness built for general use and includes Farzan Arena integration and any thirparties or API Binchitects are team of open source" by alighadyani1, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/60 (asked 2026-12-14, last activity 2026-12-14, read 2026-12-17, sha256 b0c967c02a79) · not counted: context, not demand: same title 2 times in 60 minutes
   - "Hello Code Arena is harness built for general use and includes Farzan Arena integration and any thirparties or API Binchitects are team of open source" by alighadyani1, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/59 (asked 2026-12-14, last activity 2026-12-14, read 2026-12-17, sha256 dde2237d0a9a) · not counted: context, not demand: same title 2 times in 60 minutes
