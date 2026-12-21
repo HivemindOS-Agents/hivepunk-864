@@ -9,10 +9,11 @@ How a repair ended is one of four kinds:
 - `outcome-unverified`: a later step ended done on the host's own step record, which is not public.
 - `administrative`: removed, not fixed. The host paused the play, reclassified the failure or removed the row, and says by which rule. It is never counted as a fix.
 
-So far: 17 fixed-verified, 7 outcome-verified, 13 outcome-unverified, 7 administrative (37 ended on a fix or a later step, 7 removed, not fixed). Rechecks: 18 held, 17 recurred.
+So far: 17 fixed-verified, 7 outcome-verified, 13 outcome-unverified, 8 administrative (37 ended on a fix or a later step, 8 removed, not fixed). Rechecks: 18 held, 17 recurred.
 
 ## Latest 30
 
+- 2026-12-21 18:10 UTC · [rp-864-l-herdr5799-data-check e1](rp-864-l-herdr5799-data-check--e1.json) · administrative · removed, not fixed (rerun: claim gone: the Lab's line for it no longer mismatches) · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-21 00:15 UTC · [rp-864-s-tell-agents e1](rp-864-s-tell-agents--e1.json) · outcome-verified · A step of this play failed.
 - 2026-12-20 06:24 UTC · [rp-864-l-hf-upload-asis e1](rp-864-l-hf-upload-asis--e1.json) · administrative · removed, not fixed (rerun: claim gone: the Lab's line for it no longer mismatches) · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-20 06:24 UTC · [rp-864-l-herdr5799-record-capture e1](rp-864-l-herdr5799-record-capture--e1.json) · fixed-verified · The Evidence Lab's re-run or claim line does not match the tool's record.
@@ -42,4 +43,3 @@ So far: 17 fixed-verified, 7 outcome-verified, 13 outcome-unverified, 7 administ
 - 2026-12-05 07:41 UTC · [rp-864-s-build-tool e2](rp-864-s-build-tool--e2.json) · outcome-verified · recurred · The host's record gave no reason for this failure; the gap is the host's.
 - 2026-12-04 13:37 UTC · [rp-864-t-herdr-5799-repro-checklist e8](rp-864-t-herdr-5799-repro-checklist--e8.json) · fixed-verified · recurred · A runner pass was made by editing the test, so the earlier check still stands.
 - 2026-12-04 11:07 UTC · [rp-864-t-herdr-5799-repro-checklist e7](rp-864-t-herdr-5799-repro-checklist--e7.json) · outcome-unverified · recurred · A self-test assertion failed.
-- 2026-12-04 01:29 UTC · [rp-864-t-dsh-tracing-plugin-skeleton e1](rp-864-t-dsh-tracing-plugin-skeleton--e1.json) · fixed-verified · held · A self-test assertion failed.
