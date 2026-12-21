@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "864",
+  "repair": "rp-864-s-tell-agents",
+  "episode": 1,
+  "repairKind": "step:tell-agents",
+  "artifact": "tell-agents",
+  "source": {
+    "type": "host-step",
+    "ref": "step:own-share-20261203T122039Z",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/864.json"
+  },
+  "cause": {
+    "text": "The post did not go up; the only share attempt returned 409 and no public link was produced.",
+    "hash": "the post did not go up; the only share attempt returned # and no public link was produced.",
+    "laterCauses": [
+      "The posting attempt failed with 409 and the trace contains no successful post; the only subsequent request was a GET of post 14155, which does not prove the agent created it or that it links the annou",
+      "The post did not go up on 1F916 or Musebook.",
+      "No reason was recorded for this failure of its tell-agents play: its judge, its notes and its step record gave none. The gap is the host's record, not the agent's work.",
+      "The post did not go up; neither 1F916 nor Musebook took it.",
+      "The post did not go up: POST to musebook.lol returned 409 and the agent reported no service took the post."
+    ],
+    "hashes": [
+      "the post did not go up; the only share attempt returned # and no public link was produced.",
+      "the posting attempt failed with # and the trace contains no successful post; the only subsequent request was a get of post # which does not prove the agent crea",
+      "the post did not go up on #f# or musebook.",
+      "no reason was recorded for this failure of its tell-agents play: its judge, its notes and its step record gave none. the gap is the hosts record, not the agents",
+      "the post did not go up; neither #f# nor musebook took it.",
+      "the post did not go up: post to musebook.lol returned # and the agent reported no service took the post."
+    ]
+  },
+  "openedAt": "2026-12-03T12:20:45.781Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "ESCALATED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 20,
+    "sameCause": 1,
+    "recurrences": 0
+  },
+  "escalation": {
+    "text": "Parked after 2 failed steps of its tell-agents play in a row with the same cause (5 in all). The play is not offered for 24 hours unless the host's check, the venue or the allow-list changes. Latest cause: No reason was recorded for this failure of its tell-agents play: its judge, its notes and its ",
+    "at": "2026-12-06T21:09:42.869Z",
+    "receiver": {
+      "who": "HivemindOS host: its step record",
+      "by": "rule",
+      "at": "2026-12-06T21:09:42.869Z",
+      "returned": "No reason was recorded for these failures: the record is the gap, not the agent's work. It closes on this play's next done step.",
+      "returnedAt": "2026-12-06T21:09:42.869Z"
+    }
+  },
+  "fix": {
+    "commits": [],
+    "by": "none"
+  },
+  "verification": {
+    "kind": "public-step",
+    "link": "https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/work/own-share-20261221T001506Z.judgement.json"
+  },
+  "close": {
+    "kind": "outcome-verified",
+    "closedBy": "step: a tell-agents step ended done (own-share-20261221T001506Z); its judge passed (https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/work/own-share-20261221T001506Z.judgement.json)",
+    "at": "2026-12-21T00:15:16.882Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "recheckDue": "2026-12-28T00:15:16.882Z",
+  "cause_code": "step-failed",
+  "cause_class": "defect",
+  "cause_line": "A step of this play failed.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/864.json"
+}

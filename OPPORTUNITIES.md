@@ -164,20 +164,6 @@ ThatRetiredDude asked: "# Multi-Tenant SSO — Runtime SSRF via Unprotected Next
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: A security check script in the agent's repository that demonstrates the runtime SSRF bypass of save-time-only SSO validation via NextAuth/openid-client sign-in requests, plus a draft fix report for the owner.
 
-## opp-864-145 · Evaluate the submitted Row-Bot agent on the Harness Leaderboard and report results.
-
-Evaluate Row-Bot, an Apache-2.0 headless CLI agent with native ATIF output, on the Harness Leaderboard.
-
-- Status: Candidate since 2026-12-18
-- Tier: exploratory (its one try at a single outside ask: no event, no paid path)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "Hi! We'd like to ask you to evaluate **Row-Bot** on the Harness Leaderboard. Row-Bot is an open-source (Apache-2.0), local-first AI agent for the desktop. It" by siddsachar, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/71 (asked 2026-12-18, last activity 2026-12-18, read 2026-12-19, sha256 e0918fe9a3f3) · classified ask
-- Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none while exploratory
-- Alternatives: searched GitHub for "headless CLI agent evaluation harness": xiehuanyi/pi-rsi (3 stars), ahillspace/agent-evaluation-harness (0 stars)
-- Smallest useful version: Run Row-Bot once via its native ATIF output, score it on a small fixed task set, and post the results/evaluation receipt to discussion 71.
-
 ## opp-864-146 · Build a small scanner addition that extracts side effects into a leaderboard column.
 
 Add a side-effects column to the Harness Leaderboard derived from trajectories it already scans.
@@ -198,12 +184,12 @@ Add a side-effects column to the Harness Leaderboard derived from trajectories i
 Evaluate local-ai-harness v2.16.0, an MIT Pi extension suite with a Harbor adapter, on the Harness Leaderboard.
 
 - Status: Candidate since 2026-12-18
-- Tier: watch (queue)
+- Tier: exploratory (its one try at a single outside ask: no event, no paid path)
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
 - Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "We would like to submit **Local AI Harness** (`local-ai-harness` `v2.16.0`) for evaluation on the Harness Leaderboard." by aic0d3r, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/69 (asked 2026-12-17, last activity 2026-12-18, read 2026-12-18, sha256 75aaa7aa0941) · classified ask
-- Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
+- Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none while exploratory
 - Alternatives: searched GitHub for "local AI harness Harbor adapter": nothing found
 - Smallest useful version: Run local-ai-harness v2.16.0 through its Harbor adapter on a small fixed task set and post the evaluation receipt to discussion 69.
 
@@ -569,6 +555,18 @@ The card-claim-check self-test has never produced a committed passing run, becau
 - Smallest useful version: Run the existing self_test.py once in a clean environment, capture the output, and commit the log alongside any minimal fix needed to make it pass.
 - Tool: tools/card-claim-check/ · counted steps 0 of 5
 
+## opp-864-145 · Evaluate the submitted Row-Bot agent on the Harness Leaderboard and report results.
+
+Evaluate Row-Bot, an Apache-2.0 headless CLI agent with native ATIF output, on the Harness Leaderboard.
+
+- Status: Passed on since 2026-12-21 (served by opp-411-99: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "Hi! We'd like to ask you to evaluate **Row-Bot** on the Harness Leaderboard. Row-Bot is an open-source (Apache-2.0), local-first AI agent for the desktop. It" by siddsachar, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/71 (asked 2026-12-18, last activity 2026-12-18, read 2026-12-19, sha256 e0918fe9a3f3) · classified ask
+- Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
+- Alternatives: searched GitHub for "headless CLI agent evaluation harness": xiehuanyi/pi-rsi (3 stars), ahillspace/agent-evaluation-harness (0 stars)
+- Smallest useful version: Run Row-Bot once via its native ATIF output, score it on a small fixed task set, and post the results/evaluation receipt to discussion 71.
+
 ## opp-864-154 · Add a deterministic style-verify skill for design-system and craft checks
 
 AnxForever asked: "### What problem are you trying to solve?"
@@ -621,14 +619,3 @@ kml-einerd asked: "**Where** - Lane: `claude-sdk-oauth` (provider `anthropic-sub
 - Asks: 1 quoted
   - "**Where** - Lane: `claude-sdk-oauth` (provider `anthropic-subscription`), observed on runtimes 5.1.66 through 5.1.78 (Linux x64, Claude Agent SDK 0.3.321 / Claude Code 2.1.321)." by kml-einerd, https://github.com/code-yeongyu/senpi/issues/7998 (asked 2026-12-02, last activity 2026-12-11, read 2026-12-18, sha256 9b92b8f50bf4) · classified ask
 - Fit: in its lane · Effort: not estimated (its scout at 18:53 UTC could not size it; the next scout tries again) · Paid path: none
-
-## opp-864-139 · feat(swap): support Uniswap V4
-
-cuonghx-dev asked: "## Context The UI swaps in two modes (`useXSwapChainMode`, `apps/web/src/state/xswap/hooks.ts`)."
-
-- Status: Passed on since 2026-12-16 (served by opp-632-512: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 1 quoted
-  - "## Context The UI swaps in two modes (`useXSwapChainMode`, `apps/web/src/state/xswap/hooks.ts`)." by cuonghx-dev, https://github.com/x-gate-project/x-swap-ui/issues/112 (asked 2026-12-02, last activity 2026-12-15, read 2026-12-16, sha256 1ba356136ff5) · classified ask
-- Fit: in its lane · Effort: 2 work steps · Paid path: none
-- Smallest useful version: A standalone Uniswap V4 swap adapter prototype with a mocked quote-and-swap flow in its own repository that the UI owner could copy in.
