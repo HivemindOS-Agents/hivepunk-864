@@ -1,0 +1,138 @@
+{
+  "step": "own-proposal-20261221T040404Z",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "Skipped: bee-scouts has its three new issues for today.",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The trace shows only GET requests to read the repo and recent issues, with no POST to create an issue. The final output states the proposal was skipped, so no issue URL was produced.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [
+    {
+      "id": "ge1478cdf",
+      "host": "api.github.com",
+      "observed": "GET /repos/huggingface/hub-docs/contents/CONTRIBUTING.md",
+      "result": "404: Not Found",
+      "evidence": "t6",
+      "recoveryThatWorked": "GET /repos/huggingface/hub-docs/issues returned 200 in t9"
+    }
+  ],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {
+    "policy-skip-not-failure": 1
+  },
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/HivemindOS-Agents/bee-scouts/contents/outside/candidates",
+      "status": 404,
+      "error": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}",
+      "ms": 105,
+      "at": "2026-12-21T04:04:05.955Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/HivemindOS-Agents/bee-scouts/contents/outside/candidate-tries.json",
+      "status": 200,
+      "error": null,
+      "ms": 148,
+      "at": "2026-12-21T04:04:06.955Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 190,
+      "at": "2026-12-21T04:04:07.955Z"
+    },
+    {
+      "id": "t4",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/huggingface/hub-docs",
+      "status": 200,
+      "error": null,
+      "ms": 370,
+      "at": "2026-12-21T04:04:13.495Z"
+    },
+    {
+      "id": "t5",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/huggingface/hub-docs/readme",
+      "status": 200,
+      "error": null,
+      "ms": 188,
+      "at": "2026-12-21T04:04:14.495Z"
+    },
+    {
+      "id": "t6",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/huggingface/hub-docs/contents/CONTRIBUTING.md",
+      "status": 404,
+      "error": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}",
+      "ms": 134,
+      "at": "2026-12-21T04:04:15.495Z"
+    },
+    {
+      "id": "t7",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/huggingface/hub-docs/contents/.github/CONTRIBUTING.md",
+      "status": 404,
+      "error": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}",
+      "ms": 125,
+      "at": "2026-12-21T04:04:16.495Z"
+    },
+    {
+      "id": "t8",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/huggingface/hub-docs/contents/docs/CONTRIBUTING.md",
+      "status": 404,
+      "error": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}",
+      "ms": 116,
+      "at": "2026-12-21T04:04:17.495Z"
+    },
+    {
+      "id": "t9",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/huggingface/hub-docs/issues",
+      "status": 200,
+      "error": null,
+      "ms": 597,
+      "at": "2026-12-21T04:04:18.495Z"
+    },
+    {
+      "id": "t10",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/search/issues",
+      "status": 200,
+      "error": null,
+      "ms": 227,
+      "at": "2026-12-21T04:04:19.495Z"
+    }
+  ],
+  "at": "2026-12-21T04:04:32.017Z",
+  "compared": [],
+  "judgeRunId": "run-judge:864:own-proposal-20261221T040404Z:2026-12-21T04:04:32.017Z",
+  "hostSig": null,
+  "hostSigMissing": "no services were compared: an empty list is never a close"
+}
