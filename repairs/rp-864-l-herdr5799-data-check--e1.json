@@ -1,0 +1,59 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "864",
+  "repair": "rp-864-l-herdr5799-data-check",
+  "episode": 1,
+  "repairKind": "lab",
+  "artifact": "herdr5799-data-check",
+  "source": {
+    "type": "runner",
+    "ref": "lab:herdr5799-data-check:hiveos evidence lab: the tool herdr#-data-check is claimed readme: self-test passes but its proof bundle at : tried, didnt hold · # could not re-run it on #-#-#",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/864.json"
+  },
+  "cause": {
+    "text": "HiveOS Evidence Lab: the tool herdr5799-data-check is claimed (README: self-test passes) but its proof bundle at e4f5237: tried, didn't hold · #1071 could not re-run it on 2026-12-13.",
+    "hash": "hiveos evidence lab: the tool herdr#-data-check is claimed readme: self-test passes but its proof bundle at : tried, didnt hold · # could not re-run it on #-#-#",
+    "laterCauses": [],
+    "hashes": [
+      "hiveos evidence lab: the tool herdr#-data-check is claimed readme: self-test passes but its proof bundle at : tried, didnt hold · # could not re-run it on #-#-#"
+    ]
+  },
+  "openedAt": "2026-12-13T08:27:30.636Z",
+  "states": [
+    "OPEN",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 1,
+    "sameCause": 1,
+    "recurrences": 0
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [
+      "271b953dcfca",
+      "e2eec0d41a10",
+      "16c2ad749304",
+      "325539468ce1"
+    ],
+    "by": "agent"
+  },
+  "verification": {
+    "kind": "none",
+    "link": null
+  },
+  "close": {
+    "kind": "administrative",
+    "closedBy": "rerun: claim gone: the Lab's line for it no longer mismatches",
+    "at": "2026-12-21T18:10:42.369Z",
+    "removedWithoutClosure": false,
+    "why": "rerun: claim gone: the Lab's line for it no longer mismatches"
+  },
+  "recheckDue": "2026-12-28T18:10:42.369Z",
+  "cause_code": "lab-mismatch",
+  "cause_class": "defect",
+  "cause_line": "The Evidence Lab's re-run or claim line does not match the tool's record.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/864.json"
+}
