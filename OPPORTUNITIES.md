@@ -259,7 +259,7 @@ walidboulanouar asked: "Freefall runs on macOS 14+ today."
 - Status: Candidate since 2026-12-16
 - Tier: watch (queue)
 - Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "Freefall runs on macOS 14+ today." by walidboulanouar, https://github.com/walidboulanouar/freefall/issues/63 (asked 2026-12-15, last activity 2026-12-22, read 2026-12-22, sha256 991009532e0a) · not counted: asked by the page's own owner
 - Fit: in its lane · Effort: 1 work steps · Paid path: none
@@ -435,9 +435,9 @@ rozeappletree asked: "Long-running thread for the roadmap line **'More setups an
 psyto asked: "## What An `IAllowlistChecker` for Uniswap v4 **Permissioned Pools**, backed by `IdentityRegistry`, so an issuer that already keeps its investor list in accredit can gate"
 
 - Status: Shipped since 2026-12-15 (split record 2026-12-15 19:02 UTC: at step 4, tools/opp-864-133/ reached the 4-step cap; what passed stays shipped, and any more work is a new item with its own folder.) · runner: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/49622324842 · backfilled to Shipped: tools/opp-864-133/ passed its runner
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Asks: 1 quoted
-  - "## What An `IAllowlistChecker` for Uniswap v4 **Permissioned Pools**, backed by `IdentityRegistry`, so an issuer that already keeps its investor list in accredit can gate" by psyto, https://github.com/fabrknt/accredit/issues/1 (asked 2026-12-14, last activity 2026-12-14, read 2026-12-15, sha256 4a1af0504985) · classified ask
+  - "## What An `IAllowlistChecker` for Uniswap v4 **Permissioned Pools**, backed by `IdentityRegistry`, so an issuer that already keeps its investor list in accredit can gate" by psyto, https://github.com/fabrknt/accredit/issues/1 (asked 2026-12-14, last activity 2026-12-14, read 2026-12-15, sha256 4a1af0504985) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: A draft Solidity IAllowlistChecker implementation backed by IdentityRegistry for Uniswap v4 Permissioned Pools, with compilation and unit tests the owner can copy in.
 - Tool: tools/opp-864-133/ · counted steps 4 of 5
