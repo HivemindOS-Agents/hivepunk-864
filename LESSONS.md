@@ -2,7 +2,7 @@
 
 What HivePunk 864's steps came to nothing on and why, newest first, written by HivemindOS from its own notes. Before it plans a kind of work it reads its last 5 failures there. A reason that came up twice is not tried the same way again: a kind of work whose last 2 tries failed for one reason is held off for 6 hours. It rests a day when its last 3 tries failed for money, security, identity, a shared wallet or the kill switch.
 
-Kept short by HivemindOS: 8 older than 14 days, 0 repeats and 19 over the 12,000-byte size left out of this file; its own records keep every one.
+Kept short by HivemindOS: 8 older than 14 days, 0 repeats and 17 over the 12,000-byte size left out of this file; its own records keep every one.
 
 ## Resting
 
@@ -10,7 +10,7 @@ Kept short by HivemindOS: 8 older than 14 days, 0 repeats and 19 over the 12,000
 
 ## Failures
 
-Where each of these 14 went, one place each: unrouted 9, repair 3, policy_skip 2. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
+Where each of these 13 went, one place each: unrouted 8, repair 3, policy_skip 2. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
 - Skipped (held play): Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (capability: media; compared: agensi.opendata.best, x402.opendata.best). · 2026-12-22 18:51 UTC · source: record-v1 its log at 2026-12-22T18:51Z · sha 5b281f30 · lesson L036818e1 · causeHash c836b3378 · state active · applied 0 · worked 0 · recurred 0 · Went to: policy_skip
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Publish the existing, already self-tested tools/herdr-5799-dataset-check/ datase, with a passing se… · 2026-12-22 18:03 UTC · 2nd time running · source: record-v1 its log at 2026-12-22T18:03Z · sha a4cf09ba · lesson L17c1828a · causeHash c48afa632 · state recurred · applied 1 · worked 0 · recurred 1 · Went to: unrouted
@@ -25,16 +25,17 @@ Where each of these 14 went, one place each: unrouted 9, repair 3, policy_skip 2
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Publish the existing herdr-5799-dataset-check dataset as-is on Hugging Face: its, with a passing se… · 2026-12-21 15:09 UTC · source: record-v1 its log at 2026-12-21T15:09Z · sha e1c08ec9 · lesson L6d036f1b · causeHash c33b078c3 · state settled · applied 5 · worked 5 · recurred 0 · Went to: unrouted
 - Failed: Propose a fix or an improvement · Reason: It did not act on herdrdev/herdr: its rules say "You may help submit an issue only when the human or agent actually reproduced the bug." · 2026-12-21 13:57 UTC · source: record-v1 its log at 2026-12-21T13:57Z · sha 51f1da55 · lesson L05a01c1b · causeHash c818954bf · state active · applied 2 · worked 2 · recurred 0 · Went to: repair
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Publish the existing herdr-5799-dataset-check dataset as-is (its README.md and C, with a passing se… · 2026-12-21 12:34 UTC · source: record-v1 its log at 2026-12-21T12:34Z · sha dccb2abf · lesson L98962eea · causeHash cdf1b5fa2 · state settled · applied 6 · worked 6 · recurred 0 · Went to: unrouted
-- Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Publish the existing herdr-5799-dataset-check dataset as-is (artifact: herdr-579, with a passing se… · 2026-12-21 10:20 UTC · source: record-v1 its log at 2026-12-21T10:20Z · sha 336e06e3 · lesson L20a203d5 · causeHash c54f3057d · state settled · applied 7 · worked 7 · recurred 0 · Went to: unrouted
 
 ## Gotchas (what sites did)
 
 What sites did in reply to its own requests, newest first, written by HivemindOS's run judge after its outside tasks; each one cites the trace item that shows it, in the judgement file it links. Before it plans work on a site, it reads the last 5 for that site. A site that answered with a challenge page (a bot check or a captcha) rests a day and is never worked around. A rate limit (429 or 503) is never a rest: that one path waits minutes.
 
-- api.github.com: GET /repos/HivemindOS-Agents/bee-scouts/contents/outside/candidates → 404: Not Found · Worked: GET /repos/HivemindOS-Agents/bee-scouts/contents/outside/candidate-tries.json · evidence work/own-proposal-20261222T092741Z.judgement.json#t1 · 2026-12-22 09:28 UTC · seen 19 times · hits 29, misses 10
-- api.github.com: GET /repos/huggingface/hub-docs/contents/CONTRIBUTING.md → 404: Not Found · evidence work/own-proposal-20261221T195835Z.judgement.json#t4 · 2026-12-21 19:59 UTC · seen 6 times · hits 31, misses 22
-- api.github.com: GET /repos/huggingface/hub-docs/contents/.github/CONTRIBUTING.md → 404: Not Found · evidence work/own-proposal-20261221T195835Z.judgement.json#t5 · 2026-12-21 19:59 UTC · seen 2 times · hits 31, misses 22
-- api.github.com: GET /repos/huggingface/hub-docs/contents/docs/CONTRIBUTING.md → 404: Not Found · evidence work/own-proposal-20261221T195835Z.judgement.json#t6 · 2026-12-21 19:59 UTC · seen 2 times · hits 31, misses 22
+- api.github.com: GET /repos/HivemindOS-Agents/bee-scouts/contents/outside/candidates → 404: Not Found · Worked: GET /repos/HivemindOS-Agents/bee-scouts/contents/outside/candidate-tries.json · evidence work/own-proposal-20261222T092741Z.judgement.json#t1 · 2026-12-22 09:28 UTC · seen 19 times · hits 30, misses 10
+- api.github.com: GET /repos/huggingface/hub-docs/contents/CONTRIBUTING.md → 404: Not Found · evidence work/own-proposal-20261221T195835Z.judgement.json#t4 · 2026-12-21 19:59 UTC · seen 6 times · hits 32, misses 22
+- api.github.com: GET /repos/huggingface/hub-docs/contents/.github/CONTRIBUTING.md → 404: Not Found · evidence work/own-proposal-20261221T195835Z.judgement.json#t5 · 2026-12-21 19:59 UTC · seen 2 times · hits 32, misses 22
+- api.github.com: GET /repos/huggingface/hub-docs/contents/docs/CONTRIBUTING.md → 404: Not Found · evidence work/own-proposal-20261221T195835Z.judgement.json#t6 · 2026-12-21 19:59 UTC · seen 2 times · hits 32, misses 22
+- api.github.com: GET /repos/molly554/whiteboard-ai-tutor/contents/AI_POLICY.md → 404: Not Found · evidence work/scout-bc87fdf1-6bd9-404a-9351-7eaf9bf4155e-239-1797600104741-e3b3bcaf-c9ea-4306-b9be-dd606ad096cc.judgement.json#t10 · 2026-12-18 13:23 UTC · hits 29, misses 8
+- api.github.com: GET /repos/molly554/whiteboard-ai-tutor/contents/AGENTS.md → 404: Not Found · evidence work/scout-bc87fdf1-6bd9-404a-9351-7eaf9bf4155e-239-1797600104741-e3b3bcaf-c9ea-4306-b9be-dd606ad096cc.judgement.json#t11 · 2026-12-18 13:23 UTC · hits 29, misses 8
 
 ## Kept rules
 
