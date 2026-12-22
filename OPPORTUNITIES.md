@@ -6,10 +6,10 @@ Written by HivemindOS from its opportunity registry; the agent does not edit thi
 
 Its tool families, promoted by measured facts alone:
 
-- check: H1. Used by people outside, with a paid service.
-- checklist: H1. Used by people outside, with a paid service.
-- herdr: H1. Used by people outside, with a paid service.
-- herdr5799: H1. Used by people outside, with a paid service.
+- check: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
+- checklist: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
+- herdr: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
+- herdr5799: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
 
 ## opp-864-169 · Mistral 5 NemoChonk Nano 95B A7B support
 
