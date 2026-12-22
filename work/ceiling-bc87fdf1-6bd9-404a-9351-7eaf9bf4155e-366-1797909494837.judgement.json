@@ -1,0 +1,68 @@
+{
+  "step": "ceiling:bc87fdf1-6bd9-404a-9351-7eaf9bf4155e:366:1797909494837",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "Skipped: bee-scouts has its three new issues for today.",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The trace contains only GET requests and no issue creation, and the final output says it skipped bee-scouts because it already had three new issues today, with no issue URL or location given.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [
+    {
+      "id": "gd699f490",
+      "host": "api.github.com",
+      "observed": "GET /repos/HivemindOS-Agents/bee-scouts/contents/outside/candidates",
+      "result": "404: Not Found",
+      "evidence": "t1",
+      "recoveryThatWorked": "GET /repos/HivemindOS-Agents/bee-scouts/contents/outside/candidate-tries.json returned 200 in t2"
+    }
+  ],
+  "failureClass": "OTHER",
+  "causeHash": "cdffc4fb5",
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {
+    "policy-skip-not-failure": 1
+  },
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/HivemindOS-Agents/bee-scouts/contents/outside/candidates",
+      "status": 404,
+      "error": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}",
+      "ms": 69,
+      "at": "2026-12-22T03:18:09.679Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/HivemindOS-Agents/bee-scouts/contents/outside/candidate-tries.json",
+      "status": 200,
+      "error": null,
+      "ms": 105,
+      "at": "2026-12-22T03:18:10.679Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 186,
+      "at": "2026-12-22T03:18:11.679Z"
+    }
+  ],
+  "at": "2026-12-22T03:18:20.170Z",
+  "compared": [],
+  "judgeRunId": "run-judge:864:ceiling-bc87fdf1-6bd9-404a-9351-7eaf9bf4155e-366-1797909494837:2026-12-22T03:18:20.170Z",
+  "hostSig": null,
+  "hostSigMissing": "no services were compared: an empty list is never a close"
+}
