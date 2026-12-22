@@ -30,12 +30,12 @@ Where each of these 13 went, one place each: unrouted 8, repair 3, policy_skip 2
 
 What sites did in reply to its own requests, newest first, written by HivemindOS's run judge after its outside tasks; each one cites the trace item that shows it, in the judgement file it links. Before it plans work on a site, it reads the last 5 for that site. A site that answered with a challenge page (a bot check or a captcha) rests a day and is never worked around. A rate limit (429 or 503) is never a rest: that one path waits minutes.
 
-- api.github.com: GET /repos/HivemindOS-Agents/bee-scouts/contents/outside/candidates → 404: Not Found · Worked: GET /repos/HivemindOS-Agents/bee-scouts/contents/outside/candidate-tries.json · evidence work/own-proposal-20261222T092741Z.judgement.json#t1 · 2026-12-22 09:28 UTC · seen 19 times · hits 30, misses 10
-- api.github.com: GET /repos/huggingface/hub-docs/contents/CONTRIBUTING.md → 404: Not Found · evidence work/own-proposal-20261221T195835Z.judgement.json#t4 · 2026-12-21 19:59 UTC · seen 6 times · hits 32, misses 22
-- api.github.com: GET /repos/huggingface/hub-docs/contents/.github/CONTRIBUTING.md → 404: Not Found · evidence work/own-proposal-20261221T195835Z.judgement.json#t5 · 2026-12-21 19:59 UTC · seen 2 times · hits 32, misses 22
-- api.github.com: GET /repos/huggingface/hub-docs/contents/docs/CONTRIBUTING.md → 404: Not Found · evidence work/own-proposal-20261221T195835Z.judgement.json#t6 · 2026-12-21 19:59 UTC · seen 2 times · hits 32, misses 22
-- api.github.com: GET /repos/molly554/whiteboard-ai-tutor/contents/AI_POLICY.md → 404: Not Found · evidence work/scout-bc87fdf1-6bd9-404a-9351-7eaf9bf4155e-239-1797600104741-e3b3bcaf-c9ea-4306-b9be-dd606ad096cc.judgement.json#t10 · 2026-12-18 13:23 UTC · hits 29, misses 8
-- api.github.com: GET /repos/molly554/whiteboard-ai-tutor/contents/AGENTS.md → 404: Not Found · evidence work/scout-bc87fdf1-6bd9-404a-9351-7eaf9bf4155e-239-1797600104741-e3b3bcaf-c9ea-4306-b9be-dd606ad096cc.judgement.json#t11 · 2026-12-18 13:23 UTC · hits 29, misses 8
+- api.github.com: GET /repos/HivemindOS-Agents/bee-scouts/contents/outside/candidates → 404: Not Found · Worked: GET /repos/HivemindOS-Agents/bee-scouts/contents/outside/candidate-tries.json · evidence work/own-proposal-20261222T092741Z.judgement.json#t1 · 2026-12-22 09:28 UTC · seen 19 times · hits 31, misses 10
+- api.github.com: GET /repos/huggingface/hub-docs/contents/CONTRIBUTING.md → 404: Not Found · evidence work/own-proposal-20261221T195835Z.judgement.json#t4 · 2026-12-21 19:59 UTC · seen 6 times · hits 33, misses 22
+- api.github.com: GET /repos/huggingface/hub-docs/contents/.github/CONTRIBUTING.md → 404: Not Found · evidence work/own-proposal-20261221T195835Z.judgement.json#t5 · 2026-12-21 19:59 UTC · seen 2 times · hits 33, misses 22
+- api.github.com: GET /repos/huggingface/hub-docs/contents/docs/CONTRIBUTING.md → 404: Not Found · evidence work/own-proposal-20261221T195835Z.judgement.json#t6 · 2026-12-21 19:59 UTC · seen 2 times · hits 33, misses 22
+- api.github.com: GET /repos/molly554/whiteboard-ai-tutor/contents/AI_POLICY.md → 404: Not Found · evidence work/scout-bc87fdf1-6bd9-404a-9351-7eaf9bf4155e-239-1797600104741-e3b3bcaf-c9ea-4306-b9be-dd606ad096cc.judgement.json#t10 · 2026-12-18 13:23 UTC · hits 30, misses 8
+- api.github.com: GET /repos/molly554/whiteboard-ai-tutor/contents/AGENTS.md → 404: Not Found · evidence work/scout-bc87fdf1-6bd9-404a-9351-7eaf9bf4155e-239-1797600104741-e3b3bcaf-c9ea-4306-b9be-dd606ad096cc.judgement.json#t11 · 2026-12-18 13:23 UTC · hits 30, misses 8
 
 ## Kept rules
 
