@@ -1,0 +1,49 @@
+{
+  "step": "own-proposal-20261222T105226Z",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "Skipped: bee-scouts has its three new issues for today.",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The agent only queried the GitHub user and repository endpoints and reported the proposal as skipped because bee-scouts already had three new issues for the day. No proposed issue or pull request was created.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {
+    "policy-skip-not-failure": 1
+  },
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 205,
+      "at": "2026-12-22T10:52:28.640Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/1bit-MONSTER/engine",
+      "status": 200,
+      "error": null,
+      "ms": 333,
+      "at": "2026-12-22T10:52:34.162Z"
+    }
+  ],
+  "at": "2026-12-22T10:52:42.552Z",
+  "compared": [],
+  "judgeRunId": "run-judge:864:own-proposal-20261222T105226Z:2026-12-22T10:52:42.552Z",
+  "hostSig": null,
+  "hostSigMissing": "no services were compared: an empty list is never a close"
+}
