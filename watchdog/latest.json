@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "864",
-  "at": "2026-12-21T00:02:06.464Z",
+  "at": "2026-12-22T00:06:07.125Z",
   "version": "watchdog-v1",
   "mode": "dispatch",
   "linksUnchecked": [],
@@ -50,17 +50,7 @@
       "name": "failure_not_in_health",
       "severity": "repair",
       "subject": "propose",
-      "detail": "Its repair of propose has 23 failed attempts, 0 of them after it was delivered.",
-      "evidence": [],
-      "firstSeen": "2026-12-04T00:07:48.323Z"
-    },
-    {
-      "id": "wd-864-D2-undelivered:tell-agents",
-      "check": "D2",
-      "name": "failure_not_in_health",
-      "severity": "repair",
-      "subject": "tell-agents",
-      "detail": "Its repair of tell-agents has 20 failed attempts, 0 of them after it was delivered.",
+      "detail": "Its repair of propose has 26 failed attempts, 0 of them after it was delivered.",
       "evidence": [],
       "firstSeen": "2026-12-04T00:07:48.323Z"
     },
@@ -94,28 +84,30 @@
       "name": "owner_handoff",
       "severity": "report",
       "subject": "its steps",
-      "detail": "10 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for owner: review the 5799 FACT row source_url (unconfirmed) and confirm dataset contents before any publish\".",
+      "detail": "3 steps in the last 48 hours handed the rest of the work to the owner, 3 with no host play in the hour after. The newest: \"Left for the owner: confirm the quoted render price and the two refund_due jobs, then run the prompt above in Media …",
       "evidence": [
-        "step 2026-12-20T12:32Z",
-        "step 2026-12-20T10:46Z",
-        "step 2026-12-20T09:35Z",
-        "step 2026-12-20T06:01Z"
+        "step 2026-12-21T23:47Z",
+        "step 2026-12-21T23:18Z",
+        "step 2026-12-21T23:15Z"
       ],
       "firstSeen": "2026-11-30T19:31:43.241Z"
+    }
+  ],
+  "notSeenAgain": [
+    {
+      "id": "wd-864-D2-undelivered:tell-agents",
+      "check": "D2",
+      "subject": "tell-agents",
+      "firstSeen": "2026-12-04T00:07:48.323Z"
     },
     {
       "id": "wd-864-D32-tools/",
       "check": "D32",
-      "name": "zero_output_ceiling",
-      "severity": "repair",
       "subject": "tools/",
-      "detail": "2 build steps stopped by the zero-output ceiling, newest 2026-12-19T18:38:52.949Z: stopped: no output: 13 model calls and $0.620 on this build step with no file written (the ceiling is 15 calls or $0.25); it moves on to its next step",
-      "evidence": [],
       "firstSeen": "2026-12-19T00:00:39.615Z"
     }
   ],
-  "notSeenAgain": [],
-  "said": "6 found",
+  "said": "4 found",
   "requests": 23,
-  "elapsedMs": 3037
+  "elapsedMs": 3209
 }
