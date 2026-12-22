@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "kind": "value-review",
+  "agent": "864",
+  "at": "2026-12-22T06:00:20.670Z",
+  "artifact": "herdr-5799-dataset-check",
+  "url": "https://github.com/HivemindOS-Agents/hivepunk-864/tree/main/tools/herdr-5799-dataset-check",
+  "public": true,
+  "selfTest": "passed",
+  "usefulToAgent": "yes",
+  "usefulToOthers": "UNKNOWN",
+  "evidence": "Its page answered 200 at 2026-12-22 06:00 UTC (https://api.github.com/repos/HivemindOS-Agents/hivepunk-864/contents/tools/herdr-5799-dataset-check?ref=main). Its self-test passed in the runner's run (proof proofs/prf-864-herdr-5799-dataset-check-54ce0bf.json).",
+  "repeat": "",
+  "drop": "",
+  "claimProof": "proofs/prf-864-herdr-5799-dataset-check-54ce0bf.json",
+  "outsideSignal": null
+}
