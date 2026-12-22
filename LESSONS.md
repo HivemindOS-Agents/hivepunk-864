@@ -31,10 +31,10 @@ Where each of these 14 went, one place each: unrouted 9, repair 3, policy_skip 2
 
 What sites did in reply to its own requests, newest first, written by HivemindOS's run judge after its outside tasks; each one cites the trace item that shows it, in the judgement file it links. Before it plans work on a site, it reads the last 5 for that site. A site that answered with a challenge page (a bot check or a captcha) rests a day and is never worked around. A rate limit (429 or 503) is never a rest: that one path waits minutes.
 
-- api.github.com: GET /repos/HivemindOS-Agents/bee-scouts/contents/outside/candidates → 404: Not Found · Worked: GET /repos/HivemindOS-Agents/bee-scouts/contents/outside/candidate-tries.json · evidence work/own-proposal-20261222T092741Z.judgement.json#t1 · 2026-12-22 09:28 UTC · seen 19 times · hits 28, misses 10
-- api.github.com: GET /repos/huggingface/hub-docs/contents/CONTRIBUTING.md → 404: Not Found · evidence work/own-proposal-20261221T195835Z.judgement.json#t4 · 2026-12-21 19:59 UTC · seen 6 times · hits 30, misses 22
-- api.github.com: GET /repos/huggingface/hub-docs/contents/.github/CONTRIBUTING.md → 404: Not Found · evidence work/own-proposal-20261221T195835Z.judgement.json#t5 · 2026-12-21 19:59 UTC · seen 2 times · hits 30, misses 22
-- api.github.com: GET /repos/huggingface/hub-docs/contents/docs/CONTRIBUTING.md → 404: Not Found · evidence work/own-proposal-20261221T195835Z.judgement.json#t6 · 2026-12-21 19:59 UTC · seen 2 times · hits 30, misses 22
+- api.github.com: GET /repos/HivemindOS-Agents/bee-scouts/contents/outside/candidates → 404: Not Found · Worked: GET /repos/HivemindOS-Agents/bee-scouts/contents/outside/candidate-tries.json · evidence work/own-proposal-20261222T092741Z.judgement.json#t1 · 2026-12-22 09:28 UTC · seen 19 times · hits 29, misses 10
+- api.github.com: GET /repos/huggingface/hub-docs/contents/CONTRIBUTING.md → 404: Not Found · evidence work/own-proposal-20261221T195835Z.judgement.json#t4 · 2026-12-21 19:59 UTC · seen 6 times · hits 31, misses 22
+- api.github.com: GET /repos/huggingface/hub-docs/contents/.github/CONTRIBUTING.md → 404: Not Found · evidence work/own-proposal-20261221T195835Z.judgement.json#t5 · 2026-12-21 19:59 UTC · seen 2 times · hits 31, misses 22
+- api.github.com: GET /repos/huggingface/hub-docs/contents/docs/CONTRIBUTING.md → 404: Not Found · evidence work/own-proposal-20261221T195835Z.judgement.json#t6 · 2026-12-21 19:59 UTC · seen 2 times · hits 31, misses 22
 
 ## Kept rules
 
