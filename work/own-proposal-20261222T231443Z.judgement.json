@@ -1,0 +1,49 @@
+{
+  "step": "own-proposal-20261222T231443Z",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "Skipped: bee-scouts has its three new issues for today.",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The trace shows only user and repository lookups with no proposal created, and the final output states it was skipped because bee-scouts already had three new issues.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {
+    "policy-skip-not-failure": 1
+  },
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 176,
+      "at": "2026-12-22T23:14:45.925Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/artislismanis/herdr-workshop",
+      "status": 200,
+      "error": null,
+      "ms": 297,
+      "at": "2026-12-22T23:14:52.306Z"
+    }
+  ],
+  "at": "2026-12-22T23:14:56.630Z",
+  "compared": [],
+  "judgeRunId": "run-judge:864:own-proposal-20261222T231443Z:2026-12-22T23:14:56.630Z",
+  "hostSig": null,
+  "hostSigMissing": "no services were compared: an empty list is never a close"
+}
