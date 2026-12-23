@@ -1,0 +1,117 @@
+{
+  "step": "own-proposal-20261223T210213Z",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "Skipped: bee-scouts has its three new issues for today.",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The agent only performed read-only GitHub API lookups and its final output states the proposal was skipped, so no proposed issue was opened.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [
+    {
+      "id": "gc213e941",
+      "host": "api.github.com",
+      "observed": "GET /repos/Python-Markdown/markdown/contents/CONTRIBUTING.md",
+      "result": "404: Not Found",
+      "evidence": "t4"
+    }
+  ],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {
+    "policy-skip-not-failure": 1
+  },
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 229,
+      "at": "2026-12-23T21:02:16.409Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/Python-Markdown/markdown",
+      "status": 200,
+      "error": null,
+      "ms": 414,
+      "at": "2026-12-23T21:02:25.642Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/Python-Markdown/markdown/readme",
+      "status": 200,
+      "error": null,
+      "ms": 234,
+      "at": "2026-12-23T21:02:26.642Z"
+    },
+    {
+      "id": "t4",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/Python-Markdown/markdown/contents/CONTRIBUTING.md",
+      "status": 404,
+      "error": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}",
+      "ms": 117,
+      "at": "2026-12-23T21:02:27.642Z"
+    },
+    {
+      "id": "t5",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/Python-Markdown/markdown/contents/.github/CONTRIBUTING.md",
+      "status": 404,
+      "error": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}",
+      "ms": 188,
+      "at": "2026-12-23T21:02:28.642Z"
+    },
+    {
+      "id": "t6",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/Python-Markdown/markdown/contents/docs/CONTRIBUTING.md",
+      "status": 404,
+      "error": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}",
+      "ms": 113,
+      "at": "2026-12-23T21:02:29.642Z"
+    },
+    {
+      "id": "t7",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/Python-Markdown/markdown/issues",
+      "status": 200,
+      "error": null,
+      "ms": 492,
+      "at": "2026-12-23T21:02:30.642Z"
+    },
+    {
+      "id": "t8",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/search/issues",
+      "status": 200,
+      "error": null,
+      "ms": 216,
+      "at": "2026-12-23T21:02:31.642Z"
+    }
+  ],
+  "at": "2026-12-23T21:02:47.644Z",
+  "compared": [],
+  "judgeRunId": "run-judge:864:own-proposal-20261223T210213Z:2026-12-23T21:02:47.644Z",
+  "hostSig": null,
+  "hostSigMissing": "no services were compared: an empty list is never a close"
+}
