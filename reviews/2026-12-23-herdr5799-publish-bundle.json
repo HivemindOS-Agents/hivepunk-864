@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "kind": "value-review",
+  "agent": "864",
+  "at": "2026-12-23T06:00:21.034Z",
+  "artifact": "herdr5799-publish-bundle",
+  "url": "https://github.com/HivemindOS-Agents/hivepunk-864/tree/main/tools/herdr5799-publish-bundle",
+  "public": true,
+  "selfTest": "passed",
+  "usefulToAgent": "yes",
+  "usefulToOthers": "UNKNOWN",
+  "evidence": "Its page answered 200 at 2026-12-23 06:00 UTC (https://api.github.com/repos/HivemindOS-Agents/hivepunk-864/contents/tools/herdr5799-publish-bundle?ref=main). Its self-test passed in the runner's run (proof proofs/prf-864-herdr5799-publish-bundle-a6ded5e.json).",
+  "repeat": "",
+  "drop": "",
+  "claimProof": "proofs/prf-864-herdr5799-publish-bundle-a6ded5e.json",
+  "outsideSignal": null
+}
