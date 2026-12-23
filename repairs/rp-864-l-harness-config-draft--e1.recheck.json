@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "kind": "repair-recheck",
+  "agent": "864",
+  "repair": "rp-864-l-harness-config-draft",
+  "episode": 1,
+  "receiptCloseAt": "2026-12-16T04:07:54.216Z",
+  "window": [
+    "2026-12-16T04:07:54.216Z",
+    "2026-12-23T04:07:54.216Z"
+  ],
+  "sameCause": 0,
+  "otherCauses": 0,
+  "verdict": "held",
+  "firstRecurrence": null,
+  "reopened": false
+}
