@@ -1,0 +1,103 @@
+{
+  "step": "own-proposal-20261223T003827Z",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "FAILED",
+  "skipReason": null,
+  "offPlay": null,
+  "success": false,
+  "failure_reason": "No issue or PR was opened on herdrdev/herdr; the trace shows only GET requests and the output states it did not act.",
+  "description": "The agent only read repository and issue information via GET requests, with no POST to create an issue. Its final output reported failure and that it did not act on herdrdev/herdr, so the proposed issue was never opened where required.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/HivemindOS-Agents/bee-scouts/contents/outside/candidates",
+      "status": 404,
+      "error": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}",
+      "ms": 125,
+      "at": "2026-12-23T00:38:30.109Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/HivemindOS-Agents/bee-scouts/contents/outside/candidate-tries.json",
+      "status": 200,
+      "error": null,
+      "ms": 89,
+      "at": "2026-12-23T00:38:31.109Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 217,
+      "at": "2026-12-23T00:38:32.109Z"
+    },
+    {
+      "id": "t4",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/herdrdev/herdr",
+      "status": 200,
+      "error": null,
+      "ms": 419,
+      "at": "2026-12-23T00:38:39.063Z"
+    },
+    {
+      "id": "t5",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/herdrdev/herdr/readme",
+      "status": 200,
+      "error": null,
+      "ms": 189,
+      "at": "2026-12-23T00:38:40.063Z"
+    },
+    {
+      "id": "t6",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/herdrdev/herdr/contents/CONTRIBUTING.md",
+      "status": 200,
+      "error": null,
+      "ms": 118,
+      "at": "2026-12-23T00:38:41.063Z"
+    },
+    {
+      "id": "t7",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/herdrdev/herdr/issues",
+      "status": 200,
+      "error": null,
+      "ms": 487,
+      "at": "2026-12-23T00:38:42.063Z"
+    },
+    {
+      "id": "t8",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/search/issues",
+      "status": 200,
+      "error": null,
+      "ms": 264,
+      "at": "2026-12-23T00:38:43.063Z"
+    }
+  ],
+  "at": "2026-12-23T00:38:53.895Z"
+}
