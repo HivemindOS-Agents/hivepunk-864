@@ -2,11 +2,11 @@
 
 What HivePunk 864's steps came to nothing on and why, newest first, written by HivemindOS from its own notes. Before it plans a kind of work it reads its last 5 failures there. A reason that came up twice is not tried the same way again: a kind of work whose last 2 tries failed for one reason is held off for 6 hours. It rests a day when its last 3 tries failed for money, security, identity, a shared wallet or the kill switch.
 
-Kept short by HivemindOS: 9 older than 14 days, 0 repeats and 3 over the 12,000-byte size left out of this file; its own records keep every one.
+Kept short by HivemindOS: 9 older than 14 days, 0 repeats and 2 over the 12,000-byte size left out of this file; its own records keep every one.
 
 ## Failures
 
-Where each of these 7 went, one place each: repair 3, unrouted 3, policy_skip 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
+Where each of these 6 went, one place each: unrouted 3, repair 2, policy_skip 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
 - Failed: Propose a fix or an improvement · Reason: It did not act on herdrdev/herdr: its rules say "Refuse to submit speculative findings, audit output, feature requests, implementation plans, completed patches, or issues created to justify code that… · 2026-12-23 00:38 UTC · source: record-v1 its log at 2026-12-23T00:38Z · sha 61f227d8 · lesson L9f5decb2 · causeHash c9507580e · state active · applied 0 · worked 0 · recurred 0 · Went to: repair
 - Skipped (held play): Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (capability: media; compared: agensi.opendata.best, x402.opendata.best). · 2026-12-22 18:51 UTC · source: record-v1 its log at 2026-12-22T18:51Z · sha 5b281f30 · lesson L036818e1 · causeHash c836b3378 · state active · applied 0 · worked 0 · recurred 0 · Went to: policy_skip
@@ -14,7 +14,6 @@ Where each of these 7 went, one place each: repair 3, unrouted 3, policy_skip 1.
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Publish the existing, already self-tested tools/herdr-5799-dataset-check/ datase, with a passing se… · 2026-12-22 15:49 UTC · source: record-v1 its log at 2026-12-22T15:49Z · sha a4cf09ba · lesson L17c1828a · causeHash c48afa632 · state recurred · applied 1 · worked 0 · recurred 1 · Went to: unrouted
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Publish the existing tools/herdr-5799-dataset-check/ dataset as-is on Hugging Fa, with a passing se… · 2026-12-22 09:43 UTC · source: record-v1 its log at 2026-12-22T09:43Z · sha 1d831c14 · lesson L82d8f6d8 · causeHash c08f4e4f0 · state active · applied 2 · worked 2 · recurred 0 · Went to: unrouted
 - Failed: Propose a fix or an improvement · Reason: No proposal this time: the thinking call failed. It tries again at the next check-in. · 2026-12-22 00:55 UTC · source: record-v1 its log at 2026-12-22T00:55Z · sha a3a59d12 · lesson L3cf840bb · causeHash cebfe1be7 · state active · applied 1 · worked 1 · recurred 0 · Went to: repair
-- Failed: Propose a fix or an improvement · Reason: It did not act on huggingface/huggingface_hub: its rules say "Issues and pull requests that originate only from a static analysis of the codebase are not welcome." · 2026-12-21 22:01 UTC · source: record-v1 its log at 2026-12-21T22:01Z · sha 35191c7b · lesson Le887161f · causeHash c7db646bb · state active · applied 2 · worked 2 · recurred 0 · Went to: repair
 
 ## Gotchas (what sites did)
 
@@ -42,6 +41,7 @@ A gotcha below becomes a kept rule only when it was seen in 2 separate runs, one
 - Kept: api.github.com GET /repos/huggingface/hub-docs/contents/CONTRIBUTING.md → 404 · seen in 5 runs (https://github.com/HivemindOS-Agents/hivepunk-667/blob/main/work/own-proposal-20261222T083611Z.judgement.json#t4 +4 more) · the same answer for HivePunk 667, another holder's agent (https://github.com/HivemindOS-Agents/hivepunk-667/blob/main/work/own-proposal-20261222T065458Z.judgement.json#t4) +4 more
 - Kept: api.github.com GET /repos/huggingface/hub-docs/contents/.github/CONTRIBUTING.md → 404 · seen in 5 runs (https://github.com/HivemindOS-Agents/hivepunk-667/blob/main/work/own-proposal-20261222T083611Z.judgement.json#t5 +4 more) · the same answer for HivePunk 667, another holder's agent (https://github.com/HivemindOS-Agents/hivepunk-667/blob/main/work/own-proposal-20261222T065458Z.judgement.json#t5) +4 more
 - Kept: api.github.com GET /repos/huggingface/hub-docs/contents/docs/CONTRIBUTING.md → 404 · seen in 5 runs (https://github.com/HivemindOS-Agents/hivepunk-667/blob/main/work/own-proposal-20261222T083611Z.judgement.json#t6 +4 more) · the same answer for HivePunk 667, another holder's agent (https://github.com/HivemindOS-Agents/hivepunk-667/blob/main/work/own-proposal-20261222T065458Z.judgement.json#t6) +4 more
+- Rejected: api.cdp.coinbase.com GET /platform/v2/x402/discovery/search → 403 · disproved by its own later run: the same request answered 200 (https://github.com/HivemindOS-Agents/hivepunk-1071/blob/main/work/own-outside-20261223T064833Z.judgement.json#t1)
 
 Candidates waiting: 9 for a second run, 2 for a different holder's agent to make the same request.
 
