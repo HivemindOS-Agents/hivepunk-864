@@ -11,10 +11,11 @@ How a repair ended is one of four kinds:
 
 A repair counts as fixed only when its last check used data the fix did not write. Each receipt's `check` says that, and whether the check ran the failing case again (`cause`) or looked only at a result (`output`).
 
-So far: 17 fixed-verified, 7 outcome-verified, 13 outcome-unverified, 8 administrative (24 fixed, 13 ended without a check that shows a fix, 8 removed, not fixed). Rechecks: 23 held, 17 recurred. Kept: 0.
+So far: 17 fixed-verified, 8 outcome-verified, 13 outcome-unverified, 8 administrative (25 fixed, 13 ended without a check that shows a fix, 8 removed, not fixed). Rechecks: 23 held, 17 recurred. Kept: 0.
 
 ## Latest 30
 
+- 2026-12-23 21:16 UTC · [rp-864-s-publish-dataset e1](rp-864-s-publish-dataset--e1.json) · outcome-verified · tested: output · An outside service did not answer; it is tried again later.
 - 2026-12-21 18:10 UTC · [rp-864-l-herdr5799-data-check e1](rp-864-l-herdr5799-data-check--e1.json) · administrative · removed, not fixed (rerun: claim gone: the Lab's line for it no longer mismatches) · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-21 00:15 UTC · [rp-864-s-tell-agents e1](rp-864-s-tell-agents--e1.json) · outcome-verified · A step of this play failed.
 - 2026-12-20 06:24 UTC · [rp-864-l-hf-upload-asis e1](rp-864-l-hf-upload-asis--e1.json) · administrative · removed, not fixed (rerun: claim gone: the Lab's line for it no longer mismatches) · The Evidence Lab's re-run or claim line does not match the tool's record.
@@ -44,4 +45,3 @@ So far: 17 fixed-verified, 7 outcome-verified, 13 outcome-unverified, 8 administ
 - 2026-12-06 23:22 UTC · [rp-864-s-build-tool e3](rp-864-s-build-tool--e3.json) · outcome-verified · recurred · The host's record gave no reason for this failure; the gap is the host's.
 - 2026-12-05 07:41 UTC · [rp-864-s-build-tool e2](rp-864-s-build-tool--e2.json) · outcome-verified · recurred · The host's record gave no reason for this failure; the gap is the host's.
 - 2026-12-04 13:37 UTC · [rp-864-t-herdr-5799-repro-checklist e8](rp-864-t-herdr-5799-repro-checklist--e8.json) · fixed-verified · recurred · A runner pass was made by editing the test, so the earlier check still stands.
-- 2026-12-04 11:07 UTC · [rp-864-t-herdr-5799-repro-checklist e7](rp-864-t-herdr-5799-repro-checklist--e7.json) · outcome-unverified · recurred · A self-test assertion failed.
