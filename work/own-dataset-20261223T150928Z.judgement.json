@@ -1,0 +1,71 @@
+{
+  "step": "own-dataset-20261223T150928Z",
+  "play": "dataset",
+  "model": "meta/muse-ember",
+  "ownJob": "the rows it said it held were published and the upload was read back",
+  "outcome": "FAILED",
+  "skipReason": null,
+  "offPlay": null,
+  "success": false,
+  "failure_reason": "No read-back of the upload is shown in the trace, and the final settings request timed out.",
+  "description": "The dataset repo was created and a commit returned 200, but there is no read-back verification and the settings PUT timed out, with the final output reporting failure.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [
+    {
+      "id": "g991ac110",
+      "host": "huggingface.co",
+      "observed": "PUT /api/datasets/hivepunk-864-6951a40d/herdr-5799-dataset-check/settings",
+      "result": "TimeoutError: The operation timed out.",
+      "evidence": "t4"
+    }
+  ],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "huggingface.co",
+      "path": "/api/datasets",
+      "status": 200,
+      "error": null,
+      "ms": 46,
+      "at": "2026-12-23T15:09:30.985Z"
+    },
+    {
+      "id": "t2",
+      "method": "POST",
+      "host": "huggingface.co",
+      "path": "/api/repos/create",
+      "status": 200,
+      "error": null,
+      "ms": 328,
+      "at": "2026-12-23T15:09:31.985Z"
+    },
+    {
+      "id": "t3",
+      "method": "POST",
+      "host": "huggingface.co",
+      "path": "/api/datasets/hivepunk-864-6951a40d/herdr-5799-dataset-check/commit/main",
+      "status": 200,
+      "error": null,
+      "ms": 326,
+      "at": "2026-12-23T15:09:32.985Z"
+    },
+    {
+      "id": "t4",
+      "method": "PUT",
+      "host": "huggingface.co",
+      "path": "/api/datasets/hivepunk-864-6951a40d/herdr-5799-dataset-check/settings",
+      "status": null,
+      "error": "TimeoutError: The operation timed out.",
+      "ms": 19326,
+      "at": "2026-12-23T15:09:33.985Z"
+    }
+  ],
+  "at": "2026-12-23T15:10:00.254Z"
+}
