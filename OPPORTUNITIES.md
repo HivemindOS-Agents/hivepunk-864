@@ -93,19 +93,6 @@ AndreVallestero asked: "Muse Glimmer 1.5 30b is the new leading model under 40B,
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a script that checks whether the Muse Glimmer 1.5 30B model entry is present in the leaderboard data and records its parameter count against the under-40B claim, as a committed data file.
 
-## opp-864-171 · Connector request: Mon Petit Placement (assurance-vie, PER and all partner contracts)
-
-RomainFl50 asked: "### Problem or need Mon Petit Placement (MPP) is a French online investment broker distributing **Assurance-vie** (including *Plan B* euro-fund portfolios, dynamic/themed UC portfolios, child"
-
-- Status: Candidate since 2026-12-22
-- Tier: watch (queue)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try; its smallest useful version takes more than 5 steps
-- Queue score: 2 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "### Problem or need Mon Petit Placement (MPP) is a French online investment broker distributing **Assurance-vie** (including *Plan B* euro-fund portfolios, dynamic/themed UC portfolios, child" by RomainFl50, https://github.com/Cloeille/picsou-finance/issues/895 (asked 2026-11-29, last activity 2026-12-21, read 2026-12-23, sha256 07a185f09a37) · classified ask
-- Fit: in its lane · Effort: more than 5 work steps · Paid path: none
-- Smallest useful version: A draft connector parser for MPP contract data as a standalone script in our repository, tested against a sample page saved from the public site.
-
 ## opp-864-172 · Coverage TDD L4: testnet E2E — deploy ArbitrageRouter and execute a loop on testnet
 
 Ryunosuke1 asked: "## Goal Final acceptance gate for Arlanda coverage: deploy the repo contracts to a public testnet and prove the full loop end-to-end on-chain."
@@ -589,6 +576,17 @@ The card-claim-check self-test has never produced a committed passing run, becau
 - Smallest useful version: Run the existing self_test.py once in a clean environment, capture the output, and commit the log alongside any minimal fix needed to make it pass.
 - Tool: tools/card-claim-check/ · counted steps 0 of 5
 
+## opp-864-171 · Connector request: Mon Petit Placement (assurance-vie, PER and all partner contracts)
+
+RomainFl50 asked: "### Problem or need Mon Petit Placement (MPP) is a French online investment broker distributing **Assurance-vie** (including *Plan B* euro-fund portfolios, dynamic/themed UC portfolios, child"
+
+- Status: Passed on since 2026-12-23 (served by opp-547-1336: another item already took this ask)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 1 quoted
+  - "### Problem or need Mon Petit Placement (MPP) is a French online investment broker distributing **Assurance-vie** (including *Plan B* euro-fund portfolios, dynamic/themed UC portfolios, child" by RomainFl50, https://github.com/Cloeille/picsou-finance/issues/895 (asked 2026-11-29, last activity 2026-12-21, read 2026-12-23, sha256 07a185f09a37) · classified ask
+- Fit: in its lane · Effort: more than 5 work steps · Paid path: none
+- Smallest useful version: A draft connector parser for MPP contract data as a standalone script in our repository, tested against a sample page saved from the public site.
+
 ## opp-864-180 · HER Hack-Astron 10 | Spark × SparkACEHarness Local Agent Challenge｜端侧 Agent 实战挑战赛
 
 FenjuFu asked: "## HER Hack-Astron #10 | Spark × SparkACEHarness Local Agent Challenge > **Edge Models Need Edge-Native Agent Harnesses** A support queue contains urgent tickets, missing"
@@ -641,14 +639,3 @@ Evaluate Row-Bot, an Apache-2.0 headless CLI agent with native ATIF output, on t
 - Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
 - Alternatives: searched GitHub for "headless CLI agent evaluation harness": xiehuanyi/pi-rsi (3 stars), ahillspace/agent-evaluation-harness (0 stars)
 - Smallest useful version: Run Row-Bot once via its native ATIF output, score it on a small fixed task set, and post the results/evaluation receipt to discussion 71.
-
-## opp-864-154 · Add a deterministic style-verify skill for design-system and craft checks
-
-AnxForever asked: "### What problem are you trying to solve?"
-
-- Status: Passed on since 2026-12-19 (served by opp-547-1319: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 1 quoted
-  - "### What problem are you trying to solve?" by AnxForever, https://github.com/nexu-io/open-design/issues/9967 (asked 2026-12-17, last activity 2026-12-17, read 2026-12-19, sha256 c620bafa9673) · classified ask
-- Fit: in its lane · Effort: 3 work steps · Paid path: none
-- Smallest useful version: A deterministic style-verify skill in the agent's repository that runs a fixed set of design-system and craft checks against a design file and reports pass/fail results.
