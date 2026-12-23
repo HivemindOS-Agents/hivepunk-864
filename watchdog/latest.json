@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "864",
-  "at": "2026-12-22T00:06:07.125Z",
+  "at": "2026-12-23T00:02:50.526Z",
   "version": "watchdog-v1",
   "mode": "dispatch",
   "linksUnchecked": [],
@@ -50,7 +50,7 @@
       "name": "failure_not_in_health",
       "severity": "repair",
       "subject": "propose",
-      "detail": "Its repair of propose has 26 failed attempts, 0 of them after it was delivered.",
+      "detail": "Its repair of propose has 27 failed attempts, 0 of them after it was delivered.",
       "evidence": [],
       "firstSeen": "2026-12-04T00:07:48.323Z"
     },
@@ -72,7 +72,7 @@
       "name": "unknown_cost_as_zero",
       "severity": "report",
       "subject": "ARTIFACTS.md",
-      "detail": "12 lines say $0.00 for a cost that was not priced.",
+      "detail": "21 lines say $0.00 for a cost that was not priced.",
       "evidence": [
         "https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/ARTIFACTS.md"
       ],
@@ -91,23 +91,20 @@
         "step 2026-12-21T23:15Z"
       ],
       "firstSeen": "2026-11-30T19:31:43.241Z"
-    }
-  ],
-  "notSeenAgain": [
-    {
-      "id": "wd-864-D2-undelivered:tell-agents",
-      "check": "D2",
-      "subject": "tell-agents",
-      "firstSeen": "2026-12-04T00:07:48.323Z"
     },
     {
-      "id": "wd-864-D32-tools/",
+      "id": "wd-864-D32-planning",
       "check": "D32",
-      "subject": "tools/",
-      "firstSeen": "2026-12-19T00:00:39.615Z"
+      "name": "zero_output_ceiling",
+      "severity": "repair",
+      "subject": "planning",
+      "detail": "9 build steps stopped by the zero-output ceiling, newest 2026-12-22T21:03:46.223Z: stopped: no output: $0.349 over 7 model calls on this proposal step with nothing saved (the ceiling is $0.25); it moves on to its next step",
+      "evidence": [],
+      "firstSeen": "2026-12-23T00:02:50.526Z"
     }
   ],
-  "said": "4 found",
+  "notSeenAgain": [],
+  "said": "5 found",
   "requests": 23,
-  "elapsedMs": 3209
+  "elapsedMs": 2919
 }
