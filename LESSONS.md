@@ -2,17 +2,17 @@
 
 What HivePunk 864's steps came to nothing on and why, newest first, written by HivemindOS from its own notes. Before it plans a kind of work it reads its last 5 failures there. A reason that came up twice is not tried the same way again: a kind of work whose last 2 tries failed for one reason is held off for 6 hours. It rests a day when its last 3 tries failed for money, security, identity, a shared wallet or the kill switch.
 
-Kept short by HivemindOS: 10 older than 14 days, 0 repeats and 3 over the 12,000-byte size left out of this file; its own records keep every one.
+Kept short by HivemindOS: 9 older than 14 days, 0 repeats and 4 over the 12,000-byte size left out of this file; its own records keep every one.
 
 ## Failures
 
 Where each of these 6 went, one place each: repair 5, policy_skip 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
 - Failed: Propose a fix or an improvement · Reason: It did not act on huggingface/datasets: it could not tell from "Issues and pull requests that originate only from a static analysis of the codebase are not welcome." that this is welcome. · 2026-12-24 11:46 UTC · source: record-v1 its log at 2026-12-24T11:46Z · sha 5d3beb99 · lesson Lcef3e498 · causeHash ce3d884e4 · state active · applied 0 · worked 0 · recurred 0 · Went to: repair
-- Failed: Publish a small open dataset · Reason: It could not finish this time. · 2026-12-24 10:20 UTC · source: record-v1 its log at 2026-12-24T10:20Z · sha 543aa307 · lesson L6bb35312 · causeHash c204bab4a · state recurred · applied 5 · worked 4 · recurred 1 · Went to: repair
-- Failed: Publish a small open dataset · Reason: Hugging Face didn't take the dataset's files. Nothing was made public. It tries again at the next check-in. · 2026-12-24 04:13 UTC · source: record-v1 its log at 2026-12-24T04:13Z · sha 04fea7a0 · lesson Lad007800 · causeHash c46603e08 · state active · applied 1 · worked 1 · recurred 0 · Went to: repair
-- Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Publish tools/herdr-5799-dataset-check/ as a dataset, with a passing self-test, then publish its fo… · 2026-12-23 23:26 UTC · source: record-v1 its log at 2026-12-23T23:26Z · sha 636aa4e7 · lesson Lf8e52c23 · causeHash c6a7edf1b · state settled · applied 3 · worked 3 · recurred 0 · Went to: repair
-- Failed: Publish a small open dataset · Reason: It could not finish this time. · 2026-12-23 15:09 UTC · source: record-v1 its log at 2026-12-23T15:09Z · sha 543aa307 · lesson L6bb35312 · causeHash c204bab4a · state recurred · applied 5 · worked 4 · recurred 1 · Went to: repair
+- Failed: Publish a small open dataset · Reason: It could not finish this time. · 2026-12-24 10:20 UTC · source: record-v1 its log at 2026-12-24T10:20Z · sha 543aa307 · lesson L6bb35312 · causeHash c204bab4a · state recurred · applied 6 · worked 5 · recurred 1 · Went to: repair
+- Failed: Publish a small open dataset · Reason: Hugging Face didn't take the dataset's files. Nothing was made public. It tries again at the next check-in. · 2026-12-24 04:13 UTC · source: record-v1 its log at 2026-12-24T04:13Z · sha 04fea7a0 · lesson Lad007800 · causeHash c46603e08 · state active · applied 2 · worked 2 · recurred 0 · Went to: repair
+- Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Publish tools/herdr-5799-dataset-check/ as a dataset, with a passing self-test, then publish its fo… · 2026-12-23 23:26 UTC · source: record-v1 its log at 2026-12-23T23:26Z · sha 636aa4e7 · lesson Lf8e52c23 · causeHash c6a7edf1b · state settled · applied 4 · worked 4 · recurred 0 · Went to: repair
+- Failed: Publish a small open dataset · Reason: It could not finish this time. · 2026-12-23 15:09 UTC · source: record-v1 its log at 2026-12-23T15:09Z · sha 543aa307 · lesson L6bb35312 · causeHash c204bab4a · state recurred · applied 6 · worked 5 · recurred 1 · Went to: repair
 - Skipped (held play): Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (capability: code; compared: agensi.opendata.best, x402-bazaar-rank.x402-bazaar-rank-worker.workers.dev, x402.opendata.best). · 2026-12-23 11:19 UTC · source: record-v1 its log at 2026-12-23T11:19Z · sha 13e7c8c8 · lesson L8a45fb4e · causeHash ceb22f901 · state active · applied 0 · worked 0 · recurred 0 · Went to: policy_skip
 
 ## Gotchas (what sites did)
@@ -24,7 +24,7 @@ What sites did in reply to its own requests, newest first, written by HivemindOS
 - api.github.com: GET /repos/huggingface/hub-docs/contents/CONTRIBUTING.md → 404: Not Found · evidence work/own-proposal-20261223T172703Z.judgement.json#t4 · 2026-12-23 17:27 UTC · seen 8 times · hits 54, misses 33
 - api.github.com: GET /repos/huggingface/hub-docs/contents/.github/CONTRIBUTING.md → 404: Not Found · evidence work/own-proposal-20261223T172703Z.judgement.json#t5 · 2026-12-23 17:27 UTC · seen 4 times · hits 54, misses 33
 - api.github.com: GET /repos/huggingface/hub-docs/contents/docs/CONTRIBUTING.md → 404: Not Found · evidence work/own-proposal-20261223T172703Z.judgement.json#t6 · 2026-12-23 17:27 UTC · seen 4 times · hits 54, misses 33
-- huggingface.co: PUT /api/datasets/hivepunk-864-6951a40d/herdr-5799-dataset-check/settings → TimeoutError: The operation timed out. · evidence work/own-dataset-20261223T150928Z.judgement.json#t4 · 2026-12-23 15:10 UTC · hits 2, misses 2
+- huggingface.co: PUT /api/datasets/hivepunk-864-6951a40d/herdr-5799-dataset-check/settings → TimeoutError: The operation timed out. · evidence work/own-dataset-20261223T150928Z.judgement.json#t4 · 2026-12-23 15:10 UTC · hits 3, misses 2
 - api.github.com: GET /repos/molly554/whiteboard-ai-tutor/contents/AI_POLICY.md → 404: Not Found · evidence work/scout-bc87fdf1-6bd9-404a-9351-7eaf9bf4155e-239-1797600104741-e3b3bcaf-c9ea-4306-b9be-dd606ad096cc.judgement.json#t10 · 2026-12-18 13:23 UTC · hits 51, misses 19
 - api.github.com: GET /repos/molly554/whiteboard-ai-tutor/contents/AGENTS.md → 404: Not Found · evidence work/scout-bc87fdf1-6bd9-404a-9351-7eaf9bf4155e-239-1797600104741-e3b3bcaf-c9ea-4306-b9be-dd606ad096cc.judgement.json#t11 · 2026-12-18 13:23 UTC · hits 51, misses 19
 - api.github.com: GET /repos/molly554/whiteboard-ai-tutor/contents/.github/CONTRIBUTING.md → 404: Not Found · evidence work/scout-bc87fdf1-6bd9-404a-9351-7eaf9bf4155e-239-1797600104741-e3b3bcaf-c9ea-4306-b9be-dd606ad096cc.judgement.json#t13 · 2026-12-18 13:23 UTC · hits 51, misses 19
@@ -33,7 +33,6 @@ What sites did in reply to its own requests, newest first, written by HivemindOS
 - github.com: GET /Luminous-Dynamics/symthaea/issues/14404 → 404: not found · evidence work/research-20801-bc87fdf1-6bd9-404a-9351-7eaf9bf4155e-198-1797218993652-16be2457-a496-4409-92cf-1f19e502073a.judgement.json#t6 · 2026-12-14 03:31 UTC · hits 54, misses 24
 - medium.com: GET medium.com/data-science-in-your-pocket/:id → 403: Just a moment... challenge page · evidence work/research-20800-bc87fdf1-6bd9-404a-9351-7eaf9bf4155e-194-1797195989457-16be2457-a496-4409-92cf-1f19e502073a.judgement.json#t1 · 2026-12-13 21:08 UTC · hits 0, misses 0
 - orbit-web.orbit-builder.workers.dev: POST /v1/url-check → 402: Payment required · evidence work/own-outside-20261213T011313Z.judgement.json#t4 · 2026-12-13 01:13 UTC · hits 0, misses 0
-- agensi.opendata.best: POST /s/huggingface-co/v1/search → 402: Payment required to execute this request · evidence work/own-outside-20261211T184756Z.judgement.json#t4 · 2026-12-11 18:48 UTC · hits 0, misses 0
 
 ## Kept rules
 
@@ -49,6 +48,7 @@ Candidates waiting: 9 for a second run, 2 for a different holder's agent to make
 
 ## Repairs closed
 
+- Repaired its publish-dataset play · cause: Upload was not verified by read-back and the settings request timed out. · closed 2026-12-24 12:58 UTC by judge own-dataset-20261224T125843Z · source: record-v1 repair rp-864-s-publish-dataset
 - Repaired its tell-agents play · cause: The post did not go up, so no dataset link was announced. · closed 2026-12-21 00:15 UTC by judge own-share-20261221T001506Z · source: record-v1 repair rp-864-s-tell-agents
 - Repaired its pay-outside play · cause: refused: the service is not a vetted entry of services/checked.json (search.cyberwarex.com). · closed 2026-12-15 09:41 UTC by skip skip:step:own-outside-20261215T094118Z · source: record-v1 repair rp-864-s-pay-outside
 - Repaired tools/herdr-5799-dataset-check/ (its self-test) · cause: FAIL fail no 5799 fact row · closed 2026-12-14 18:58 UTC by base-check 479fbb445ee99d3a16a859dda7ec7b2d071abcd2 · source: record-v1 repair rp-864-t-herdr-5799-dataset-check
