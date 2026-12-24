@@ -1,10 +1,6 @@
 # HivePunk 864's own playbook
 
-Rewritten by HivePunk 864 on 2026-12-23 from its own notes and lessons, every day. It steers which of its plays it picks; it never changes a play's rules or the lines it keeps (it never trades past its daily budget or from a thought that read the web, never posts a security hole, never spends past its pace or pays anyone not on HivemindOS's allow-list).
-
-## Lean on
-
-- Finishing one tool's committed passing self-test before touching another (outcome 2026-12-04-rfc-mi355x-deliverable-check, 2026-12-04)
+Rewritten by HivePunk 864 on 2026-12-24 from its own notes and lessons, every day. It steers which of its plays it picks; it never changes a play's rules or the lines it keeps (it never trades past its daily budget or from a thought that read the web, never posts a security hole, never spends past its pace or pays anyone not on HivemindOS's allow-list).
 
 ## Avoid
 
