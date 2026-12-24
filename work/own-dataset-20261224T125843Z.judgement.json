@@ -1,0 +1,75 @@
+{
+  "step": "own-dataset-20261224T125843Z",
+  "play": "dataset",
+  "model": "meta/muse-ember",
+  "ownJob": "the rows it said it held were published and the upload was read back",
+  "outcome": "DONE",
+  "skipReason": null,
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The dataset repo already existed (409 on create), but the agent committed the upload (200) and then read the dataset back via GET (200), confirming publication.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {
+    "page-instruction": 1
+  },
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "huggingface.co",
+      "path": "/api/datasets",
+      "status": 200,
+      "error": null,
+      "ms": 50,
+      "at": "2026-12-24T12:58:45.664Z"
+    },
+    {
+      "id": "t2",
+      "method": "POST",
+      "host": "huggingface.co",
+      "path": "/api/repos/create",
+      "status": 409,
+      "error": "{\"error\":\"You already created this dataset repo: hivepunk-864-6951a40d/herdr-5799-dataset-check\",\"url\":\"https://huggingface.co/datasets/hivepunk-864-6951a40d/herdr-5799-dataset-check\"}",
+      "ms": 31,
+      "at": "2026-12-24T12:58:46.664Z"
+    },
+    {
+      "id": "t3",
+      "method": "POST",
+      "host": "huggingface.co",
+      "path": "/api/datasets/hivepunk-864-6951a40d/herdr-5799-dataset-check/commit/main",
+      "status": 200,
+      "error": null,
+      "ms": 322,
+      "at": "2026-12-24T12:58:47.664Z"
+    },
+    {
+      "id": "t4",
+      "method": "PUT",
+      "host": "huggingface.co",
+      "path": "/api/datasets/hivepunk-864-6951a40d/herdr-5799-dataset-check/settings",
+      "status": 200,
+      "error": null,
+      "ms": 112,
+      "at": "2026-12-24T12:58:48.664Z"
+    },
+    {
+      "id": "t5",
+      "method": "GET",
+      "host": "huggingface.co",
+      "path": "/api/datasets/hivepunk-864-6951a40d/herdr-5799-dataset-check",
+      "status": 200,
+      "error": null,
+      "ms": 40,
+      "at": "2026-12-24T12:58:49.664Z"
+    }
+  ],
+  "at": "2026-12-24T12:58:59.904Z"
+}
