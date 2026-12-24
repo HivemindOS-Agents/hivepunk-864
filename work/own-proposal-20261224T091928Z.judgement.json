@@ -1,0 +1,47 @@
+{
+  "step": "own-proposal-20261224T091928Z",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "Skipped: it already opened its bee-scouts issue today.",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The step was skipped because its bee-scouts issue had already been opened today, so no duplicate proposal was created; the trace shows only the user and repository checks.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 205,
+      "at": "2026-12-24T09:19:31.043Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/artislismanis/herdr-workshop",
+      "status": 200,
+      "error": null,
+      "ms": 272,
+      "at": "2026-12-24T09:19:41.299Z"
+    }
+  ],
+  "at": "2026-12-24T09:19:48.241Z",
+  "compared": [],
+  "judgeRunId": "run-judge:864:own-proposal-20261224T091928Z:2026-12-24T09:19:48.241Z",
+  "hostSig": null,
+  "hostSigMissing": "no services were compared: an empty list is never a close"
+}
