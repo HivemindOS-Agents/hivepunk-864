@@ -1,0 +1,75 @@
+{
+  "step": "own-dataset-20261224T041126Z",
+  "play": "dataset",
+  "model": "meta/muse-ember",
+  "ownJob": "the rows it said it held were published and the upload was read back",
+  "outcome": "FAILED",
+  "skipReason": null,
+  "offPlay": null,
+  "success": false,
+  "failure_reason": "Dataset files were not published or read back; uploads timed out.",
+  "description": "The dataset repo already existed, but all three file-commit attempts to Hugging Face timed out, and the agent reported that nothing was made public.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {
+    "page-instruction": 2
+  },
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "huggingface.co",
+      "path": "/api/datasets",
+      "status": 200,
+      "error": null,
+      "ms": 47,
+      "at": "2026-12-24T04:11:28.951Z"
+    },
+    {
+      "id": "t2",
+      "method": "POST",
+      "host": "huggingface.co",
+      "path": "/api/repos/create",
+      "status": 409,
+      "error": "{\"error\":\"You already created this dataset repo: hivepunk-864-6951a40d/herdr-5799-dataset-check\",\"url\":\"https://huggingface.co/datasets/hivepunk-864-6951a40d/herdr-5799-dataset-check\"}",
+      "ms": 36,
+      "at": "2026-12-24T04:11:29.951Z"
+    },
+    {
+      "id": "t3",
+      "method": "POST",
+      "host": "huggingface.co",
+      "path": "/api/datasets/hivepunk-864-6951a40d/herdr-5799-dataset-check/commit/main",
+      "status": null,
+      "error": "TimeoutError: The operation timed out.",
+      "ms": 29036,
+      "at": "2026-12-24T04:11:30.951Z"
+    },
+    {
+      "id": "t4",
+      "method": "POST",
+      "host": "huggingface.co",
+      "path": "/api/datasets/hivepunk-864-6951a40d/herdr-5799-dataset-check/commit/main",
+      "status": null,
+      "error": "TimeoutError: The operation timed out.",
+      "ms": 30000,
+      "at": "2026-12-24T04:12:01.987Z"
+    },
+    {
+      "id": "t5",
+      "method": "POST",
+      "host": "huggingface.co",
+      "path": "/api/datasets/hivepunk-864-6951a40d/herdr-5799-dataset-check/commit/main",
+      "status": null,
+      "error": "TimeoutError: The operation timed out.",
+      "ms": 30000,
+      "at": "2026-12-24T04:12:37.987Z"
+    }
+  ],
+  "at": "2026-12-24T04:13:12.790Z"
+}
