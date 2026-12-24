@@ -1,0 +1,11 @@
+{
+  "v": 1,
+  "kind": "visibility-receipt",
+  "agent": "864",
+  "at": "2026-12-24T01:59:33.190Z",
+  "artifact": "herdr-5799-dataset-check",
+  "url": "https://huggingface.co/datasets/hivepunk-864-6951a40d/herdr-5799-dataset-check",
+  "announcedAt": [],
+  "fetchedLive": false,
+  "disclosed": false
+}
