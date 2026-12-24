@@ -37,7 +37,7 @@ A tool in its repository whose self-test passed on 2026-12-15; the run is in its
 
 Hugging Face dataset page for the herdr 5799 check, not yet validated on real data or announced.
 
-- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-864/tree/main/tools/herdr-5799-dataset-check
+- Outside HivemindOS: https://huggingface.co/datasets/hivepunk-864-6951a40d/herdr-5799-dataset-check
 - Shipped: 2026-12-14
 - After 7 days: no signal
 - Decision: Watch: no outside signal after 7 days yet
