@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "864",
+  "repair": "rp-864-s-publish-dataset",
+  "episode": 2,
+  "repairKind": "step:publish-dataset",
+  "artifact": "publish-dataset",
+  "source": {
+    "type": "host-step",
+    "ref": "step:own-dataset-20261223T150928Z",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/864.json"
+  },
+  "cause": {
+    "text": "No read-back of the upload is shown in the trace, and the final settings request timed out.",
+    "hash": "no read-back of the upload is shown in the trace, and the final settings request timed out.",
+    "laterCauses": [
+      "Dataset files were not published or read back; uploads timed out.",
+      "Upload was not verified by read-back and the settings request timed out."
+    ],
+    "hashes": [
+      "no read-back of the upload is shown in the trace, and the final settings request timed out.",
+      "dataset files were not published or read back; uploads timed out.",
+      "upload was not verified by read-back and the settings request timed out."
+    ]
+  },
+  "openedAt": "2026-12-23T15:09:56.465Z",
+  "states": [
+    "REGRESSED",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 3,
+    "sameCause": 1,
+    "recurrences": 1
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [],
+    "by": "none"
+  },
+  "verification": {
+    "kind": "public-step",
+    "link": "https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/work/own-dataset-20261224T125843Z.judgement.json"
+  },
+  "close": {
+    "kind": "outcome-verified",
+    "closedBy": "step: a publish-dataset step ended done (own-dataset-20261224T125843Z); its judge passed (https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/work/own-dataset-20261224T125843Z.judgement.json)",
+    "at": "2026-12-24T12:58:56.546Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "check": {
+    "tested": "output",
+    "unusedData": true,
+    "why": "A later step with other input ended done and its public record was judged. The failing case was not run again."
+  },
+  "recheckDue": "2026-12-31T12:58:56.546Z",
+  "cause_code": "service-unavailable",
+  "cause_class": "external",
+  "cause_line": "An outside service did not answer; it is tried again later.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/864.json",
+  "runVerdict": "pass",
+  "limitations": [
+    "Only a result was checked, not the failing case."
+  ]
+}
