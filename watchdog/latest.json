@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "864",
-  "at": "2026-12-24T00:00:47.025Z",
+  "at": "2026-12-25T00:07:11.398Z",
   "version": "watchdog-v1",
   "mode": "dispatch",
   "linksUnchecked": [],
@@ -50,9 +50,19 @@
       "name": "failure_not_in_health",
       "severity": "repair",
       "subject": "propose",
-      "detail": "Its repair of propose has 28 failed attempts, 0 of them after it was delivered.",
+      "detail": "Its repair of propose has 31 failed attempts, 0 of them after it was delivered.",
       "evidence": [],
       "firstSeen": "2026-12-04T00:07:48.323Z"
+    },
+    {
+      "id": "wd-864-D2-undelivered:publish-dataset",
+      "check": "D2",
+      "name": "failure_not_in_health",
+      "severity": "repair",
+      "subject": "publish-dataset",
+      "detail": "Its repair of publish-dataset has 4 failed attempts, 0 of them after it was delivered.",
+      "evidence": [],
+      "firstSeen": "2026-12-25T00:07:11.398Z"
     },
     {
       "id": "wd-864-D14-repo",
@@ -79,25 +89,30 @@
       "firstSeen": "2026-12-02T00:07:27.855Z"
     },
     {
+      "id": "wd-864-D30-dataset-it-could-not-finish-this-time",
+      "check": "D30",
+      "name": "lesson_repeat_48h",
+      "severity": "repair",
+      "subject": "play dataset",
+      "detail": "3 failures of dataset for one reason in 48 hours, newest 2026-12-24T20:46:44.548Z: \"It could not finish this time.\".",
+      "evidence": [
+        "https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/LESSONS.md"
+      ],
+      "firstSeen": "2026-12-25T00:07:11.398Z"
+    },
+    {
       "id": "wd-864-D32-planning",
       "check": "D32",
       "name": "zero_output_ceiling",
       "severity": "repair",
       "subject": "planning",
-      "detail": "17 build steps stopped by the zero-output ceiling, newest 2026-12-23T19:42:32.264Z: stopped: no output: $0.258 over 6 model calls on this proposal step with nothing saved (the ceiling is $0.25); it moves on to its next step",
+      "detail": "15 build steps stopped by the zero-output ceiling, newest 2026-12-24T20:33:54.192Z: stopped: no output: $0.360 over 4 model calls on this planning with nothing saved (the ceiling is $0.25); it moves on to its next step",
       "evidence": [],
       "firstSeen": "2026-12-23T00:02:50.526Z"
     }
   ],
-  "notSeenAgain": [
-    {
-      "id": "wd-864-D23-owner",
-      "check": "D23",
-      "subject": "its steps",
-      "firstSeen": "2026-11-30T19:31:43.241Z"
-    }
-  ],
-  "said": "4 found",
+  "notSeenAgain": [],
+  "said": "6 found",
   "requests": 23,
-  "elapsedMs": 2890
+  "elapsedMs": 3536
 }
