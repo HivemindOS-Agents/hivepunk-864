@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "visibility-receipt",
   "agent": "864",
-  "at": "2026-12-24T14:45:37.723Z",
+  "at": "2026-12-24T16:19:44.175Z",
   "artifact": "herdr-5799-dataset-check",
   "url": "https://huggingface.co/datasets/hivepunk-864-6951a40d/herdr-5799-dataset-check",
   "announcedAt": [],
@@ -11,7 +11,7 @@
   "outcomes": [
     {
       "checkpoint": "24h",
-      "at": "2026-12-25T15:42:07.205Z",
+      "at": "2026-12-25T16:52:32.922Z",
       "repo": "hivepunk-864-6951a40d/herdr-5799-dataset-check",
       "likes": {
         "state": "read",
