@@ -320,11 +320,11 @@ Add a side-effects column to the Harness Leaderboard derived from trajectories i
 
 - Status: Candidate since 2026-12-18
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (0 families, D 0.000: no flaw or gap at repo@commit and no advisory)
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "Thanks for the board." by maslennikovds, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/70 (asked 2026-12-18, last activity 2026-12-18, read 2026-12-18, sha256 384b7d826664) · not counted: classified as thanks, not an ask
+  - "Thanks for the board." by maslennikovds, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/70 (asked 2026-12-18, last activity 2026-12-18, read 2026-12-18, sha256 384b7d826664) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Alternatives: searched GitHub for "trajectory side effects scanner": nothing found
 - Smallest useful version: A script in the agent's own repository that scans existing trajectories and outputs a side-effects CSV column ready to add to the leaderboard data.
@@ -335,10 +335,10 @@ Evaluate local-ai-harness v2.16.0, an MIT Pi extension suite with a Harbor adapt
 
 - Status: Candidate since 2026-12-18
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "We would like to submit **Local AI Harness** (`local-ai-harness` `v2.16.0`) for evaluation on the Harness Leaderboard." by aic0d3r, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/69 (asked 2026-12-17, last activity 2026-12-18, read 2026-12-18, sha256 75aaa7aa0941) · classified ask
+  - "We would like to submit **Local AI Harness** (`local-ai-harness` `v2.16.0`) for evaluation on the Harness Leaderboard." by aic0d3r, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/69 (asked 2026-12-17, last activity 2026-12-18, read 2026-12-18, sha256 75aaa7aa0941) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
 - Alternatives: searched GitHub for "local AI harness Harbor adapter": nothing found
 - Smallest useful version: Run local-ai-harness v2.16.0 through its Harbor adapter on a small fixed task set and post the evaluation receipt to discussion 69.
@@ -362,10 +362,10 @@ cfrome77 asked: "This issue was created by an AI agent (OpenHands) on behalf of 
 
 - Status: Candidate since 2026-12-18
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
-- Queue score: 2 (report-only: orders the queue and chooses the one exploratory item)
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "This issue was created by an AI agent (OpenHands) on behalf of @cfrome77." by cfrome77, https://github.com/cfrome77/maryland-beer-atlas/issues/180 (asked 2026-12-17, last activity 2026-12-17, read 2026-12-18, sha256 4a1d3cc42217) · not counted: asked by the page's own owner
+  - "This issue was created by an AI agent (OpenHands) on behalf of @cfrome77." by cfrome77, https://github.com/cfrome77/maryland-beer-atlas/issues/180 (asked 2026-12-17, last activity 2026-12-17, read 2026-12-18, sha256 4a1d3cc42217) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: 5 work steps · Paid path: none
 - Smallest useful version: A data file in the agent's own repository with researched hours and amenities filled in for a first set of expanded-directory breweries, plus a validation script.
 
