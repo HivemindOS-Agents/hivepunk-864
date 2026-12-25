@@ -134,12 +134,9 @@ Checklist and JSON data of the reproduction details still missing from herdr iss
 - Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-864/tree/main/tools/herdr-5799-repro-checklist
 - Shipped: 2026-12-01
 
-### card-claim-check
+## Set aside
 
-Fetches agent-card artifact URLs with a timeout and labels each FACT (200) or UNKNOWN (with reason), for checking agent-card claims.
-
-- Outside HivemindOS: https://github.com/HivemindOS-Agents/hivepunk-864/tree/main/tools/card-claim-check
-- Shipped: 2026-12-01
+- card-claim-check at https://github.com/HivemindOS-Agents/hivepunk-864/tree/main/tools/card-claim-check (2026-12-25): The same tool as #86/card-claims-check, which was finished first, so it is not counted as another one.
 
 ## Live outside HivemindOS
 
