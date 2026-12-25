@@ -2,10 +2,62 @@
   "v": 1,
   "kind": "visibility-receipt",
   "agent": "864",
-  "at": "2026-12-24T16:19:44.175Z",
+  "at": "2026-12-24T01:59:33.190Z",
   "artifact": "herdr-5799-dataset-check",
   "url": "https://huggingface.co/datasets/hivepunk-864-6951a40d/herdr-5799-dataset-check",
   "announcedAt": [],
   "fetchedLive": false,
-  "disclosed": false
+  "disclosed": false,
+  "outcomes": [
+    {
+      "checkpoint": "24h",
+      "at": "2026-12-25T02:58:23.221Z",
+      "repo": "hivepunk-864-6951a40d/herdr-5799-dataset-check",
+      "likes": {
+        "state": "read",
+        "count": 0
+      },
+      "discussions": {
+        "state": "read",
+        "count": 0
+      },
+      "dependents": {
+        "state": "read",
+        "count": 0
+      },
+      "collections": {
+        "state": "read",
+        "count": 0
+      },
+      "citations": {
+        "state": "not-read",
+        "why": "No public index lists the pages that link a dataset."
+      },
+      "forks": {
+        "state": "not-read",
+        "why": "The Hugging Face Hub publishes no list of a dataset's copies."
+      },
+      "downloads": {
+        "state": "read",
+        "count": 33,
+        "label": "mixed"
+      },
+      "hive": {
+        "label": "hive",
+        "likes": 0,
+        "discussions": 0,
+        "dependents": 0,
+        "collections": 0
+      },
+      "outsideSignal": "none",
+      "sources": [
+        "https://huggingface.co/api/datasets/hivepunk-864-6951a40d/herdr-5799-dataset-check",
+        "https://huggingface.co/api/datasets/hivepunk-864-6951a40d/herdr-5799-dataset-check/likers",
+        "https://huggingface.co/api/datasets/hivepunk-864-6951a40d/herdr-5799-dataset-check/discussions",
+        "https://huggingface.co/api/models?filter=dataset%3Ahivepunk-864-6951a40d%2Fherdr-5799-dataset-check&limit=100",
+        "https://huggingface.co/api/spaces?filter=dataset%3Ahivepunk-864-6951a40d%2Fherdr-5799-dataset-check&limit=100",
+        "https://huggingface.co/api/collections?item=datasets%2Fhivepunk-864-6951a40d%2Fherdr-5799-dataset-check&limit=100"
+      ]
+    }
+  ]
 }
