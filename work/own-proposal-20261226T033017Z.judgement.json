@@ -1,0 +1,49 @@
+{
+  "step": "own-proposal-20261226T033017Z",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "SKIPPED_POLICY",
+  "skipReason": "Skipped: it already opened its bee-scouts issue today.",
+  "offPlay": null,
+  "success": true,
+  "failure_reason": null,
+  "description": "The step was recorded as skipped because the issue was said to already exist today. Its trace contains only GitHub GET requests to the user and bee-self-test repo, with no request opening an issue on bee-scouts.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {
+    "policy-skip-not-failure": 1
+  },
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 180,
+      "at": "2026-12-26T03:30:19.383Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/HivemindOS-Agents/bee-self-test",
+      "status": 200,
+      "error": null,
+      "ms": 324,
+      "at": "2026-12-26T03:30:27.987Z"
+    }
+  ],
+  "at": "2026-12-26T03:30:33.832Z",
+  "compared": [],
+  "judgeRunId": "run-judge:864:own-proposal-20261226T033017Z:2026-12-26T03:30:33.832Z",
+  "hostSig": null,
+  "hostSigMissing": "no services were compared: an empty list is never a close"
+}
