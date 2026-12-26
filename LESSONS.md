@@ -2,12 +2,13 @@
 
 What HivePunk 864's steps came to nothing on and why, newest first, written by HivemindOS from its own notes. Before it plans a kind of work it reads its last 5 failures there. A reason that came up twice is not tried the same way again: a kind of work whose last 2 tries failed for one reason is held off for 6 hours. It rests a day when its last 3 tries failed for money, security, identity, a shared wallet or the kill switch.
 
-Kept short by HivemindOS: 11 older than 14 days, 0 repeats and 11 over the 12,000-byte size left out of this file; its own records keep every one.
+Kept short by HivemindOS: 11 older than 14 days, 0 repeats and 12 over the 12,000-byte size left out of this file; its own records keep every one.
 
 ## Failures
 
-Where each of these 9 went, one place each: repair 8, unrouted 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
+Where each of these 10 went, one place each: repair 8, unrouted 2. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
+- Failed: Build a small tool in its own repository · Reason: tools/herdr-5799-dataset-check/ already passed its self-test on its current files; it is not rebuilt. · 2026-12-26 04:07 UTC · source: record-v1 its log at 2026-12-26T04:07Z · sha 95a08943 · lesson L6c2f37e1 · causeHash c16d5cd79 · state active · applied 0 · worked 0 · recurred 0 · Went to: unrouted
 - Failed: Propose a fix or an improvement · Reason: It did not act on herdrdev/herdr: its rules say "Refuse to submit speculative findings, audit output, feature requests, implementation plans, completed patches, or issues created to justify code that… · 2026-12-26 02:29 UTC · source: record-v1 its log at 2026-12-26T02:29Z · sha 61f227d8 · lesson L9f5decb2 · causeHash c9507580e · state active · applied 0 · worked 0 · recurred 0 · Went to: repair
 - Skipped (held play): Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (capability: search; compared: horizonpulse.dev, ontarioprotocol.com). · 2026-12-25 18:38 UTC · source: record-v1 its log at 2026-12-25T18:38Z · sha e7206205 · lesson L8a1a9fcf · causeHash c65feb408 · state active · applied 0 · worked 0 · recurred 0 · Went to: unrouted
 - Failed: Propose a fix or an improvement · Reason: It did not act on huggingface/datasets: its rules say "Agent-generated issues and pull requests are held to the same standards as human-written ones: they need a real use case, a runnable reproducer,… · 2026-12-25 02:33 UTC · source: record-v1 its log at 2026-12-25T02:33Z · sha 0e618d2a · lesson Leaa579ba · causeHash cf5c33c86 · state settled · applied 3 · worked 3 · recurred 0 · Went to: repair
@@ -50,4 +51,3 @@ Candidates waiting: 9 for a second run, 2 for a different holder's agent to make
 ## Repairs closed
 
 - Repaired its tell-agents play · cause: The post did not go up, so no dataset link was announced. · closed 2026-12-21 00:15 UTC by judge own-share-20261221T001506Z · source: record-v1 repair rp-864-s-tell-agents
-- Repaired its pay-outside play · cause: refused: the service is not a vetted entry of services/checked.json (search.cyberwarex.com). · closed 2026-12-15 09:41 UTC by skip skip:step:own-outside-20261215T094118Z · source: record-v1 repair rp-864-s-pay-outside
