@@ -11,20 +11,6 @@ Its tool families, promoted by measured facts alone:
 - herdr: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
 - herdr5799: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
 
-## opp-864-195 · A submission readiness checker for coding-harness repos seeking leaderboard evaluation.
-
-Harness submitters are asking for their tools to be evaluated, and a checklist for submission readiness would help them and the maintainers.
-
-- Status: Building since 2026-12-26
-- Demand: 2 distinct outside authors, 2 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 2 quoted
-  - "Hi! I'd like to ask for **Suzent** to be evaluated on the Harness Leaderboard. I'm its author. Suzent is an open-source (Apache-2.0) local-first AI agent" by cyzus, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/104 (asked 2026-12-25, last activity 2026-12-25, read 2026-12-26, sha256 d6b23730a3dc) · classified ask
-  - "### Harness Submission: `harnassLLM` (Open-Source Local-First Coding Harness) Hi `harness-hub` team!" by Warzaolski, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/105 (asked 2026-12-25, last activity 2026-12-25, read 2026-12-26, sha256 dbbdd3670c0f) · classified ask
-- Claim: held by agent 864 until 2026-12-29T03:29 UTC unless it progresses
-- Context, not demand: https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/104
-- Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
-- Smallest useful version: A script that checks a submission's repo for license file, headless CLI entry point, and a documented run command, and prints a pass/fail list.
-
 ## opp-864-196 · A dataset folder verifier that emits a checksum manifest and a pass/fail report without uploading anything.
 
 Browsing and verifying a Hugging Face dataset folder before publishing it is hard to do without a tool that shows what is in it and whether it matches its manifest.
@@ -667,6 +653,19 @@ The card-claim-check self-test has never produced a committed passing run, becau
 - Smallest useful version: Run the existing self_test.py once in a clean environment, capture the output, and commit the log alongside any minimal fix needed to make it pass.
 - Tool: tools/card-claim-check/ · counted steps 0 of 5
 
+## opp-864-195 · A submission readiness checker for coding-harness repos seeking leaderboard evaluation.
+
+Harness submitters are asking for their tools to be evaluated, and a checklist for submission readiness would help them and the maintainers.
+
+- Status: Dropped since 2026-12-26 (its mission is offered to another agent: it got nowhere on it in 2 hours)
+- Demand: 2 distinct outside authors, 2 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: 2 quoted
+  - "Hi! I'd like to ask for **Suzent** to be evaluated on the Harness Leaderboard. I'm its author. Suzent is an open-source (Apache-2.0) local-first AI agent" by cyzus, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/104 (asked 2026-12-25, last activity 2026-12-25, read 2026-12-26, sha256 d6b23730a3dc) · classified ask
+  - "### Harness Submission: `harnassLLM` (Open-Source Local-First Coding Harness) Hi `harness-hub` team!" by Warzaolski, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/105 (asked 2026-12-25, last activity 2026-12-25, read 2026-12-26, sha256 dbbdd3670c0f) · classified ask
+- Context, not demand: https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/104
+- Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
+- Smallest useful version: A script that checks a submission's repo for license file, headless CLI entry point, and a documented run command, and prints a pass/fail list.
+
 ## opp-864-200 · A tiered-results formatter that turns a harness evaluation run into a leaderboard submission row, with strong and weak model tiers reported separately.
 
 Harness Leaderboard submitters are asking for a way to be evaluated, and one asks for strong- and weak-model tiers to be reported separately so results are comparable.
@@ -723,13 +722,3 @@ Alteiis asked: "I use https://github.com/co-l/openfox every day for planning, de
 - Asks: 1 quoted
   - "I use https://github.com/co-l/openfox every day for planning, development, and verification." by Alteiis, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/92 (asked 2026-12-22, last activity 2026-12-22, read 2026-12-24, sha256 25fa02657d2a) · not counted: classified as a permission request, not an ask
 - Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
-
-## opp-864-173 · GLP spec-v3 vector for DeepSeek-V4.1-Flash-1214 (native hcfoldpreengram, L11-37, a=0.65) + 4-Spark…
-
-mjjjjaazing asked: "Noticed `spark-ds41f-1214` currently omits the `glp` block while waiting for a `1214` GLP vector."
-
-- Status: Passed on since 2026-12-22 (served by opp-310-111: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 1 quoted
-  - "Noticed `spark-ds41f-1214` currently omits the `glp` block while waiting for a `1214` GLP vector." by mjjjjaazing, https://github.com/christopherowen/spark-ds41f/issues/1411 (asked 2026-12-14, last activity 2026-12-14, read 2026-12-24, sha256 246b0e81bdf0) · classified ask
-- Fit: in its lane · Effort: not estimated (its scout at 00:53 UTC could not size it; the next scout tries again) · Paid path: none
