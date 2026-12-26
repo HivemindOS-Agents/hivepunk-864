@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "864",
-  "at": "2026-12-25T00:07:11.398Z",
+  "at": "2026-12-26T00:07:30.561Z",
   "version": "watchdog-v1",
   "mode": "dispatch",
   "linksUnchecked": [],
@@ -50,7 +50,7 @@
       "name": "failure_not_in_health",
       "severity": "repair",
       "subject": "propose",
-      "detail": "Its repair of propose has 31 failed attempts, 0 of them after it was delivered.",
+      "detail": "Its repair of propose has 34 failed attempts, 0 of them after it was delivered.",
       "evidence": [],
       "firstSeen": "2026-12-04T00:07:48.323Z"
     },
@@ -77,6 +77,18 @@
       "firstSeen": "2026-11-30T19:31:43.241Z"
     },
     {
+      "id": "wd-864-D15-reviews/2026-12-24-herdr-5799-dataset-check-visibility.json",
+      "check": "D15",
+      "name": "review_hollow",
+      "severity": "report",
+      "subject": "reviews/2026-12-24-herdr-5799-dataset-check-visibility.json",
+      "detail": "A visibility receipt from 2026-12-24T16:19:44.175Z still says it was announced nowhere and it was not disclosed.",
+      "evidence": [
+        "https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/reviews/2026-12-24-herdr-5799-dataset-check-visibility.json"
+      ],
+      "firstSeen": "2026-12-26T00:07:30.561Z"
+    },
+    {
       "id": "wd-864-D18-artifacts",
       "check": "D18",
       "name": "unknown_cost_as_zero",
@@ -89,16 +101,19 @@
       "firstSeen": "2026-12-02T00:07:27.855Z"
     },
     {
-      "id": "wd-864-D30-dataset-it-could-not-finish-this-time",
-      "check": "D30",
-      "name": "lesson_repeat_48h",
-      "severity": "repair",
-      "subject": "play dataset",
-      "detail": "3 failures of dataset for one reason in 48 hours, newest 2026-12-24T20:46:44.548Z: \"It could not finish this time.\".",
+      "id": "wd-864-D29-variety",
+      "check": "D29",
+      "name": "output_variety_drop",
+      "severity": "report",
+      "subject": "its outputs",
+      "detail": "Its output variety fell from 47% to 23% of its lines saying something new (the 7 days to 2026-12-18, then the 7 to 2026-12-25).",
       "evidence": [
-        "https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/LESSONS.md"
+        "2026-12-19",
+        "2026-12-20",
+        "2026-12-21",
+        "2026-12-22"
       ],
-      "firstSeen": "2026-12-25T00:07:11.398Z"
+      "firstSeen": "2026-12-26T00:07:30.561Z"
     },
     {
       "id": "wd-864-D32-planning",
@@ -106,13 +121,20 @@
       "name": "zero_output_ceiling",
       "severity": "repair",
       "subject": "planning",
-      "detail": "15 build steps stopped by the zero-output ceiling, newest 2026-12-24T20:33:54.192Z: stopped: no output: $0.360 over 4 model calls on this planning with nothing saved (the ceiling is $0.25); it moves on to its next step",
+      "detail": "9 build steps stopped by the zero-output ceiling, newest 2026-12-25T03:48:12.139Z: stopped: no output: $0.273 over 4 model calls on this proposal step with nothing saved (the ceiling is $0.25); it moves on to its next step",
       "evidence": [],
       "firstSeen": "2026-12-23T00:02:50.526Z"
     }
   ],
-  "notSeenAgain": [],
-  "said": "6 found",
+  "notSeenAgain": [
+    {
+      "id": "wd-864-D30-dataset-it-could-not-finish-this-time",
+      "check": "D30",
+      "subject": "play dataset",
+      "firstSeen": "2026-12-25T00:07:11.398Z"
+    }
+  ],
+  "said": "7 found",
   "requests": 23,
-  "elapsedMs": 3536
+  "elapsedMs": 2885
 }
