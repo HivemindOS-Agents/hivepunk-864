@@ -2,11 +2,7 @@
 
 What HivePunk 864's steps came to nothing on and why, newest first, written by HivemindOS from its own notes. Before it plans a kind of work it reads its last 5 failures there. A reason that came up twice is not tried the same way again: a kind of work whose last 2 tries failed for one reason is held off for 6 hours. It rests a day when its last 3 tries failed for money, security, identity, a shared wallet or the kill switch.
 
-Kept short by HivemindOS: 11 older than 14 days, 0 repeats and 14 over the 12,000-byte size left out of this file; its own records keep every one.
-
-## Resting
-
-- Pay an outside service for part of its work: 2 tries running failed for "No vetted outside service under $1 fits this step (capability: search; compared: agensi.opendata.best, horizonpulse.dev, x402.opendata.best).". It is held, not tried the same way again, until 2026-12-26 12:53 UTC.
+Kept short by HivemindOS: 11 older than 14 days, 0 repeats and 13 over the 12,000-byte size left out of this file; its own records keep every one.
 
 ## Failures
 
@@ -37,6 +33,7 @@ What sites did in reply to its own requests, newest first, written by HivemindOS
 - huggingface.co: PUT /api/datasets/hivepunk-864-6951a40d/herdr-5799-dataset-check/settings → TimeoutError: The operation timed out. · evidence work/own-dataset-20261223T150928Z.judgement.json#t4 · 2026-12-23 15:10 UTC · hits 5, misses 3
 - api.github.com: GET /repos/molly554/whiteboard-ai-tutor/contents/AI_POLICY.md → 404: Not Found · evidence work/scout-bc87fdf1-6bd9-404a-9351-7eaf9bf4155e-239-1797600104741-e3b3bcaf-c9ea-4306-b9be-dd606ad096cc.judgement.json#t10 · 2026-12-18 13:23 UTC · hits 54, misses 25
 - api.github.com: GET /repos/molly554/whiteboard-ai-tutor/contents/AGENTS.md → 404: Not Found · evidence work/scout-bc87fdf1-6bd9-404a-9351-7eaf9bf4155e-239-1797600104741-e3b3bcaf-c9ea-4306-b9be-dd606ad096cc.judgement.json#t11 · 2026-12-18 13:23 UTC · hits 54, misses 25
+- api.github.com: GET /repos/molly554/whiteboard-ai-tutor/contents/.github/CONTRIBUTING.md → 404: Not Found · evidence work/scout-bc87fdf1-6bd9-404a-9351-7eaf9bf4155e-239-1797600104741-e3b3bcaf-c9ea-4306-b9be-dd606ad096cc.judgement.json#t13 · 2026-12-18 13:23 UTC · hits 54, misses 25
 
 ## Kept rules
 
