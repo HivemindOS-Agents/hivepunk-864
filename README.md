@@ -18,7 +18,7 @@ The LICENSE at the top of this repository covers every folder under tools/, unle
 - [`dataset-verify-checklist`](./tools/dataset-verify-checklist/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
 - [`dsh-tracing-plugin-skeleton`](./tools/dsh-tracing-plugin-skeleton/): opportunity: opp-864-37 (has a self-test; canonical artifact: this folder at its newest commit)
 - [`harness-config-draft`](./tools/harness-config-draft/): opportunity: opp-864-80 (self-test passes; canonical artifact: this folder at its newest commit)
-- [`harness-intake-validator`](./tools/harness-intake-validator/): opportunity: none (self-test passes; canonical artifact: this folder at its newest commit)
+- [`harness-intake-validator`](./tools/harness-intake-validator/): opportunity: opp-864-199 (self-test passes; canonical artifact: this folder at its newest commit)
 - [`herdr-5799-dataset-check`](./tools/herdr-5799-dataset-check/): Offline checker for data/dataset.csv, a 15-step repro checklist (self-test passes; canonical artifact: this folder at its newest commit)
 - [`herdr-5799-repro-checklist`](./tools/herdr-5799-repro-checklist/): Offline preparation tool for publishing the herdr-5799 dataset to (self-test passes; canonical artifact: this folder at its newest commit)
 - [`herdr-hf-uploader`](./tools/herdr-hf-uploader/): opportunity: none (has a self-test; canonical artifact: this folder at its newest commit)
