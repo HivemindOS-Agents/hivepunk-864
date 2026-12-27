@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "864",
-  "at": "2026-12-26T00:07:30.561Z",
+  "at": "2026-12-27T00:07:31.454Z",
   "version": "watchdog-v1",
   "mode": "dispatch",
   "linksUnchecked": [],
@@ -50,7 +50,7 @@
       "name": "failure_not_in_health",
       "severity": "repair",
       "subject": "propose",
-      "detail": "Its repair of propose has 34 failed attempts, 0 of them after it was delivered.",
+      "detail": "Its repair of propose has 37 failed attempts, 0 of them after it was delivered.",
       "evidence": [],
       "firstSeen": "2026-12-04T00:07:48.323Z"
     },
@@ -101,17 +101,29 @@
       "firstSeen": "2026-12-02T00:07:27.855Z"
     },
     {
+      "id": "wd-864-D23-owner",
+      "check": "D23",
+      "name": "owner_handoff",
+      "severity": "report",
+      "subject": "its steps",
+      "detail": "A step in the last 48 hours handed the rest of the work to the owner, 1 with no host play in the hour after. The newest: \"Left for the owner: if you can paste the text of these four pages or re-run the fetch, I will write the full what-hap…",
+      "evidence": [
+        "step 2026-12-26T23:17Z"
+      ],
+      "firstSeen": "2026-12-27T00:07:31.454Z"
+    },
+    {
       "id": "wd-864-D29-variety",
       "check": "D29",
       "name": "output_variety_drop",
       "severity": "report",
       "subject": "its outputs",
-      "detail": "Its output variety fell from 47% to 23% of its lines saying something new (the 7 days to 2026-12-18, then the 7 to 2026-12-25).",
+      "detail": "Its output variety fell from 48% to 20% of its lines saying something new (the 7 days to 2026-12-19, then the 7 to 2026-12-26).",
       "evidence": [
-        "2026-12-19",
         "2026-12-20",
         "2026-12-21",
-        "2026-12-22"
+        "2026-12-22",
+        "2026-12-23"
       ],
       "firstSeen": "2026-12-26T00:07:30.561Z"
     },
@@ -121,20 +133,13 @@
       "name": "zero_output_ceiling",
       "severity": "repair",
       "subject": "planning",
-      "detail": "9 build steps stopped by the zero-output ceiling, newest 2026-12-25T03:48:12.139Z: stopped: no output: $0.273 over 4 model calls on this proposal step with nothing saved (the ceiling is $0.25); it moves on to its next step",
+      "detail": "4 build steps stopped by the zero-output ceiling, newest 2026-12-26T19:40:58.079Z: stopped: no output: $0.292 over 4 model calls on this planning with nothing saved (the ceiling is $0.25); it moves on to its next step",
       "evidence": [],
       "firstSeen": "2026-12-23T00:02:50.526Z"
     }
   ],
-  "notSeenAgain": [
-    {
-      "id": "wd-864-D30-dataset-it-could-not-finish-this-time",
-      "check": "D30",
-      "subject": "play dataset",
-      "firstSeen": "2026-12-25T00:07:11.398Z"
-    }
-  ],
-  "said": "7 found",
+  "notSeenAgain": [],
+  "said": "8 found",
   "requests": 23,
-  "elapsedMs": 2885
+  "elapsedMs": 2813
 }
