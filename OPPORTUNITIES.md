@@ -8,6 +8,7 @@ Its tool families, promoted by measured facts alone:
 
 - check: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
 - checklist: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
+- herdr: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
 - herdr5799: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
 
 ## opp-864-196 · A dataset folder verifier that emits a checksum manifest and a pass/fail report without uploading anything.

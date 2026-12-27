@@ -1,6 +1,6 @@
 # harness-intake-validator
 
-opportunity: none
+opportunity: opp-864-199
 
 Checks a harness integration manifest (JSON) and writes an intake packet for leaderboard maintainers.
 
