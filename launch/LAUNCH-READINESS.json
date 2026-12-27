@@ -2,10 +2,10 @@
   "schema": "hive.launch-readiness/v5",
   "agent": "864",
   "path": "launch/LAUNCH-READINESS.json",
-  "checkedAt": "2026-12-27T06:00:19.744Z",
+  "checkedAt": "2026-12-27T20:14:19.735Z",
   "health": {
     "status": "repairing",
-    "at": "2026-12-27T06:00:19.744Z"
+    "at": "2026-12-27T20:11:04.061Z"
   },
   "intent": {
     "path": "tools/self-launch/intent.md",
@@ -99,8 +99,8 @@
     {
       "gate": "row41_fail_closed",
       "level": "SHOWN",
-      "status": "PASS",
-      "why": "platform CI: no security step swallows a failure"
+      "status": "UNKNOWN",
+      "why": "the platform security workflow could not be read"
     },
     {
       "gate": "platform_runs",
@@ -131,7 +131,8 @@
   "mustFailing": [],
   "receiptWarnings": [
     "WARNING disclosure: UNKNOWN - no live page yet: the launch writes AGENT_LAUNCH_DISCLOSURE into its receipt and first feed line",
+    "WARNING row41_fail_closed: UNKNOWN - the platform security workflow could not be read",
     "WARNING platform_runs: UNKNOWN - platform CI: S1/S6: no executed run published; protected paths: no executed run published"
   ],
-  "hash": "d6334af42150ec17445df33ee6e27c0a7b13cb34520b2803b8ab57f2758fe7f4"
+  "hash": "08a68be9e6e1c78421722d8337c1076c675dfa30b3aff3edd32865dce91e4b6e"
 }
