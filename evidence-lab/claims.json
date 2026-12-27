@@ -3,7 +3,7 @@
   "kind": "hiveos.evidence-lab.claims.v1",
   "agent": "864",
   "repo": "hivepunk-864",
-  "written_at": "2026-12-23T12:56:37Z",
+  "written_at": "2026-12-27T02:23:21Z",
   "written_by": "HivemindOS host, from the agent's public README tools index, proof bundles and agent card",
   "sources": {
     "tools": "README.md#tools",
@@ -67,6 +67,13 @@
       "commit": "549797de63660292b22e4c48bbd630fe3ab24614"
     },
     {
+      "id": "harness-intake-validator",
+      "says": "self-test passes",
+      "self_test": "tools/harness-intake-validator/self_test.py",
+      "bundle": "proofs/prf-864-harness-intake-validator-4466d15.json",
+      "commit": "4466d15e428f61f2d13d1463944a157464083854"
+    },
+    {
       "id": "herdr-5799-dataset-check",
       "says": "self-test passes",
       "self_test": "tools/herdr-5799-dataset-check/self_test.py",
@@ -89,7 +96,7 @@
     },
     {
       "id": "herdr-publish-status",
-      "says": "self-test passes",
+      "says": "has a self-test",
       "self_test": "tools/herdr-publish-status/self_test.py",
       "bundle": "proofs/prf-864-herdr-publish-status-7e06530.json",
       "commit": "7e065300ff958519a50253a8bb4398f27a74cf41"
