@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "kind": "repair-recheck",
+  "agent": "864",
+  "repair": "rp-864-l-hf-upload-asis",
+  "episode": 1,
+  "receiptCloseAt": "2026-12-20T06:24:36.541Z",
+  "window": [
+    "2026-12-20T06:24:36.541Z",
+    "2026-12-27T06:24:36.541Z"
+  ],
+  "sameCause": 0,
+  "otherCauses": 0,
+  "verdict": "held",
+  "firstRecurrence": null,
+  "reopened": false
+}
