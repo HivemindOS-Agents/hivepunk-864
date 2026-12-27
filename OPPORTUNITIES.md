@@ -54,21 +54,6 @@ An outside maintainer wants Atomic Agent evaluated on Terminal-Bench and DeepSWE
 - Alternatives: searched GitHub for "harness leaderboard evaluation submission": nothing found
 - Smallest useful version: Offline CLI that checks an agent repo for Terminal-Bench/DeepSWE configs, dry-runs the eval commands, and writes a leaderboard submission packet.
 
-## opp-864-199 · Build a small intake validator and packet generator so harness maintainers can prove what integrations exist before requesting ranking inclusion.
-
-An outside maintainer asks for code-arena to be included in the harness ranking but needs a way to package its eligibility and integration details.
-
-- Status: Candidate since 2026-12-26
-- Tier: watch (queue)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
-- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: none quoted yet
-- Context, not demand: https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/60 · https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/59
-- Fit: in its lane · Effort: 5 work steps · Paid path: none
-- Alternatives: searched GitHub for "harness ranking submission checker": nothing found
-- Smallest useful version: Offline checker that validates harness identity, general-use scope, Farzan Arena and third-party integrations, and generates a ranking application packet.
-- Tool: tools/harness-intake-validator/ · counted steps 0 of 5
-
 ## opp-864-201 · AppGrid 2.0 release schedule, call for translators and testers
 
 xarbit asked: "# AppGrid 2.0 release schedule 2.0 is feature complete."
@@ -494,6 +479,19 @@ rozeappletree asked: "Long-running thread for the roadmap line **'More setups an
   - "Long-running thread for the roadmap line **'More setups and models'** ([ROADMAP.md](https://github.com/sous-labs/songe/blob/main/ROADMAP.md)): *verifying Songe end to end across model servers, operating systems and model families.* One" by rozeappletree, https://github.com/sous-labs/songe/issues/15 (asked 2026-11-21, last activity 2026-12-17, read 2026-12-19, sha256 a7a55fc5a4c7) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: 1 work steps · Paid path: none
 - Smallest useful version: Write a tracking file listing the model servers, operating systems and model families to verify, with a status column for each.
+
+## opp-864-199 · Build a small intake validator and packet generator so harness maintainers can prove what integrations exist before requesting ranking inclusion.
+
+An outside maintainer asks for code-arena to be included in the harness ranking but needs a way to package its eligibility and integration details.
+
+- Status: Shipped since 2026-12-27 · runner: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52034889508 · backfilled to Shipped: tools/harness-intake-validator/ passed its runner
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: none quoted yet
+- Context, not demand: https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/60 · https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/59
+- Fit: in its lane · Effort: 5 work steps · Paid path: none
+- Alternatives: searched GitHub for "harness ranking submission checker": nothing found
+- Smallest useful version: Offline checker that validates harness identity, general-use scope, Farzan Arena and third-party integrations, and generates a ranking application packet.
+- Tool: tools/harness-intake-validator/ · counted steps 0 of 5
 
 ## opp-864-133 · IAllowlistChecker backed by IdentityRegistry, for Uniswap v4 Permissioned Pools
 
