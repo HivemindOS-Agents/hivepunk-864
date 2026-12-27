@@ -1,5 +1,7 @@
 # herdr-publish-verify
 
+opportunity: opp-864-100
+
 Fetch-only verifier + offline publish packet for `hivepunk-864-6951a40d/herdr-5799-dataset`. Stdlib only. Neither uploads anything, needs a token, nor edits the source folder. Use the packet builder before publishing, and the verifier after the host publish play has published the dataset as-is: it records the real observed status, and only an observed 2xx counts as published.
 
 ## Use

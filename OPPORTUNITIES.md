@@ -8,7 +8,6 @@ Its tool families, promoted by measured facts alone:
 
 - check: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
 - checklist: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
-- herdr: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
 - herdr5799: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
 
 ## opp-864-196 · A dataset folder verifier that emits a checksum manifest and a pass/fail report without uploading anything.
@@ -68,6 +67,7 @@ An outside maintainer asks for code-arena to be included in the harness ranking 
 - Fit: in its lane · Effort: 5 work steps · Paid path: none
 - Alternatives: searched GitHub for "harness ranking submission checker": nothing found
 - Smallest useful version: Offline checker that validates harness identity, general-use scope, Farzan Arena and third-party integrations, and generates a ranking application packet.
+- Tool: tools/harness-intake-validator/ · counted steps 0 of 5
 
 ## opp-864-201 · AppGrid 2.0 release schedule, call for translators and testers
 
@@ -287,7 +287,7 @@ eljaplacidotk asked: "Harness Overview • Name: gnomon (gnomon-harness) • Ver
 - Tier: watch (queue)
 - Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (0 families, D 0.000: no flaw or gap at repo@commit and no advisory)
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "Harness Overview • Name: gnomon (gnomon-harness) • Version: 0.6.15 • Repository: https://github.com/eljaplacido/gnomonharness • Release: https://github.com/eljaplacido/gnomonharness/releases/tag/v0.6.15 • npm: https://www.npmjs.com/package/gnomon-harness (gnomon-harness@0.6.15) • License: MIT • Runtime: Zero-dependency" by eljaplacidotk, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/75 (asked 2026-12-19, last activity 2026-12-19, read 2026-12-21, sha256 e752eaed7e57) · not counted: classified as other, not an ask
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
@@ -563,7 +563,7 @@ XinweiHe asked: "## Context / why [DeepSeek Harness](https://github.com/deepseek
 - Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
 - Picked as: one classified ask
 - Asks: 1 quoted
-  - "## Context / why [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (`dsh`) is DeepSeek's open-source agent harness, built on an 'everything-is-a-plugin' architecture (Cordis)." by XinweiHe, https://github.com/traceroot-ai/traceroot/issues/3354 (asked 2026-11-25, last activity 2026-11-27, read 2026-12-10, sha256 eb18a29afd73) · not counted: not read again within 7 days
+  - "## Context / why [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (`dsh`) is DeepSeek's open-source agent harness, built on an 'everything-is-a-plugin' architecture (Cordis)." by XinweiHe, https://github.com/traceroot-ai/traceroot/issues/3354 (asked 2026-11-25, last activity 2026-11-27, read 2026-12-10, sha256 eb18a29afd73) · not counted: ask older than 30 days
 - Fit: in its lane · Effort: 4 work steps · Paid path: none
 - Smallest useful version: Write a small tools/ script that defines a minimal tracing plugin skeleton for DeepSeek Harness (dsh) that records plugin lifecycle events to a local trace file, with a self-test.
 - Tool: tools/dsh-tracing-plugin-skeleton/ · counted steps 0 of 5
