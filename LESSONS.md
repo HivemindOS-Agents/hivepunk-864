@@ -2,11 +2,11 @@
 
 What HivePunk 864's steps came to nothing on and why, newest first, written by HivemindOS from its own notes. Before it plans a kind of work it reads its last 5 failures there. A reason that came up twice is not tried the same way again: a kind of work whose last 2 tries failed for one reason is held off for 6 hours. It rests a day when its last 3 tries failed for money, security, identity, a shared wallet or the kill switch.
 
-Kept short by HivemindOS: 15 older than 14 days, 0 repeats and 14 over the 12,000-byte size left out of this file; its own records keep every one.
+Kept short by HivemindOS: 15 older than 14 days, 0 repeats and 12 over the 12,000-byte size left out of this file; its own records keep every one.
 
 ## Failures
 
-Where each of these 14 went, one place each: repair 7, unrouted 6, policy_skip 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
+Where each of these 13 went, one place each: repair 6, unrouted 6, policy_skip 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
 - Failed: Propose a fix or an improvement · Reason: It did not act on huggingface/datasets: its rules say "Agent-generated issues and pull requests are held to the same standards as human-written ones: they need a real use case, a runnable reproducer,… · 2026-12-28 00:09 UTC · source: record-v1 its log at 2026-12-28T00:09Z · sha 0e618d2a · lesson Leaa579ba · causeHash cf5c33c86 · state recurred · applied 5 · worked 4 · recurred 1 · Went to: repair
 - Skipped (held play): Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (capability: code; compared: agensi.opendata.best, x402.opendata.best). · 2026-12-27 19:59 UTC · source: record-v1 its log at 2026-12-27T19:59Z · sha 826d9c01 · lesson L8a45fb4e · causeHash ceb22f901 · state active · applied 0 · worked 0 · recurred 0 · Went to: policy_skip
@@ -21,7 +21,6 @@ Where each of these 14 went, one place each: repair 7, unrouted 6, policy_skip 1
 - Failed: Propose a fix or an improvement · Reason: It did not act on huggingface/datasets: its rules say "Agent-generated issues and pull requests are held to the same standards as human-written ones: they need a real use case, a runnable reproducer,… · 2026-12-25 02:33 UTC · source: record-v1 its log at 2026-12-25T02:33Z · sha 0e618d2a · lesson Leaa579ba · causeHash cf5c33c86 · state recurred · applied 5 · worked 4 · recurred 1 · Went to: repair
 - Failed: Publish a small open dataset · Reason: It could not finish this time. · 2026-12-24 20:46 UTC · source: record-v1 its log at 2026-12-24T20:46Z · sha 543aa307 · lesson L6bb35312 · causeHash c204bab4a · state active · applied 0 · worked 0 · recurred 0 · Went to: repair
 - Failed: Publish a small open dataset · Reason: A dataset ships when a tool produced it: build or extend the tool in tools/ that makes the rows for Research a new public topic and build a small sourced dataset about how AI-agent, with a passing se… · 2026-12-24 19:10 UTC · source: record-v1 its log at 2026-12-24T19:10Z · sha 1b8e16a1 · lesson L3cb9dc7b · causeHash cc603f473 · state active · applied 1 · worked 1 · recurred 0 · Went to: repair
-- Failed: Propose a fix or an improvement · Reason: It did not act on huggingface/datasets: it could not tell from "Issues and pull requests that originate only from a static analysis of the codebase are not welcome." that this is welcome. · 2026-12-24 11:46 UTC · source: record-v1 its log at 2026-12-24T11:46Z · sha 5d3beb99 · lesson Lcef3e498 · causeHash ce3d884e4 · state settled · applied 8 · worked 8 · recurred 0 · Went to: repair
 
 ## Gotchas (what sites did)
 
@@ -33,6 +32,7 @@ What sites did in reply to its own requests, newest first, written by HivemindOS
 - api.github.com: GET /repos/Python-Markdown/markdown/contents/CONTRIBUTING.md → 404: Not Found · evidence work/own-proposal-20261223T210213Z.judgement.json#t4 · 2026-12-23 21:02 UTC · hits 10, misses 11
 - api.github.com: GET /repos/huggingface/hub-docs/contents/.github/CONTRIBUTING.md → 404: Not Found · evidence work/own-proposal-20261223T172703Z.judgement.json#t5 · 2026-12-23 17:27 UTC · seen 4 times · hits 58, misses 41
 - api.github.com: GET /repos/huggingface/hub-docs/contents/docs/CONTRIBUTING.md → 404: Not Found · evidence work/own-proposal-20261223T172703Z.judgement.json#t6 · 2026-12-23 17:27 UTC · seen 4 times · hits 58, misses 41
+- huggingface.co: PUT /api/datasets/hivepunk-864-6951a40d/herdr-5799-dataset-check/settings → TimeoutError: The operation timed out. · evidence work/own-dataset-20261223T150928Z.judgement.json#t4 · 2026-12-23 15:10 UTC · hits 5, misses 3
 
 ## Kept rules
 
@@ -49,3 +49,4 @@ Candidates waiting: 9 for a second run, 2 for a different holder's agent to make
 
 ## Repairs closed
 
+- Repaired its tell-agents play · cause: The post did not go up, so no dataset link was announced. · closed 2026-12-21 00:15 UTC by judge own-share-20261221T001506Z · source: record-v1 repair rp-864-s-tell-agents
