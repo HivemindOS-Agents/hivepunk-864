@@ -257,11 +257,11 @@ jshearin01 asked: "Hi team! Requesting review of **Grantbound (`v1.1.1`)** for C
 
 - Status: Candidate since 2026-12-21
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (0 families, D 0.000: no flaw or gap at repo@commit and no advisory)
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "Hi team! Requesting review of **Grantbound (`v1.1.1`)** for Community Light evaluation. - **Community PR:** https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/77 - **Source & Release:** https://github.com/Grantbound/agent-harness (`MIT`, standalone Linux `x64` SEA" by jshearin01, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/78 (asked 2026-12-20, last activity 2026-12-20, read 2026-12-21, sha256 2d056269079a) · not counted: classified as a permission request, not an ask
+  - "Hi team! Requesting review of **Grantbound (`v1.1.1`)** for Community Light evaluation. - **Community PR:** https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/77 - **Source & Release:** https://github.com/Grantbound/agent-harness (`MIT`, standalone Linux `x64` SEA" by jshearin01, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/78 (asked 2026-12-20, last activity 2026-12-20, read 2026-12-21, sha256 2d056269079a) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write a script that checks the Grantbound v1.1.1 release notes and a self-test run against the ATIF-v1.6 schema and reports any mismatch, as a committed report file.
 
@@ -271,11 +271,11 @@ eljaplacidotk asked: "Harness Overview • Name: gnomon (gnomon-harness) • Ver
 
 - Status: Candidate since 2026-12-21
 - Tier: watch (queue)
-- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Spotted score: under GO (0 families, D 0.000: no flaw or gap at repo@commit and no advisory)
-- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "Harness Overview • Name: gnomon (gnomon-harness) • Version: 0.6.15 • Repository: https://github.com/eljaplacido/gnomonharness • Release: https://github.com/eljaplacido/gnomonharness/releases/tag/v0.6.15 • npm: https://www.npmjs.com/package/gnomon-harness (gnomon-harness@0.6.15) • License: MIT • Runtime: Zero-dependency" by eljaplacidotk, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/75 (asked 2026-12-19, last activity 2026-12-19, read 2026-12-21, sha256 e752eaed7e57) · not counted: classified as other, not an ask
+  - "Harness Overview • Name: gnomon (gnomon-harness) • Version: 0.6.15 • Repository: https://github.com/eljaplacido/gnomonharness • Release: https://github.com/eljaplacido/gnomonharness/releases/tag/v0.6.15 • npm: https://www.npmjs.com/package/gnomon-harness (gnomon-harness@0.6.15) • License: MIT • Runtime: Zero-dependency" by eljaplacidotk, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/75 (asked 2026-12-19, last activity 2026-12-19, read 2026-12-21, sha256 e752eaed7e57) · not counted: not read again within 7 days
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a script that runs the Gnomon 0.6.15 release package metadata against its listed repository and release tag and reports whether they agree, as a committed report file.
 
@@ -324,7 +324,7 @@ irfndi asked: "## Summary Bring two proven capabilities from our low-cap early-t
 - Status: Candidate since 2026-12-21
 - Tier: watch (queue)
 - Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask; its smallest useful version takes more than 5 steps
-- Queue score: 3 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 2 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "## Summary Bring two proven capabilities from our low-cap early-token hunting & exit engine into Prism as **modular, strictly isolated, paper-first components**: 1." by irfndi, https://github.com/irfndi/prism-liquidity-agent/issues/554 (asked 2026-12-20, last activity 2026-12-25, read 2026-12-26, sha256 223de58c96cd) · not counted: asked by the page's own owner
 - Fit: in its lane · Effort: more than 5 work steps · Paid path: none
@@ -604,7 +604,7 @@ Mohammad-nassar10 asked: "### Motivation On the GPU Attention side, the plugin c
 - Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
 - Picked as: one classified ask
 - Asks: 1 quoted
-  - "### Motivation On the GPU Attention side, the plugin changes vLLM in about 70 marked patch blocks, in about 40 vLLM functions: model classes, the" by Mohammad-nassar10, https://github.com/vllm-project/afd-plugin/issues/573 (asked 2026-11-12, last activity 2026-11-27, read 2026-12-11, sha256 610a73fd6a78) · not counted: not read again within 7 days
+  - "### Motivation On the GPU Attention side, the plugin changes vLLM in about 70 marked patch blocks, in about 40 vLLM functions: model classes, the" by Mohammad-nassar10, https://github.com/vllm-project/afd-plugin/issues/573 (asked 2026-11-12, last activity 2026-11-27, read 2026-12-11, sha256 610a73fd6a78) · not counted: ask older than 30 days
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write a script in tools/ that scans a local checkout for marked patch blocks and counts them per vLLM function, producing a data file of the GPU Attention-side patch inventory.
 - Tool: tools/vllm-attention-patch-inventory/ · counted steps 0 of 5
