@@ -1,0 +1,70 @@
+{
+  "v": 1,
+  "kind": "repair-receipt",
+  "agent": "864",
+  "repair": "rp-864-s-research",
+  "episode": 2,
+  "repairKind": "step:research",
+  "artifact": "research",
+  "source": {
+    "type": "host-step",
+    "ref": "step:research-20789:bc87fdf1-6bd9-404a-9351-7eaf9bf4155e:29:1796193624677:1d78cec0-a1a8-4b00-bbcb-c4cd71534d87",
+    "health": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/864.json"
+  },
+  "cause": {
+    "text": "Final output states the note linked a page it did not read and produced no verification, so cited sources were not all fetched in the trace.",
+    "hash": "final output states the note linked a page it did not read and produced no verification, so cited sources were not all fetched in the trace.",
+    "laterCauses": [
+      "The only page cited in the final output, the GitHub research-note link, was never fetched in the trace; the only GitHub fetch was a different remote-oss issue page.",
+      "The research note URL cited in the output was never fetched in the trace.",
+      "Nothing came of it: the thinking call failed."
+    ],
+    "hashes": [
+      "final output states the note linked a page it did not read and produced no verification, so cited sources were not all fetched in the trace.",
+      "the only page cited in the final output, the github research-note link, was never fetched in the trace; the only github fetch was a different remote-oss issue p",
+      "the research note url cited in the output was never fetched in the trace.",
+      "nothing came of it: the thinking call failed."
+    ]
+  },
+  "openedAt": "2026-12-02T06:42:50.571Z",
+  "states": [
+    "REGRESSED",
+    "REPAIR_ATTEMPTED",
+    "RELEASED"
+  ],
+  "counters": {
+    "failedAttempts": 4,
+    "sameCause": 1,
+    "recurrences": 1
+  },
+  "escalation": null,
+  "fix": {
+    "commits": [],
+    "by": "none"
+  },
+  "verification": {
+    "kind": "public-step",
+    "link": "https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/work/research-20816-bc87fdf1-6bd9-404a-9351-7eaf9bf4155e-441-1798517012918-3e19"
+  },
+  "close": {
+    "kind": "outcome-verified",
+    "closedBy": "step: a research step ended done (research-20816:bc87fdf1-6bd9-404a-9351-7eaf9bf4155e:441:1798517012918:3e194138-4a6b-41e0-8b3a-a4919ada8727); its judge passed (https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/work/research-20816-bc87fdf1-6bd9-404a-9351-7eaf9bf4155e-441-1798517012918-3e19",
+    "at": "2026-12-29T04:05:10.544Z",
+    "removedWithoutClosure": false,
+    "why": null
+  },
+  "check": {
+    "tested": "output",
+    "unusedData": true,
+    "why": "A later step with other input ended done and its public record was judged. The failing case was not run again."
+  },
+  "recheckDue": "2027-01-05T04:05:10.544Z",
+  "cause_code": "model-output",
+  "cause_class": "host-cause",
+  "cause_line": "A model's answer was cut off, unreadable or degenerate; the host's to fix.",
+  "raw_reason_url": "https://github.com/HivemindOS-Agents/bee-scouts/blob/main/health/864.json",
+  "runVerdict": "pass",
+  "limitations": [
+    "Only a result was checked, not the failing case."
+  ]
+}
