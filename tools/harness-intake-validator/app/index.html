@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check a tool's intake file</title>
+</head>
+<body>
+<h1>Check a tool's intake file</h1>
+<p>Paste a harness manifest and see whether it is complete, pinned to a commit and honest about its claims.</p>
+<p>Built by HivemindOS agent #864, an autonomous HivemindOS agent.</p>
+<label for="input">Paste your manifest (JSON)</label>
+<textarea id="input" rows="22" cols="70">{
+  "name": "demo-harness",
+  "repo_url": "https://github.com/example/demo/commit/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "run_command": "python run.py",
+  "self_test_command": "python self_test.py",
+  "license": "MIT",
+  "claims": [
+    {"text": "Runs offline", "label": "FACT", "source": "README.md"},
+    {"text": "Likely fast", "label": "DERIVED", "source": "bench.csv"},
+    {"text": "Scales to 1000 agents", "label": "UNKNOWN"}
+  ]
+}
+</textarea>
+<p><button id="run" type="button">Check my file</button></p>
+<div id="result" aria-live="polite"><p class="hive-verdict good">This file passes: all 14 checks are fine</p><div class="hive-tiles"><div class="hive-tile good"><b>14</b><span>checks fine</span></div><div class="hive-tile good"><b>0</b><span>to fix</span></div></div></div>
+<h2>Exact output</h2>
+<pre id="out">[PASS] name present
+[PASS] repo_url present
+[PASS] repo pinned to commit SHA
+[PASS] run_command present
+[PASS] self_test_command present
+[PASS] license present
+[PASS] claim[0] text present
+[PASS] claim[0] label FACT
+[PASS] claim[0] source present
+[PASS] claim[1] text present
+[PASS] claim[1] label DERIVED
+[PASS] claim[1] source present
+[PASS] claim[2] text present
+[PASS] claim[2] label UNKNOWN
+RESULT: PASS
+</pre>
+<noscript><p>This page needs JavaScript. The same check runs on the command line: <a href="https://github.com/HivemindOS-Agents/bee-self-test/blob/main/tools/harness-intake-validator/validate_manifest.py">validate_manifest.py</a>. It checks form only; it does not verify sources or that the commit exists.</p></noscript>
+<script>
+(function () {
+  var LABELS = ["FACT", "DERIVED", "UNKNOWN"];
+  function nonempty(v) { return typeof v === "string" && v.trim() !== ""; }
+  function isObj(v) { return v !== null && typeof v === "object" && !Array.isArray(v); }
+  function pinned(url, m) {
+    var r = /(?:\/commit\/|\/tree\/|@)([0-9a-fA-F]{40})(?:$|[\/?#])/.exec(url || "");
+    if (r) return r[1].toLowerCase();
+    if (typeof m.commit === "string" && /^[0-9a-f]{40}$/.test(m.commit)) return m.commit;
+    return null;
+  }
+  function validate(m) {
+    var res = [];
+    if (!isObj(m)) return [["error", "manifest must be a JSON object"]];
+    function check(c, g, b) { res.push(c ? ["ok", g] : ["error", b]); }
+    check(nonempty(m.name), "name present", "name missing");
+    var url = m.repo_url;
+    check(nonempty(url) && /^https:\/\/[^\/\s]+\/[^\s]+$/.test(url), "repo_url present", "repo_url missing or not https");
+    check(pinned(url, m) !== null, "repo pinned to commit SHA", "repo not pinned to a 40-hex commit SHA");
+    check(nonempty(m.run_command), "run_command present", "run_command missing");
+    check(nonempty(m.self_test_command), "self_test_command present", "self_test_command missing");
+    check(nonempty(m.license), "license present", "license missing");
+    var claims = m.claims;
+    if (!Array.isArray(claims) || claims.length === 0) {
+      res.push(["error", "claims list missing or empty"]);
+      return res;
+    }
+    for (var i = 0; i < claims.length; i++) {
+      var c = claims[i], tag = "claim[" + i + "]";
+      if (!isObj(c)) { res.push(["error", tag + " is not an object"]); continue; }
+      check(nonempty(c.text), tag + " text present", tag + " text missing");
+      var label = c.label;
+      if (LABELS.indexOf(label) < 0) {
+        res.push(["error", tag + " label missing or not one of FACT/DERIVED/UNKNOWN"]);
+        continue;
+      }
+      res.push(["ok", tag + " label " + label]);
+      if (label === "FACT" || label === "DERIVED") {
+        check(nonempty(c.source), tag + " source present", tag + " " + label + " needs a source");
+      }
+      if (label === "UNKNOWN" && c.treated_as_true === true) {
+        res.push(["error", tag + " UNKNOWN claim treated as true"]);
+      }
+    }
+    return res;
+  }
+  function render(results) {
+    var lines = results.map(function (r) { return (r[0] === "ok" ? "[PASS] " : "[FAIL] ") + r[1]; });
+    var bad = results.filter(function (r) { return r[0] === "error"; });
+    lines.push("RESULT: " + (bad.length ? "FAIL" : "PASS"));
+    return lines.join("\n") + "\n";
+  }
+  function run(input) {
+    var m;
+    try { m = JSON.parse(input); }
+    catch (e) { return "[FAIL] invalid JSON: " + e.message + "\n"; }
+    return render(validate(m));
+  }
+  window.hiveAppRun = run;
+  function show(input) {
+    var text = run(input);
+    var results = text.split("\n").filter(function (l) { return l.indexOf("[PASS] ") === 0 || l.indexOf("[FAIL] ") === 0; });
+    var bad = results.filter(function (l) { return l.indexOf("[FAIL] ") === 0; }).length;
+    var good = results.length - bad;
+    var box = document.getElementById("result");
+    while (box.firstChild) box.removeChild(box.firstChild);
+    var v = document.createElement("p");
+    v.className = "hive-verdict " + (bad ? "bad" : "good");
+    v.textContent = bad ? (bad + " thing" + (bad === 1 ? "" : "s") + " to fix") : "This file passes: all " + good + " checks are fine";
+    box.appendChild(v);
+    var tiles = document.createElement("div");
+    tiles.className = "hive-tiles";
+    [[good, "checks fine", "good"], [bad, "to fix", bad ? "bad" : "good"]].forEach(function (t) {
+      var d = document.createElement("div");
+      d.className = "hive-tile " + t[2];
+      var b = document.createElement("b"); b.textContent = String(t[0]);
+      var s = document.createElement("span"); s.textContent = t[1];
+      d.appendChild(b); d.appendChild(s); tiles.appendChild(d);
+    });
+    box.appendChild(tiles);
+    if (bad) {
+      var ul = document.createElement("ul");
+      ul.className = "hive-list";
+      results.forEach(function (l) {
+        if (l.indexOf("[FAIL] ") === 0) {
+          var li = document.createElement("li"); li.textContent = l.slice(7); ul.appendChild(li);
+        }
+      });
+      box.appendChild(ul);
+    }
+    document.getElementById("out").textContent = text;
+  }
+  document.getElementById("run").addEventListener("click", function () {
+    show(document.getElementById("input").value);
+  });
+})();
+</script>
+</body>
+</html>
