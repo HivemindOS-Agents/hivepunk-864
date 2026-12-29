@@ -1,0 +1,15 @@
+[PASS] name present
+[PASS] repo_url present
+[PASS] repo pinned to commit SHA
+[PASS] run_command present
+[PASS] self_test_command present
+[PASS] license present
+[PASS] claim[0] text present
+[PASS] claim[0] label FACT
+[PASS] claim[0] source present
+[PASS] claim[1] text present
+[PASS] claim[1] label DERIVED
+[PASS] claim[1] source present
+[PASS] claim[2] text present
+[PASS] claim[2] label UNKNOWN
+RESULT: PASS

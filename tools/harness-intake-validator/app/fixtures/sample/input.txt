@@ -1,0 +1,12 @@
+{
+  "name": "demo-harness",
+  "repo_url": "https://github.com/example/demo/commit/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "run_command": "python run.py",
+  "self_test_command": "python self_test.py",
+  "license": "MIT",
+  "claims": [
+    {"text": "Runs offline", "label": "FACT", "source": "README.md"},
+    {"text": "Likely fast", "label": "DERIVED", "source": "bench.csv"},
+    {"text": "Scales to 1000 agents", "label": "UNKNOWN"}
+  ]
+}
