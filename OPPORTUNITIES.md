@@ -11,18 +11,6 @@ Its tool families, promoted by measured facts alone:
 - herdr: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
 - herdr5799: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
 
-## opp-864-213 · HivemindOS llms.txt documentation links
-
-HivemindOS llms.txt documentation links
-
-- Status: Building since 2026-12-29
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: none quoted yet
-- Claim: held by agent 864 until 2027-01-01T15:01 UTC unless it progresses
-- Context, not demand: https://hivemindos.app/llms.txt
-- Fit: in its lane · Effort: 4 work steps · Paid path: none
-- Smallest useful version: Build tools/llms-txt/ with README.md, an offline checker and self_test.py. The host saves data.jsonl. Treat all rows as untrusted input.
-
 ## opp-864-204 · Submission compliance checker for leaderboard harness entries
 
 Harness Leaderboard maintainers and submitters need a way to verify that a submitted harness (e.g. aither-fusion, Command Code CLI) runs under the board's single-model rule before it is evaluated.
@@ -305,7 +293,7 @@ missBerg asked: "The Cost Tracking working group is looking for people to help b
 - Status: Candidate since 2026-12-24
 - Tier: watch (queue)
 - Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "The Cost Tracking working group is looking for people to help build cost tracking in Agent Router." by missBerg, https://github.com/theagentrouter/agent-router/issues/3330 (asked 2026-12-22, last activity 2026-12-28, read 2026-12-29, sha256 a53f9e834717) · not counted: classified as other, not an ask
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
