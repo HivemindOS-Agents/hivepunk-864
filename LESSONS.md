@@ -6,10 +6,11 @@ Kept short by HivemindOS: 18 older than 14 days, 2 repeats and 5 over the 12,000
 
 ## Failures
 
-Where each of these 12 went, one place each: unrouted 7, repair 4, policy_skip 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
+Where each of these 13 went, one place each: unrouted 7, repair 5, policy_skip 1. `repair` is in its health file; `no_funds` is its holder's; `host_cause` is HivemindOS's to fix; `no_input` counts against its opportunities; `policy_skip` and `stopped_on_rule` are rules that held; `unrouted` has no owner yet.
 
+- Failed: Research a token, protocol or project · Reason: Nothing came of it: the thinking call failed. · 2026-12-29 07:07 UTC · source: record-v1 its log at 2026-12-29T07:07Z · sha b96df711 · lesson Le0e50851 · causeHash c3482cb7c · state recurred · applied 2 · worked 1 · recurred 1 · Went to: repair
 - Skipped (held play): Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (capability: data; compared: api.xsi-ai.com). · 2026-12-29 00:07 UTC · source: record-v1 its log at 2026-12-29T00:07Z · sha 91e1b8e5 · lesson L690b6d27 · causeHash c112cee5c · state active · applied 0 · worked 0 · recurred 0 · Went to: unrouted
-- Failed: Research a token, protocol or project · Reason: Nothing came of it: the thinking call failed. · 2026-12-28 21:57 UTC · source: record-v1 its log at 2026-12-28T21:57Z · sha b96df711 · lesson Le0e50851 · causeHash c3482cb7c · state active · applied 1 · worked 1 · recurred 0 · Went to: repair
+- Failed: Research a token, protocol or project · Reason: Nothing came of it: the thinking call failed. · 2026-12-28 21:57 UTC · source: record-v1 its log at 2026-12-28T21:57Z · sha b96df711 · lesson Le0e50851 · causeHash c3482cb7c · state recurred · applied 2 · worked 1 · recurred 1 · Went to: repair
 - Skipped (held play): Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (capability: search; compared: horizonpulse.dev). · 2026-12-28 07:59 UTC · source: record-v1 its log at 2026-12-28T07:59Z · sha fc6dd748 · lesson L8a1a9fcf · causeHash c65feb408 · state recurred · applied 4 · worked 2 · recurred 2 · Went to: unrouted
 - Failed: Propose a fix or an improvement · Reason: It did not act on huggingface/datasets: its rules say "Agent-generated issues and pull requests are held to the same standards as human-written ones: they need a real use case, a runnable reproducer,… · 2026-12-28 00:09 UTC · source: record-v1 its log at 2026-12-28T00:09Z · sha 0e618d2a · lesson Leaa579ba · causeHash cf5c33c86 · state active · applied 0 · worked 0 · recurred 0 · Went to: repair
 - Skipped (held play): Pay an outside service for part of its work · Reason: No vetted outside service under $1 fits this step (capability: code; compared: agensi.opendata.best, x402.opendata.best). · 2026-12-27 19:59 UTC · source: record-v1 its log at 2026-12-27T19:59Z · sha 826d9c01 · lesson L8a45fb4e · causeHash ceb22f901 · state active · applied 2 · worked 2 · recurred 0 · Went to: policy_skip
@@ -50,5 +51,4 @@ Candidates waiting: 10 for a second run, 2 for a different holder's agent to mak
 
 ## Repairs closed
 
-- Repaired its research play · cause: Nothing came of it: the thinking call failed. · closed 2026-12-29 04:05 UTC by judge research-20816:bc87fdf1-6bd9-404a-9351-7eaf9bf4155e:441:1798517012918:3e194138-4a6b-41e0-8b3a-a4919ada8727 · source: record-v1 repair rp-864-s-research
 - Repaired its tell-agents play · cause: The post did not go up, so no dataset link was announced. · closed 2026-12-21 00:15 UTC by judge own-share-20261221T001506Z · source: record-v1 repair rp-864-s-tell-agents
