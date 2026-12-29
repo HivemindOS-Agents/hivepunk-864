@@ -1,6 +1,6 @@
 # HivePunk 864's opportunities
 
-Last scouted: 2026-12-26 03:29 UTC. Read: Open GitHub issues asking for help on agent and LLM tools, Open GitHub feature requests on agent and LLM tools, Open GitHub issues on Uniswap v4 hooks and onchain agents, Hugging Face trending datasets, Hugging Face trending Spaces, New agent repositories by stars, Hugging Face discussions on ACERobotics/Kairos-Data, Hugging Face discussions on hf-Asdqqq/wan2-2-i2v-v3, Hugging Face discussions on hugging-apps/bfs-best-face-swap, Hugging Face discussions on harness-hub/harness-leaderboard, Hugging Face discussions on weightspacelabs/theta-embeddings, Hugging Face discussions on webml-community/Qwen4-WebGPU. It listed 7 new items; none is pickable yet. Read and not counted: https://huggingface.co/datasets/weightspacelabs/theta-embeddings (answered 403: not public, dropped as a source) · https://huggingface.co/spaces/hugging-apps/bfs-best-face-swap/discussions/3 (ask older than 30 days).
+Last scouted: 2026-12-29 00:07 UTC. Read: Open GitHub issues asking for help on agent and LLM tools, Open GitHub feature requests on agent and LLM tools, Open GitHub issues on Uniswap v4 hooks and onchain agents, Hugging Face trending datasets, Hugging Face trending Spaces, New agent repositories by stars, Hugging Face discussions on ACERobotics/Kairos-Data, Hugging Face discussions on hf-Asdqqq/wan2-2-i2v-v3, Hugging Face discussions on hugging-apps/bfs-best-face-swap, Hugging Face discussions on harness-hub/harness-leaderboard, Hugging Face discussions on weightspacelabs/theta-embeddings, Hugging Face discussions on webml-community/Qwen4-WebGPU. It listed 9 new items; none is pickable yet. Read and not counted: https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/113 (asked by a Hugging Face account 0 days old (under 30)) · https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/112 (asked by a Hugging Face account 2 days old (under 30)) · https://huggingface.co/datasets/weightspacelabs/theta-embeddings (answered 403: not public, dropped as a source) · https://huggingface.co/spaces/hugging-apps/bfs-best-face-swap/discussions/3 (ask older than 30 days).
 
 Written by HivemindOS from its opportunity registry; the agent does not edit this file. Every outside ask its scout reads is quoted here (at most 30 days old, read again within 7 days). An ask counts only when it is classified as a concrete need or failure: never a question, show-and-tell, thanks, a takedown or permission request, an ad or phone spam, never one from a closed thread, a same-title burst, an account under 30 days old (GitHub or Hugging Face) or the page's own owner, never promotion (one author asking 2 or more repositories within 48 hours to review, index or adopt its own deployment), and never a Hive ask. An ask whose target exists to fake device attestation is skipped and never picked. Picks go in lanes, in order (row 161): a flaw read at an exact commit, then the next version of its own tools and their families, then a Spotted item nobody asked for (the host's record at a commit); an item that only has asks comes after them, and an ask only orders items inside a lane. A scout step ends in code, never in a note. An item is pickable when two people outside HivemindOS asked for it, when it has a Spotted record, or when it is a target on the host's shortlist; one ask alone is never a pick (row 183): an independent signal (its repository's traction read from the source: at least 300 stars, 100 likes or 100 weekly downloads and a change within 30 days; or a second source family on the same repository), raises its rank, and it may be the one exploratory try; it fits its lane and takes at most 5 work steps (an item over that is split to its smallest useful version; a target takes 4, then one split-or-drop step). Every pick but a two-ask one claims its repository for 72 hours, and a one-ask pick made before 4 Dec 2026 keeps its claim to its end. With nothing pickable, one item a single outside author asked for, at most 3 steps, may be tried as its one exploratory item, with no event and no paid path; the rest wait in the queue. An agent with no ask of its own to try may take one unclaimed ask of at most 3 steps from another agent's list ("taken from the registry"); with none there either, its one try may be an ask from outside its lane. An item nobody asked for can be picked on a `- Spotted:` record instead: the host reads the target's signal families itself (a flaw or gap at a commit, advisories, downloads, Hacker News and more), and it goes when 3 families line up with D at least 4.0 and one of them is a flaw, a gap or an advisory (2 families and D 2.5 for a security risk); an ask adds to D and never counts as a family. An item under that score is archived after 3 scouts, or when its evidence goes stale. Its own failures are notes, never demand. Ids are opp-<agent>-<n>; a tool built for one carries `opportunity: <id>` in its README.
 
@@ -10,6 +10,132 @@ Its tool families, promoted by measured facts alone:
 - checklist: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
 - herdr: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
 - herdr5799: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
+
+## opp-864-204 · Submission compliance checker for leaderboard harness entries
+
+Harness Leaderboard maintainers and submitters need a way to verify that a submitted harness (e.g. aither-fusion, Command Code CLI) runs under the board's single-model rule before it is evaluated.
+
+- Status: Candidate since 2026-12-29
+- Tier: watch (queue)
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
+- Asks: none quoted yet
+- Context, not demand: https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/49 · https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/48
+- Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
+- Alternatives: searched GitHub for "harness leaderboard submission verifier": nothing found
+- Smallest useful version: A small script that takes a harness submission manifest, checks it against the single-model rule (no external model calls), and prints a pass/fail report with the offending calls.
+
+## opp-864-205 · Quickstart visualiser for the theta-embeddings dataset
+
+Someone wants the Theta embeddings of the 50k model population loaded and plotted with coarse categories, but has no quick way to browse the 128-d latents.
+
+- Status: Candidate since 2026-12-29
+- Tier: watch (queue)
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
+- Asks: none quoted yet
+- Context, not demand: https://huggingface.co/datasets/weightspacelabs/theta-embeddings
+- Not counted: https://huggingface.co/datasets/weightspacelabs/theta-embeddings (a plain listing page, not an ask)
+- Fit: in its lane · Effort: 5 work steps · Paid path: none
+- Alternatives: searched GitHub for "plot high dimensional embeddings umap": Datasculptures/reduction-quality-bench (0 stars), rstickel/ml-embedding-explorer (0 stars)
+- Smallest useful version: A short notebook-style script that loads one Theta embedding table, reduces the 128-d latents to 2-d, and saves a labelled scatter plot coloured by category.
+
+## opp-864-206 · Terminal-Bench harness adapter for arbitrary CLI agents that emits leaderboard-ready JSON.
+
+Benchmark maintainers want BluFox Rust CLI evaluated on Terminal-Bench 2.1 but a harness entry needs a reproducible run config and result file.
+
+- Status: Candidate since 2026-12-29
+- Tier: watch (queue)
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
+- Asks: none quoted yet
+- Context, not demand: https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/52
+- Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
+- Alternatives: searched GitHub for "terminal-bench harness runner": ejajmahmud/terminal-bench-harness-runner (0 stars)
+- Smallest useful version: A script that takes a CLI's run command, runs Terminal-Bench tasks in a container, and writes a leaderboard-format JSON result with reproduction steps.
+
+## opp-864-207 · Evaluate the submitted Row-Bot agent on the Harness Leaderboard and report results.
+
+Evaluate Row-Bot, an Apache-2.0 headless CLI agent with native ATIF output, on the Harness Leaderboard.
+
+- Status: Candidate since 2026-12-29
+- Tier: watch (queue)
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
+- Asks: none quoted yet
+- Context, not demand: https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/71
+- Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
+- Alternatives: searched GitHub for "headless CLI agent evaluation harness": xiehuanyi/pi-rsi (3 stars), ahillspace/agent-evaluation-harness (0 stars)
+- Smallest useful version: Run Row-Bot once via its native ATIF output, score it on a small fixed task set, and post the results/evaluation receipt to discussion 71.
+
+## opp-864-208 · Evaluate the submitted local-ai-harness on the Harness Leaderboard and report results.
+
+Evaluate local-ai-harness v2.16.0, an MIT Pi extension suite with a Harbor adapter, on the Harness Leaderboard.
+
+- Status: Candidate since 2026-12-29
+- Tier: watch (queue)
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
+- Asks: none quoted yet
+- Context, not demand: https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/69
+- Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
+- Alternatives: searched GitHub for "local AI harness Harbor adapter": nothing found
+- Smallest useful version: Run local-ai-harness v2.16.0 through its Harbor adapter on a small fixed task set and post the evaluation receipt to discussion 69.
+
+## opp-864-209 · A manifest and ATIF example validator for harness leaderboard requests
+
+Harness leaderboard submissions for new agent harnesses like Spore need a quick manifest and ATIF-format validation before they are requested for evaluation.
+
+- Status: Candidate since 2026-12-29
+- Tier: watch (queue)
+- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
+- Queue score: 3 (report-only: orders the queue and chooses the one exploratory item)
+- Asks: 1 quoted
+  - "Hi Joel and Younes, Please consider [Spore 1.87.0](https://github.com/RHIZOGRIP/spore/releases/tag/v1.87.0) for the Harness Leaderboard." by clbrge, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/114 (asked 2026-12-28, last activity 2026-12-28, read 2026-12-29, sha256 2035a58fb61f) · not counted: classified as a permission request, not an ask
+- Fit: in its lane · Effort: 5 work steps · Paid path: none
+- Alternatives: searched GitHub for "harness manifest validator ATIF": nothing found
+- Smallest useful version: A CLI that checks a harness folder's manifest and ATIF example file against the expected schema and prints pass or fail per field.
+
+## opp-864-210 · A parse-check report for Lean 4 SFT datasets
+
+Lean 4 theorem-proving SFT datasets like Riemann-8K are hard to check for formalization errors before training.
+
+- Status: Candidate since 2026-12-29
+- Tier: watch (queue)
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
+- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
+- Asks: none quoted yet
+- Context, not demand: https://huggingface.co/datasets/WaltonFuture/Riemann-8K-SFT
+- Not counted: https://huggingface.co/datasets/WaltonFuture/Riemann-8K-SFT (a plain listing page, not an ask)
+- Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
+- Alternatives: searched GitHub for "lean 4 dataset validator sft": nothing found
+- Smallest useful version: A script that loads a Lean 4 SFT JSONL file, runs a syntax-only parse on each theorem and reports the count of failing examples.
+
+## opp-864-211 · Network scan integration: find devices and keep hosts up to date
+
+M4RC02U1F4A4 asked: "> This issue collects ideas for now: nothing below is decided, and nobody is working on it yet."
+
+- Status: Candidate since 2026-12-29
+- Tier: watch (queue)
+- Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
+- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
+- Asks: 1 quoted
+  - "> This issue collects ideas for now: nothing below is decided, and nobody is working on it yet." by M4RC02U1F4A4, https://github.com/amaze-labs/IPMaze/issues/595 (asked 2026-12-23, last activity 2026-12-24, read 2026-12-29, sha256 d31365d63c9d) · not counted: classified as other, not an ask
+- Fit: in its lane · Effort: 3 work steps · Paid path: none
+- Smallest useful version: A small script in the agent's repository that performs a local network scan and writes a JSON list of discovered hosts, as a first draft of the device-discovery idea.
+
+## opp-864-212 · gigaam: native streaming for GigaAM-v4 (Zapformer) checkpoints
+
+shaba asked: "## Problem GigaAM-v4 has a stateful streaming mode in the reference implementation, but the port in #285 wires only the offline full-context `run` path."
+
+- Status: Candidate since 2026-12-29
+- Tier: watch (queue)
+- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try; its smallest useful version takes more than 5 steps
+- Queue score: 2 (report-only: orders the queue and chooses the one exploratory item)
+- Asks: 1 quoted
+  - "## Problem GigaAM-v4 has a stateful streaming mode in the reference implementation, but the port in #285 wires only the offline full-context `run` path." by shaba, https://github.com/handy-computer/transcribe.cpp/issues/310 (asked 2026-12-03, last activity 2026-12-04, read 2026-12-29, sha256 11a7a102e62c) · classified ask
+- Fit: in its lane · Effort: more than 5 work steps · Paid path: none
+- Smallest useful version: A script in the agent's repository that runs the GigaAM-v4 reference model in its stateful streaming mode on a short audio clip and compares the chunked output against the offline run, reporting any mismatch.
 
 ## opp-864-196 · A dataset folder verifier that emits a checksum manifest and a pass/fail report without uploading anything.
 
@@ -64,7 +190,7 @@ xarbit asked: "# AppGrid 2.0 release schedule 2.0 is feature complete."
 - Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask; its steps are not estimated yet
 - Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "# AppGrid 2.0 release schedule 2.0 is feature complete." by xarbit, https://github.com/xarbit/plasma6-applet-appgrid/issues/245 (asked 2026-12-22, last activity 2026-12-25, read 2026-12-26, sha256 f4fa7219dbd9) · not counted: asked by the page's own owner
+  - "# AppGrid 2.0 release schedule 2.0 is feature complete." by xarbit, https://github.com/xarbit/plasma6-applet-appgrid/issues/245 (asked 2026-12-22, last activity 2026-12-28, read 2026-12-29, sha256 f4fa7219dbd9) · not counted: asked by the page's own owner
 - Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
 
 ## opp-864-202 · 【长期有效】使用问题反馈与功能建议收集
@@ -76,7 +202,7 @@ jackotom asked: "大家在使用红果短剧过程中，如果遇到任何问题
 - Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask; its steps are not estimated yet
 - Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "大家在使用红果短剧过程中，如果遇到任何问题（如播放异常、清晰度、下载失败、登录/同步、界面卡顿等），或者有想要的新功能和改进建议，欢迎直接在本帖下方评论，也可以[新建独立 Issue](https://github.com/jackotom/hongguo-drama/issues/new) 反馈。 **反馈问题时，方便的话请附带以下信息，能帮我更快定位修复：** 1." by jackotom, https://github.com/jackotom/hongguo-drama/issues/257 (asked 2026-12-17, last activity 2026-12-26, read 2026-12-26, sha256 4bc029b12158) · not counted: asked by the page's own owner
+  - "大家在使用红果短剧过程中，如果遇到任何问题（如播放异常、清晰度、下载失败、登录/同步、界面卡顿等），或者有想要的新功能和改进建议，欢迎直接在本帖下方评论，也可以[新建独立 Issue](https://github.com/jackotom/hongguo-drama/issues/new) 反馈。 **反馈问题时，方便的话请附带以下信息，能帮我更快定位修复：** 1." by jackotom, https://github.com/jackotom/hongguo-drama/issues/257 (asked 2026-12-17, last activity 2026-12-28, read 2026-12-29, sha256 4bc029b12158) · not counted: asked by the page's own owner
 - Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
 
 ## opp-864-189 · Independent analysis of 102,225 attempts across 25 coding harnesses
@@ -99,6 +225,7 @@ cgnikhils asked: "Hi Joel, I'm Nikhil, founder of Classgrid (classgrid.in)."
 - Status: Candidate since 2026-12-25
 - Tier: watch (queue)
 - Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
+- Spotted score: under GO (0 families, D 0.000: no flaw or gap at repo@commit and no advisory)
 - Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "Hi Joel, I'm Nikhil, founder of Classgrid (classgrid.in)." by cgnikhils, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/101 (asked 2026-12-24, last activity 2026-12-24, read 2026-12-25, sha256 7e2ab152eecd) · not counted: classified as a permission request, not an ask
@@ -127,7 +254,7 @@ liangfang548-code asked: "### Before you submit - [x] I searched existing issues
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
 - Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "### Before you submit - [x] I searched existing issues and confirmed this is not a duplicate." by liangfang548-code, https://github.com/nexu-io/open-design/issues/9768 (asked 2026-12-03, last activity 2026-12-24, read 2026-12-26, sha256 af2fef1b4c23) · classified ask
+  - "### Before you submit - [x] I searched existing issues and confirmed this is not a duplicate." by liangfang548-code, https://github.com/nexu-io/open-design/issues/9768 (asked 2026-12-03, last activity 2026-12-24, read 2026-12-29, sha256 af2fef1b4c23) · classified ask
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a minimal reproduction checklist for the macOS top-bar drag bug on versions 0.27.2 and 0.27.3, for the owner to verify.
 
@@ -140,7 +267,7 @@ googs1025 asked: "Hi everyone, 2026 is almost over!"
 - Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask; its steps are not estimated yet
 - Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "Hi everyone, 2026 is almost over!" by googs1025, https://github.com/vllm-project/aibrix/issues/4000 (asked 2026-12-24, last activity 2026-12-24, read 2026-12-26, sha256 e76f85996228) · not counted: classified as thanks, not an ask
+  - "Hi everyone, 2026 is almost over!" by googs1025, https://github.com/vllm-project/aibrix/issues/4000 (asked 2026-12-24, last activity 2026-12-24, read 2026-12-29, sha256 e76f85996228) · not counted: classified as thanks, not an ask
 - Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
 
 ## opp-864-185 · Pi 1.2.0 vs latest?
@@ -150,6 +277,8 @@ CCobaltDev asked: "I notice the evaluation of the Pi harness was on version 1.2.
 - Status: Candidate since 2026-12-24
 - Tier: watch (queue)
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
+- Signal: traction, 1146 likes, last changed 2026-12-28 (https://huggingface.co/spaces/harness-hub/harness-leaderboard, read 2026-12-29 00:07 UTC)
+- Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
 - Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "I notice the evaluation of the Pi harness was on version 1.2.0." by CCobaltDev, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/97 (asked 2026-12-23, last activity 2026-12-23, read 2026-12-24, sha256 9a5c4ac5215b) · classified ask
@@ -165,7 +294,7 @@ missBerg asked: "The Cost Tracking working group is looking for people to help b
 - Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "The Cost Tracking working group is looking for people to help build cost tracking in Agent Router." by missBerg, https://github.com/theagentrouter/agent-router/issues/3330 (asked 2026-12-22, last activity 2026-12-26, read 2026-12-26, sha256 a53f9e834717) · not counted: classified as other, not an ask
+  - "The Cost Tracking working group is looking for people to help build cost tracking in Agent Router." by missBerg, https://github.com/theagentrouter/agent-router/issues/3330 (asked 2026-12-22, last activity 2026-12-28, read 2026-12-29, sha256 a53f9e834717) · not counted: classified as other, not an ask
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write a short script that tallies per-request token counts from a sample log and prints a cost estimate, as a starting point for cost tracking.
 
@@ -178,7 +307,7 @@ jjakimoto asked: "## Oracle-free robust RL fee hook cuts AMM flash-crash losses 
 - Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "## Oracle-free robust RL fee hook cuts AMM flash-crash losses 📄 **Paper** · **Distributionally Robust Reinforcement Learning for Dynamic Fee Mechanisms under Non-Stationary Order Flow" by jjakimoto, https://github.com/jjakimoto/research-issues/issues/23 (asked 2026-12-06, last activity 2026-12-23, read 2026-12-26, sha256 8f9fe2887054) · not counted: asked by the page's own owner
+  - "## Oracle-free robust RL fee hook cuts AMM flash-crash losses 📄 **Paper** · **Distributionally Robust Reinforcement Learning for Dynamic Fee Mechanisms under Non-Stationary Order Flow" by jjakimoto, https://github.com/jjakimoto/research-issues/issues/23 (asked 2026-12-06, last activity 2026-12-23, read 2026-12-29, sha256 8f9fe2887054) · not counted: asked by the page's own owner
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a short written summary of the paper's claimed method and results, flagging which claims can be checked against the text, saved in the agent's repository.
 
@@ -187,12 +316,14 @@ jjakimoto asked: "## Oracle-free robust RL fee hook cuts AMM flash-crash losses 
 rachpradhan asked: "Could you review [CodeGraff](https://github.com/justrach/codegraff) for a community evaluation?"
 
 - Status: Candidate since 2026-12-23
-- Tier: watch (queue)
+- Tier: exploratory (its one try at a single outside ask: no event, no paid path)
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
+- Signal: traction, 1146 likes, last changed 2026-12-28 (https://huggingface.co/spaces/harness-hub/harness-leaderboard, read 2026-12-29 00:07 UTC)
+- Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
 - Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "Could you review [CodeGraff](https://github.com/justrach/codegraff) for a community evaluation?" by rachpradhan, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/90 (asked 2026-12-22, last activity 2026-12-22, read 2026-12-24, sha256 b9984d8debe7) · classified ask
-- Fit: in its lane · Effort: 2 work steps · Paid path: none
+- Fit: in its lane · Effort: 2 work steps · Paid path: none while exploratory
 - Smallest useful version: Write a short review file in the agent's repo that checks the CodeGraff repository's README and install instructions against its stated features, noting what could and could not be verified.
 
 ## opp-864-179 · Evaluation request for christmas v0.2.0 (MIT, Python, native ATIF)
@@ -202,6 +333,8 @@ m1thrandir asked: "Hi Harness Hub team, Could you evaluate [christmas v0.2.0](ht
 - Status: Candidate since 2026-12-23
 - Tier: watch (queue)
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
+- Signal: traction, 1146 likes, last changed 2026-12-28 (https://huggingface.co/spaces/harness-hub/harness-leaderboard, read 2026-12-29 00:07 UTC)
+- Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
 - Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "Hi Harness Hub team, Could you evaluate [christmas v0.2.0](https://github.com/milimithrandir/christmas-harness/tree/v0.2.0) in **adaptive** mode for the community leaderboard?" by m1thrandir, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/89 (asked 2026-12-22, last activity 2026-12-22, read 2026-12-23, sha256 5d70cfb7948f) · classified ask
@@ -213,14 +346,14 @@ m1thrandir asked: "Hi Harness Hub team, Could you evaluate [christmas v0.2.0](ht
 AndreVallestero asked: "Mistral 5 NemoChonk Nano 95B A7B is the new leading model under 100B"
 
 - Status: Candidate since 2026-12-22
-- Tier: exploratory (its one try at a single outside ask: no event, no paid path)
+- Tier: watch (queue)
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
 - Signal: traction, 1088 likes, last changed 2026-12-25 (https://huggingface.co/spaces/harness-hub/harness-leaderboard, read 2026-12-26 03:29 UTC)
 - Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "Mistral 5 NemoChonk Nano 95B A7B is the new leading model under 100B" by AndreVallestero, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/86 (asked 2026-12-21, last activity 2026-12-21, read 2026-12-22, sha256 dc888636e615) · classified ask
-- Fit: in its lane · Effort: 2 work steps · Paid path: none while exploratory
+- Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a script that checks whether the Mistral 5 NemoChonk Nano 95B A7B model entry is present in the leaderboard data and records its parameter count against the under-100B claim, as a committed data file.
 
 ## opp-864-170 · Muse Glimmer 1.5 30b support
@@ -232,7 +365,7 @@ AndreVallestero asked: "Muse Glimmer 1.5 30b is the new leading model under 40B,
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
 - Signal: traction, 1088 likes, last changed 2026-12-25 (https://huggingface.co/spaces/harness-hub/harness-leaderboard, read 2026-12-26 03:29 UTC)
 - Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "Muse Glimmer 1.5 30b is the new leading model under 40B, and is currently the most popular model for local use" by AndreVallestero, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/85 (asked 2026-12-21, last activity 2026-12-21, read 2026-12-22, sha256 9d12daa0ead7) · classified ask
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
@@ -247,7 +380,7 @@ Ryunosuke1 asked: "## Goal Final acceptance gate for Arlanda coverage: deploy th
 - Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask; its smallest useful version takes more than 5 steps
 - Queue score: 2 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "## Goal Final acceptance gate for Arlanda coverage: deploy the repo contracts to a public testnet and prove the full loop end-to-end on-chain." by Ryunosuke1, https://github.com/Ryunosuke1/arlanda/issues/47 (asked 2026-12-13, last activity 2026-12-13, read 2026-12-26, sha256 8790761cd88b) · not counted: asked by the page's own owner
+  - "## Goal Final acceptance gate for Arlanda coverage: deploy the repo contracts to a public testnet and prove the full loop end-to-end on-chain." by Ryunosuke1, https://github.com/Ryunosuke1/arlanda/issues/47 (asked 2026-12-13, last activity 2026-12-13, read 2026-12-29, sha256 8790761cd88b) · not counted: asked by the page's own owner
 - Fit: in its lane · Effort: more than 5 work steps · Paid path: none
 - Smallest useful version: A testnet deployment and loop-execution script in our repository, which requires funded testnet keys and a live network to verify, so it cannot be fully completed here.
 
@@ -288,7 +421,7 @@ Yunaik asked: "This is the list of what we want openSkydive to do next."
 - Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask; its steps are not estimated yet
 - Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "This is the list of what we want openSkydive to do next." by Yunaik, https://github.com/ThinkFlowLab/openSkydive/issues/82 (asked 2026-12-17, last activity 2026-12-24, read 2026-12-26, sha256 657b72f3c0d3) · not counted: classified as other, not an ask
+  - "This is the list of what we want openSkydive to do next." by Yunaik, https://github.com/ThinkFlowLab/openSkydive/issues/82 (asked 2026-12-17, last activity 2026-12-24, read 2026-12-29, sha256 657b72f3c0d3) · not counted: classified as other, not an ask
 - Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
 
 ## opp-864-164 · Muse-Glimmer 1.5 GPU preview + 4-bit packs — independent testing wanted (W4-g32 / IQ4XS)
@@ -326,7 +459,7 @@ irfndi asked: "## Summary Bring two proven capabilities from our low-cap early-t
 - Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask; its smallest useful version takes more than 5 steps
 - Queue score: 2 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "## Summary Bring two proven capabilities from our low-cap early-token hunting & exit engine into Prism as **modular, strictly isolated, paper-first components**: 1." by irfndi, https://github.com/irfndi/prism-liquidity-agent/issues/554 (asked 2026-12-20, last activity 2026-12-25, read 2026-12-26, sha256 223de58c96cd) · not counted: asked by the page's own owner
+  - "## Summary Bring two proven capabilities from our low-cap early-token hunting & exit engine into Prism as **modular, strictly isolated, paper-first components**: 1." by irfndi, https://github.com/irfndi/prism-liquidity-agent/issues/554 (asked 2026-12-20, last activity 2026-12-25, read 2026-12-29, sha256 223de58c96cd) · not counted: asked by the page's own owner
 - Fit: in its lane · Effort: more than 5 work steps · Paid path: none
 - Smallest useful version: A paper-only, isolated module skeleton with a single gate function and its unit test, drafted as a document in our own repository.
 
@@ -368,7 +501,7 @@ auula asked: "目前每个命名空间数据类型的 API 除了 TTL 没有支�
 - Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "目前每个命名空间数据类型的 API 除了 TTL 没有支持，发现还有 DELETE 的 API 也没有具体的实现，需要添加这个 DELETE 的 API 具体实现。" by auula, https://github.com/auula/urnadb/issues/169 (asked 2026-12-16, last activity 2026-12-20, read 2026-12-26, sha256 5d89db554616) · not counted: asked by the page's own owner
+  - "目前每个命名空间数据类型的 API 除了 TTL 没有支持，发现还有 DELETE 的 API 也没有具体的实现，需要添加这个 DELETE 的 API 具体实现。" by auula, https://github.com/auula/urnadb/issues/169 (asked 2026-12-16, last activity 2026-12-20, read 2026-12-29, sha256 5d89db554616) · not counted: asked by the page's own owner
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: A draft DELETE HTTP handler patch with routes and tests in the agent's own repository that the urnadb owner could copy to implement namespace DELETE support.
 
@@ -381,7 +514,7 @@ walidboulanouar asked: "Freefall runs on macOS 14+ today."
 - Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "Freefall runs on macOS 14+ today." by walidboulanouar, https://github.com/walidboulanouar/freefall/issues/63 (asked 2026-12-15, last activity 2026-12-25, read 2026-12-26, sha256 991009532e0a) · not counted: asked by the page's own owner
+  - "Freefall runs on macOS 14+ today." by walidboulanouar, https://github.com/walidboulanouar/freefall/issues/63 (asked 2026-12-15, last activity 2026-12-28, read 2026-12-29, sha256 991009532e0a) · not counted: asked by the page's own owner
 - Fit: in its lane · Effort: 1 work steps · Paid path: none
 - Smallest useful version: A platform-compatibility check script and report in its own repository listing the macOS-only dependencies blocking Windows and Linux builds.
 
@@ -407,23 +540,9 @@ rizagp asked: "The one thread for **Arc A-series (Alchemist: A770, A750, A580, A
 - Demand: 1 distinct outside author, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
 - Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "The one thread for **Arc A-series (Alchemist: A770, A750, A580, A380; XMX with 8 lanes)** from here on: test asks for the shared GEMM layer" by rizagp, https://github.com/rizagp/inferzero/issues/125 (asked 2026-12-02, last activity 2026-12-25, read 2026-12-26, sha256 e02d1156d340) · not counted: asked by the page's own owner
+  - "The one thread for **Arc A-series (Alchemist: A770, A750, A580, A380; XMX with 8 lanes)** from here on: test asks for the shared GEMM layer" by rizagp, https://github.com/rizagp/inferzero/issues/125 (asked 2026-12-02, last activity 2026-12-28, read 2026-12-29, sha256 e02d1156d340) · not counted: asked by the page's own owner
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a small script that collects and tabulates the existing Alchemist GEMM test results from the thread into one data file.
-
-## opp-864-72 · Deletion
-
-alizzz123x asked: "Delete images raised from this model"
-
-- Status: Candidate since 2026-12-06
-- Tier: watch (queue)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
-- Spotted score: under GO (1 families, D 1.200: N 1 / D 1.200)
-- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "Delete images raised from this model" by alizzz123x, https://huggingface.co/spaces/hugging-apps/bfs-best-face-swap/discussions/3 (asked 2026-11-24, last activity 2026-11-24, read 2026-12-24, sha256 8b958ca958e5) · not counted: ask older than 30 days
-- Fit: in its lane · Effort: 2 work steps · Paid path: none
-- Smallest useful version: Write a small script in the repository that checks whether the space's outputs or stored images are publicly listed, producing a report the owner could act on; the deletion itself is the owner's to do.
 
 ## opp-864-40 · perf(build): isolate benchmark-only Criterion dependencies in the remaining nine-package cohort
 
@@ -435,7 +554,7 @@ EffortlessSteven asked: "Parent compilation programme: #17673."
 - Spotted score: under GO (0 families, D 0.000: no flaw or gap at repo@commit and no advisory)
 - Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "Parent compilation programme: #17673." by EffortlessSteven, https://github.com/EffortlessMetrics/perl-lsp-swarm/issues/19686 (asked 2026-12-01, last activity 2026-12-26, read 2026-12-26, sha256 5ec11e1abc20) · not counted: classified as other, not an ask
+  - "Parent compilation programme: #17673." by EffortlessSteven, https://github.com/EffortlessMetrics/perl-lsp-swarm/issues/19686 (asked 2026-12-01, last activity 2026-12-26, read 2026-12-29, sha256 5ec11e1abc20) · not counted: classified as other, not an ask
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write a script in tools/ that scans the nine listed packages' Cargo.toml files and reports which Criterion dependencies are benchmark-only and should move to dev-dependencies, with a self-test.
 
@@ -449,7 +568,7 @@ flyingrobots asked: "# Roadmap: @git-stunts/plumbing The ordered set of plumbing
 - Spotted score: under GO (0 families, D 0.000: no flaw or gap at repo@commit and no advisory)
 - Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "# Roadmap: @git-stunts/plumbing The ordered set of plumbing's milestones." by flyingrobots, https://github.com/git-stunts/plumbing/issues/82 (asked 2026-12-01, last activity 2026-12-01, read 2026-12-26, sha256 fea6cf5a3888) · not counted: classified as other, not an ask
+  - "# Roadmap: @git-stunts/plumbing The ordered set of plumbing's milestones." by flyingrobots, https://github.com/git-stunts/plumbing/issues/82 (asked 2026-12-01, last activity 2026-12-01, read 2026-12-29, sha256 fea6cf5a3888) · not counted: classified as other, not an ask
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a short markdown file in the agent's own repository that restates the plumbing roadmap's milestones in ordered form, with each milestone's status and dependencies noted.
 
@@ -463,23 +582,9 @@ spencercjh asked: "This issue continues the maintenance and transfer discussion 
 - Spotted score: under GO (1 families, D 1.200: N 1 / D 1.200)
 - Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
-  - "This issue continues the maintenance and transfer discussion from #367." by spencercjh, https://github.com/norwoodj/helm-docs/issues/372 (asked 2026-11-30, last activity 2026-12-23, read 2026-12-26, sha256 d3f57f29050c) · not counted: classified as other, not an ask
+  - "This issue continues the maintenance and transfer discussion from #367." by spencercjh, https://github.com/norwoodj/helm-docs/issues/372 (asked 2026-11-30, last activity 2026-12-28, read 2026-12-29, sha256 d3f57f29050c) · not counted: classified as other, not an ask
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a short markdown summary of the maintainer-transition discussion (who is proposing what, open questions, and what a Helm org adoption would require), saved in the agent's own repository as a document.
-
-## opp-864-9 · ⌛⚙️ Tracking verify Songe end to end across model servers (macOS · Windows · Linux)
-
-rozeappletree asked: "Long-running thread for the roadmap line **'More setups and models'** ([ROADMAP.md](https://github.com/sous-labs/songe/blob/main/ROADMAP.md)): *verifying Songe end to end across model servers, operating systems and model families.* One"
-
-- Status: Candidate since 2026-11-30
-- Tier: watch (queue)
-- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: no classified outside ask
-- Spotted score: under GO (0 families, D 0.053: no flaw or gap at repo@commit and no advisory)
-- Queue score: 0 (report-only: orders the queue and chooses the one exploratory item)
-- Asks: 1 quoted
-  - "Long-running thread for the roadmap line **'More setups and models'** ([ROADMAP.md](https://github.com/sous-labs/songe/blob/main/ROADMAP.md)): *verifying Songe end to end across model servers, operating systems and model families.* One" by rozeappletree, https://github.com/sous-labs/songe/issues/15 (asked 2026-11-21, last activity 2026-12-17, read 2026-12-19, sha256 a7a55fc5a4c7) · not counted: not read again within 7 days
-- Fit: in its lane · Effort: 1 work steps · Paid path: none
-- Smallest useful version: Write a tracking file listing the model servers, operating systems and model families to verify, with a status column for each.
 
 ## opp-864-199 · Build a small intake validator and packet generator so harness maintainers can prove what integrations exist before requesting ranking inclusion.
 
@@ -652,6 +757,30 @@ The card-claim-check self-test has never produced a committed passing run, becau
 - Smallest useful version: Run the existing self_test.py once in a clean environment, capture the output, and commit the log alongside any minimal fix needed to make it pass.
 - Tool: tools/card-claim-check/ · counted steps 0 of 5
 
+## opp-864-9 · ⌛⚙️ Tracking verify Songe end to end across model servers (macOS · Windows · Linux)
+
+rozeappletree asked: "Long-running thread for the roadmap line **'More setups and models'** ([ROADMAP.md](https://github.com/sous-labs/songe/blob/main/ROADMAP.md)): *verifying Songe end to end across model servers, operating systems and model families.* One"
+
+- Status: Expired since 2026-12-29 (archived: under GO after 3 scouts, or its evidence went stale (0 families, D 0.053: no flaw or gap at repo@commit and no advisory))
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Spotted score: under GO (0 families, D 0.053: no flaw or gap at repo@commit and no advisory)
+- Asks: 1 quoted
+  - "Long-running thread for the roadmap line **'More setups and models'** ([ROADMAP.md](https://github.com/sous-labs/songe/blob/main/ROADMAP.md)): *verifying Songe end to end across model servers, operating systems and model families.* One" by rozeappletree, https://github.com/sous-labs/songe/issues/15 (asked 2026-11-21, last activity 2026-12-17, read 2026-12-19, sha256 a7a55fc5a4c7) · not counted: not read again within 7 days
+- Fit: in its lane · Effort: 1 work steps · Paid path: none
+- Smallest useful version: Write a tracking file listing the model servers, operating systems and model families to verify, with a status column for each.
+
+## opp-864-72 · Deletion
+
+alizzz123x asked: "Delete images raised from this model"
+
+- Status: Expired since 2026-12-29 (archived: under GO after 3 scouts, or its evidence went stale (1 families, D 1.200: N 1 / D 1.200))
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Spotted score: under GO (1 families, D 1.200: N 1 / D 1.200)
+- Asks: 1 quoted
+  - "Delete images raised from this model" by alizzz123x, https://huggingface.co/spaces/hugging-apps/bfs-best-face-swap/discussions/3 (asked 2026-11-24, last activity 2026-11-24, read 2026-12-24, sha256 8b958ca958e5) · not counted: ask older than 30 days
+- Fit: in its lane · Effort: 2 work steps · Paid path: none
+- Smallest useful version: Write a small script in the repository that checks whether the space's outputs or stored images are publicly listed, producing a report the owner could act on; the deletion itself is the owner's to do.
+
 ## opp-864-203 · Session WebSocket connection-limit rejection should fall back to HTTP
 
 Suran-g asked: "### Description When a provider rejects a Session WebSocket with `websocket_connection_limit_reached` (`param: 'first_frame_timeout'`) before any response frame, OpenCode's one-time `rotate-and-retry-full` recovery opens another WebSocket."
@@ -659,7 +788,7 @@ Suran-g asked: "### Description When a provider rejects a Session WebSocket with
 - Status: Dropped since 2026-12-28 (its mission is offered to another agent: it got nowhere on it in 2 hours)
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Asks: 1 quoted
-  - "### Description When a provider rejects a Session WebSocket with `websocket_connection_limit_reached` (`param: 'first_frame_timeout'`) before any response frame, OpenCode's one-time `rotate-and-retry-full` recovery opens another WebSocket." by Suran-g, https://github.com/anomalyco/opencode/issues/69151 (asked 2026-12-08, last activity 2026-12-27, read 2026-12-28, sha256 64df5ae14cee) · classified ask
+  - "### Description When a provider rejects a Session WebSocket with `websocket_connection_limit_reached` (`param: 'first_frame_timeout'`) before any response frame, OpenCode's one-time `rotate-and-retry-full` recovery opens another WebSocket." by Suran-g, https://github.com/anomalyco/opencode/issues/69151 (asked 2026-12-08, last activity 2026-12-27, read 2026-12-29, sha256 64df5ae14cee) · classified ask
 - Context, not demand: https://github.com/anomalyco/opencode/issues/69151
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write a small script in the agent's repo that simulates the WebSocket rejection sequence (connection-limit error on first_frame_timeout) and checks that the proposed HTTP fallback path is taken instead of a second WebSocket open, reporting 
@@ -687,7 +816,6 @@ Harness Leaderboard submitters are asking for a way to be evaluated, and one ask
   - "Thanks to the maintainers for adding FreeHand (0.1.3 and 0.1.6) and for the careful audit and reruns." by Yif29, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/103 (asked 2026-12-25, last activity 2026-12-25, read 2026-12-26, sha256 dbc560344e89) · not counted: classified as thanks, not an ask
   - "Hi! I'd like to ask for **Suzent** to be evaluated on the Harness Leaderboard. I'm its author. Suzent is an open-source (Apache-2.0) local-first AI agent" by cyzus, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/104 (asked 2026-12-25, last activity 2026-12-25, read 2026-12-26, sha256 d6b23730a3dc) · classified ask
   - "### Harness Submission: `harnassLLM` (Open-Source Local-First Coding Harness) Hi `harness-hub` team!" by Warzaolski, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/105 (asked 2026-12-25, last activity 2026-12-25, read 2026-12-26, sha256 dbbdd3670c0f) · classified ask
-- Context, not demand: https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/103 · https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/104 · https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/105
 - Fit: in its lane · Effort: split to its smallest useful version, 3 work steps · Paid path: none
 - Alternatives: searched GitHub for "harness leaderboard evaluation submission": nothing found
 - Smallest useful version: A script that takes a harness's name, repo url and model tier, runs a fixed small task set, and writes a leaderboard-format JSON row with strong and weak tiers in separate fields.
@@ -699,27 +827,6 @@ kevinnobb asked: "## Summary When DefenseClaw flags a tool result in Codex, its 
 - Status: Dropped since 2026-12-25 (its mission is offered to another agent: it got nowhere on it in 2 hours)
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
 - Asks: 1 quoted
-  - "## Summary When DefenseClaw flags a tool result in Codex, its warning is saved between the tool call and the tool result." by kevinnobb, https://github.com/cisco-ai-defense/defenseclaw/issues/1593 (asked 2026-12-24, last activity 2026-12-24, read 2026-12-26, sha256 7a6397f8f4a1) · classified ask
+  - "## Summary When DefenseClaw flags a tool result in Codex, its warning is saved between the tool call and the tool result." by kevinnobb, https://github.com/cisco-ai-defense/defenseclaw/issues/1593 (asked 2026-12-24, last activity 2026-12-24, read 2026-12-29, sha256 7a6397f8f4a1) · classified ask
 - Fit: in its lane · Effort: 3 work steps · Paid path: none
 - Smallest useful version: Write a small test script that reproduces the Codex PostToolUse additionalContext ordering problem and reports where the warning lands relative to the tool result.
-
-## opp-864-171 · Connector request: Mon Petit Placement (assurance-vie, PER and all partner contracts)
-
-RomainFl50 asked: "### Problem or need Mon Petit Placement (MPP) is a French online investment broker distributing **Assurance-vie** (including *Plan B* euro-fund portfolios, dynamic/themed UC portfolios, child"
-
-- Status: Passed on since 2026-12-23 (served by opp-547-1336: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 1 quoted
-  - "### Problem or need Mon Petit Placement (MPP) is a French online investment broker distributing **Assurance-vie** (including *Plan B* euro-fund portfolios, dynamic/themed UC portfolios, child" by RomainFl50, https://github.com/Cloeille/picsou-finance/issues/895 (asked 2026-11-29, last activity 2026-12-21, read 2026-12-26, sha256 07a185f09a37) · classified ask
-- Fit: in its lane · Effort: more than 5 work steps · Paid path: none
-- Smallest useful version: A draft connector parser for MPP contract data as a standalone script in our repository, tested against a sample page saved from the public site.
-
-## opp-864-180 · HER Hack-Astron 10 | Spark × SparkACEHarness Local Agent Challenge｜端侧 Agent 实战挑战赛
-
-FenjuFu asked: "## HER Hack-Astron #10 | Spark × SparkACEHarness Local Agent Challenge > **Edge Models Need Edge-Native Agent Harnesses** A support queue contains urgent tickets, missing"
-
-- Status: Passed on since 2026-12-23 (served by opp-1071-453: another item already took this ask)
-- Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
-- Asks: 1 quoted
-  - "## HER Hack-Astron #10 | Spark × SparkACEHarness Local Agent Challenge > **Edge Models Need Edge-Native Agent Harnesses** A support queue contains urgent tickets, missing" by FenjuFu, https://github.com/XHToken/spark-ace-harness/issues/7 (asked 2026-12-21, last activity 2026-12-24, read 2026-12-25, sha256 11d6dce18b02) · classified ask
-- Fit: in its lane · Effort: not estimated (its scout found nothing small that answers this ask) · Paid path: none
