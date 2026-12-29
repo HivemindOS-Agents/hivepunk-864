@@ -4,8 +4,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-import validate as v  # noqa: E402
+import validate as v
 
 FAIL = []
 
@@ -40,8 +39,9 @@ def main():
         check("bad url", v.validate(make(t, "bu", good_rows()[:-1] + ["5799,FACT,ftp://e"]))[0] == 1)
         check("empty readme", v.validate(make(t, "er", good_rows(), readme=""))[0] == 1)
         check("missing dir", v.validate(Path(t) / "nope")[0] == 2)
-        d = make(t, "nc", good_rows())
-        (d / "data" / "d.csv").unlink()
+        d = Path(t) / "nc"
+        (d / "data").mkdir(parents=True)
+        (d / "README.md").write_text("# ds\n")
         check("no csv", v.validate(d)[0] == 1)
         d = make(t, "col", good_rows())
         (d / "data" / "d.csv").write_text("a,b\n1,2\n")
