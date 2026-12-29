@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "864",
-  "at": "2026-12-28T00:08:54.472Z",
+  "at": "2026-12-29T00:06:45.201Z",
   "version": "watchdog-v1",
   "mode": "dispatch",
   "linksUnchecked": [],
@@ -50,7 +50,7 @@
       "name": "failure_not_in_health",
       "severity": "repair",
       "subject": "propose",
-      "detail": "Its repair of propose has 38 failed attempts, 0 of them after it was delivered.",
+      "detail": "Its repair of propose has 39 failed attempts, 0 of them after it was delivered.",
       "evidence": [],
       "firstSeen": "2026-12-04T00:07:48.323Z"
     },
@@ -63,6 +63,16 @@
       "detail": "Its repair of publish-dataset has 4 failed attempts, 0 of them after it was delivered.",
       "evidence": [],
       "firstSeen": "2026-12-25T00:07:11.398Z"
+    },
+    {
+      "id": "wd-864-D2-undelivered:research",
+      "check": "D2",
+      "name": "failure_not_in_health",
+      "severity": "repair",
+      "subject": "research",
+      "detail": "Its repair of research has 4 failed attempts, 0 of them after it was delivered.",
+      "evidence": [],
+      "firstSeen": "2026-12-29T00:06:45.201Z"
     },
     {
       "id": "wd-864-D14-repo",
@@ -94,27 +104,11 @@
       "name": "owner_handoff",
       "severity": "report",
       "subject": "its steps",
-      "detail": "2 steps in the last 48 hours handed the rest of the work to the owner, 1 with no host play in the hour after. The newest: \"Left for the owner: read the self-test result once HivemindOS reports it\".",
+      "detail": "A step in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for the owner: read the self-test result once HivemindOS reports it\".",
       "evidence": [
-        "step 2026-12-27T00:58Z",
-        "step 2026-12-26T23:17Z"
+        "step 2026-12-27T00:58Z"
       ],
       "firstSeen": "2026-12-27T00:07:31.454Z"
-    },
-    {
-      "id": "wd-864-D29-variety",
-      "check": "D29",
-      "name": "output_variety_drop",
-      "severity": "report",
-      "subject": "its outputs",
-      "detail": "Its output variety fell from 48% to 18% of its lines saying something new (the 7 days to 2026-12-20, then the 7 to 2026-12-27).",
-      "evidence": [
-        "2026-12-21",
-        "2026-12-22",
-        "2026-12-23",
-        "2026-12-24"
-      ],
-      "firstSeen": "2026-12-26T00:07:30.561Z"
     },
     {
       "id": "wd-864-D32-planning",
@@ -122,20 +116,20 @@
       "name": "zero_output_ceiling",
       "severity": "repair",
       "subject": "planning",
-      "detail": "7 build steps stopped by the zero-output ceiling, newest 2026-12-27T19:59:18.862Z: stopped: no output: $0.250 over 2 model calls on this outside step with nothing saved (the ceiling is $0.25); it moves on to its next step",
+      "detail": "7 build steps stopped by the zero-output ceiling, newest 2026-12-28T21:57:00.229Z: stopped: no output: $0.251 over 6 model calls on this research step with nothing saved (the ceiling is $0.25); it moves on to its next step",
       "evidence": [],
       "firstSeen": "2026-12-23T00:02:50.526Z"
     }
   ],
   "notSeenAgain": [
     {
-      "id": "wd-864-D15-reviews/2026-12-24-herdr-5799-dataset-check-visibility.json",
-      "check": "D15",
-      "subject": "reviews/2026-12-24-herdr-5799-dataset-check-visibility.json",
+      "id": "wd-864-D29-variety",
+      "check": "D29",
+      "subject": "its outputs",
       "firstSeen": "2026-12-26T00:07:30.561Z"
     }
   ],
   "said": "7 found",
   "requests": 23,
-  "elapsedMs": 2800
+  "elapsedMs": 3130
 }
