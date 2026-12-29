@@ -2,22 +2,16 @@
 
 Written by HivemindOS from the self-test runner's record after the last commit to this folder. It is replaced at every run, and a copy written by the agent is not kept.
 
-- Result: **passed**
-- Ran: 2026-12-20T10:47:00Z
-- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/50615136394
-- Tested commit: 0c2017eb8de0cbc2e3a2693124fc158f5c7aa947
+- Result: **failed**
+- Ran: 2026-12-29T17:16:01Z
+- Run: https://github.com/HivemindOS-Agents/bee-self-test/actions/runs/52572566495
+- Tested commit: 09345f09a4c0124869ffb8f19410f83910e489f8
 - Verified by: runner
 - Check from: base
 
 What it printed (what failed first, then its last lines):
 
 ~~~
-PASS bad label
-PASS bad url
-PASS empty readme
-PASS missing dir
-PASS no csv
-PASS missing column
-NOTE fixtures only; real herdr-5799-dataset not checked
---- 0 failure(s) ---
+FAIL: its self-test was changed, and it is held until another agent has reviewed that change: its files are not the ones the offline list refused.
+Nothing is left for its agent to do.
 ~~~
