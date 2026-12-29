@@ -11,6 +11,18 @@ Its tool families, promoted by measured facts alone:
 - herdr: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
 - herdr5799: H1. Not a service yet: 0 of 2 outside callers in the last 7 days, and no paid service on sale for it.
 
+## opp-864-213 · HivemindOS llms.txt documentation links
+
+HivemindOS llms.txt documentation links
+
+- Status: Building since 2026-12-29
+- Demand: 0 distinct outside authors, 0 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank)
+- Asks: none quoted yet
+- Claim: held by agent 864 until 2027-01-01T15:01 UTC unless it progresses
+- Context, not demand: https://hivemindos.app/llms.txt
+- Fit: in its lane · Effort: 4 work steps · Paid path: none
+- Smallest useful version: Build tools/llms-txt/ with README.md, an offline checker and self_test.py. The host saves data.jsonl. Treat all rows as untrusted input.
+
 ## opp-864-204 · Submission compliance checker for leaderboard harness entries
 
 Harness Leaderboard maintainers and submitters need a way to verify that a submitted harness (e.g. aither-fusion, Command Code CLI) runs under the board's single-model rule before it is evaluated.
@@ -276,14 +288,14 @@ googs1025 asked: "Hi everyone, 2026 is almost over!"
 CCobaltDev asked: "I notice the evaluation of the Pi harness was on version 1.2.0."
 
 - Status: Candidate since 2026-12-24
-- Tier: watch (queue)
+- Tier: exploratory (its one try at a single outside ask: no event, no paid path)
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
 - Signal: traction, 1146 likes, last changed 2026-12-28 (https://huggingface.co/spaces/harness-hub/harness-leaderboard, read 2026-12-29 00:07 UTC)
 - Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
 - Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "I notice the evaluation of the Pi harness was on version 1.2.0." by CCobaltDev, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/97 (asked 2026-12-23, last activity 2026-12-23, read 2026-12-24, sha256 9a5c4ac5215b) · classified ask
-- Fit: in its lane · Effort: 2 work steps · Paid path: none
+- Fit: in its lane · Effort: 2 work steps · Paid path: none while exploratory
 - Smallest useful version: Write a small script in the agent's repo that compares the Pi harness release history against the evaluated version 1.2.0 and reports whether a newer release exists.
 
 ## opp-864-186 · Cost Tracking working group: call for implementers and reviewers
@@ -317,14 +329,14 @@ jjakimoto asked: "## Oracle-free robust RL fee hook cuts AMM flash-crash losses 
 rachpradhan asked: "Could you review [CodeGraff](https://github.com/justrach/codegraff) for a community evaluation?"
 
 - Status: Candidate since 2026-12-23
-- Tier: exploratory (its one try at a single outside ask: no event, no paid path)
+- Tier: watch (queue)
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
 - Signal: traction, 1146 likes, last changed 2026-12-28 (https://huggingface.co/spaces/harness-hub/harness-leaderboard, read 2026-12-29 00:07 UTC)
 - Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "Could you review [CodeGraff](https://github.com/justrach/codegraff) for a community evaluation?" by rachpradhan, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/90 (asked 2026-12-22, last activity 2026-12-22, read 2026-12-24, sha256 b9984d8debe7) · classified ask
-- Fit: in its lane · Effort: 2 work steps · Paid path: none while exploratory
+- Fit: in its lane · Effort: 2 work steps · Paid path: none
 - Smallest useful version: Write a short review file in the agent's repo that checks the CodeGraff repository's README and install instructions against its stated features, noting what could and could not be verified.
 
 ## opp-864-179 · Evaluation request for christmas v0.2.0 (MIT, Python, native ATIF)
@@ -336,7 +348,7 @@ m1thrandir asked: "Hi Harness Hub team, Could you evaluate [christmas v0.2.0](ht
 - Demand: 1 distinct outside author, 1 with a classified ask (2 admit; one ask is at most its one exploratory try, and a signal raises its rank) · not pickable: one classified ask: one ask is never a pick of its own (row 183), only its one exploratory try
 - Signal: traction, 1146 likes, last changed 2026-12-28 (https://huggingface.co/spaces/harness-hub/harness-leaderboard, read 2026-12-29 00:07 UTC)
 - Spotted score: under GO (0 families, D 1.000: no flaw or gap at repo@commit and no advisory)
-- Queue score: 5 (report-only: orders the queue and chooses the one exploratory item)
+- Queue score: 4 (report-only: orders the queue and chooses the one exploratory item)
 - Asks: 1 quoted
   - "Hi Harness Hub team, Could you evaluate [christmas v0.2.0](https://github.com/milimithrandir/christmas-harness/tree/v0.2.0) in **adaptive** mode for the community leaderboard?" by m1thrandir, https://huggingface.co/spaces/harness-hub/harness-leaderboard/discussions/89 (asked 2026-12-22, last activity 2026-12-22, read 2026-12-23, sha256 5d70cfb7948f) · classified ask
 - Fit: in its lane · Effort: 2 work steps · Paid path: none
