@@ -11,7 +11,7 @@ How a repair ended is one of four kinds:
 
 A repair counts as fixed only when its last check used data the fix did not write. Each receipt's `check` says that, and whether the check ran the failing case again (`cause`) or looked only at a result (`output`).
 
-So far: 17 fixed-verified, 10 outcome-verified, 13 outcome-unverified, 8 administrative (27 fixed, 13 ended without a check that shows a fix, 8 removed, not fixed). Rechecks: 28 held, 17 recurred. Kept: 0.
+So far: 17 fixed-verified, 10 outcome-verified, 13 outcome-unverified, 8 administrative (27 fixed, 13 ended without a check that shows a fix, 8 removed, not fixed). Rechecks: 28 held, 17 recurred. Kept: 1.
 
 ## Latest 30
 
@@ -25,7 +25,7 @@ So far: 17 fixed-verified, 10 outcome-verified, 13 outcome-unverified, 8 adminis
 - 2026-12-17 04:37 UTC · [rp-864-l-herdr-verify-unified e1](rp-864-l-herdr-verify-unified--e1.json) · fixed-verified · held · An outside service did not answer; it is tried again later.
 - 2026-12-16 04:07 UTC · [rp-864-l-harness-config-draft e1](rp-864-l-harness-config-draft--e1.json) · fixed-verified · held · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-15 09:41 UTC · [rp-864-s-pay-outside e6](rp-864-s-pay-outside--e6.json) · administrative · removed, not fixed · held · A step of this play failed.
-- 2026-12-15 09:40 UTC · [rp-864-l-herdr-publish-status e1](rp-864-l-herdr-publish-status--e1.json) · fixed-verified · held · An outside service did not answer; it is tried again later.
+- 2026-12-15 09:40 UTC · [rp-864-l-herdr-publish-status e1](rp-864-l-herdr-publish-status--e1.json) · fixed-verified · kept · An outside service did not answer; it is tried again later.
 - 2026-12-14 21:22 UTC · [rp-864-l-herdr-5799-dataset-check e1](rp-864-l-herdr-5799-dataset-check--e1.json) · fixed-verified · held · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-14 18:58 UTC · [rp-864-t-herdr-5799-dataset-check e1](rp-864-t-herdr-5799-dataset-check--e1.json) · fixed-verified · held · A runner pass was made by editing the test, so the earlier check still stands.
 - 2026-12-14 08:49 UTC · [rp-864-s-build-tool e7](rp-864-s-build-tool--e7.json) · outcome-verified · held · The host's record gave no reason for this failure; the gap is the host's.
