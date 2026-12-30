@@ -11,13 +11,13 @@ How a repair ended is one of four kinds:
 
 A repair counts as fixed only when its last check used data the fix did not write. Each receipt's `check` says that, and whether the check ran the failing case again (`cause`) or looked only at a result (`output`).
 
-So far: 17 fixed-verified, 10 outcome-verified, 13 outcome-unverified, 8 administrative (27 fixed, 13 ended without a check that shows a fix, 8 removed, not fixed). Rechecks: 28 held, 17 recurred. Kept: 2.
+So far: 17 fixed-verified, 10 outcome-verified, 13 outcome-unverified, 8 administrative (27 fixed, 13 ended without a check that shows a fix, 8 removed, not fixed). Rechecks: 29 held, 17 recurred. Kept: 2.
 
 ## Latest 30
 
 - 2026-12-29 04:05 UTC · [rp-864-s-research e2](rp-864-s-research--e2.json) · outcome-verified · tested: output · A model's answer was cut off, unreadable or degenerate; the host's to fix.
 - 2026-12-24 12:58 UTC · [rp-864-s-publish-dataset e2](rp-864-s-publish-dataset--e2.json) · outcome-verified · tested: output · An outside service did not answer; it is tried again later.
-- 2026-12-23 21:16 UTC · [rp-864-s-publish-dataset e1](rp-864-s-publish-dataset--e1.json) · outcome-verified · tested: output · An outside service did not answer; it is tried again later.
+- 2026-12-23 21:16 UTC · [rp-864-s-publish-dataset e1](rp-864-s-publish-dataset--e1.json) · outcome-verified · tested: output · held · An outside service did not answer; it is tried again later.
 - 2026-12-21 18:10 UTC · [rp-864-l-herdr5799-data-check e1](rp-864-l-herdr5799-data-check--e1.json) · administrative · removed, not fixed (rerun: claim gone: the Lab's line for it no longer mismatches) · held · The Evidence Lab's re-run or claim line does not match the tool's record.
 - 2026-12-21 00:15 UTC · [rp-864-s-tell-agents e1](rp-864-s-tell-agents--e1.json) · outcome-verified · held · A step of this play failed.
 - 2026-12-20 06:24 UTC · [rp-864-l-hf-upload-asis e1](rp-864-l-hf-upload-asis--e1.json) · administrative · removed, not fixed (rerun: claim gone: the Lab's line for it no longer mismatches) · held · The Evidence Lab's re-run or claim line does not match the tool's record.
