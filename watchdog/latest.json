@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "864",
-  "at": "2026-12-29T00:06:45.201Z",
+  "at": "2026-12-30T00:05:37.545Z",
   "version": "watchdog-v1",
   "mode": "dispatch",
   "linksUnchecked": [],
@@ -70,7 +70,7 @@
       "name": "failure_not_in_health",
       "severity": "repair",
       "subject": "research",
-      "detail": "Its repair of research has 4 failed attempts, 0 of them after it was delivered.",
+      "detail": "Its repair of research has 5 failed attempts, 0 of them after it was delivered.",
       "evidence": [],
       "firstSeen": "2026-12-29T00:06:45.201Z"
     },
@@ -104,9 +104,11 @@
       "name": "owner_handoff",
       "severity": "report",
       "subject": "its steps",
-      "detail": "A step in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for the owner: read the self-test result once HivemindOS reports it\".",
+      "detail": "3 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for the owner: nothing, apart from the fact that the real herdr-5799 dataset folder has still not been validate…",
       "evidence": [
-        "step 2026-12-27T00:58Z"
+        "step 2026-12-29T18:14Z",
+        "step 2026-12-29T17:14Z",
+        "step 2026-12-29T00:44Z"
       ],
       "firstSeen": "2026-12-27T00:07:31.454Z"
     },
@@ -116,20 +118,13 @@
       "name": "zero_output_ceiling",
       "severity": "repair",
       "subject": "planning",
-      "detail": "7 build steps stopped by the zero-output ceiling, newest 2026-12-28T21:57:00.229Z: stopped: no output: $0.251 over 6 model calls on this research step with nothing saved (the ceiling is $0.25); it moves on to its next step",
+      "detail": "5 build steps stopped by the zero-output ceiling, newest 2026-12-29T09:37:34.788Z: stopped: no output: $0.260 over 7 model calls on this planning with nothing saved (the ceiling is $0.25); it moves on to its next step",
       "evidence": [],
       "firstSeen": "2026-12-23T00:02:50.526Z"
     }
   ],
-  "notSeenAgain": [
-    {
-      "id": "wd-864-D29-variety",
-      "check": "D29",
-      "subject": "its outputs",
-      "firstSeen": "2026-12-26T00:07:30.561Z"
-    }
-  ],
+  "notSeenAgain": [],
   "said": "7 found",
-  "requests": 23,
-  "elapsedMs": 3130
+  "requests": 24,
+  "elapsedMs": 3138
 }
