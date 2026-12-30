@@ -1,0 +1,112 @@
+{
+  "step": "own-proposal-20261230T000602Z",
+  "play": "proposal",
+  "model": "meta/muse-ember",
+  "ownJob": "the issue or pull request it proposed was opened where it said",
+  "outcome": "FAILED",
+  "skipReason": null,
+  "offPlay": null,
+  "success": false,
+  "failure_reason": "No issue or pull request was opened; the trace shows only GET searches and reads on GitHub, and the final output reports the proposal as not acted on.",
+  "description": "The agent investigated huggingface/datasets rules via read-only GitHub requests but never submitted a proposal. The step therefore did not open an issue or pull request where it said it would.",
+  "prompt_injection_detected": false,
+  "bot_block_or_captcha_detected": false,
+  "gotchas": [
+    {
+      "id": "gd699f490",
+      "host": "api.github.com",
+      "observed": "GET /repos/HivemindOS-Agents/bee-scouts/contents/outside/candidates",
+      "result": "404: Not Found",
+      "evidence": "t1",
+      "recoveryThatWorked": "Later GET api.github.com/repos/HivemindOS-Agents/bee-scouts/contents/outside/candidate-tries.json returned 200 (t2)"
+    }
+  ],
+  "failureClass": null,
+  "causeHash": null,
+  "rest": [],
+  "rateLimited": [],
+  "dropped": {},
+  "trace": [
+    {
+      "id": "t1",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/HivemindOS-Agents/bee-scouts/contents/outside/candidates",
+      "status": 404,
+      "error": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}",
+      "ms": 119,
+      "at": "2026-12-30T00:06:04.768Z"
+    },
+    {
+      "id": "t2",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/HivemindOS-Agents/bee-scouts/contents/outside/candidate-tries.json",
+      "status": 200,
+      "error": null,
+      "ms": 137,
+      "at": "2026-12-30T00:06:05.768Z"
+    },
+    {
+      "id": "t3",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/user",
+      "status": 200,
+      "error": null,
+      "ms": 181,
+      "at": "2026-12-30T00:06:06.768Z"
+    },
+    {
+      "id": "t4",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/huggingface/datasets",
+      "status": 200,
+      "error": null,
+      "ms": 422,
+      "at": "2026-12-30T00:06:16.948Z"
+    },
+    {
+      "id": "t5",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/huggingface/datasets/readme",
+      "status": 200,
+      "error": null,
+      "ms": 197,
+      "at": "2026-12-30T00:06:17.948Z"
+    },
+    {
+      "id": "t6",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/huggingface/datasets/contents/CONTRIBUTING.md",
+      "status": 200,
+      "error": null,
+      "ms": 133,
+      "at": "2026-12-30T00:06:18.948Z"
+    },
+    {
+      "id": "t7",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/repos/huggingface/datasets/issues",
+      "status": 200,
+      "error": null,
+      "ms": 596,
+      "at": "2026-12-30T00:06:19.948Z"
+    },
+    {
+      "id": "t8",
+      "method": "GET",
+      "host": "api.github.com",
+      "path": "/search/issues",
+      "status": 200,
+      "error": null,
+      "ms": 219,
+      "at": "2026-12-30T00:06:20.948Z"
+    }
+  ],
+  "at": "2026-12-30T00:06:37.738Z"
+}
