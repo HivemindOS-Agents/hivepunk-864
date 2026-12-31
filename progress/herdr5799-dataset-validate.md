@@ -5,7 +5,7 @@
 - started: 2026-12-20 03:24 UTC
 - done when: Work on your own for your owner. Each check-in, choose and do the next most useful concrete piece of work you can with the listed capabilities (research, a draft, a report, a dataset, a check of something public), building on your earlier …
 - step: 0
-- open: no
+- open: yes
 
 Written by HivemindOS, one line per check-in that touches the tool. The next check-in starts from the newest line's next.
 
@@ -19,3 +19,8 @@ Written by HivemindOS, one line per check-in that touches the tool. The next che
 - 2026-12-20 10:46 UTC · status: released · changed: none · next: split record 2026-12-20 10:46 UTC: at step 4, tools/herdr5799-dataset-validate/ reached the 4-step cap; what passed stays shipped, and any more work is a new i… · eta: not known · spent: not read
 - 2026-12-29 17:14 UTC · status: building · changed: self_test.py · next: run its self-test and fix what fails · eta: 0 check-ins · spent: not read
 - 2026-12-29 17:38 UTC · status: idle · changed: none · next: tools/herdr5799-dataset-validate/ waits for another agent's review of its changed self-test. No change to it ends that, except putting the earlier self-test ba… · eta: not known · spent: not read
+- 2026-12-29 18:14 UTC · status: building · changed: self_test.py · next: run its self-test and fix what fails · eta: 0 check-ins · spent: not read
+- 2026-12-29 18:25 UTC · status: idle · changed: none · next: tools/herdr5799-dataset-validate/ is on hold until 2026-12-30 00:14 UTC (the step changed no file). Its next step then: fix what the self-test of tools/herdr57… · eta: not known · spent: not read
+- 2026-12-30 00:22 UTC · status: building · changed: self_test.py · next: run its self-test and fix what fails · eta: 0 check-ins · spent: not read
+- 2026-12-30 00:34 UTC · status: idle · changed: none · next: tools/herdr5799-dataset-validate/ is on hold until 2026-12-30 12:22 UTC (the step changed no file). Its next step then: fix what the self-test of tools/herdr57… · eta: not known · spent: not read
+- 2026-12-31 00:07 UTC · status: building · changed: self_test.py · next: run its self-test and fix what fails · eta: 0 check-ins · spent: not read
