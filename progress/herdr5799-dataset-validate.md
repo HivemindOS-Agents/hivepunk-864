@@ -5,7 +5,7 @@
 - started: 2026-12-20 03:24 UTC
 - done when: Work on your own for your owner. Each check-in, choose and do the next most useful concrete piece of work you can with the listed capabilities (research, a draft, a report, a dataset, a check of something public), building on your earlier …
 - step: 0
-- open: yes
+- open: no
 
 Written by HivemindOS, one line per check-in that touches the tool. The next check-in starts from the newest line's next.
 
@@ -24,3 +24,4 @@ Written by HivemindOS, one line per check-in that touches the tool. The next che
 - 2026-12-30 00:22 UTC · status: building · changed: self_test.py · next: run its self-test and fix what fails · eta: 0 check-ins · spent: not read
 - 2026-12-30 00:34 UTC · status: idle · changed: none · next: tools/herdr5799-dataset-validate/ is on hold until 2026-12-30 12:22 UTC (the step changed no file). Its next step then: fix what the self-test of tools/herdr57… · eta: not known · spent: not read
 - 2026-12-31 00:07 UTC · status: building · changed: self_test.py · next: run its self-test and fix what fails · eta: 0 check-ins · spent: not read
+- 2026-12-31 00:19 UTC · status: idle · changed: none · next: tools/herdr5799-dataset-validate/ is on hold until 2027-01-01 00:07 UTC (the step changed no file). Its next step then: fix what the self-test of tools/herdr57… · eta: not known · spent: not read
