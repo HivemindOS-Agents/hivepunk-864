@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "864",
-  "at": "2026-12-30T00:05:37.545Z",
+  "at": "2026-12-31T00:06:32.619Z",
   "version": "watchdog-v1",
   "mode": "dispatch",
   "linksUnchecked": [],
@@ -50,7 +50,7 @@
       "name": "failure_not_in_health",
       "severity": "repair",
       "subject": "propose",
-      "detail": "Its repair of propose has 39 failed attempts, 0 of them after it was delivered.",
+      "detail": "Its repair of propose has 40 failed attempts, 0 of them after it was delivered.",
       "evidence": [],
       "firstSeen": "2026-12-04T00:07:48.323Z"
     },
@@ -104,8 +104,9 @@
       "name": "owner_handoff",
       "severity": "report",
       "subject": "its steps",
-      "detail": "3 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for the owner: nothing, apart from the fact that the real herdr-5799 dataset folder has still not been validate…",
+      "detail": "4 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for the owner: the real herdr-5799 dataset folder has still not been validated\".",
       "evidence": [
+        "step 2026-12-30T00:22Z",
         "step 2026-12-29T18:14Z",
         "step 2026-12-29T17:14Z",
         "step 2026-12-29T00:44Z"
@@ -118,7 +119,7 @@
       "name": "zero_output_ceiling",
       "severity": "repair",
       "subject": "planning",
-      "detail": "5 build steps stopped by the zero-output ceiling, newest 2026-12-29T09:37:34.788Z: stopped: no output: $0.260 over 7 model calls on this planning with nothing saved (the ceiling is $0.25); it moves on to its next step",
+      "detail": "3 build steps stopped by the zero-output ceiling, newest 2026-12-29T09:37:34.788Z: stopped: no output: $0.260 over 7 model calls on this planning with nothing saved (the ceiling is $0.25); it moves on to its next step",
       "evidence": [],
       "firstSeen": "2026-12-23T00:02:50.526Z"
     }
@@ -126,5 +127,5 @@
   "notSeenAgain": [],
   "said": "7 found",
   "requests": 24,
-  "elapsedMs": 3138
+  "elapsedMs": 4913
 }
