@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Fixture-only self-test for validate.py. Offline."""
+"""Fixture-only self-test for validate.py. Offline.
+
+Imports the tool (validate.py) and calls its functions. It never starts
+validate.py as a program, uses no network and no process call.
+"""
 import sys
 import tempfile
 from pathlib import Path
