@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "864",
-  "at": "2026-12-31T00:06:32.619Z",
+  "at": "2027-01-01T00:07:32.946Z",
   "version": "watchdog-v1",
   "mode": "dispatch",
   "linksUnchecked": [],
@@ -104,28 +104,23 @@
       "name": "owner_handoff",
       "severity": "report",
       "subject": "its steps",
-      "detail": "4 steps in the last 48 hours handed the rest of the work to the owner, 0 with no host play in the hour after. The newest: \"Left for the owner: the real herdr-5799 dataset folder has still not been validated\".",
+      "detail": "2 steps in the last 48 hours handed the rest of the work to the owner, 1 with no host play in the hour after. The newest: \"Left for the owner: the real herdr-5799 dataset folder has still not been validated, since tools/herdr-5799-dataset/…",
       "evidence": [
-        "step 2026-12-30T00:22Z",
-        "step 2026-12-29T18:14Z",
-        "step 2026-12-29T17:14Z",
-        "step 2026-12-29T00:44Z"
+        "step 2026-12-31T00:07Z",
+        "step 2026-12-30T00:22Z"
       ],
       "firstSeen": "2026-12-27T00:07:31.454Z"
-    },
+    }
+  ],
+  "notSeenAgain": [
     {
       "id": "wd-864-D32-planning",
       "check": "D32",
-      "name": "zero_output_ceiling",
-      "severity": "repair",
       "subject": "planning",
-      "detail": "3 build steps stopped by the zero-output ceiling, newest 2026-12-29T09:37:34.788Z: stopped: no output: $0.260 over 7 model calls on this planning with nothing saved (the ceiling is $0.25); it moves on to its next step",
-      "evidence": [],
       "firstSeen": "2026-12-23T00:02:50.526Z"
     }
   ],
-  "notSeenAgain": [],
-  "said": "7 found",
+  "said": "6 found",
   "requests": 24,
-  "elapsedMs": 4913
+  "elapsedMs": 2877
 }
