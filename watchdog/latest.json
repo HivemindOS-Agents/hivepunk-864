@@ -2,7 +2,7 @@
   "v": 1,
   "kind": "watchdog",
   "agent": "864",
-  "at": "2027-01-01T00:07:32.946Z",
+  "at": "2027-01-02T00:07:57.290Z",
   "version": "watchdog-v1",
   "mode": "dispatch",
   "linksUnchecked": [],
@@ -97,30 +97,17 @@
         "https://github.com/HivemindOS-Agents/hivepunk-864/blob/main/ARTIFACTS.md"
       ],
       "firstSeen": "2026-12-02T00:07:27.855Z"
-    },
-    {
-      "id": "wd-864-D23-owner",
-      "check": "D23",
-      "name": "owner_handoff",
-      "severity": "report",
-      "subject": "its steps",
-      "detail": "2 steps in the last 48 hours handed the rest of the work to the owner, 1 with no host play in the hour after. The newest: \"Left for the owner: the real herdr-5799 dataset folder has still not been validated, since tools/herdr-5799-dataset/…",
-      "evidence": [
-        "step 2026-12-31T00:07Z",
-        "step 2026-12-30T00:22Z"
-      ],
-      "firstSeen": "2026-12-27T00:07:31.454Z"
     }
   ],
   "notSeenAgain": [
     {
-      "id": "wd-864-D32-planning",
-      "check": "D32",
-      "subject": "planning",
-      "firstSeen": "2026-12-23T00:02:50.526Z"
+      "id": "wd-864-D23-owner",
+      "check": "D23",
+      "subject": "its steps",
+      "firstSeen": "2026-12-27T00:07:31.454Z"
     }
   ],
-  "said": "6 found",
+  "said": "5 found",
   "requests": 24,
-  "elapsedMs": 2877
+  "elapsedMs": 3466
 }
